@@ -1,6 +1,6 @@
 # Migration Guide — Schema v1 to v2
 
-Catalog `0.3.0` uses **catalog schema version 2**. This is a real breaking change for strict v1 consumers because v1 schemas use `additionalProperties: false` and v2 adds fields and enum values.
+Catalog `0.3.1` uses **catalog schema version 2**. This is a real breaking change for strict v1 consumers because v1 schemas use `additionalProperties: false` and v2 adds fields and enum values.
 
 The previous v1 schemas are preserved under [`schemas/v1/`](../schemas/v1/) for reference. They are not loaded by current validation and are not included in distribution snapshots.
 
@@ -29,7 +29,7 @@ A v1 validator rejects those fields even though they are optional, because v1 ob
 | `categories.json` | 1 | Unchanged |
 | `packs.json` | 1 | Unchanged |
 | `discovery-sources.json` | 1 | Unchanged |
-| `catalogVersion` | `0.3.0` | Independent data release |
+| `catalogVersion` | `0.3.1` | Independent data release |
 | Tooling/package version | `0.3.0` | Independent tooling release |
 | Skill revisions | source commits | Per skill |
 | Snapshot identity | `contentId` | Per snapshot |

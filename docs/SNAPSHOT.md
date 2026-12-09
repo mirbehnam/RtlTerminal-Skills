@@ -28,9 +28,9 @@ Discovery configuration, candidate state and maintenance reports are not part of
 {
   "$schema": "./schemas/snapshot.schema.json",
   "schemaVersion": 2,
-  "snapshotVersion": "0.3.0",
+  "snapshotVersion": "0.3.1",
   "catalogId": "rtl-terminal-skills",
-  "catalogVersion": "0.3.0",
+  "catalogVersion": "0.3.1",
   "catalogUpdatedAt": "2026-12-09",
   "base": {
     "kind": "branch",
@@ -191,5 +191,5 @@ A self-declared hash cannot prove who produced a file. Authenticity requires a t
 ```bash
 npm run snapshot:build
 npm run snapshot:check
-npm run build:release -- --expect-tag v0.3.0 --base-commit <sha>
+npm run build:release -- --expect-tag v0.3.1 --base-commit <sha>
 ```

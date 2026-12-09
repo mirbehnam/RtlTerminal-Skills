@@ -1,8 +1,8 @@
 # Upstream Audit — 2026-12-09
 
-This report records what was verified for catalog release `0.3.0`, followed by the original `0.1.0` evidence. It is point-in-time evidence, not a continuing guarantee.
+This report records what was verified for catalog release `0.3.1`, followed by the original `0.1.0` evidence. It is point-in-time evidence, not a continuing guarantee.
 
-## 0.3.0 stabilization audit
+## 0.3.1 stabilization audit
 
 | Check | Result |
 | --- | --- |
@@ -11,17 +11,17 @@ This report records what was verified for catalog release `0.3.0`, followed by t
 | Entry-point hashes | 24 / 24 matched |
 | License text detection | 24 / 24 Apache-2.0 matched |
 | Skill frontmatter | 24 / 24 valid |
-| Automated static scans | 24 completed |
+| Automated static scans | 24 completed with coverage metadata |
 | Scan findings | 0 high, 0 critical, 13 medium, 2 low |
 | Manual security reviews | 0 |
 | Verified agent compatibility | 0 |
-| Pending discovery candidates | 18 records (13 pending, 5 superseded; not installable) |
+| Candidate records | 30 (14 pending, 16 superseded; not installable) |
 | Catalog sources healthy | 4 healthy / 1 unsupported |
 | Upstream entries healthy | 24 / 24 |
 
-All full files, modes, sizes and SHA-256 values are recorded in `catalog.json` under `source.integrity`. The entry-point hash remains under `source.contentHash`. License text evidence is recorded under `license`.
+All full files, modes, sizes and SHA-256 values are recorded in `catalog.json` under `source.integrity`. The entry-point hash remains under `source.contentHash`. License text evidence is recorded under `license`. Automated scan coverage records total, eligible, scanned, skipped, binary, unsupported and oversized files.
 
-### 0.3.0 external catalog observations
+### 0.3.1 external catalog observations
 
 | Source | HTTP | Size | Entries | Status |
 | --- | --- | ---: | ---: | --- |
@@ -31,11 +31,11 @@ All full files, modes, sizes and SHA-256 values are recorded in `catalog.json` u
 | VoltAgent Awesome Agent Skills | 200 | ~253 KB | 1,497+ | healthy (Markdown) |
 | Tech Leads Club | repository reachable | — | — | unsupported; no static skill catalog |
 
-### 0.3.0 discovery candidates
+### 0.3.1 discovery candidates
 
-Eleven candidates were generated from Anthropic, Vercel Labs and HeyGen. They remain in `discovery/candidates.json` and are not published. The candidate set was limited to relevant skills; Anthropic `claude-api`, `doc-coauthoring` and low-relevance demos were excluded by configuration or blockers.
+The review queue contains 30 records: 14 pending and 16 superseded historical records. Pending candidates come from Anthropic, Vercel Labs and HeyGen; none are published. Anthropic `claude-api`, `doc-coauthoring` and low-relevance demos are excluded by configuration or blockers.
 
-### 0.3.0 limitations
+### 0.3.1 limitations
 
 - Static scans are heuristics, not a security audit.
 - No dependency was installed or runtime-tested.

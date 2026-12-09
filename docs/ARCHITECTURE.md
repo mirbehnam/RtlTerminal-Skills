@@ -1,6 +1,6 @@
 # Architecture
 
-This document describes how RTL Terminal Skills is structured, why it is static-first, and where the trust boundaries sit. It is a design record for the stabilized `0.3.0` catalog and schema version `2`.
+This document describes how RTL Terminal Skills is structured, why it is static-first, and where the trust boundaries sit. It is a design record for the stabilized `0.3.1` catalog and schema version `2`.
 
 ## 1. Goals and non-goals
 
@@ -384,7 +384,7 @@ The current repository deliberately stops before those features. No RTL Terminal
 - Dependency metadata is derived from upstream documentation and file inventory, not runtime testing.
 - The OpenAI skills repository is deprecated upstream; its five entries are marked accordingly.
 - `Tech Leads Club` has no verified static skill catalog URL and is therefore disabled and unsupported.
-- The catalog contains 24 curated entries and 18 candidate records (13 pending, 5 superseded), not a complete ecosystem index.
+- The catalog contains 24 curated entries and 30 candidate records (14 pending, 16 superseded historical records), not a complete ecosystem index.
 - Upstream sources can move or remove commits; pinned checks are point-in-time evidence.
 - License metadata is text evidence, not legal advice.
 - Discovery candidate review, category assignment and promotion remain manual.

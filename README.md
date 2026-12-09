@@ -46,10 +46,10 @@ The catalog is designed to remain useful without RTL Terminal and without a serv
 
 | Item | Current release |
 | --- | --- |
-| Catalog version | `0.3.0` |
+| Catalog version | `0.3.1` |
 | Schema version | `2` (v1 reference preserved) |
 | Published skills | **24** (19 active, 5 deprecated upstream) |
-| Candidate records | **18** (13 pending, 5 superseded; not installable) |
+| Candidate records | **30** (14 pending, 16 superseded; not installable) |
 | Publishers | Anthropic, OpenAI, Vercel Labs, Microsoft, HeyGen |
 | Categories | **20** |
 | Skill packs | **6** |
@@ -59,11 +59,11 @@ The catalog is designed to remain useful without RTL Terminal and without a serv
 | Skills with bundled scripts | **13** |
 | Full content manifests | **24** |
 | License text verified | **24 / 24 Apache-2.0 matches** |
-| Automated static scans | **24 completed** (0 high/critical findings) |
+| Automated static scans | **24 completed** (0 high/critical findings; coverage metadata recorded) |
 | Manually security-reviewed | **0** |
 | Agent compatibility marked `verified` | **0** — no execution tests were claimed |
 
-> **Status:** self-maintaining catalog release. All 24 full skill manifests, entry-point hashes and license texts were verified on **2026-12-09**. Discovery is configured for six publisher repositories and has produced 11 review candidates. No skill script was executed, no dependency was installed, and no agent runtime compatibility was certified.
+> **Status:** self-maintaining catalog release. All 24 full skill manifests, entry-point hashes and license texts were verified on **2026-12-09**. Discovery is configured for six publisher repositories and the review queue currently contains 14 pending candidates and 16 superseded historical records. No skill script was executed, no dependency was installed, and no agent runtime compatibility was certified.
 
 > **Trust boundary:** `metadata-checked` plus a completed automated scan is **not** a manual security review. See [SECURITY.md](SECURITY.md) and [UPSTREAM-AUDIT.md](docs/UPSTREAM-AUDIT.md).
 
@@ -136,7 +136,7 @@ npm run check:sources                          # external catalog formats and he
 npm run check:upstream -- --strict             # full manifests, hashes, frontmatter and license text
 npm run discovery:dry                          # discover candidates without writing
 npm run verify:skill -- --skill <id> --dir <dir>  # verify a downloaded skill directory
-npm run build:release -- --expect-tag v0.3.0   # deterministic release bundle in dist/
+npm run build:release -- --expect-tag v0.3.1   # deterministic release bundle in dist/
 ```
 
 ---

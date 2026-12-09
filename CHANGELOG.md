@@ -4,6 +4,30 @@ All notable changes to this catalog are documented here. The format follows [Kee
 
 Schema changes and catalog changes are versioned independently. See [docs/CATALOG-SPECIFICATION.md](docs/CATALOG-SPECIFICATION.md).
 
+## [0.3.1] — 2026-12-09
+
+Final bug-fix and operational-verification pass on top of the unreleased `0.3.0` stabilization target. Catalog schema remains **version 2**.
+
+### Fixed
+
+- Transient license fetch failures are no longer cached as missing licenses; missing, unknown, temporarily unavailable and verified states are distinct.
+- Security outcomes are re-evaluated for unchanged content when scanner, parser, rules or policy changes; identical outcomes do not create candidates.
+- Static scan coverage now reports total, eligible, scanned, skipped, binary, unsupported and oversized files plus truncated findings. Incomplete scans are `partial`, flagged and blocked from active promotion.
+- Large sources complete across bounded runs; per-skill checked revisions and candidate-queue reconciliation prevent permanent truncation and lost candidates.
+- Lifecycle candidates preserve the last valid revision and remove non-active skills from packs transactionally without requiring content at the new revision.
+- Promotion verifies exact license path/evidence hash, fresh findings and coverage, source identity, SemVer and pack references; writes and rollback cover catalog, candidates, packs and snapshot.
+- `--skip-upstream-verify` is test-only and cannot be used against the repository root.
+- Automation branch preparation fails on Git query/fetch errors; closed PRs are content-addressed; recovery does not run after a failed step and does not misreport recovered changes as a new promotion.
+
+### Changed
+
+- All 24 published entries were re-enriched with scanner coverage metadata and a rules hash; `catalogVersion` is `0.3.1`.
+- Discovery queue refreshed to 30 records (14 pending, 16 superseded historical records).
+
+### Tests
+
+- 72 offline tests pass, including transient-license-cache, scan-coverage, multi-run completion, queue-loss, lifecycle-promotion and pack-update regressions.
+
 ## [0.3.0] — 2026-12-09
 
 Final stabilization and production-readiness milestone. Catalog schema is now **version 2**; v1 schemas remain under `schemas/v1/`.
@@ -21,10 +45,16 @@ Final stabilization and production-readiness milestone. Catalog schema is now **
 - Discovery and promotion PR creation is decoupled from commit creation, so a missing PR can be recovered on the next run.
 - Closed PRs for the same branch revision are not recreated automatically.
 - Automation validation covers both discovery and promotion branches at exact commit SHAs and tests compatibility with current `main`.
-- Candidate promotion verifies source identity, revision, content integrity, license and current scan evidence; writes are transactional with full rollback.
+- Candidate promotion verifies source identity, revision, content integrity, exact license path/evidence hash and current scan findings; writes are transactional with full rollback.
+- Lifecycle candidates preserve the last valid content revision, integrity, license and scan evidence; non-active skills are removed from packs transactionally.
 - Snapshot distribution has a non-circular immutable `base` contract for branch, commit and release distribution.
 - Windows/WSL verification documents and detects file-mode, CRLF, reserved-name, case-collision and link limitations.
 - Discovery reporting distinguishes completed, partial, failed, rate-limited, unavailable, truncated, unchanged and skipped states, with a non-success gate for hard failures.
+- Transient license fetch failures are no longer cached as missing licenses and cannot poison other skills sharing the same license.
+- Security changes are re-evaluated even when content and license are unchanged; scanner/parser/policy changes with an identical outcome do not create candidates.
+- Static scan coverage now reports total, eligible, scanned, skipped, binary, unsupported and oversized files plus truncated findings; incomplete scans are `partial`, flagged and blocked from active promotion.
+- Large sources complete across bounded runs using per-skill checked revisions; cached state is reconciled with the candidate queue and lifecycle candidates are not lost to candidate limits.
+- Automation branch preparation fails on Git query/fetch errors, closed PRs are content-addressed so merge commits do not recreate them, and recovery does not run after a failed step.
 
 ### Changed
 
@@ -32,7 +62,7 @@ Final stabilization and production-readiness milestone. Catalog schema is now **
 - Sources schema bumped to 2; native format is `rtl-terminal-catalog-v2`.
 - Snapshot schema bumped to 2 with `base`.
 - Candidates schema bumped to 2 with observation, revision relation, superseding and review history.
-- `catalogVersion` is `0.3.0`; tooling/package version is independent.
+- `catalogVersion` was the `0.3.0` stabilization target; the final data version after coverage re-enrichment is `0.3.1`. Tooling/package version is independent.
 - Release manifest schema is 2 and includes the snapshot base/content ID.
 
 ### Added
@@ -45,17 +75,17 @@ Final stabilization and production-readiness milestone. Catalog schema is now **
 
 ### Tests
 
-- 54 offline tests pass (validation, foundations, discovery, promotion and reporting).
-- Promotion dry-run, successful write, double-promotion refusal and simulated post-write rollback are covered.
-- License-change, retry, rate-limit/truncated-tree, divergent-revision and candidate-security regressions are covered.
+- 72 offline tests pass (validation, foundations, discovery, promotion and reporting).
+- Promotion dry-run, successful write, double-promotion refusal, lifecycle promotion with pack update and simulated post-write rollback are covered.
+- License-change, transient-license-cache, retry, rate-limit/truncated-tree, divergent-revision, candidate-security, scan-coverage and multi-run completion regressions are covered.
 - Full upstream and source-health checks are run before release publication.
 
 ### Known limitations
 
 - No manual security review or agent execution test.
-- Automated scan coverage still does not explicitly report every binary/unscanned file.
-- Rate-limit and truncated-tree paths are implemented but do not yet have dedicated automated tests.
 - Required PR checks for bot-created PRs still need the documented GitHub App setup.
+- Critical Actions currently use major-version tags rather than pinned commit SHAs.
+- Write workflows have not been dispatched in the live GitHub environment.
 - No public `0.3.0` release is published.
 - No candidate has been promoted in this milestone.
 
@@ -77,7 +107,7 @@ Self-maintaining, production-readiness milestone. `schemaVersion` remains `1`; n
 - `discovery-sources.json` for six approved publisher repositories.
 - Configuration-driven discovery engine with allowed paths, bounded network operations, quick fingerprints, full revision snapshots, license checks and static scans.
 - Candidate review queue `discovery/candidates.json` with pending, approved, rejected, blocked and superseded states.
-- Initial discovery run with **11 pending candidates** from Anthropic, Vercel Labs and HeyGen; none are published.
+- Initial discovery run produced pending candidates from Anthropic, Vercel Labs and HeyGen; none are published. Current queue counts are tracked in `README.md`.
 - Maintainer-only candidate promotion tool with category validation, in-memory validation and rollback.
 - Offline `verify:skill` tool for comparing a downloaded skill directory against its pinned manifest.
 - Scheduled/manual discovery workflow, draft candidate PR creation, automation-branch validation, manual promotion workflow and health gating.

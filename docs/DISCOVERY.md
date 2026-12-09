@@ -133,20 +133,24 @@ A blocked candidate must be fixed at the source or explicitly assessed. The prom
 - a configuration fingerprint;
 - the observed commit and the fully checked commit;
 - source/skill status, attempts, last error and next retry run;
+- the checked revision for each skill, so bounded runs resume;
 - quick, effective-license and combined fingerprints;
 - last checked run for fairness.
 
 It is an optimization and retry ledger, not published catalog data.
 
-- Same source commit is skipped only when the source is **complete**, the configuration/version fingerprint matches and all skills are complete.
-- A source is complete only when every relevant skill was checked successfully and no candidate/skill limit truncated the run.
+- Same source commit is skipped only when the source is **complete**, the configuration/version fingerprint matches and every relevant skill is current for that revision.
+- A source is complete only when every relevant skill was checked successfully and no candidate/skill/lifecycle limit truncated the run.
+- A large source with more skills than `maxSkills` completes across consecutive runs; checked skills are not reprocessed, and `checkedCommit` advances only when the revision is fully checked.
 - Failed skills are retried on later runs even when the source commit is unchanged.
 - Retry has bounded attempts and a small next-retry-run backoff; it is not an infinite loop.
-- Fair ordering prioritizes failed skills, then unseen skills, then the least-recently-checked skills, preventing starvation.
+- Fair ordering prioritizes failed skills, then unseen skills, then the least-recently-checked skills, preventing starvation. Source ordering uses the same oldest-first/backoff rule.
 - A truncated Git tree is never used to infer deletion.
-- A content-identical change with unchanged license evidence produces no candidate, but state may still advance.
-- State is written even when no candidate is produced; state-only changes are cached/artifacts and do not create a repository commit or PR.
-- Candidate/report changes are separate from state changes.
+- A content-identical change with unchanged license and security outcome produces no candidate, but state may still advance.
+- A changed license, scanner outcome, structural result or review outcome produces a candidate even when the content ID is unchanged.
+- Transient license fetch failures are not cached as missing licenses and do not poison other skills sharing the same license.
+- State is written after candidate results; state-only changes are cached/artifacts and do not create a repository commit or PR.
+- Cached state is reconciled against the actual candidate queue. If candidates are lost, the affected skills are re-evaluated; a rejected candidate is not recreated.
 - A stale state can be bypassed with `--force`.
 - The GitHub Actions workflow restores/saves `discovery/state.json` with the Actions cache. Losing the cache only causes a rescan; it never deletes candidates or changes the catalog.
 - Dry-run writes no catalog, candidate, state or permanent report file.
@@ -168,14 +172,19 @@ npm run check
 
 The promotion tool:
 
-1. requires a `pending` candidate with no blockers;
+1. requires a `pending` candidate with no blockers and matching source identity;
 2. requires a valid category;
-3. requires matched license evidence and a completed scan;
+3. verifies exact license path and evidence hash, plus a completed, complete-coverage scan for active content;
 4. checks that the catalog revision has not changed since discovery;
-5. builds the catalog entry and bumps the catalog version (minor for a new skill, patch for an update);
-6. validates in memory before writing;
-7. writes the catalog, candidate approval, and snapshot;
-8. rolls back on any full-repository validation failure.
+5. verifies the pinned content, entry-point hash, license text and fresh scan against upstream unless explicit test mode is enabled;
+6. builds the catalog entry and bumps the catalog version (minor for a new skill, patch for an update);
+7. validates in memory before writing;
+8. writes catalog, candidate approval, packs (when a lifecycle change removes a skill from a pack) and snapshot;
+9. rolls back all written files on any full-repository validation failure.
+
+Lifecycle candidates (`broken-source`, `deprecation` or any non-active proposed status) preserve the last valid content revision, integrity, license evidence and scan evidence. They do not require the content to still exist at the new revision. A non-active skill is removed from packs transactionally; a pack that would fall below two skills blocks promotion until a maintainer updates it.
+
+`--skip-upstream-verify` is test-only. It requires `RTL_PROMOTION_TEST_MODE=1` and a temporary root outside the repository, so it cannot bypass production checks.
 
 It never merges a PR and never publishes a release.
 
@@ -190,12 +199,14 @@ The maintainer workflow **Promote candidate** wraps the same tool in a draft PR.
 - No changes → no commit and no PR.
 - Candidate/report changes → commit only `discovery/candidates.json`, `discovery/report.md` and `discovery/state.json`; push branch; create/update one draft PR.
 - State-only changes are written to the Actions cache/artifact and do not create a commit or PR.
+- A failed discovery step does not push partial candidates and does not run PR recovery.
 - PR creation is independent of whether the current run committed anything. A missing PR is recovered from an existing branch diff.
-- A closed PR for the exact same branch HEAD is not recreated automatically.
+- A closed PR for the same candidate diff or the exact same branch HEAD is not recreated automatically; the diff marker survives merge commits.
 - A branch with no candidate diff closes a stale open PR and creates no duplicate.
-- The PR body is the generated discovery report.
+- The PR body is the generated discovery report with a content-addressed marker.
+- A Git fetch/query failure fails the step; it is never treated as an absent branch.
 - The workflow never merges and never force-pushes.
-- Dry-run is the manual default.
+- Dry-run is the manual default and creates no commit or PR.
 
 ### GitHub token limitation
 
@@ -220,7 +231,9 @@ The engine distinguishes:
 | Existing skill content changes | `update` |
 | Existing skill license text/SPDX changes | `license-change` |
 | `requirements.txt`, `package.json`, `pyproject.toml`, etc. changes | `dependency-change` |
-| Existing catalog path disappears from a successful tree | `broken-source` |
+| Scanner/parser/policy change with a different security or structural outcome | `metadata-correction` or blocked candidate |
+| Scanner-version change with an identical outcome | **No candidate** |
+| Existing catalog path disappears from a successful tree | `broken-source` lifecycle candidate |
 | Repo commit changes but skill content and effective license are identical | **No candidate** |
 | Repository-root license text changes | `license-change` for every skill using it |
 | Skill-local license text changes | `license-change` only for that skill |
@@ -240,8 +253,11 @@ Lifecycle states are never changed automatically by a failed network check.
 - No shell command is built from repository metadata.
 - No skill script is executed.
 - High-severity static findings block a candidate.
+- Scan coverage records total, eligible, scanned, skipped, binary, unsupported and oversized files, plus truncated findings.
+- An incomplete scan is marked `partial`, flagged for maintainer review and blocks active promotion.
+- Reaching the findings limit is never reported as a complete scan.
 
-The static scan is heuristic. It is not a security approval, malware scanner or sandbox.
+The static scan is heuristic and bounded. It is not a security approval, malware scanner, sandbox or complete prompt-injection detector.
 
 ## 10. Scaling
 

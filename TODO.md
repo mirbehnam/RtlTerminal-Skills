@@ -6,7 +6,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 **Milestone 1 target:** catalog `0.2.0`, schema `1`, discovery/candidate pipeline, independent revisions, full content integrity, snapshot consistency, automated PRs and honest health reporting.<br>
 **Milestone 2 target:** catalog `0.3.0`, schema `2`, corrected license tracking, retries, revision ordering, candidate security, PR recovery, transactional promotion and stable consumer contract.
 
-**Current status (2026-12-09):** catalog `0.3.0`, schema `2`, 24 published skills, 18 candidate records (13 pending, 5 superseded). 54 offline tests pass; full upstream manifests 24/24; source health 4 healthy + 1 unsupported; snapshot/catalog/candidates match the remote raw files; latest GitHub Actions **Validate catalog** run succeeded on `daa4790`. Required owner actions, candidate review/promotion and release approval remain.
+**Current status (2026-12-09):** catalog `0.3.1`, schema `2`, 24 published skills, 30 candidate records (14 pending, 16 superseded). 72 offline tests pass; all 24 entries were re-enriched with scan coverage metadata; snapshot/catalog/candidates are locally validated. Final push and remote CI verification are in progress. Required owner actions, candidate review/promotion and release approval remain.
 
 ---
 
@@ -37,8 +37,8 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 - [x] Report license changes as a distinct candidate/change reason
 - [x] Invalidate prior license evidence on any effective license change
 - [x] Add fixture tests for license fingerprint changes
-- [ ] Add explicit fixture tests for removed and renamed license files
-- [ ] Ensure unrelated repository files do not create candidates (explicit test)
+- [x] Add explicit fixture tests for removed and renamed license files
+- [x] Ensure unrelated repository files do not create candidates (explicit test)
 
 ## M2.2 Incomplete discovery state and retries
 
@@ -50,7 +50,7 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 - [x] Isolate one source/skill failure from other sources
 - [x] Bound retries with backoff and resource limits
 - [x] Add tests for transient failure and retry
-- [ ] Add explicit tests for rate-limit and truncated-tree handling
+- [x] Add explicit tests for rate-limit and truncated-tree handling
 
 ## M2.3 State persistence, limits and fairness
 
@@ -62,7 +62,7 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 - [x] Invalidate state on parser/scanner/policy/config version changes
 - [x] Ensure dry-run writes no catalog, candidate, state or permanent report
 - [x] Add tests for limits and starvation prevention
-- [ ] Add explicit state-only CLI persistence test
+- [x] Add explicit state-only CLI persistence test
 
 ## M2.4 Candidate revision ordering
 
@@ -72,7 +72,7 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 - [x] Do not auto-supersede when revision relation is unknown
 - [x] Preserve approved/rejected history across revisions
 - [x] Add tests for SHA ordering
-- [ ] Add explicit tests for divergent histories and unknown relationships
+- [x] Add explicit tests for divergent histories and unknown relationships
 
 ## M2.5 Candidate state and security re-evaluation
 
@@ -83,7 +83,7 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 - [x] Bind blockers to candidate revision and content ID
 - [x] Re-run security evaluation on every candidate merge
 - [x] Add tests for new blockers, resolved blockers and approved candidates
-- [ ] Add explicit test for a decision on a different revision
+- [x] Add explicit test for a decision on a different revision
 
 ## M2.6 Automated PR recovery
 
@@ -93,7 +93,8 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 - [x] Avoid duplicate PRs
 - [x] Handle permission, temporary network and closed-PR states explicitly
 - [x] Apply the same recovery to candidate promotion
-- [ ] Add dry-run/recovery tests
+- [x] Add promotion dry-run no-write test
+- [ ] Add automated workflow recovery tests (requires live GitHub failure injection)
 
 ## M2.7 Automation branch consistency
 
@@ -134,7 +135,7 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 - [x] Preserve v1 schemas as reference
 - [x] Add migration guide and supported-version detection
 - [x] Update source format identifiers (`rtl-terminal-catalog-v2`)
-- [ ] Update validation, docs, release manifest and tests (docs/manifest in progress)
+- [x] Update validation, docs, release manifest and tests
 - [x] Ensure unsupported schema versions fail safely and keep last-known-good
 
 ## M2.11 Snapshot immutable base
@@ -144,7 +145,7 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 - [x] Support release assets and commit-pinned bases
 - [x] Document atomic cache replacement and last-known-good
 - [x] Validate snapshot version, file set, sizes and hashes
-- [ ] Add tests for mixed-version downloads and stale pointers
+- [x] Add tests for mixed-version downloads and stale pointers
 
 ## M2.12 Windows and WSL integrity
 
@@ -160,11 +161,11 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 
 - [x] Bind scans to commit, content ID, scanner version and rules version
 - [x] Invalidate scans when content, license, rules or scope changes
-- [ ] Report unscanned/binary/out-of-scope content honestly (explicit scan coverage metadata pending)
+- [x] Report unscanned/binary/out-of-scope content honestly
 - [x] Ensure `completed` never means safe
 - [x] Enforce blockers consistently in discovery, merge, promotion and validation
 - [x] Never execute upstream scripts
-- [ ] Add invalidation and incomplete-scan tests
+- [x] Add invalidation and incomplete-scan tests
 
 ## M2.14 Honest reporting and exit codes
 
@@ -174,7 +175,7 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 - [x] Separate execution report, candidate report, catalog data and state
 - [x] Avoid timestamp-only commits
 - [x] Keep sensitive data out of reports
-- [ ] Add reporting tests
+- [x] Add reporting tests
 
 ## M2.15 Source contracts and workflow security
 
@@ -184,7 +185,7 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 - [x] Restrict automated file writes to allowlisted paths
 - [x] Inspect diffs before automated commits
 - [ ] Pin critical Actions where practical (currently major-version tags)
-- [ ] Document App/secrets/required checks precisely (final docs phase)
+- [x] Document App/secrets/required checks precisely
 
 ## M2.16 End-to-end validation
 
@@ -200,7 +201,7 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 
 - [x] Update all docs for actual versions, counts, releases and commands
 - [x] Remove or qualify release/badge claims not backed by reality
-- [x] Automated review of all 18 candidate records under the new contract
+- [x] Automated review of all 30 candidate records under the new contract
 - [ ] Maintainer substantive review/promotion of candidates
 - [x] Preserve candidate history and do not auto-promote
 - [x] Finalize RTL Terminal consumer contract
@@ -234,6 +235,108 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 
 **Authorized by the project owner:** incremental commits and pushes to `RtlTerminal-Skills`.  
 **Still prohibited without explicit approval:** public releases, repository settings changes, RTL Terminal source changes.
+
+---
+
+# Milestone 3 — Final Bug Fixes & Operational Verification
+
+Baseline reviewed commit: `205fb1a71badcaa8f4590f8b2253afee49aca695`. This milestone fixes the remaining correctness issues without changing the architecture or schema version.
+
+## M3.1 License cache correctness
+
+- [x] Do not cache transient license fetch failures as missing licenses
+- [x] Distinguish missing, unknown, temporarily unavailable and verified license states
+- [x] Propagate rate-limit and temporary-upstream errors to discovery
+- [x] Preserve retry/backoff and shared-license de-duplication
+- [x] Prevent one failed skill from producing false results for other skills
+- [x] Add regression tests for transient failure recovery and cached 404 evidence
+
+## M3.2 Security scan invalidation
+
+- [x] Re-evaluate security outcomes when scanner, parser, policy or rules change
+- [x] Record findings, structural validation and review-status changes for unchanged content
+- [x] Avoid candidates when a scanner-version change produces the same outcome
+- [x] Invalidate approved candidates when new findings appear
+- [x] Add regression tests for unchanged-content security changes
+
+## M3.3 Security scan coverage
+
+- [x] Report total, eligible, scanned, skipped, binary, unsupported and oversized files
+- [x] Report truncated findings and incomplete scans
+- [x] Distinguish partial from completed scans in catalog schema v2
+- [x] Block promotion when scan coverage is incomplete
+- [x] Keep the scanner documented as bounded static analysis, not a security guarantee
+- [x] Add coverage regression tests
+
+## M3.4 Discovery completion and fairness
+
+- [x] Persist per-skill checked revision so bounded runs resume correctly
+- [x] Complete large sources across multiple runs instead of permanent truncation
+- [x] Reconcile state with the candidate queue after cache or queue loss
+- [x] Rotate source order fairly and respect retry backoff
+- [x] Do not lose lifecycle candidates when the candidate limit is reached
+- [x] Add multi-run completion, queue-loss and lifecycle-limit tests
+
+## M3.5 Lifecycle candidate promotion
+
+- [x] Preserve the last valid content revision, integrity, license and scan evidence
+- [x] Allow lifecycle status changes without requiring content at the new revision
+- [x] Keep broken-source promotion explicit and maintainer-reviewed
+- [x] Remove non-active skills from packs transactionally and bump `packsVersion`
+- [x] Validate lifecycle candidate revision semantics
+- [x] Add lifecycle promotion and pack-update tests
+
+## M3.6 Promotion hardening
+
+- [x] Verify repository, source identity and proposed revision consistency
+- [x] Verify exact license path and evidence hash against upstream
+- [x] Verify fresh scan results, findings and coverage against stored evidence
+- [x] Reject incomplete or inconsistent security evidence
+- [x] Validate SemVer and prevent version regression
+- [x] Keep transactional writes and rollback across catalog, candidates, packs and snapshot
+- [x] Restrict `--skip-upstream-verify` to explicit test mode and non-repository roots
+- [x] Keep dry-run and write validation contracts identical
+
+## M3.7 Automation recovery and exact commits
+
+- [x] Fail branch preparation on Git fetch/query errors instead of treating the branch as absent
+- [x] Keep local and remote automation branch state consistent when `main` is merged
+- [x] Use content-addressed closed-PR markers so merge commits do not recreate closed PRs
+- [x] Do not run PR recovery after a failed discovery or promotion step
+- [x] Do not report recovered promotion changes as a new promotion
+- [x] Validate both automation branches at the exact resolved commit
+- [x] Document the GitHub App / required-check fallback honestly
+
+## M3.8 CI security and cache consistency
+
+- [x] Keep discovery state cache independent from candidate commits
+- [x] Reconcile cached state with the actual candidate queue
+- [x] Write state only after candidate results are persisted
+- [x] Keep automation commit allowlists minimal
+- [x] Keep external content read-only and never execute it
+- [ ] Pin critical Actions to commit SHAs where practical (currently major-version tags; documented limitation)
+
+## M3.9 TODO reconciliation
+
+- [x] Audit all open TODO items against the implementation
+- [x] Complete technical items in the current scope
+- [x] Keep owner-only and maintainer-only items open
+- [x] Correct stale candidate counts and release claims
+
+## M3.10 Final validation
+
+- [x] Run the complete offline test suite and validation
+- [x] Run discovery dry-run and state-only checks
+- [x] Validate snapshot and release bundles
+- [x] Run upstream and source health checks
+- [ ] Verify GitHub Actions on the final pushed commit
+- [x] Update README, CHANGELOG and technical docs for final counts and limitations
+
+## M3 change log
+
+- 2026-12-09: Created the final bug-fix milestone from the reviewed `205fb1a` baseline.
+- 2026-12-09: Fixed transient license cache poisoning, security re-evaluation, scan coverage reporting, bounded discovery completion, lifecycle promotion, promotion hardening, workflow recovery and cache reconciliation.
+- 2026-12-09: Re-enriched all 24 published entries with coverage metadata (`catalogVersion` `0.3.1`), refreshed the discovery queue to 30 records, and passed 72 offline tests, snapshot/release validation, 24/24 upstream checks and source health.
 
 ---
 
@@ -438,8 +541,8 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 ## Known blockers / decisions pending
 
 - [ ] **Blocked:** configure a GitHub App for fully triggered automated PR checks (requires repository-owner secrets; not available to the agent)
-- [ ] **Pending owner approval:** publish a `0.3.0` release
-- [ ] **Pending maintainer review:** promote any of the 11 discovered candidates into the published catalog
+- [ ] **Pending owner approval:** publish a `0.3.1` release
+- [ ] **Pending maintainer review:** promote any of the 14 pending candidates into the published catalog
 - [ ] **Pending repository settings:** enable "Allow GitHub Actions to create and approve pull requests" or configure the App token; require Validate catalog on `main`
 
 ## Change log for this roadmap
@@ -447,5 +550,5 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 - 2026-12-09: Created baseline roadmap for the self-maintaining catalog milestone.
 - 2026-12-09: Completed schema/integrity, license evidence, static scans, discovery engine, candidate queue, snapshot contract, health gating, automation workflows and documentation.
 - 2026-12-09: Local validation passed: 37 tests, 24/24 full upstream manifests, 4/4 healthy catalog sources, 0 discovery changes on an idempotency dry run.
-- 2026-12-09: **Validate catalog** succeeded on the final pushed commit of Milestone 1. Full upstream check, source health and health gate passed locally. Discovery now has 18 candidate records (13 pending, 5 superseded).
+- 2026-12-09: **Validate catalog** succeeded on the final pushed commit of Milestone 1. Full upstream check, source health and health gate passed locally. Discovery was refreshed in Milestone 3; current queue counts are maintained in `README.md`.
 - 2026-12-09: Remaining work is remote dispatch of write workflows, optional GitHub App/settings setup, maintainer promotion and release approval.

@@ -1,7 +1,7 @@
 # Catalog Specification
 
 **Schema version:** `2`<br>
-**Catalog version:** `0.3.0`<br>
+**Catalog version:** `0.3.1`<br>
 **Status:** additive public contract
 
 This document is normative for the catalog, configuration and review files. JSON Schema enforces structure; the validation scripts enforce cross-file and policy invariants that JSON Schema cannot express.
@@ -63,7 +63,7 @@ Rules:
 {
   "$schema": "./schemas/catalog.schema.json",
   "schemaVersion": 2,
-  "catalogVersion": "0.3.0",
+  "catalogVersion": "0.3.1",
   "id": "rtl-terminal-skills",
   "name": "RTL Terminal Skills",
   "description": "An open, decentralized catalog of Agent Skills for RTL Terminal and other AI agents.",
@@ -472,7 +472,7 @@ Rules:
   },
   "automatedScan": {
     "status": "completed",
-    "tool": "rtl-skills-static-scan/1",
+    "tool": "rtl-skills-static-scan/2",
     "checkedAt": "2026-12-09",
     "reportUrl": null,
     "commit": "<40-char sha>",
@@ -487,7 +487,20 @@ Rules:
       "high": 0,
       "critical": 0
     },
-    "rulesVersion": "1"
+    "rulesVersion": "1",
+    "rulesHash": "sha256:<64-char hash>",
+    "coverage": {
+      "totalFiles": 1,
+      "eligibleFiles": 1,
+      "scannedFiles": 1,
+      "skippedFiles": 0,
+      "binaryFiles": 0,
+      "unsupportedFiles": 0,
+      "oversizedFiles": 0,
+      "findingsTruncated": false,
+      "incomplete": false,
+      "complete": true
+    }
   },
   "reviewedCommit": null,
   "reviewedAt": null,
@@ -506,11 +519,14 @@ Rules:
 | `publisherVerification` | Yes | object | Publisher identity evidence |
 | `structuralValidation` | Yes | object | Mechanical entry-point check |
 | `manualReview` | Yes | object | Human review record |
-| `automatedScan` | Yes | object | Tool, revision, scope, findings and summary |
-| `automatedScan.status` | Yes | enum | `not-run`, `completed`, `passed`, `failed` |
+| `automatedScan` | Yes | object | Tool, revision, scope, coverage, findings and summary |
+| `automatedScan.status` | Yes | enum | `not-run`, `completed`, `partial`, `passed`, `failed` |
 | `automatedScan.commit` | No | SHA or null | Revision scanned |
 | `automatedScan.findings` | No | array | Rule, severity, file, line, message |
 | `automatedScan.summary` | No | object | Counts by severity |
+| `automatedScan.rulesVersion` | No | string or null | Rule-set version label |
+| `automatedScan.rulesHash` | No | string or null | Stable hash of the rule set |
+| `automatedScan.coverage` | No | object | Total, eligible, scanned, skipped, binary, unsupported, oversized, truncated and incomplete flags |
 | `reviewedCommit` | Yes | SHA or null | Exact reviewed revision |
 | `reviewedAt` | Yes | date or null | Review date |
 | `containsScripts` | Yes | boolean or null | Script presence |
@@ -528,6 +544,10 @@ Rules:
 - `reviewStatus: flagged` requires at least one known concern.
 - `structuralValidation.status: passed` requires `structuralValidation.commit === source.commit` and a check date.
 - `automatedScan.status: completed` requires `tool`, `checkedAt`, `commit`, `scope` and `summary`.
+- `automatedScan.status: partial` requires the same fields plus `coverage.incomplete: true`, `reviewStatus: flagged` and a known concern.
+- `automatedScan.coverage.complete` MUST equal `!coverage.incomplete`; `coverage.scannedFiles` MUST equal `scannedFiles`; `eligibleFiles` cannot be smaller than `scannedFiles`.
+- A `completed` scan with `coverage.incomplete: true`, or a `partial` scan with `coverage.incomplete: false`, is invalid.
+- The scanner is bounded static analysis. It does not execute content, prove safety or detect every prompt-injection pattern.
 - High or critical scan findings require `reviewStatus: flagged` and a known concern.
 - Scan summaries MUST match the recorded findings.
 - `containsScripts` MUST equal `scriptCount > 0`.
@@ -844,9 +864,9 @@ No catalog change may silently alter an installed skill, claim a review that did
 ```json
 {
   "schemaVersion": 2,
-  "snapshotVersion": "0.3.0",
+  "snapshotVersion": "0.3.1",
   "catalogId": "rtl-terminal-skills",
-  "catalogVersion": "0.3.0",
+  "catalogVersion": "0.3.1",
   "catalogUpdatedAt": "2026-12-09",
   "base": {
     "kind": "branch",

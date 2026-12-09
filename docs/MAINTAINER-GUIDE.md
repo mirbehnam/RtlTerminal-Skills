@@ -28,7 +28,7 @@ This guide covers routine operation of the self-maintaining catalog. The agent/a
 
 ## 1.1 Current contract
 
-- Catalog version: `0.3.0`.
+- Catalog version: `0.3.1`.
 - Schema version: `2`; v1 reference schemas remain under `schemas/v1/`.
 - Snapshot `base` uses `branch` on `main` and `commit` in release bundles.
 - Promotion is transactional and validates the exact candidate revision before writing.
@@ -76,6 +76,14 @@ Run **Promote candidate** with:
 - `dry_run` (default `true`).
 
 Setting `dry_run` to `false` creates/updates a draft PR on `automation/candidate-promotion`. The workflow validates before and after promotion and never merges.
+
+### Lifecycle changes
+
+A lifecycle candidate (`broken-source`, `deprecation` or any non-active proposed status) preserves the last valid content revision and its integrity, license and scan evidence. Promotion does not require the content to still exist at the target revision. If the skill is removed from a pack, `packs.json` and `packsVersion` are updated in the same transaction; a pack that would fall below two skills blocks promotion until a maintainer updates it.
+
+### Test-only bypass
+
+`--skip-upstream-verify` is available only with `RTL_PROMOTION_TEST_MODE=1` and a temporary root outside the repository. It cannot be used against the real repository and is not exposed by the maintainer workflow.
 
 ## 4. Required GitHub repository settings
 
@@ -164,7 +172,7 @@ Network failures never delete or deprecate a skill automatically.
 
 If a promoted catalog is wrong:
 
-1. Revert the promotion commit on `main`.
+1. Revert the promotion commit on `main` (including `catalog.json`, `packs.json`, `snapshot.json` and `discovery/candidates.json` when changed).
 2. Rebuild and validate:
 
    ```bash
@@ -203,7 +211,7 @@ npm run candidate:promote -- --candidate "<id>" --category <category>
 npm run verify:skill -- --skill <id> --dir <downloaded-directory>
 npm run check:upstream -- --strict
 npm run check:sources -- --strict
-npm run build:release -- --expect-tag v0.3.0
+npm run build:release -- --expect-tag v0.3.1
 ```
 
 ## 12. What remains manual by design
