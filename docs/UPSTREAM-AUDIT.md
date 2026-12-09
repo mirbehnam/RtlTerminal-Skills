@@ -15,7 +15,7 @@ This report records what was verified for catalog release `0.3.0`, followed by t
 | Scan findings | 0 high, 0 critical, 13 medium, 2 low |
 | Manual security reviews | 0 |
 | Verified agent compatibility | 0 |
-| Pending discovery candidates | 16 records (11 pending, 5 superseded; not installable) |
+| Pending discovery candidates | 18 records (13 pending, 5 superseded; not installable) |
 | Catalog sources healthy | 4 healthy / 1 unsupported |
 | Upstream entries healthy | 24 / 24 |
 

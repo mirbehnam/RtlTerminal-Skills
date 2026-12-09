@@ -4,7 +4,7 @@
   "parserVersion": "2",
   "scannerVersion": "1",
   "configFingerprint": "sha256:d6eaa620cb62c21f6a91785a637c83944084ed0300fc5e65b2248b47dd83f40b",
-  "runCounter": 1,
+  "runCounter": 2,
   "sources": {
     "anthropic-official": {
       "observedCommit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -12,7 +12,7 @@
       "status": "complete",
       "attempts": 0,
       "lastError": null,
-      "lastCheckedRun": 1,
+      "lastCheckedRun": 2,
       "configFingerprint": "sha256:d6eaa620cb62c21f6a91785a637c83944084ed0300fc5e65b2248b47dd83f40b",
       "engineVersion": "2",
       "parserVersion": "2",
@@ -222,7 +222,7 @@
       "status": "complete",
       "attempts": 0,
       "lastError": null,
-      "lastCheckedRun": 1,
+      "lastCheckedRun": 2,
       "configFingerprint": "sha256:d6eaa620cb62c21f6a91785a637c83944084ed0300fc5e65b2248b47dd83f40b",
       "engineVersion": "2",
       "parserVersion": "2",
@@ -321,7 +321,7 @@
       "status": "complete",
       "attempts": 0,
       "lastError": null,
-      "lastCheckedRun": 1,
+      "lastCheckedRun": 2,
       "configFingerprint": "sha256:d6eaa620cb62c21f6a91785a637c83944084ed0300fc5e65b2248b47dd83f40b",
       "engineVersion": "2",
       "parserVersion": "2",
@@ -349,7 +349,7 @@
       "status": "complete",
       "attempts": 0,
       "lastError": null,
-      "lastCheckedRun": 1,
+      "lastCheckedRun": 2,
       "configFingerprint": "sha256:d6eaa620cb62c21f6a91785a637c83944084ed0300fc5e65b2248b47dd83f40b",
       "engineVersion": "2",
       "parserVersion": "2",
@@ -433,7 +433,7 @@
       "status": "complete",
       "attempts": 0,
       "lastError": null,
-      "lastCheckedRun": 1,
+      "lastCheckedRun": 2,
       "configFingerprint": "sha256:d6eaa620cb62c21f6a91785a637c83944084ed0300fc5e65b2248b47dd83f40b",
       "engineVersion": "2",
       "parserVersion": "2",
@@ -456,12 +456,12 @@
       }
     },
     "heygen-hyperframes": {
-      "observedCommit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
-      "checkedCommit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "observedCommit": "c6468eb1291188a390cee04a445040a87af7d33a",
+      "checkedCommit": "c6468eb1291188a390cee04a445040a87af7d33a",
       "status": "complete",
       "attempts": 0,
       "lastError": null,
-      "lastCheckedRun": 1,
+      "lastCheckedRun": 2,
       "configFingerprint": "sha256:d6eaa620cb62c21f6a91785a637c83944084ed0300fc5e65b2248b47dd83f40b",
       "engineVersion": "2",
       "parserVersion": "2",
@@ -469,8 +469,8 @@
       "skills": {
         "skills/hyperframes": {
           "status": "complete",
-          "quickHash": "sha256:15f19865a8552f0337023c170557daa53aa4b22a20a1f27e595dcc83d0bb392d",
-          "fingerprint": "sha256:803a319a2ee23eee780f39689f2aa49b40562eed8ace5ce0d36d5f329c3fc24a",
+          "quickHash": "sha256:cdc348244a3693f6904598e94717550c5ff26b9b6aa8d92d3b71ac548087603e",
+          "fingerprint": "sha256:4b4659f6a6d162cda6f18d13d54a6496d226cd72e60c0fb90bff16547050f184",
           "licenseFingerprint": {
             "path": "LICENSE",
             "exists": true,
@@ -478,13 +478,13 @@
             "detectedSpdx": "Apache-2.0",
             "effectiveHash": "sha256:80b5828b3c165e8d013ca9590ae00ecea5ad3111b4538b2bbcff3e60a70ab0b2"
           },
-          "contentId": "sha256:0b035799a4d6e50a55816bb667ce1cf71300437d78bd9cd9df30f413f0093f3b",
-          "lastCheckedRun": 1
+          "contentId": "sha256:2fa0d9041e6f59ed971263df3c277a882cee4af81b26d399a6748c82ffe2c3a3",
+          "lastCheckedRun": 2
         },
         "skills/hyperframes-cli": {
           "status": "complete",
-          "quickHash": "sha256:d5e2901280c4a696779717fe57f523bbe8c08c9f0a0161be5f131fdd8945b78b",
-          "fingerprint": "sha256:52d1ec79ff7d89c2986932f20dab2be0dd6bfcc7b711d5f5a8c924b22b58a772",
+          "quickHash": "sha256:84f4d0aaa9d5148c89fad5b5d3cbce95055311030e1f46822be76764876c815d",
+          "fingerprint": "sha256:342678d4ac26924861d21ac4881f0a73b0676ff96da146a7766ef2cac3182b2d",
           "licenseFingerprint": {
             "path": "LICENSE",
             "exists": true,
@@ -492,8 +492,8 @@
             "detectedSpdx": "Apache-2.0",
             "effectiveHash": "sha256:80b5828b3c165e8d013ca9590ae00ecea5ad3111b4538b2bbcff3e60a70ab0b2"
           },
-          "contentId": "sha256:30b1ab9c2630ddf12381143c2d6d79ad175bbe02dba4701fd7299efc435f635a",
-          "lastCheckedRun": 1
+          "contentId": "sha256:5e5dafd1e358b69e9b5ec35e5fd4513ff3694403d62094ec21c2b0c9f087d138",
+          "lastCheckedRun": 2
         },
         "skills/hyperframes-registry": {
           "status": "complete",
@@ -507,7 +507,7 @@
             "effectiveHash": "sha256:80b5828b3c165e8d013ca9590ae00ecea5ad3111b4538b2bbcff3e60a70ab0b2"
           },
           "contentId": "sha256:aef1442877ab48eed2eace1c5040c544561fb85cb5a6f99b5dcded504ea69813",
-          "lastCheckedRun": 1
+          "lastCheckedRun": 2
         },
         "skills/media-use": {
           "status": "complete",
@@ -521,7 +521,7 @@
             "effectiveHash": "sha256:80b5828b3c165e8d013ca9590ae00ecea5ad3111b4538b2bbcff3e60a70ab0b2"
           },
           "contentId": "sha256:4b814c93cd4f92d8c71ce868d06102cf4c011c2c810e6e04694173280f90a380",
-          "lastCheckedRun": 1
+          "lastCheckedRun": 2
         },
         "skills/figma": {
           "status": "complete",
@@ -535,7 +535,7 @@
             "effectiveHash": "sha256:80b5828b3c165e8d013ca9590ae00ecea5ad3111b4538b2bbcff3e60a70ab0b2"
           },
           "contentId": "sha256:b7ee36df73ff454c2e6522af7d190379c5682d5070dce8cd31aa955c33618fbd",
-          "lastCheckedRun": 1
+          "lastCheckedRun": 2
         },
         "skills/remotion-to-hyperframes": {
           "status": "complete",
@@ -549,7 +549,7 @@
             "effectiveHash": "sha256:80b5828b3c165e8d013ca9590ae00ecea5ad3111b4538b2bbcff3e60a70ab0b2"
           },
           "contentId": "sha256:4d8403279547ca0dc293e78ab28b8cc7fc9e3014bc392aea60d52dd54e26e0b4",
-          "lastCheckedRun": 1
+          "lastCheckedRun": 2
         },
         "skills/reverse-any-video": {
           "status": "complete",
@@ -563,7 +563,7 @@
             "effectiveHash": "sha256:80b5828b3c165e8d013ca9590ae00ecea5ad3111b4538b2bbcff3e60a70ab0b2"
           },
           "contentId": "sha256:9b099212c837ca9da499146793c96dae7be04d2f8391f0e8828414b39e999338",
-          "lastCheckedRun": 1
+          "lastCheckedRun": 2
         },
         "skills/slideshow": {
           "status": "complete",
@@ -577,7 +577,7 @@
             "effectiveHash": "sha256:80b5828b3c165e8d013ca9590ae00ecea5ad3111b4538b2bbcff3e60a70ab0b2"
           },
           "contentId": "sha256:662943c30a23557fed581684bbcd1e3289f36a7de1f7c12d2ffb23f1f00dd793",
-          "lastCheckedRun": 1
+          "lastCheckedRun": 2
         },
         "skills/style-sampling": {
           "status": "complete",
@@ -591,7 +591,7 @@
             "effectiveHash": "sha256:80b5828b3c165e8d013ca9590ae00ecea5ad3111b4538b2bbcff3e60a70ab0b2"
           },
           "contentId": "sha256:61d436ee16c243dfaa086d5135ef4807796d937bc231e7917913b1e9ab4d3b3f",
-          "lastCheckedRun": 1
+          "lastCheckedRun": 2
         }
       }
     }

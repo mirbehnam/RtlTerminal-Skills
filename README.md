@@ -49,7 +49,7 @@ The catalog is designed to remain useful without RTL Terminal and without a serv
 | Catalog version | `0.3.0` |
 | Schema version | `2` (v1 reference preserved) |
 | Published skills | **24** (19 active, 5 deprecated upstream) |
-| Candidate records | **16** (11 pending, 5 superseded; not installable) |
+| Candidate records | **18** (13 pending, 5 superseded; not installable) |
 | Publishers | Anthropic, OpenAI, Vercel Labs, Microsoft, HeyGen |
 | Categories | **20** |
 | Skill packs | **6** |

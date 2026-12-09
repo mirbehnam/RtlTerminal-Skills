@@ -3,9 +3,10 @@
 This file is the authoritative development state for the **self-maintaining, production-ready catalog** milestone. It is updated with every logical implementation phase. Completed tasks stay visible; blocked or partial work is never marked complete.
 
 **Baseline:** catalog `0.1.0`, schema `1`, 24 skills, 20 categories, 5 sources, 6 packs.  
-**Target:** catalog `0.2.0`, schema `1` with backward-compatible additive fields, discovery/candidate pipeline, independent revisions, full content integrity, snapshot consistency, automated PRs and honest health reporting.
+**Milestone 1 target:** catalog `0.2.0`, schema `1`, discovery/candidate pipeline, independent revisions, full content integrity, snapshot consistency, automated PRs and honest health reporting.<br>
+**Milestone 2 target:** catalog `0.3.0`, schema `2`, corrected license tracking, retries, revision ordering, candidate security, PR recovery, transactional promotion and stable consumer contract.
 
-**Current status (2026-12-09):** catalog `0.3.0`, schema `2`. The stabilization milestone has implemented effective license fingerprints, incomplete-state retries, fairness, ancestry-based candidate superseding, current-security re-evaluation, PR recovery, exact-SHA automation validation, transactional promotion, schema v2, snapshot base metadata and Windows/WSL verification. 16 candidate records exist (11 pending, 5 superseded). Final documentation consistency, full local validation and remote workflow verification remain in progress.
+**Current status (2026-12-09):** catalog `0.3.0`, schema `2`. The stabilization milestone has implemented effective license fingerprints, incomplete-state retries, fairness, ancestry-based candidate superseding, current-security re-evaluation, PR recovery, exact-SHA automation validation, transactional promotion, schema v2, snapshot base metadata and Windows/WSL verification. 18 candidate records exist (13 pending, 5 superseded). Final documentation consistency, full local validation and remote workflow verification remain in progress.
 
 ---
 
@@ -198,7 +199,7 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 
 - [ ] Update all docs for actual versions, counts, releases and commands (in progress)
 - [ ] Remove or qualify release/badge claims not backed by reality (in progress)
-- [ ] Review all 16 candidate records under the new contract
+- [ ] Review all 18 candidate records under the new contract
 - [x] Preserve candidate history and do not auto-promote
 - [ ] Finalize RTL Terminal consumer contract
 - [ ] Produce final technical report
@@ -421,7 +422,7 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 - [x] Update integration guide for snapshots, independent revisions and dedupe
 - [x] Update SECURITY.md for scan scope and limitations
 - [x] Update CONTRIBUTING.md for candidates, snapshots and integrity
-- [x] Update CHANGELOG.md for `0.2.0`
+- [x] Update CHANGELOG.md for `0.2.0` (and `0.3.0` in Milestone 2)
 - [x] Update this TODO.md to reflect actual status
 - [x] Run offline validation, unit tests, upstream checks and source health checks
 - [x] Run a dry-run discovery and verify idempotency
@@ -435,7 +436,7 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 ## Known blockers / decisions pending
 
 - [ ] **Blocked:** configure a GitHub App for fully triggered automated PR checks (requires repository-owner secrets; not available to the agent)
-- [ ] **Pending owner approval:** publish a `0.2.0` release
+- [ ] **Pending owner approval:** publish a `0.3.0` release
 - [ ] **Pending maintainer review:** promote any of the 11 discovered candidates into the published catalog
 - [ ] **Pending repository settings:** enable "Allow GitHub Actions to create and approve pull requests" or configure the App token; require Validate catalog on `main`
 
@@ -444,5 +445,5 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 - 2026-12-09: Created baseline roadmap for the self-maintaining catalog milestone.
 - 2026-12-09: Completed schema/integrity, license evidence, static scans, discovery engine, candidate queue, snapshot contract, health gating, automation workflows and documentation.
 - 2026-12-09: Local validation passed: 37 tests, 24/24 full upstream manifests, 4/4 healthy catalog sources, 0 discovery changes on an idempotency dry run.
-- 2026-12-09: **Validate catalog** succeeded on the final pushed commit. Full upstream check, source health and health gate passed locally. Discovery dry-run returned 0 changes with 11 candidates already queued.
+- 2026-12-09: **Validate catalog** succeeded on the final pushed commit of Milestone 1. Full upstream check, source health and health gate passed locally. Discovery now has 18 candidate records (13 pending, 5 superseded).
 - 2026-12-09: Remaining work is remote dispatch of write workflows, optional GitHub App/settings setup, maintainer promotion and release approval.

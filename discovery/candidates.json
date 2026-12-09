@@ -5348,6 +5348,1494 @@
       "supersededBy": null,
       "invalidatedAt": null,
       "invalidatedReason": null
+    },
+    {
+      "candidateId": "update:heygen-com/hyperframes/hyperframes-cli:f2aa3c60e2860f37228a0c7b0405189e52304f60->c6468eb1291188a390cee04a445040a87af7d33a",
+      "kind": "update",
+      "status": "pending",
+      "logicalId": "heygen-com/hyperframes/hyperframes-cli",
+      "sourceId": "github:heygen-com/hyperframes",
+      "sourcePath": "skills/hyperframes-cli",
+      "title": "Update heygen-com/hyperframes/hyperframes-cli",
+      "summary": "Revision f2aa3c60e286... -> c6468eb12911... with 1 file change(s).",
+      "publisher": {
+        "id": "heygen-com",
+        "name": "HeyGen",
+        "url": "https://github.com/heygen-com"
+      },
+      "source": {
+        "repository": "https://github.com/heygen-com/hyperframes",
+        "ref": "main",
+        "commit": "c6468eb1291188a390cee04a445040a87af7d33a",
+        "path": "skills/hyperframes-cli",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": "f2aa3c60e2860f37228a0c7b0405189e52304f60",
+      "toRevision": "c6468eb1291188a390cee04a445040a87af7d33a",
+      "proposedSkill": {
+        "id": "heygen-com/hyperframes/hyperframes-cli",
+        "name": "hyperframes-cli",
+        "displayName": "HyperFrames CLI",
+        "description": "Scaffold, inspect, preview, render and recover HyperFrames projects through the CLI.",
+        "publisher": {
+          "id": "heygen-com",
+          "name": "HeyGen",
+          "url": "https://github.com/heygen-com"
+        },
+        "category": "video-multimedia",
+        "tags": [
+          "cli",
+          "hyperframes",
+          "preview",
+          "rendering",
+          "timeline",
+          "video"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/heygen-com/hyperframes",
+          "ref": "main",
+          "commit": "c6468eb1291188a390cee04a445040a87af7d33a",
+          "tag": null,
+          "path": "skills/hyperframes-cli",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:7bdfa9cb3f94dccd3b58138d7f02221970c69e0ff0a26418500068fe56d4ea1b",
+          "contentHashScope": "entryPoint",
+          "licensePath": "LICENSE",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:7bdfa9cb3f94dccd3b58138d7f02221970c69e0ff0a26418500068fe56d4ea1b",
+            "contentId": "sha256:5e5dafd1e358b69e9b5ec35e5fd4513ff3694403d62094ec21c2b0c9f087d138",
+            "fileCount": 14,
+            "totalBytes": 136808,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 8216,
+                "sha256": "sha256:7bdfa9cb3f94dccd3b58138d7f02221970c69e0ff0a26418500068fe56d4ea1b",
+                "target": null
+              },
+              {
+                "path": "references/beats.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 992,
+                "sha256": "sha256:795f67b5c3fa680968a43e6482685fd55a0adb555d179643bfcb7989d251e69a",
+                "target": null
+              },
+              {
+                "path": "references/cloud.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 13359,
+                "sha256": "sha256:cec59ae911a7f6e1fae3492d460115fc2683b427c3850f258465ec84e2e352ec",
+                "target": null
+              },
+              {
+                "path": "references/cloudrun.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3665,
+                "sha256": "sha256:55c9d6268aef573f08d09521c6da74b147fd7698fcc002c75945d6970ebce9ce",
+                "target": null
+              },
+              {
+                "path": "references/compare-and-batch.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4378,
+                "sha256": "sha256:d17fa5a16707d981fa6473b99a28aa45abf41bca0fd96c5157c632abd0bfc222",
+                "target": null
+              },
+              {
+                "path": "references/conventions.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 2238,
+                "sha256": "sha256:f4d94cfbc5862063815331b0bab62c94f24289bcd2152eb096d85dd9aec0ad50",
+                "target": null
+              },
+              {
+                "path": "references/doctor-browser.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4510,
+                "sha256": "sha256:b7fe93401b1230b3c5a44a7b9decfa9db3b89bf8a40ee443b301ae61539a8f61",
+                "target": null
+              },
+              {
+                "path": "references/feedback.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 2569,
+                "sha256": "sha256:d429363f8e7a88ecc2cc1001618b7358f22436537f2fc2c76c16b7a0813ecbf5",
+                "target": null
+              },
+              {
+                "path": "references/init-and-scaffold.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6792,
+                "sha256": "sha256:3932ea29b3604dd76f9e6f93642e4e180999ecb7b3fdf4499443bfc38db82c9f",
+                "target": null
+              },
+              {
+                "path": "references/lambda.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 18270,
+                "sha256": "sha256:39afd65cdc7a8e50badbf55d2b5ab091b30c24846d1e1c99b2bee598dc7e440b",
+                "target": null
+              },
+              {
+                "path": "references/lint-validate-inspect.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 20423,
+                "sha256": "sha256:bb44272dcd91d4886892a9193d623009fff1c09b5b40ebb5fc349be022807064",
+                "target": null
+              },
+              {
+                "path": "references/preview-render.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 36735,
+                "sha256": "sha256:f828aa487197dcd01aa5f59982f3004b07ff9f85865ca1fea05b6b6662ab4778",
+                "target": null
+              },
+              {
+                "path": "references/unattended.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 2748,
+                "sha256": "sha256:37d0fdda467582a3a8d8cd9d173d1f0012d6b7ce7c9d4f4ed1ea635587870217",
+                "target": null
+              },
+              {
+                "path": "references/upgrade-info-misc.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 11913,
+                "sha256": "sha256:b9322860f0bb48b06cee9c0232e308a1e08a151f8847e3c8a0555fba67ef876f",
+                "target": null
+              }
+            ],
+            "externalPathReferences": [
+              "../hyperframes/references/captions.md.",
+              "../hyperframes/references/format.md",
+              "../hyperframes/references/motion.md",
+              "../hyperframes/references/plugin-installation.md",
+              "/history",
+              "/hyperframes-registry",
+              "/media-use",
+              "/slideshow"
+            ]
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "Apache-2.0",
+          "status": "declared",
+          "path": "LICENSE",
+          "url": "https://github.com/heygen-com/hyperframes/blob/c6468eb1291188a390cee04a445040a87af7d33a/LICENSE",
+          "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "Apache-2.0",
+          "evidenceHash": "sha256:4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
+          "verifiedAt": "2026-12-09",
+          "verifiedCommit": "c6468eb1291188a390cee04a445040a87af7d33a"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": true,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "audited",
+          "evidence": [
+            "Pinned SKILL.md inspected",
+            "File inventory inspected at the pinned commit"
+          ],
+          "required": [
+            {
+              "id": "cli/hyperframes",
+              "registryId": null,
+              "name": "hyperframes",
+              "versionConstraint": null,
+              "environments": [],
+              "notes": null
+            },
+            {
+              "id": "runtime/node",
+              "registryId": null,
+              "name": "Node.js",
+              "versionConstraint": null,
+              "environments": [],
+              "notes": null
+            },
+            {
+              "id": "runtime/npm",
+              "registryId": null,
+              "name": "npm",
+              "versionConstraint": null,
+              "environments": [],
+              "notes": null
+            },
+            {
+              "id": "system-tool/ffmpeg",
+              "registryId": null,
+              "name": "FFmpeg",
+              "versionConstraint": null,
+              "environments": [],
+              "notes": null
+            },
+            {
+              "id": "system-tool/ffprobe",
+              "registryId": null,
+              "name": "FFprobe",
+              "versionConstraint": null,
+              "environments": [],
+              "notes": null
+            }
+          ],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "metadata-checked",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "passed",
+            "commit": "c6468eb1291188a390cee04a445040a87af7d33a",
+            "checkedAt": "2026-12-09"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/1",
+            "checkedAt": "2026-12-09",
+            "reportUrl": null,
+            "commit": "c6468eb1291188a390cee04a445040a87af7d33a",
+            "scope": [
+              "SKILL.md",
+              "references/beats.md",
+              "references/cloud.md",
+              "references/cloudrun.md",
+              "references/compare-and-batch.md",
+              "references/conventions.md",
+              "references/doctor-browser.md",
+              "references/feedback.md",
+              "references/init-and-scaffold.md",
+              "references/lambda.md",
+              "references/lint-validate-inspect.md",
+              "references/preview-render.md",
+              "references/unattended.md",
+              "references/upgrade-info-misc.md"
+            ],
+            "scannedFiles": 14,
+            "scannedBytes": 136808,
+            "findings": [
+              {
+                "rule": "credential-access",
+                "severity": "low",
+                "file": "references/lambda.md",
+                "line": 37,
+                "message": "Reads known credential or private-key locations."
+              }
+            ],
+            "summary": {
+              "info": 0,
+              "low": 1,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            },
+            "rulesVersion": "1"
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": false,
+          "scriptCount": 0,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": []
+        },
+        "status": "active",
+        "statusNotes": null,
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/heygen-com/hyperframes/tree/c6468eb1291188a390cee04a445040a87af7d33a/skills/hyperframes-cli",
+        "addedAt": "2026-12-09",
+        "updatedAt": "2026-12-09",
+        "identity": {
+          "logicalId": "heygen-com/hyperframes/hyperframes-cli",
+          "catalogEntryId": "heygen-com/hyperframes/hyperframes-cli",
+          "sourceId": "github:heygen-com/hyperframes",
+          "sourcePath": "skills/hyperframes-cli",
+          "revisionId": "c6468eb1291188a390cee04a445040a87af7d33a",
+          "contentId": "sha256:5e5dafd1e358b69e9b5ec35e5fd4513ff3694403d62094ec21c2b0c9f087d138",
+          "aliases": []
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [
+          "SKILL.md"
+        ],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/heygen-com/hyperframes/c6468eb1291188a390cee04a445040a87af7d33a/skills/hyperframes-cli/SKILL.md",
+        "licenseUrl": "https://github.com/heygen-com/hyperframes/blob/c6468eb1291188a390cee04a445040a87af7d33a/LICENSE",
+        "treeHash": "sha256:5e5dafd1e358b69e9b5ec35e5fd4513ff3694403d62094ec21c2b0c9f087d138",
+        "fileCount": 14,
+        "totalBytes": 136808,
+        "frontmatter": {
+          "valid": true,
+          "name": "hyperframes-cli",
+          "descriptionLength": 138
+        },
+        "licenseFingerprint": {
+          "path": "LICENSE",
+          "exists": true,
+          "evidenceHash": "sha256:4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
+          "detectedSpdx": "Apache-2.0",
+          "effectiveHash": "sha256:80b5828b3c165e8d013ca9590ae00ecea5ad3111b4538b2bbcff3e60a70ab0b2"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "Apache-2.0",
+          "confidence": "high",
+          "reason": "SPDX or license-title marker found.",
+          "evidenceHash": "sha256:4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 1,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "scanScopeCount": 14,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 2,
+        "observedAt": "2026-12-09",
+        "observedCommit": "c6468eb1291188a390cee04a445040a87af7d33a"
+      },
+      "revisionRelation": "unknown",
+      "supersedes": [],
+      "blockers": [],
+      "reasons": [],
+      "createdAt": "2026-12-09",
+      "updatedAt": "2026-12-09",
+      "approvedAt": null,
+      "reviewNotes": null,
+      "reviewHistory": [],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
+    },
+    {
+      "candidateId": "update:heygen-com/hyperframes/hyperframes:f2aa3c60e2860f37228a0c7b0405189e52304f60->c6468eb1291188a390cee04a445040a87af7d33a",
+      "kind": "update",
+      "status": "pending",
+      "logicalId": "heygen-com/hyperframes/hyperframes",
+      "sourceId": "github:heygen-com/hyperframes",
+      "sourcePath": "skills/hyperframes",
+      "title": "Update heygen-com/hyperframes/hyperframes",
+      "summary": "Revision f2aa3c60e286... -> c6468eb12911... with 2 file change(s).",
+      "publisher": {
+        "id": "heygen-com",
+        "name": "HeyGen",
+        "url": "https://github.com/heygen-com"
+      },
+      "source": {
+        "repository": "https://github.com/heygen-com/hyperframes",
+        "ref": "main",
+        "commit": "c6468eb1291188a390cee04a445040a87af7d33a",
+        "path": "skills/hyperframes",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": "f2aa3c60e2860f37228a0c7b0405189e52304f60",
+      "toRevision": "c6468eb1291188a390cee04a445040a87af7d33a",
+      "proposedSkill": {
+        "id": "heygen-com/hyperframes/hyperframes",
+        "name": "hyperframes",
+        "displayName": "HyperFrames Video",
+        "description": "Create, edit and render HTML-based video, including title cards, captions, charts and motion graphics.",
+        "publisher": {
+          "id": "heygen-com",
+          "name": "HeyGen",
+          "url": "https://github.com/heygen-com"
+        },
+        "category": "video-multimedia",
+        "tags": [
+          "captions",
+          "heygen",
+          "html",
+          "motion-graphics",
+          "rendering",
+          "video"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/heygen-com/hyperframes",
+          "ref": "main",
+          "commit": "c6468eb1291188a390cee04a445040a87af7d33a",
+          "tag": null,
+          "path": "skills/hyperframes",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:e59b7951d8812f5cbf9ef12b4401cdcb9c6b780f9690c34ba3a2ddf19e15af60",
+          "contentHashScope": "entryPoint",
+          "licensePath": "LICENSE",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:e59b7951d8812f5cbf9ef12b4401cdcb9c6b780f9690c34ba3a2ddf19e15af60",
+            "contentId": "sha256:2fa0d9041e6f59ed971263df3c277a882cee4af81b26d399a6748c82ffe2c3a3",
+            "fileCount": 87,
+            "totalBytes": 1238446,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 8227,
+                "sha256": "sha256:e59b7951d8812f5cbf9ef12b4401cdcb9c6b780f9690c34ba3a2ddf19e15af60",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/biennale-yellow/FRAME.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 17789,
+                "sha256": "sha256:76d22cced9c152b0edb520543cf34c4ce772a312caa7211c40d4315b53c053cf",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/biennale-yellow/caption-skin.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 8131,
+                "sha256": "sha256:b0e4812d9cb5852969be276f8a98ffa2b293ba8cc902fababae3f3f6340088c3",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/biennale-yellow/frame-showcase.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 34908,
+                "sha256": "sha256:5ba04e47cf9897e023dcfa49e1ec26fe26bac0c5061097dc6e7cb1d9ed46d7d0",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/blockframe/FRAME.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 16292,
+                "sha256": "sha256:ef8d9d47a209bed4ccc2d928c14a81cdaecb5129f5dc0cdc0dc40afc7ef92931",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/blockframe/caption-skin.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 8345,
+                "sha256": "sha256:a1073a9910efb0bd146d9ee4513ef95bd72c4993db399ccb4decf2d10002faab",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/blockframe/frame-showcase.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 38856,
+                "sha256": "sha256:8d2e4963713928b353d0aa28c2c83fce415df81b66a500c192b602c0aaf4ddf2",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/blue-professional/FRAME.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 17202,
+                "sha256": "sha256:62e9a445885f6057084493de385a8ce20c3b4a299ae36a553ef54884f06bad68",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/blue-professional/caption-skin.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 8257,
+                "sha256": "sha256:e2524d610d0c833f6b71355357c13b26e670ec581c28ce37d12ead15ce4297b4",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/blue-professional/frame-showcase.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 39108,
+                "sha256": "sha256:715b130d086977a48925a3c79bb079fbc7270274c9c9a7761bf275df3020b0ba",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/bold-poster/FRAME.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 15984,
+                "sha256": "sha256:af756ef993099f9ac78328f676eb79a6572ff0e9c2aacf12787471cd4525b171",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/bold-poster/caption-skin.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 8720,
+                "sha256": "sha256:a19c81d30377687605e2345601efabba5315d0d4db13c3ab4748d7004778c24a",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/bold-poster/frame-showcase.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 32385,
+                "sha256": "sha256:57bbc3374b6a8b37ce59e36ed784c22bbb88fd44d039955221913b3e1bacf159",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/broadside/FRAME.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 16303,
+                "sha256": "sha256:3af0a1e5e61bece19841671672d7732082f03d5699b713475e90323a21dbcc89",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/broadside/caption-skin.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 8431,
+                "sha256": "sha256:f074e1a9662d48ec0008aff7fffa1bdeeda40c5c5e05db9bd0fa6dd2ecdc7a6b",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/broadside/frame-showcase.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 33899,
+                "sha256": "sha256:8d23a2cbeb898568a5626b38ffc864236fb4a09930d59b17c34c45f34c8e4161",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/capsule/FRAME.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 17214,
+                "sha256": "sha256:f06dba67a3859f7c732b5177f7bcc58c94592caa5d6bbbcc6730a7876f5baa7a",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/capsule/caption-skin.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 8374,
+                "sha256": "sha256:0e62f725051213512566b6f615c438b893a3b39507a5a2666a52938c8dd74e46",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/capsule/frame-showcase.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 43052,
+                "sha256": "sha256:b3a642b5df3bbfb1ff227f1b82ee3ea02b51f20a0d7c5c46c97d72b180cddb4f",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/cartesian/FRAME.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 17294,
+                "sha256": "sha256:3dc6a31813a333b2a7a1509ddbd3b4dabbbd7e12e6479b6cff10d69c185fec95",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/cartesian/caption-skin.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 8315,
+                "sha256": "sha256:e3e08147d1725d40576f4f97687ce0c6a4c32ee1b74dac2720f0ba652b9dfcfd",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/cartesian/frame-showcase.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 35340,
+                "sha256": "sha256:d7867cee5e07c4f22345c566071f2ce0261b3fccca111a94dfbec5fde64f3e55",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/cobalt-grid/FRAME.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 17286,
+                "sha256": "sha256:62a6c9e6e5188cc29b9c0098e9bb8e72c23f152d9a99dd92c58139d26b69b19f",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/cobalt-grid/caption-skin.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 8825,
+                "sha256": "sha256:5cc71d8f0669e80d12ccb6bb83722870eecfeccade0bf64f8fb165e23fbadf3f",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/cobalt-grid/frame-showcase.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 47020,
+                "sha256": "sha256:b135214cd2e310273a01e3f72b2828149f022803954a22a13cbf27aa1c2f518a",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/code-editorial/FRAME.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 20610,
+                "sha256": "sha256:c24f6925cf938b88a93368443091440648e715c75ac38bd90abdaab6130bb4ad",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/code-editorial/caption-skin.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 8322,
+                "sha256": "sha256:724a20adff3824e4d31d5d51cc094337209a896a5ef3ae1e4e28aa502ee980e4",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/code-editorial/fonts/EBGaramond-400.woff2",
+                "type": "file",
+                "mode": "100644",
+                "size": 21704,
+                "sha256": "sha256:b63448e2680a0dbde70ebb2f3de78f6c515122835491f938e8a8595b46f29210",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/code-editorial/fonts/EBGaramond-700.woff2",
+                "type": "file",
+                "mode": "100644",
+                "size": 23076,
+                "sha256": "sha256:5d0f8a497a48fd2a3611d07acc844f65c9fbb35419eafa4e1295f5f0f95f86e4",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/code-editorial/fonts/Inter-400.woff2",
+                "type": "file",
+                "mode": "100644",
+                "size": 23664,
+                "sha256": "sha256:8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/code-editorial/fonts/Inter-700.woff2",
+                "type": "file",
+                "mode": "100644",
+                "size": 24356,
+                "sha256": "sha256:6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/code-editorial/fonts/JetBrainsMono-400.woff2",
+                "type": "file",
+                "mode": "100644",
+                "size": 21168,
+                "sha256": "sha256:14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/code-editorial/fonts/JetBrainsMono-700.woff2",
+                "type": "file",
+                "mode": "100644",
+                "size": 21908,
+                "sha256": "sha256:d0d4e818808f2a0ba39b2b09d1989366f63494e295f003c7ef436697378507e8",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/code-editorial/fonts/OFL-eb-garamond.txt",
+                "type": "file",
+                "mode": "100644",
+                "size": 4519,
+                "sha256": "sha256:f03c8eda63076cd52317dcd40aa04db8472d4cb592dfaafa385129dfdafc7f9c",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/code-editorial/fonts/OFL-inter.txt",
+                "type": "file",
+                "mode": "100644",
+                "size": 4477,
+                "sha256": "sha256:3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/code-editorial/fonts/OFL-jetbrains-mono.txt",
+                "type": "file",
+                "mode": "100644",
+                "size": 4524,
+                "sha256": "sha256:403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/code-editorial/frame-showcase.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 43711,
+                "sha256": "sha256:08d711f5409a6af3fb6de05febe47fee77e4c8e85517bf2d087e2277b524e4ab",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/coral/FRAME.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 18950,
+                "sha256": "sha256:8530ecb36d1bb2d53392d88d972df35beeba19a5bcb3260fc9b18a58de7cdfe8",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/coral/caption-skin.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 8330,
+                "sha256": "sha256:44904b0567292521391fb576f07de7d2f5d8bce81d0369460f1054d093a06877",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/coral/frame-showcase.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 36472,
+                "sha256": "sha256:8ddf31ae13a4e57fe9730892fbbcb171cae67a204b5cb00b00374984f49b8f76",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/creative-mode/FRAME.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 19605,
+                "sha256": "sha256:c1a1359502d9fc79ef267305291fe0f651219c72d88088cee32327dd933dead8",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/creative-mode/caption-skin.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 8389,
+                "sha256": "sha256:2a45f759d64f5f6713ad2d529468df5bb345afe7d441d46c6316072348c1061b",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/creative-mode/frame-showcase.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 38750,
+                "sha256": "sha256:32c1371fcd526c56edb515e5b255ad736a3e330ba3ff2631c61576064b384ef0",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/daisy-days/FRAME.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 17445,
+                "sha256": "sha256:42d827dbd279990052e171d04380b5e6bbc111ae391dc283deb7a452e70b9b97",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/daisy-days/caption-skin.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 8516,
+                "sha256": "sha256:5af839f607efb817d96956f3b016fd6fd065851f69ac1ac223a8634737bd497e",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/daisy-days/frame-showcase.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 42293,
+                "sha256": "sha256:4fb93e5fa3ba12367f303996b6ca8b62f8e18c721d02e8032274df12d49d96f3",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/editorial-forest/FRAME.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 17019,
+                "sha256": "sha256:ceeb2ab768367da1e1f3e1eca36ab9feeb3de3e4d15493319b0044c3d869329c",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/editorial-forest/caption-skin.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 8356,
+                "sha256": "sha256:50427bf7fcec9c8ac22f195a0e7fc442ad85e733198837ee0b9b8050296a0fa5",
+                "target": null
+              },
+              {
+                "path": "assets/frame-presets/editorial-forest/frame-showcase.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 36847,
+                "sha256": "sha256:bb87b88b91184f4fee7f02eea63ed35d9d378fa89fad8988326e31e82a43dbb1",
+                "target": null
+              },
+              {
+                "path": "references/captions.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5075,
+                "sha256": "sha256:112a08edd277c4f691685bc6f9d9616a15b560a9b57b166b8ce731a780189fd6",
+                "target": null
+              },
+              {
+                "path": "references/film.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 7529,
+                "sha256": "sha256:3993a441d2fdff60bb8a50516c7ece78c7d3e0c21de03254967d1dedd2f677b9",
+                "target": null
+              },
+              {
+                "path": "references/format.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 13729,
+                "sha256": "sha256:f61ac9f8dced54ccaf17e9e6f3b027bedd4d9ece2ec6dcba39823b06f53a332d",
+                "target": null
+              },
+              {
+                "path": "references/look.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6031,
+                "sha256": "sha256:5128a54cdb75bca2f627170e4a3a9667f4f11cf1579301fc16c53862c29c3ad3",
+                "target": null
+              },
+              {
+                "path": "references/motion.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 13112,
+                "sha256": "sha256:860c0bec48a732c7b9721d3c459b4a616582ad84a29359bdb5777e58c2e2984e",
+                "target": null
+              },
+              {
+                "path": "references/overlays.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 2613,
+                "sha256": "sha256:dc055a8f60d1ed61ef6760a7dea651f08b7f4e54e6ef80e65d09b170e3af1d72",
+                "target": null
+              },
+              {
+                "path": "references/path-tracing.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5762,
+                "sha256": "sha256:c45284156bfb77b5151cf6e5b34d47cad8e7da871147e842b4ebe358b187c6b7",
+                "target": null
+              },
+              {
+                "path": "references/plugin-installation.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5009,
+                "sha256": "sha256:f77a07b0b3c3701d03d6194ddd4b04625773582884e4546e06eecc9f3af5ead8",
+                "target": null
+              },
+              {
+                "path": "references/review.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5400,
+                "sha256": "sha256:36e6d73c08076aefbd7606a144623dfff1004bf337fb946ef17190b00329f4d1",
+                "target": null
+              },
+              {
+                "path": "references/runtimes.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4649,
+                "sha256": "sha256:1300406996cd01e3814a13571b1006dcf3bb2434da7a05146f2459ab6ee18de7",
+                "target": null
+              },
+              {
+                "path": "references/skill-lifecycle.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5304,
+                "sha256": "sha256:4477242d85ed01eaf7d989ce82d2d833e33fc5654f7164e5b8546597d98ee48c",
+                "target": null
+              },
+              {
+                "path": "references/sound.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3651,
+                "sha256": "sha256:0e7cf882b5aef638ca66dc2989a1fba1b7ea61772d2307a3acb502090cb72e7c",
+                "target": null
+              },
+              {
+                "path": "references/spec.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6055,
+                "sha256": "sha256:6fa0658c5cf5c23058f70a6549cc952d683979052a0934760ba748bbec88fbc0",
+                "target": null
+              },
+              {
+                "path": "references/story.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 11486,
+                "sha256": "sha256:3c2b96bb7f262652f4bf5efdef1ae806b47fd259c6704cb131938c5254965f22",
+                "target": null
+              },
+              {
+                "path": "references/storyboard-format.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6696,
+                "sha256": "sha256:f79e3be44cf2e506cdd2d1c46926319a0067f11889fe8aaf3a55759a9c61fb86",
+                "target": null
+              },
+              {
+                "path": "references/storyboard.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4493,
+                "sha256": "sha256:5f26984a065417203c82636c1f179c2b7f154976ab636e26f0653552294262f0",
+                "target": null
+              },
+              {
+                "path": "references/types/3d.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 1805,
+                "sha256": "sha256:1194492ec496e2146ae1e772fd5de6e23d850d25523f80ea61540331d748291e",
+                "target": null
+              },
+              {
+                "path": "references/types/character.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 1635,
+                "sha256": "sha256:e8b4f6fd622acff593e2d7e478aa4e18ace1f9f785d16e42db5faf57ed525498",
+                "target": null
+              },
+              {
+                "path": "references/types/data.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 1322,
+                "sha256": "sha256:c5fda22433aca573b871eeff956cd57e3773d6b16ffd9b3cc5726937912c1b7a",
+                "target": null
+              },
+              {
+                "path": "references/types/explainer.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3045,
+                "sha256": "sha256:ef2bd945bd347e760fd483515189c58e8000bd2cbc5f4b1c2d3e5d34e4d81f4e",
+                "target": null
+              },
+              {
+                "path": "references/types/launch.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4738,
+                "sha256": "sha256:1405b663227018d3dd7bfef895bcea3d3dd6c596078316bec30e8686d014f661",
+                "target": null
+              },
+              {
+                "path": "references/types/music.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 1606,
+                "sha256": "sha256:868df2814d2a8e8f2bc884372d674320aee43c995fc67d25a109ebfdecb58b4a",
+                "target": null
+              },
+              {
+                "path": "references/types/vertical.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 1909,
+                "sha256": "sha256:d722f9c42153fb299fcec756e3b0e9f76837370cdaed52d1af81d66707c2127a",
+                "target": null
+              },
+              {
+                "path": "scripts/bake-basemap.mjs",
+                "type": "file",
+                "mode": "100644",
+                "size": 19727,
+                "sha256": "sha256:ebe64fafabbe153851f4bf121affff640972774ba68fd26c187326a9695785f1",
+                "target": null
+              },
+              {
+                "path": "scripts/bake-basemap.test.mjs",
+                "type": "file",
+                "mode": "100644",
+                "size": 11656,
+                "sha256": "sha256:f6b7058ece6cc5e72fcacfc77b2df5b15733bbfb8fd9862913579e4b886463fd",
+                "target": null
+              },
+              {
+                "path": "scripts/lib/link-safe-write.mjs",
+                "type": "file",
+                "mode": "100644",
+                "size": 2945,
+                "sha256": "sha256:9e66d32e1d13c6b72a5c6eb9a2b667a63b052546b1b46c75518e79ee94b9d793",
+                "target": null
+              },
+              {
+                "path": "scripts/lib/link-safe-write.test.mjs",
+                "type": "file",
+                "mode": "100644",
+                "size": 2640,
+                "sha256": "sha256:218db19236609f04a8f410dbe85492b5327f2f00d0c77bdecbaa4b3a495e7dbe",
+                "target": null
+              },
+              {
+                "path": "scripts/lib/literal-media-input.mjs",
+                "type": "file",
+                "mode": "100644",
+                "size": 2185,
+                "sha256": "sha256:4722a6864661fab65d46b76eb23c1342fe1bc493275a5c73eb63208bdb0d0016",
+                "target": null
+              },
+              {
+                "path": "scripts/lib/main-module.mjs",
+                "type": "file",
+                "mode": "100644",
+                "size": 479,
+                "sha256": "sha256:61811e09110856e1439c29875e4a4ad7701ae45d4045f9d1dcb6a7929698e4c0",
+                "target": null
+              },
+              {
+                "path": "scripts/lib/main-module.test.mjs",
+                "type": "file",
+                "mode": "100644",
+                "size": 1943,
+                "sha256": "sha256:3d0ee22dd8b7acbdf8997c11449f29f13bafe6b20668a478ba504f66ec1ef151",
+                "target": null
+              },
+              {
+                "path": "scripts/lib/trusted-package.mjs",
+                "type": "file",
+                "mode": "100644",
+                "size": 9044,
+                "sha256": "sha256:11e8595eae0a1b22a7a1b214f1d2bf3a9d78c49cc716f4b3f951e75c47dc066b",
+                "target": null
+              },
+              {
+                "path": "scripts/lib/windows-exe-search.mjs",
+                "type": "file",
+                "mode": "100644",
+                "size": 640,
+                "sha256": "sha256:6a301aa13e97d3e2e3ba7520c350ebec1b09ecafba24afd6a6866d5c3eb3b10f",
+                "target": null
+              },
+              {
+                "path": "scripts/lib/windows-exe-search.test.mjs",
+                "type": "file",
+                "mode": "100644",
+                "size": 5699,
+                "sha256": "sha256:11b83c0772e2021fe775ed616ec15418dd155d9c2d377624d0dbc36d0a1db681",
+                "target": null
+              },
+              {
+                "path": "scripts/literal-media-paths.test.mjs",
+                "type": "file",
+                "mode": "100644",
+                "size": 16797,
+                "sha256": "sha256:c5d2c7538feb4fc2d6b99a84aee95f979df974ed81286dbc5d89acea066178fb",
+                "target": null
+              },
+              {
+                "path": "scripts/locate.mjs",
+                "type": "file",
+                "mode": "100644",
+                "size": 9168,
+                "sha256": "sha256:f929932186ddd826dba17d2102a4824d3a1766196816f73b270864e8391033d4",
+                "target": null
+              },
+              {
+                "path": "scripts/locate.test.mjs",
+                "type": "file",
+                "mode": "100644",
+                "size": 3561,
+                "sha256": "sha256:08885694cfb4fca8dd6562d5fca4c28be4720bcdc8703ccc728ca97b4c2b65f7",
+                "target": null
+              },
+              {
+                "path": "scripts/plugin-cli.mjs",
+                "type": "file",
+                "mode": "100644",
+                "size": 8984,
+                "sha256": "sha256:2210b6ab20e723314b9af7b502c9ecf5831ecdcfc2aa3cc6f501d2e2942512bf",
+                "target": null
+              },
+              {
+                "path": "scripts/plugin-cli.test.mjs",
+                "type": "file",
+                "mode": "100644",
+                "size": 21756,
+                "sha256": "sha256:979d2384156841ca26142b1e2adbbc99e60e39160e5565ca42654aa3a7b2e896",
+                "target": null
+              }
+            ],
+            "externalPathReferences": [
+              "/figma",
+              "/hyperframes-cli",
+              "/hyperframes-registry",
+              "/media-use",
+              "/remotion-to-hyperframes",
+              "/reverse-any-video",
+              "/slideshow",
+              "/style-sampling"
+            ]
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "Apache-2.0",
+          "status": "declared",
+          "path": "LICENSE",
+          "url": "https://github.com/heygen-com/hyperframes/blob/c6468eb1291188a390cee04a445040a87af7d33a/LICENSE",
+          "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "Apache-2.0",
+          "evidenceHash": "sha256:4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
+          "verifiedAt": "2026-12-09",
+          "verifiedCommit": "c6468eb1291188a390cee04a445040a87af7d33a"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": true,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "audited",
+          "evidence": [
+            "Pinned SKILL.md inspected",
+            "File inventory inspected at the pinned commit"
+          ],
+          "required": [
+            {
+              "id": "cli/hyperframes",
+              "registryId": null,
+              "name": "hyperframes",
+              "versionConstraint": null,
+              "environments": [],
+              "notes": null
+            },
+            {
+              "id": "runtime/node",
+              "registryId": null,
+              "name": "Node.js",
+              "versionConstraint": null,
+              "environments": [],
+              "notes": null
+            },
+            {
+              "id": "runtime/npm",
+              "registryId": null,
+              "name": "npm",
+              "versionConstraint": null,
+              "environments": [],
+              "notes": null
+            },
+            {
+              "id": "system-tool/ffmpeg",
+              "registryId": null,
+              "name": "FFmpeg",
+              "versionConstraint": null,
+              "environments": [],
+              "notes": null
+            },
+            {
+              "id": "system-tool/ffprobe",
+              "registryId": null,
+              "name": "FFprobe",
+              "versionConstraint": null,
+              "environments": [],
+              "notes": null
+            }
+          ],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "metadata-checked",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "passed",
+            "commit": "c6468eb1291188a390cee04a445040a87af7d33a",
+            "checkedAt": "2026-12-09"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/1",
+            "checkedAt": "2026-12-09",
+            "reportUrl": null,
+            "commit": "c6468eb1291188a390cee04a445040a87af7d33a",
+            "scope": [
+              "SKILL.md",
+              "assets/frame-presets/biennale-yellow/FRAME.md",
+              "assets/frame-presets/biennale-yellow/caption-skin.html",
+              "assets/frame-presets/biennale-yellow/frame-showcase.html",
+              "assets/frame-presets/blockframe/FRAME.md",
+              "assets/frame-presets/blockframe/caption-skin.html",
+              "assets/frame-presets/blockframe/frame-showcase.html",
+              "assets/frame-presets/blue-professional/FRAME.md",
+              "assets/frame-presets/blue-professional/caption-skin.html",
+              "assets/frame-presets/blue-professional/frame-showcase.html",
+              "assets/frame-presets/bold-poster/FRAME.md",
+              "assets/frame-presets/bold-poster/caption-skin.html",
+              "assets/frame-presets/bold-poster/frame-showcase.html",
+              "assets/frame-presets/broadside/FRAME.md",
+              "assets/frame-presets/broadside/caption-skin.html",
+              "assets/frame-presets/broadside/frame-showcase.html",
+              "assets/frame-presets/capsule/FRAME.md",
+              "assets/frame-presets/capsule/caption-skin.html",
+              "assets/frame-presets/capsule/frame-showcase.html",
+              "assets/frame-presets/cartesian/FRAME.md",
+              "assets/frame-presets/cartesian/caption-skin.html",
+              "assets/frame-presets/cartesian/frame-showcase.html",
+              "assets/frame-presets/cobalt-grid/FRAME.md",
+              "assets/frame-presets/cobalt-grid/caption-skin.html",
+              "assets/frame-presets/cobalt-grid/frame-showcase.html",
+              "assets/frame-presets/code-editorial/FRAME.md",
+              "assets/frame-presets/code-editorial/caption-skin.html",
+              "assets/frame-presets/code-editorial/fonts/OFL-eb-garamond.txt",
+              "assets/frame-presets/code-editorial/fonts/OFL-inter.txt",
+              "assets/frame-presets/code-editorial/fonts/OFL-jetbrains-mono.txt",
+              "assets/frame-presets/code-editorial/frame-showcase.html",
+              "assets/frame-presets/coral/FRAME.md",
+              "assets/frame-presets/coral/caption-skin.html",
+              "assets/frame-presets/coral/frame-showcase.html",
+              "assets/frame-presets/creative-mode/FRAME.md",
+              "assets/frame-presets/creative-mode/caption-skin.html",
+              "assets/frame-presets/creative-mode/frame-showcase.html",
+              "assets/frame-presets/daisy-days/FRAME.md",
+              "assets/frame-presets/daisy-days/caption-skin.html",
+              "assets/frame-presets/daisy-days/frame-showcase.html",
+              "assets/frame-presets/editorial-forest/FRAME.md",
+              "assets/frame-presets/editorial-forest/caption-skin.html",
+              "assets/frame-presets/editorial-forest/frame-showcase.html",
+              "references/captions.md",
+              "references/film.md",
+              "references/format.md",
+              "references/look.md",
+              "references/motion.md",
+              "references/overlays.md",
+              "references/path-tracing.md",
+              "references/plugin-installation.md",
+              "references/review.md",
+              "references/runtimes.md",
+              "references/skill-lifecycle.md",
+              "references/sound.md",
+              "references/spec.md",
+              "references/story.md",
+              "references/storyboard-format.md",
+              "references/storyboard.md",
+              "references/types/3d.md",
+              "references/types/character.md",
+              "references/types/data.md",
+              "references/types/explainer.md",
+              "references/types/launch.md",
+              "references/types/music.md",
+              "references/types/vertical.md",
+              "scripts/bake-basemap.mjs",
+              "scripts/bake-basemap.test.mjs",
+              "scripts/lib/link-safe-write.mjs",
+              "scripts/lib/link-safe-write.test.mjs",
+              "scripts/lib/literal-media-input.mjs",
+              "scripts/lib/main-module.mjs",
+              "scripts/lib/main-module.test.mjs",
+              "scripts/lib/trusted-package.mjs",
+              "scripts/lib/windows-exe-search.mjs",
+              "scripts/lib/windows-exe-search.test.mjs",
+              "scripts/literal-media-paths.test.mjs",
+              "scripts/locate.mjs",
+              "scripts/locate.test.mjs",
+              "scripts/plugin-cli.mjs",
+              "scripts/plugin-cli.test.mjs"
+            ],
+            "scannedFiles": 81,
+            "scannedBytes": 1102570,
+            "findings": [
+              {
+                "rule": "private-network-target",
+                "severity": "medium",
+                "file": "scripts/literal-media-paths.test.mjs",
+                "line": 236,
+                "message": "Targets localhost, a private network address or a metadata endpoint."
+              },
+              {
+                "rule": "privilege-escalation",
+                "severity": "medium",
+                "file": "scripts/plugin-cli.mjs",
+                "line": 133,
+                "message": "References privilege escalation or elevated execution."
+              },
+              {
+                "rule": "private-network-target",
+                "severity": "medium",
+                "file": "scripts/plugin-cli.test.mjs",
+                "line": 209,
+                "message": "Targets localhost, a private network address or a metadata endpoint."
+              }
+            ],
+            "summary": {
+              "info": 0,
+              "low": 0,
+              "medium": 3,
+              "high": 0,
+              "critical": 0
+            },
+            "rulesVersion": "1"
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": true,
+          "scriptCount": 15,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": [
+            "Bundled scripts have not been manually security-reviewed."
+          ]
+        },
+        "status": "active",
+        "statusNotes": null,
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/heygen-com/hyperframes/tree/c6468eb1291188a390cee04a445040a87af7d33a/skills/hyperframes",
+        "addedAt": "2026-12-09",
+        "updatedAt": "2026-12-09",
+        "identity": {
+          "logicalId": "heygen-com/hyperframes/hyperframes",
+          "catalogEntryId": "heygen-com/hyperframes/hyperframes",
+          "sourceId": "github:heygen-com/hyperframes",
+          "sourcePath": "skills/hyperframes",
+          "revisionId": "c6468eb1291188a390cee04a445040a87af7d33a",
+          "contentId": "sha256:2fa0d9041e6f59ed971263df3c277a882cee4af81b26d399a6748c82ffe2c3a3",
+          "aliases": []
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [
+          "scripts/bake-basemap.test.mjs",
+          "scripts/lib/trusted-package.mjs"
+        ],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/heygen-com/hyperframes/c6468eb1291188a390cee04a445040a87af7d33a/skills/hyperframes/SKILL.md",
+        "licenseUrl": "https://github.com/heygen-com/hyperframes/blob/c6468eb1291188a390cee04a445040a87af7d33a/LICENSE",
+        "treeHash": "sha256:2fa0d9041e6f59ed971263df3c277a882cee4af81b26d399a6748c82ffe2c3a3",
+        "fileCount": 87,
+        "totalBytes": 1238446,
+        "frontmatter": {
+          "valid": true,
+          "name": "hyperframes",
+          "descriptionLength": 288
+        },
+        "licenseFingerprint": {
+          "path": "LICENSE",
+          "exists": true,
+          "evidenceHash": "sha256:4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
+          "detectedSpdx": "Apache-2.0",
+          "effectiveHash": "sha256:80b5828b3c165e8d013ca9590ae00ecea5ad3111b4538b2bbcff3e60a70ab0b2"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "Apache-2.0",
+          "confidence": "high",
+          "reason": "SPDX or license-title marker found.",
+          "evidenceHash": "sha256:4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 0,
+          "medium": 3,
+          "high": 0,
+          "critical": 0
+        },
+        "scanScopeCount": 81,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 2,
+        "observedAt": "2026-12-09",
+        "observedCommit": "c6468eb1291188a390cee04a445040a87af7d33a"
+      },
+      "revisionRelation": "unknown",
+      "supersedes": [],
+      "blockers": [],
+      "reasons": [],
+      "createdAt": "2026-12-09",
+      "updatedAt": "2026-12-09",
+      "approvedAt": null,
+      "reviewNotes": null,
+      "reviewHistory": [],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
     }
   ]
 }
