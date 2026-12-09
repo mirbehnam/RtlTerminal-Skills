@@ -23,16 +23,17 @@ This file is the authoritative development state for the **self-maintaining, pro
 
 ## 1. Shared foundations
 
-- [ ] Add a standards-compliant, safe YAML frontmatter parser
-- [ ] Enforce frontmatter size, alias, complexity and Agent Skills constraint limits
-- [ ] Add a bounded HTTP client with HTTPS-only URLs, redirect allowlists, timeouts, byte caps, concurrency limits and limited retries
-- [ ] Block localhost, private networks, link-local and metadata-service destinations
-- [ ] Ensure GitHub credentials are never sent to unrelated hosts
-- [ ] Add deterministic SHA-256 file and tree manifest helpers
-- [ ] Add canonical `sha256-tree-v1` manifest serialization and documentation
-- [ ] Add license text detection for common SPDX licenses
-- [ ] Add stable skill identity/source/revision/content identity helpers
-- [ ] Add unit tests for the shared primitives
+- [x] Add a standards-compliant, safe YAML frontmatter parser
+- [x] Enforce frontmatter size, alias, complexity and Agent Skills constraint limits
+- [x] Add a bounded HTTP client with HTTPS-only URLs, redirect allowlists, timeouts, byte caps, concurrency limits and limited retries
+- [x] Block localhost, private networks, link-local and metadata-service destinations
+- [x] Ensure GitHub credentials are never sent to unrelated hosts
+- [x] Add deterministic SHA-256 file and tree manifest helpers
+- [x] Add canonical `sha256-tree-v1` manifest serialization
+- [ ] Document `sha256-tree-v1` in the catalog specification
+- [x] Add license text detection for common SPDX licenses
+- [x] Add stable skill identity/source/revision/content identity helpers
+- [x] Add unit tests for the shared primitives
 
 ## 2. Schema evolution and backward compatibility
 

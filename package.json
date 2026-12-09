@@ -15,7 +15,7 @@
   },
   "scripts": {
     "validate": "node scripts/validate.mjs",
-    "test": "node --test scripts/tests/validation.test.mjs",
+    "test": "node --test scripts/tests/validation.test.mjs scripts/tests/foundations.test.mjs",
     "check": "npm run validate && npm test",
     "normalize": "node scripts/normalize.mjs",
     "hash:entrypoint": "node scripts/hash-entrypoint.mjs",
@@ -25,6 +25,7 @@
   },
   "devDependencies": {
     "ajv": "^8.17.1",
-    "ajv-formats": "^3.0.1"
+    "ajv-formats": "^3.0.1",
+    "yaml": "^2.9.1"
   }
 }
