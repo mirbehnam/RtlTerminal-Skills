@@ -170,6 +170,7 @@ const lifecycleCandidate =
   candidate.kind === "broken-source" ||
   candidate.kind === "deprecation" ||
   candidate.proposedSkill?.status !== "active";
+const securityStatusCandidate = candidate.evidence?.securityStatus === true;
 const proposedRevision = candidate.proposedSkill?.source?.commit;
 if (candidate.kind === "broken-source") {
   if (proposedRevision !== candidate.fromRevision) {
@@ -211,8 +212,9 @@ if (skill.status === "active") {
     fail("Candidate scan summary is inconsistent with its recorded findings.");
   }
 } else {
-  if (!scanEvidence || scanEvidence.status !== "completed") {
-    fail("Lifecycle candidate must preserve a completed security scan.");
+  const allowedScanStatuses = securityStatusCandidate ? ["completed", "partial"] : ["completed"];
+  if (!scanEvidence || !allowedScanStatuses.includes(scanEvidence.status)) {
+    fail("Lifecycle candidate must preserve a complete security scan.");
   }
   if (scanEvidence.commit !== proposedRevision) {
     fail("Preserved security evidence is for a different revision.");
@@ -221,7 +223,9 @@ if (skill.status === "active") {
   if (skill.license?.verifiedCommit !== proposedRevision) {
     fail("Preserved license evidence is for a different revision.");
   }
-  if (hasBlockingFindings(scanEvidence.summary)) fail("Preserved security evidence contains blocking findings.");
+  if (hasBlockingFindings(scanEvidence.summary) && !securityStatusCandidate) {
+    fail("Preserved security evidence contains blocking findings.");
+  }
 }
 
 const existingIndex = catalog.skills.findIndex((entry) => entry.id === skill.id);
@@ -258,13 +262,20 @@ nextCatalog.skills.sort((a, b) => a.id.localeCompare(b.id, "en"));
 const nextPacks = structuredClone(packs);
 let packsChanged = false;
 if (skill.status !== "active") {
+  const packsToRemove = [];
   for (const pack of nextPacks.packs) {
     if (!pack.skills.includes(skill.id)) continue;
     pack.skills = pack.skills.filter((id) => id !== skill.id);
-    if (pack.skills.length < 2) {
-      fail(`Pack ${pack.id} would have fewer than two skills after lifecycle change; update packs.json manually.`);
-    }
     packsChanged = true;
+    if (pack.skills.length < 2) {
+      if (!securityStatusCandidate) {
+        fail(`Pack ${pack.id} would have fewer than two skills after lifecycle change; update packs.json manually.`);
+      }
+      packsToRemove.push(pack.id);
+    }
+  }
+  if (packsToRemove.length > 0) {
+    nextPacks.packs = nextPacks.packs.filter((pack) => !packsToRemove.includes(pack.id));
   }
 }
 if (packsChanged) {
@@ -277,7 +288,11 @@ const candidateRecord = nextCandidates.candidates.find((entry) => entry.candidat
 candidateRecord.status = "approved";
 candidateRecord.approvedAt = date;
 candidateRecord.updatedAt = date;
-candidateRecord.reviewNotes = options.notes || `Promoted to catalog on ${date}.`;
+candidateRecord.reviewNotes =
+  options.notes ||
+  (securityStatusCandidate
+    ? `Security status downgraded to needs-review on ${date}.`
+    : `Promoted to catalog on ${date}.`);
 candidateRecord.reviewHistory = Array.isArray(candidateRecord.reviewHistory) ? candidateRecord.reviewHistory : [];
 candidateRecord.reviewHistory.push({ at: date, reason: "Promoted to catalog." });
 candidateRecord.proposedSkill.category = skill.category;
@@ -319,10 +334,15 @@ if (options.verifyUpstream) {
       textFiles: snapshot.textFiles,
       coverage: snapshot.scanCoverage
     });
-    if (scan.status !== "completed") {
+    if (scan.status !== "completed" && !(securityStatusCandidate && scan.status === "partial")) {
       fail("Fresh static scan coverage is incomplete; re-run discovery and review manually.");
     }
-    if (hasBlockingFindings(scan.summary)) fail("Fresh static scan found high or critical findings.");
+    if (securityStatusCandidate && scan.status !== scanEvidence.status) {
+      fail("Fresh static scan coverage status changed since discovery; re-run discovery before promotion.");
+    }
+    if (hasBlockingFindings(scan.summary) && !securityStatusCandidate) {
+      fail("Fresh static scan found high or critical findings.");
+    }
     if (!sameSummary(scan.summary, scanEvidence.summary)) {
       fail("Fresh static scan results changed since discovery; re-run discovery before promotion.");
     }
