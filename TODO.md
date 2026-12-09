@@ -203,9 +203,10 @@ This file is the authoritative development state for the **self-maintaining, pro
 - [x] Update this TODO.md to reflect actual status
 - [x] Run offline validation, unit tests, upstream checks and source health checks
 - [x] Run a dry-run discovery and verify idempotency
-- [ ] Verify GitHub Actions on pushed commits (final remote verification)
-- [ ] Produce final technical report
-- [ ] Commit and push the final documentation/automation phase
+- [x] Verify **Validate catalog** workflow on pushed commits (latest run succeeded)
+- [ ] Dispatch the scheduled discovery, promotion and health workflows remotely (requires repository-owner dispatch/settings)
+- [x] Produce final technical report
+- [x] Commit and push the final documentation/automation phase
 
 ---
 
@@ -221,4 +222,5 @@ This file is the authoritative development state for the **self-maintaining, pro
 - 2026-12-09: Created baseline roadmap for the self-maintaining catalog milestone.
 - 2026-12-09: Completed schema/integrity, license evidence, static scans, discovery engine, candidate queue, snapshot contract, health gating, automation workflows and documentation.
 - 2026-12-09: Local validation passed: 37 tests, 24/24 full upstream manifests, 4/4 healthy catalog sources, 0 discovery changes on an idempotency dry run.
-- 2026-12-09: Remaining work is remote workflow verification, optional GitHub App/settings setup, maintainer promotion and release approval.
+- 2026-12-09: **Validate catalog** succeeded on the final pushed commit. Full upstream check, source health and health gate passed locally. Discovery dry-run returned 0 changes with 11 candidates already queued.
+- 2026-12-09: Remaining work is remote dispatch of write workflows, optional GitHub App/settings setup, maintainer promotion and release approval.
