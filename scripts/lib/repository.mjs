@@ -8,14 +8,20 @@ export const DATA_FILES = {
   catalog: "catalog.json",
   categories: "categories.json",
   sources: "sources.json",
-  packs: "packs.json"
+  packs: "packs.json",
+  discoverySources: "discovery-sources.json",
+  candidates: "discovery/candidates.json",
+  snapshot: "snapshot.json"
 };
 
 export const SCHEMA_FILES = {
   catalog: "schemas/catalog.schema.json",
   categories: "schemas/categories.schema.json",
   sources: "schemas/sources.schema.json",
-  packs: "schemas/packs.schema.json"
+  packs: "schemas/packs.schema.json",
+  discoverySources: "schemas/discovery-sources.schema.json",
+  candidates: "schemas/candidates.schema.json",
+  snapshot: "schemas/snapshot.schema.json"
 };
 
 export const JSON_FORMAT_FILES = [
@@ -111,6 +117,20 @@ export function normalizeDocuments(documents) {
     normalized.packs.packs.sort(
       (a, b) => (a.order ?? 999) - (b.order ?? 999) || byString(a.id, b.id)
     );
+  }
+
+  if (normalized.discoverySources?.sources) {
+    normalized.discoverySources.sources.sort(
+      (a, b) => (a.priority ?? 1001) - (b.priority ?? 1001) || byString(a.id, b.id)
+    );
+  }
+
+  if (normalized.candidates?.candidates) {
+    normalized.candidates.candidates.sort((a, b) => byString(a.candidateId, b.candidateId));
+  }
+
+  if (normalized.snapshot?.files) {
+    normalized.snapshot.files.sort((a, b) => byString(a.path, b.path));
   }
 
   return normalized;

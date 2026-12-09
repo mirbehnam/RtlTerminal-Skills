@@ -38,7 +38,8 @@ export function fileEntry(path, mode, buffer) {
     type: "file",
     mode,
     size: content.byteLength,
-    sha256: sha256(content)
+    sha256: sha256(content),
+    target: null
   };
 }
 

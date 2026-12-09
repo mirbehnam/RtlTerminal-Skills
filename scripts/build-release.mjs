@@ -31,7 +31,7 @@ if (!validation.ok) {
   process.exit(1);
 }
 
-const { catalog, packs } = validation.documents;
+const { catalog, packs, snapshot } = validation.documents;
 if (options.expectTag) {
   const tagVersion = options.expectTag.replace(/^v/, "");
   if (tagVersion !== catalog.catalogVersion) {
@@ -49,10 +49,14 @@ const files = [
   "categories.json",
   "sources.json",
   "packs.json",
+  "snapshot.json",
   "schemas/catalog.schema.json",
   "schemas/categories.schema.json",
   "schemas/sources.schema.json",
   "schemas/packs.schema.json",
+  "schemas/snapshot.schema.json",
+  "schemas/discovery-sources.schema.json",
+  "schemas/candidates.schema.json",
   "README.md",
   "LICENSE"
 ];
@@ -77,6 +81,8 @@ const manifest = {
   catalogVersion: catalog.catalogVersion,
   packsVersion: packs.packsVersion,
   catalogUpdatedAt: catalog.updatedAt,
+  snapshotVersion: snapshot.snapshotVersion,
+  snapshotContentId: snapshot.contentId,
   skillCount: catalog.skills.length,
   packCount: packs.packs.length,
   files: checksums

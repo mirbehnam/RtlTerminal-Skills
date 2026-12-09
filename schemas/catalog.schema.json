@@ -200,6 +200,319 @@
             "null"
           ],
           "maxLength": 500
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": [
+            "not-checked",
+            "matched",
+            "mismatch",
+            "unknown"
+          ]
+        },
+        "detectedSpdx": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Za-z0-9.+-]+$"
+        },
+        "evidenceHash": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verifiedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verifiedCommit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha40"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "manifestEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "type",
+        "mode",
+        "size",
+        "sha256",
+        "target"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "file",
+            "symlink",
+            "submodule"
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "100644",
+            "100755",
+            "120000",
+            "160000"
+          ]
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "target": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "scope",
+        "entryPointHash",
+        "contentId",
+        "fileCount",
+        "totalBytes",
+        "symlinkCount",
+        "submoduleCount",
+        "manifest",
+        "externalPathReferences"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "sha256-tree-v1"
+        },
+        "scope": {
+          "const": "skill-root"
+        },
+        "entryPointHash": {
+          "$ref": "#/$defs/sha256"
+        },
+        "contentId": {
+          "$ref": "#/$defs/sha256"
+        },
+        "fileCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "symlinkCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "submoduleCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "manifest": {
+          "type": "array",
+          "maxItems": 5000,
+          "items": {
+            "$ref": "#/$defs/manifestEntry"
+          }
+        },
+        "externalPathReferences": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "logicalId",
+        "catalogEntryId",
+        "sourceId",
+        "sourcePath",
+        "aliases"
+      ],
+      "properties": {
+        "logicalId": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "catalogEntryId": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "sourceId": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^(?:github|git):[A-Za-z0-9._/-]+$"
+        },
+        "sourcePath": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "revisionId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha40"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contentId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "previousLocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "path",
+        "commit"
+      ],
+      "properties": {
+        "repository": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "path": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "commit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha40"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "scanFinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule",
+        "severity",
+        "file",
+        "line",
+        "message"
+      ],
+      "properties": {
+        "rule": {
+          "$ref": "#/$defs/slug"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "info",
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "file": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "line": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      }
+    },
+    "scanSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "properties": {
+        "info": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "low": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "medium": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "high": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "critical": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     },
@@ -301,6 +614,9 @@
               "type": "null"
             }
           ]
+        },
+        "integrity": {
+          "$ref": "#/$defs/integrity"
         }
       }
     },
@@ -558,6 +874,14 @@
           "items": {
             "$ref": "#/$defs/dependency"
           }
+        },
+        "registryMapping": {
+          "type": "string",
+          "enum": [
+            "unmapped",
+            "partial",
+            "mapped"
+          ]
         }
       }
     },
@@ -713,6 +1037,7 @@
               "type": "string",
               "enum": [
                 "not-run",
+                "completed",
                 "passed",
                 "failed"
               ]
@@ -736,6 +1061,47 @@
             },
             "reportUrl": {
               "$ref": "#/$defs/nullableHttpsUrl"
+            },
+            "commit": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/sha40"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "scope": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/relativePath"
+              },
+              "uniqueItems": true
+            },
+            "scannedFiles": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "scannedBytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "findings": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/scanFinding"
+              }
+            },
+            "summary": {
+              "$ref": "#/$defs/scanSummary"
+            },
+            "rulesVersion": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 50
             }
           }
         },
@@ -898,7 +1264,10 @@
           "enum": [
             "active",
             "deprecated",
-            "archived"
+            "archived",
+            "moved",
+            "temporarily-unavailable",
+            "needs-review"
           ]
         },
         "statusNotes": {
@@ -907,6 +1276,18 @@
             "null"
           ],
           "maxLength": 500
+        },
+        "replacementUrl": {
+          "$ref": "#/$defs/nullableHttpsUrl"
+        },
+        "previousLocations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/previousLocation"
+          }
+        },
+        "identity": {
+          "$ref": "#/$defs/identity"
         },
         "featured": {
           "type": "boolean"

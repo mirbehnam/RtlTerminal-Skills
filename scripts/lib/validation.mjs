@@ -12,6 +12,10 @@ import {
   normalizeDocuments,
   canonicalJson
 } from "./repository.mjs";
+import { treeHash, sha256Hex } from "./manifest.mjs";
+import { sourceIdFromRepository } from "./identity.mjs";
+import { validateDiscoverySources } from "./discovery-sources.mjs";
+import { validateCandidateFile } from "./candidates.mjs";
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const SHA40_PATTERN = /^[a-f0-9]{40}$/;
@@ -48,6 +52,10 @@ function uniqueValues(values) {
 
 function byId(a, b) {
   return a.localeCompare(b, "en");
+}
+
+function byManifestPath(a, b) {
+  return Buffer.compare(Buffer.from(a.path, "utf8"), Buffer.from(b.path, "utf8"));
 }
 
 export function loadSchemas(root = ROOT) {
@@ -116,22 +124,11 @@ function validateCatalogDocument(catalog, documents, packageVersion) {
   const skillIds = new Set();
   const sourceIdentities = new Set();
   const publishers = new Map();
-  const repositoryCommits = new Map();
   const categoryIds = new Set((documents.categories?.categories || []).map((category) => category.id));
 
   if (catalog.id !== "rtl-terminal-skills") {
     issues.push(issue("catalog.id", file, "Catalog id must remain rtl-terminal-skills."));
   }
-  if (packageVersion && catalog.catalogVersion !== packageVersion) {
-    issues.push(
-      issue(
-        "catalog.version.package",
-        file,
-        `catalogVersion ${catalog.catalogVersion} does not match package.json version ${packageVersion}.`
-      )
-    );
-  }
-
   let featuredCount = 0;
   for (const skill of catalog.skills || []) {
     const pointer = `/skills/${skill.id}`;
@@ -258,6 +255,130 @@ function validateCatalogDocument(catalog, documents, packageVersion) {
         );
       }
     }
+    if (skill.license.verificationStatus === "matched") {
+      if (
+        !skill.license.detectedSpdx ||
+        !skill.license.evidenceHash ||
+        !skill.license.verifiedAt ||
+        skill.license.verifiedCommit !== source.commit
+      ) {
+        issues.push(
+          issue(
+            "skill.license.verification",
+            file,
+            "Matched license evidence requires detectedSpdx, evidenceHash, verifiedAt and the pinned commit.",
+            pointer
+          )
+        );
+      }
+    }
+    if (skill.license.verificationStatus === "mismatch") {
+      if (skill.status === "active" && skill.security.reviewStatus !== "flagged") {
+        issues.push(
+          issue(
+            "skill.license.mismatch",
+            file,
+            "A license mismatch must be flagged before an active skill can be published.",
+            pointer
+          )
+        );
+      }
+      if (!(skill.security.knownConcerns || []).some((value) => /licen[cs]e/i.test(value))) {
+        issues.push(
+          issue("skill.license.concern", file, "License mismatches must be recorded in knownConcerns.", pointer)
+        );
+      }
+    }
+    if (skill.status === "active" && skill.license.status === "declared" && skill.license.verificationStatus !== "matched") {
+      issues.push(
+        issue(
+          "skill.license.notVerified",
+          file,
+          "Active skills require license text verification against the pinned revision.",
+          pointer
+        )
+      );
+    }
+
+    if (skill.identity) {
+      const expectedSourceId = sourceIdFromRepository(source.repository);
+      if (skill.identity.logicalId !== skill.id || skill.identity.catalogEntryId !== skill.id) {
+        issues.push(
+          issue("skill.identity.id", file, "identity logicalId and catalogEntryId must match the skill id.", pointer)
+        );
+      }
+      if (skill.identity.sourceId !== expectedSourceId) {
+        issues.push(
+          issue("skill.identity.source", file, `identity.sourceId must be ${expectedSourceId}.`, pointer)
+        );
+      }
+      if (skill.identity.sourcePath !== source.path) {
+        issues.push(
+          issue("skill.identity.path", file, "identity.sourcePath must match source.path.", pointer)
+        );
+      }
+      if (!uniqueValues(skill.identity.aliases || [])) {
+        issues.push(issue("skill.identity.aliases", file, "identity.aliases must be unique.", pointer));
+      }
+    }
+
+    if (source.integrity) {
+      const integrity = source.integrity;
+      if (integrity.entryPointHash !== source.contentHash) {
+        issues.push(
+          issue(
+            "skill.integrity.entryPoint",
+            file,
+            "integrity.entryPointHash must equal source.contentHash.",
+            pointer
+          )
+        );
+      }
+      const manifest = integrity.manifest || [];
+      const sorted = [...manifest].sort(byManifestPath);
+      if (!manifest.every((entry, index) => entry.path === sorted[index]?.path)) {
+        issues.push(issue("skill.integrity.order", file, "Integrity manifest must be sorted by path.", pointer));
+      }
+      try {
+        const computed = treeHash(manifest);
+        if (computed !== integrity.contentId) {
+          issues.push(issue("skill.integrity.contentId", file, "integrity.contentId does not match the manifest.", pointer));
+        }
+      } catch (error) {
+        issues.push(
+          issue(
+            "skill.integrity.manifest",
+            file,
+            `Integrity manifest is invalid: ${error instanceof Error ? error.message : String(error)}`,
+            pointer
+          )
+        );
+      }
+      const fileCount = manifest.length;
+      const totalBytes = manifest.reduce((sum, entry) => sum + entry.size, 0);
+      const symlinkCount = manifest.filter((entry) => entry.type === "symlink").length;
+      const submoduleCount = manifest.filter((entry) => entry.type === "submodule").length;
+      if (integrity.fileCount !== fileCount) {
+        issues.push(issue("skill.integrity.fileCount", file, "integrity.fileCount does not match the manifest.", pointer));
+      }
+      if (integrity.totalBytes !== totalBytes) {
+        issues.push(issue("skill.integrity.totalBytes", file, "integrity.totalBytes does not match the manifest.", pointer));
+      }
+      if (integrity.symlinkCount !== symlinkCount || integrity.submoduleCount !== submoduleCount) {
+        issues.push(issue("skill.integrity.counts", file, "Integrity symlink/submodule counts do not match.", pointer));
+      }
+      if (!manifest.some((entry) => entry.path === source.entryPoint)) {
+        issues.push(issue("skill.integrity.entryPointPath", file, "Integrity manifest omits the entry point.", pointer));
+      }
+    }
+
+    if (skill.status === "moved") {
+      if (!skill.replacementUrl && (skill.previousLocations || []).length === 0) {
+        issues.push(
+          issue("skill.status.moved", file, "Moved skills need a replacementUrl or previousLocations.", pointer)
+        );
+      }
+    }
 
     if (skill.status !== "active") {
       if (!isNonEmptyString(skill.statusNotes)) {
@@ -281,18 +402,6 @@ function validateCatalogDocument(catalog, documents, packageVersion) {
       issues.push(issue("skill.source.duplicate", file, `Duplicate source identity: ${identity}`, pointer));
     }
     sourceIdentities.add(identity);
-    const priorCommit = repositoryCommits.get(source.repository);
-    if (priorCommit && priorCommit !== source.commit) {
-      issues.push(
-        issue(
-          "skill.source.repoCommit",
-          file,
-          `Repository ${source.repository} is pinned to multiple commits (${priorCommit} and ${source.commit}).`,
-          pointer
-        )
-      );
-    }
-    repositoryCommits.set(source.repository, source.commit);
 
     if (skill.compatibility.frontmatterValid === false) {
       const concernText = (skill.security.knownConcerns || []).join(" ") + " " + (skill.compatibility.notes || "");
@@ -395,6 +504,18 @@ function validateCatalogDocument(catalog, documents, packageVersion) {
             )
           );
         }
+      }
+    }
+    if (dependencies.registryMapping === "mapped" && dependencyIds.length > 0) {
+      if ([...dependencies.required, ...dependencies.optional].every((dependency) => dependency.registryId === null)) {
+        issues.push(
+          issue(
+            "skill.dependencies.mapping",
+            file,
+            "registryMapping cannot be mapped while every registryId is null.",
+            pointer
+          )
+        );
       }
     }
 
@@ -504,6 +625,82 @@ function validateCatalogDocument(catalog, documents, packageVersion) {
     }
     if (!uniqueValues(security.knownConcerns || [])) {
       issues.push(issue("skill.security.concerns", file, "knownConcerns must be unique.", pointer));
+    }
+    if (security.automatedScan.status === "completed") {
+      const scan = security.automatedScan;
+      if (scan.commit !== source.commit || !scan.checkedAt || !scan.tool) {
+        issues.push(
+          issue(
+            "skill.security.scanRevision",
+            file,
+            "Completed automated scans require the pinned commit, tool and check date.",
+            pointer
+          )
+        );
+      }
+      if (!Array.isArray(scan.scope) || scan.scope.length === 0 || !scan.summary) {
+        issues.push(
+          issue(
+            "skill.security.scanScope",
+            file,
+            "Completed automated scans require a content scope and finding summary.",
+            pointer
+          )
+        );
+      } else {
+        const expectedCounts = { info: 0, low: 0, medium: 0, high: 0, critical: 0 };
+        for (const finding of scan.findings || []) {
+          if (finding.severity in expectedCounts) expectedCounts[finding.severity] += 1;
+        }
+        for (const severity of Object.keys(expectedCounts)) {
+          if (scan.summary[severity] !== expectedCounts[severity]) {
+            issues.push(
+              issue(
+                "skill.security.scanSummary",
+                file,
+                `Scan summary ${severity} count does not match findings.`,
+                pointer
+              )
+            );
+            break;
+          }
+        }
+        if ((scan.summary.high || 0) + (scan.summary.critical || 0) > 0) {
+          if (security.reviewStatus !== "flagged") {
+            issues.push(
+              issue(
+                "skill.security.scanFlagged",
+                file,
+                "High or critical automated findings require reviewStatus flagged.",
+                pointer
+              )
+            );
+          }
+          if (security.knownConcerns.length === 0) {
+            issues.push(
+              issue(
+                "skill.security.scanConcern",
+                file,
+                "High or critical automated findings require a known concern.",
+                pointer
+              )
+            );
+          }
+        }
+      }
+    }
+    if (security.reviewStatus === "metadata-checked" && security.structuralValidation.status !== "passed") {
+      issues.push(
+        issue(
+          "skill.security.metadata",
+          file,
+          "metadata-checked requires passed structural validation.",
+          pointer
+        )
+      );
+    }
+    if (security.reviewStatus === "flagged" && security.knownConcerns.length === 0) {
+      issues.push(issue("skill.security.flagged", file, "Flagged skills require a known concern.", pointer));
     }
   }
 
@@ -720,6 +917,126 @@ function validateSharedDates(documents) {
   return issues;
 }
 
+function validateDiscoveryDocument(discovery, documents) {
+  const issues = [];
+  const file = DATA_FILES.discoverySources;
+  issues.push(...validateDiscoverySources(discovery).map((message) => issue("discovery.config", file, message)));
+  const enabled = (discovery.sources || []).filter((source) => source.discovery?.enabled);
+  if (enabled.length === 0) {
+    issues.push(issue("discovery.enabled", file, "At least one discovery source must be enabled."));
+  }
+  const repositories = new Set();
+  for (const source of discovery.sources || []) {
+    if (repositories.has(source.repository)) {
+      issues.push(issue("discovery.repository.duplicate", file, `Duplicate discovery repository: ${source.repository}`));
+    }
+    repositories.add(source.repository);
+    if (source.discovery?.enabled && !documents.catalog) {
+      issues.push(issue("discovery.catalog", file, "Discovery requires a catalog."));
+    }
+  }
+  return issues;
+}
+
+function validateCandidatesDocument(candidateFile, documents) {
+  const issues = [];
+  const file = DATA_FILES.candidates;
+  issues.push(...validateCandidateFile(candidateFile).map((message) => issue("candidate.validation", file, message)));
+  const catalogSkills = new Map((documents.catalog?.skills || []).map((skill) => [skill.id, skill]));
+  for (const candidate of candidateFile.candidates || []) {
+    const pointer = `/candidates/${candidate.candidateId}`;
+    if (candidate.sourceId !== sourceIdFromRepository(candidate.source?.repository)) {
+      issues.push(issue("candidate.sourceId", file, "candidate.sourceId does not match the source repository.", pointer));
+    }
+    if (candidate.logicalId !== candidate.proposedSkill?.id) {
+      issues.push(issue("candidate.logicalId", file, "candidate.logicalId must match proposedSkill.id.", pointer));
+    }
+    if (candidate.source?.commit !== candidate.toRevision) {
+      issues.push(issue("candidate.revision", file, "candidate.source.commit must match toRevision.", pointer));
+    }
+    if (candidate.source?.path !== candidate.sourcePath) {
+      issues.push(issue("candidate.path", file, "candidate.source.path must match sourcePath.", pointer));
+    }
+    if (candidate.proposedSkill?.source?.commit !== candidate.toRevision) {
+      issues.push(issue("candidate.proposedRevision", file, "proposedSkill source commit must match toRevision.", pointer));
+    }
+    if (candidate.status === "approved" && !catalogSkills.has(candidate.logicalId)) {
+      // An approved candidate may be waiting for a promotion PR; it must not be treated as catalog data.
+    }
+  }
+  return issues;
+}
+
+function validateSnapshotDocument(snapshot, documents, options = {}) {
+  const issues = [];
+  const file = DATA_FILES.snapshot;
+  const catalog = documents.catalog;
+  if (!catalog) return issues;
+
+  if (snapshot.catalogId !== catalog.id) {
+    issues.push(issue("snapshot.catalogId", file, "Snapshot catalogId does not match catalog.id."));
+  }
+  if (snapshot.catalogVersion !== catalog.catalogVersion || snapshot.snapshotVersion !== catalog.catalogVersion) {
+    issues.push(issue("snapshot.version", file, "Snapshot version does not match catalogVersion."));
+  }
+  if (snapshot.catalogUpdatedAt !== catalog.updatedAt) {
+    issues.push(issue("snapshot.date", file, "Snapshot catalogUpdatedAt does not match catalog.updatedAt."));
+  }
+
+  const expectedPaths = [
+    DATA_FILES.catalog,
+    DATA_FILES.categories,
+    DATA_FILES.sources,
+    DATA_FILES.packs,
+    ...Object.values(SCHEMA_FILES)
+  ].sort((a, b) => a.localeCompare(b, "en"));
+  const actualPaths = (snapshot.files || []).map((entry) => entry.path);
+  const sortedActual = [...actualPaths].sort((a, b) => a.localeCompare(b, "en"));
+  if (!actualPaths.every((value, index) => value === sortedActual[index])) {
+    issues.push(issue("snapshot.order", file, "Snapshot files must be sorted by path."));
+  }
+  if (new Set(actualPaths).size !== actualPaths.length) {
+    issues.push(issue("snapshot.duplicate", file, "Snapshot file paths must be unique."));
+  }
+  if (actualPaths.length !== expectedPaths.length || !expectedPaths.every((path) => actualPaths.includes(path))) {
+    issues.push(
+      issue(
+        "snapshot.files",
+        file,
+        "Snapshot must contain exactly the catalog data files and schemas.",
+        null,
+        `Expected: ${expectedPaths.join(", ")}`
+      )
+    );
+  }
+
+  const computedContentId = `sha256:${sha256Hex(
+    (snapshot.files || []).map((entry) => `${entry.path}\t${entry.sha256}\n`).join("")
+  )}`;
+  if (snapshot.contentId !== computedContentId) {
+    issues.push(issue("snapshot.contentId", file, "Snapshot contentId does not match the file list."));
+  }
+
+  if (options.root) {
+    for (const entry of snapshot.files || []) {
+      try {
+        const buffer = fs.readFileSync(path.join(options.root, entry.path));
+        if (buffer.byteLength !== entry.bytes) {
+          issues.push(issue("snapshot.bytes", file, `Snapshot byte count is stale for ${entry.path}.`));
+        }
+        const digest = `sha256:${sha256Hex(buffer)}`;
+        if (digest !== entry.sha256) {
+          issues.push(issue("snapshot.hash", file, `Snapshot hash is stale for ${entry.path}.`));
+        }
+      } catch {
+        issues.push(issue("snapshot.missing", file, `Snapshot file is missing: ${entry.path}`));
+      }
+    }
+  }
+
+  return issues;
+}
+
 function validateFormatting(root, documents) {
   const issues = [];
   for (const relativePath of JSON_FORMAT_FILES) {
@@ -772,6 +1089,9 @@ export function validateDocuments(documents, schemas, options = {}) {
   if (documents.categories) issues.push(...validateCategoriesDocument(documents.categories, documents));
   if (documents.sources) issues.push(...validateSourcesDocument(documents.sources));
   if (documents.packs) issues.push(...validatePacksDocument(documents.packs, documents));
+  if (documents.discoverySources) issues.push(...validateDiscoveryDocument(documents.discoverySources, documents));
+  if (documents.candidates) issues.push(...validateCandidatesDocument(documents.candidates, documents));
+  if (documents.snapshot) issues.push(...validateSnapshotDocument(documents.snapshot, documents, options));
   issues.push(...validateSharedDates(documents));
   return issues;
 }
@@ -796,7 +1116,7 @@ export function validateRepository(root = ROOT) {
 
   const hasAllDocuments = Object.keys(DATA_FILES).every((key) => documents[key] !== undefined);
   if (hasAllDocuments) {
-    issues.push(...validateDocuments(documents, schemas, { packageVersion }));
+    issues.push(...validateDocuments(documents, schemas, { packageVersion, root }));
     issues.push(...validateFormatting(root, documents));
   }
 
@@ -811,6 +1131,12 @@ export function validateRepository(root = ROOT) {
     categories: documents.categories?.categories?.length || 0,
     sources: documents.sources?.sources?.length || 0,
     packs: documents.packs?.packs?.length || 0,
+    discoverySources: documents.discoverySources?.sources?.length || 0,
+    enabledDiscoverySources:
+      documents.discoverySources?.sources?.filter((source) => source.discovery?.enabled).length || 0,
+    candidates: documents.candidates?.candidates?.length || 0,
+    pendingCandidates:
+      documents.candidates?.candidates?.filter((candidate) => candidate.status === "pending").length || 0,
     verifiedAgentCompatibility: skills.reduce(
       (count, skill) =>
         count + (skill.compatibility?.agents || []).filter((agent) => agent.status === "verified").length,

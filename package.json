@@ -1,6 +1,6 @@
 {
   "name": "rtl-terminal-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "An open, decentralized catalog of Agent Skills for RTL Terminal and other AI agents.",
   "type": "module",
@@ -15,12 +15,18 @@
   },
   "scripts": {
     "validate": "node scripts/validate.mjs",
-    "test": "node --test scripts/tests/validation.test.mjs scripts/tests/foundations.test.mjs",
+    "test": "node --test scripts/tests/validation.test.mjs scripts/tests/foundations.test.mjs scripts/tests/discovery.test.mjs",
     "check": "npm run validate && npm test",
     "normalize": "node scripts/normalize.mjs",
+    "enrich": "node scripts/enrich-catalog.mjs",
     "hash:entrypoint": "node scripts/hash-entrypoint.mjs",
     "check:sources": "node scripts/check-sources.mjs",
     "check:upstream": "node scripts/check-upstream.mjs",
+    "discovery:run": "node scripts/discover.mjs",
+    "discovery:dry": "node scripts/discover.mjs --dry-run",
+    "candidate:promote": "node scripts/promote-candidate.mjs",
+    "snapshot:build": "node scripts/build-snapshot.mjs",
+    "snapshot:check": "node scripts/build-snapshot.mjs --check",
     "build:release": "node scripts/build-release.mjs"
   },
   "devDependencies": {

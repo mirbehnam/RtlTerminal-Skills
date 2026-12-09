@@ -151,9 +151,9 @@ test("verified sources require a complete verification record", () => {
   assert.ok(codes.includes("source.verification"));
 });
 
-test("catalog version stays in sync with package.json", () => {
+test("catalog and tooling versions are independent", () => {
   const codes = codesFor(() => {}, { packageVersion: "9.9.9" });
-  assert.ok(codes.includes("catalog.version.package"));
+  assert.ok(!codes.includes("catalog.version.package"));
 });
 
 test("future-dated skill updates are rejected", () => {
@@ -161,6 +161,50 @@ test("future-dated skill updates are rejected", () => {
     docs.catalog.skills[0].updatedAt = "2027-01-01";
   });
   assert.ok(codes.includes("skill.dates.catalog"));
+});
+
+test("skills in one repository may pin independent commits", () => {
+  const codes = codesFor((docs) => {
+    const first = docs.catalog.skills.find((skill) => skill.source.repository === "https://github.com/anthropics/skills");
+    const second = docs.catalog.skills.filter(
+      (skill) => skill.source.repository === "https://github.com/anthropics/skills" && skill.id !== first.id
+    )[0];
+    const oldCommit = second.source.commit;
+    const newCommit = "b".repeat(40);
+    second.source.commit = newCommit;
+    second.documentationUrl = second.documentationUrl.replace(oldCommit, newCommit);
+    second.license.url = second.license.url.replace(oldCommit, newCommit);
+    second.license.verifiedCommit = newCommit;
+    second.identity.revisionId = newCommit;
+    second.security.structuralValidation.commit = newCommit;
+    second.security.automatedScan.commit = newCommit;
+  });
+  assert.ok(!codes.includes("skill.source.repoCommit"));
+  assert.ok(!codes.some((code) => code.includes("repoCommit")));
+});
+
+test("integrity manifest content ids must match", () => {
+  const codes = codesFor((docs) => {
+    docs.catalog.skills[0].source.integrity.contentId = `sha256:${"0".repeat(64)}`;
+  });
+  assert.ok(codes.includes("skill.integrity.contentId"));
+});
+
+test("license mismatches must be flagged before publication", () => {
+  const codes = codesFor((docs) => {
+    const skill = docs.catalog.skills[0];
+    skill.license.verificationStatus = "mismatch";
+    skill.license.detectedSpdx = "MIT";
+    skill.security.reviewStatus = "metadata-checked";
+  });
+  assert.ok(codes.includes("skill.license.mismatch"));
+});
+
+test("snapshot content ids detect tampering", () => {
+  const codes = codesFor((docs) => {
+    docs.snapshot.files[0].sha256 = `sha256:${"0".repeat(64)}`;
+  });
+  assert.ok(codes.includes("snapshot.contentId"));
 });
 
 test("normalization is deterministic and idempotent", () => {

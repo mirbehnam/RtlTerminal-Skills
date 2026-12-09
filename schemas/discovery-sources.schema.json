@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/main/schemas/discovery-sources.schema.json",
+  "title": "RTL Terminal Skills Discovery Sources",
+  "description": "Publisher repositories that the discovery engine may inspect. Discovery access is not publication and never makes an entry installable.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "updatedAt",
+    "policy",
+    "sources"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "policy": {
+      "$ref": "#/$defs/policy"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$"
+    },
+    "httpsUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxSourcesPerRun",
+        "maxSkillsPerSource",
+        "maxCandidatesPerRun",
+        "maxFilesPerSource",
+        "maxFileBytes",
+        "maxTotalBytesPerSource",
+        "timeoutMs",
+        "concurrency",
+        "requireImmutableCommit",
+        "discoveryBranch"
+      ],
+      "properties": {
+        "maxSourcesPerRun": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "maxSkillsPerSource": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000
+        },
+        "maxCandidatesPerRun": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "maxFilesPerSource": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20000
+        },
+        "maxFileBytes": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 20971520
+        },
+        "maxTotalBytesPerSource": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 209715200
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 120000
+        },
+        "concurrency": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "requireImmutableCommit": {
+          "const": true
+        },
+        "discoveryBranch": {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "^automation/[a-z0-9-]+$"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "publisher",
+        "repository",
+        "ref",
+        "allowedPaths",
+        "excludePaths",
+        "catalog",
+        "license",
+        "discovery",
+        "limits",
+        "priority"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "publisher": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "name",
+            "url"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/slug"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "url": {
+              "$ref": "#/$defs/httpsUrl"
+            }
+          }
+        },
+        "repository": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "allowedPaths": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/relativePath"
+          },
+          "uniqueItems": true
+        },
+        "excludePaths": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relativePath"
+          },
+          "uniqueItems": true
+        },
+        "catalog": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "publisher",
+            "sourceSlug"
+          ],
+          "properties": {
+            "publisher": {
+              "$ref": "#/$defs/slug"
+            },
+            "sourceSlug": {
+              "$ref": "#/$defs/slug"
+            }
+          }
+        },
+        "license": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "scope",
+            "path"
+          ],
+          "properties": {
+            "scope": {
+              "type": "string",
+              "enum": [
+                "skill-directory",
+                "repository-root",
+                "unknown"
+              ]
+            },
+            "path": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 300
+            }
+          }
+        },
+        "discovery": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "includeNew",
+            "includeUpdates",
+            "maxSkills"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "includeNew": {
+              "type": "boolean"
+            },
+            "includeUpdates": {
+              "type": "boolean"
+            },
+            "maxSkills": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5000
+            }
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "timeoutMs",
+            "maxFiles",
+            "maxFileBytes",
+            "maxTotalBytes",
+            "concurrency"
+          ],
+          "properties": {
+            "timeoutMs": {
+              "type": "integer",
+              "minimum": 1000,
+              "maximum": 120000
+            },
+            "maxFiles": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20000
+            },
+            "maxFileBytes": {
+              "type": "integer",
+              "minimum": 1024,
+              "maximum": 20971520
+            },
+            "maxTotalBytes": {
+              "type": "integer",
+              "minimum": 1024,
+              "maximum": 209715200
+            },
+            "concurrency": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            }
+          }
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      }
+    }
+  }
+}
