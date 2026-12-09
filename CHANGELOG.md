@@ -30,7 +30,7 @@ Final bug-fix and operational-verification pass on top of the unreleased `0.3.0`
 
 ### Tests
 
-- 80 offline tests pass, including transient-license-cache, scan-coverage, multi-run completion, queue-loss, force-discovery, security-status, lifecycle-promotion, workflow-recovery and Action-pinning regressions.
+- 81 offline tests pass, including transient-license-cache, scan-coverage, multi-run completion, queue-loss, force-discovery, security-status, lifecycle-promotion, workflow-recovery and Action-pinning regressions.
 
 ## [0.3.0] — 2026-12-09
 
