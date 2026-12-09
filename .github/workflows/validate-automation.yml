@@ -4,6 +4,7 @@ on:
   workflow_run:
     workflows:
       - Discovery and update detection
+      - Promote candidate
     types:
       - completed
   workflow_dispatch:
@@ -11,33 +12,42 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: validate-automation
-  cancel-in-progress: true
-
 jobs:
   validate:
-    name: Validate candidate branch
+    name: Validate ${{ matrix.branch }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    concurrency:
+      group: validate-automation-${{ matrix.branch }}
+      cancel-in-progress: true
+    strategy:
+      fail-fast: false
+      matrix:
+        branch:
+          - automation/skill-discovery
+          - automation/candidate-promotion
 
     steps:
-      - name: Check for automation branch
+      - name: Resolve branch head
         id: branch
         env:
           REPOSITORY: ${{ github.repository }}
+          BRANCH: ${{ matrix.branch }}
         run: |
-          if git ls-remote --exit-code --heads "https://github.com/$REPOSITORY" "refs/heads/automation/skill-discovery" >/dev/null 2>&1; then
+          sha="$(git ls-remote --heads "https://github.com/$REPOSITORY" "refs/heads/$BRANCH" | awk '{print $1}')"
+          if [ -n "$sha" ]; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "sha=$sha" >> "$GITHUB_OUTPUT"
           else
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Check out automation branch
+      - name: Check out exact branch commit
         if: ${{ steps.branch.outputs.exists == 'true' }}
         uses: actions/checkout@v7
         with:
-          ref: automation/skill-discovery
+          ref: ${{ steps.branch.outputs.sha }}
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up Node.js
@@ -51,14 +61,35 @@ jobs:
         if: ${{ steps.branch.outputs.exists == 'true' }}
         run: npm ci --ignore-scripts --no-audit --no-fund
 
-      - name: Validate catalog, snapshot and candidates
+      - name: Test merge with current main
         if: ${{ steps.branch.outputs.exists == 'true' }}
-        run: npm run check
+        run: |
+          git config user.name "automation-validation"
+          git config user.email "automation-validation@users.noreply.github.com"
+          git fetch origin main
+          git merge --no-commit --no-ff origin/main
 
-      - name: Verify snapshot freshness
+      - name: Validate exact commit plus current main
         if: ${{ steps.branch.outputs.exists == 'true' }}
-        run: npm run snapshot:check
+        run: |
+          npm run check
+          npm run snapshot:check
+
+      - name: Record exact validated commit
+        if: ${{ steps.branch.outputs.exists == 'true' }}
+        env:
+          BRANCH: ${{ matrix.branch }}
+          SHA: ${{ steps.branch.outputs.sha }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          latest="$(git ls-remote --heads "https://github.com/$REPOSITORY" "refs/heads/$BRANCH" | awk '{print $1}')"
+          echo "Validated $BRANCH at exact commit $SHA." >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$latest" ] && [ "$latest" != "$SHA" ]; then
+            echo "The branch moved during validation; this result applies only to $SHA." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Report skipped validation
         if: ${{ steps.branch.outputs.exists != 'true' }}
-        run: echo "No automation/skill-discovery branch exists; nothing to validate." >> "$GITHUB_STEP_SUMMARY"
+        env:
+          BRANCH: ${{ matrix.branch }}
+        run: echo "No $BRANCH branch exists; nothing to validate." >> "$GITHUB_STEP_SUMMARY"

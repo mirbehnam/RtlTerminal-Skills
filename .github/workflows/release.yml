@@ -38,7 +38,7 @@ jobs:
         run: npm run check
 
       - name: Build deterministic release assets
-        run: npm run build:release -- --expect-tag "$GITHUB_REF_NAME"
+        run: npm run build:release -- --expect-tag "$GITHUB_REF_NAME" --base-commit "$GITHUB_SHA"
 
       - name: Publish GitHub Release
         env:

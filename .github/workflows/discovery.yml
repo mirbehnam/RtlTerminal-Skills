@@ -24,7 +24,7 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: discovery
+  group: catalog-write
   cancel-in-progress: false
 
 jobs:
@@ -86,13 +86,15 @@ jobs:
           fi
 
       - name: Run configured discovery
+        id: discovery
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
           DRY_RUN: ${{ inputs.dry_run }}
           SOURCE: ${{ inputs.source }}
           FORCE: ${{ inputs.force }}
         run: |
-          args=(--date "$(date -u +%F)")
+          args=(--date "$(date -u +%F)" --json --output artifacts/discovery-run.json)
           if [ "$DRY_RUN" = "true" ]; then
             args+=(--dry-run)
           else
@@ -109,7 +111,7 @@ jobs:
       - name: Detect candidate changes
         id: changes
         run: |
-          if [ -n "$(git status --porcelain discovery)" ]; then
+          if [ -n "$(git status --porcelain discovery/candidates.json discovery/report.md)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -118,16 +120,38 @@ jobs:
       - name: Commit and push candidate branch
         if: ${{ steps.changes.outputs.changed == 'true' && inputs.dry_run != true }}
         run: |
-          git add discovery
+          git add discovery/candidates.json discovery/report.md discovery/state.json
+          if git diff --cached --name-only | grep -vE '^discovery/(candidates\.json|report\.md|state\.json)$'; then
+            echo "Automation attempted to stage a path outside the discovery allowlist." >&2
+            exit 1
+          fi
           git commit -m "chore(discovery): update candidate review queue"
           git push origin automation/skill-discovery
 
-      - name: Create or update draft PR
-        if: ${{ steps.changes.outputs.changed == 'true' && inputs.dry_run != true }}
+      - name: Recover or update draft PR
+        if: ${{ inputs.dry_run != true }}
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
           BRANCH: automation/skill-discovery
         run: |
+          git fetch origin main
+          if git diff --quiet origin/main HEAD -- discovery/candidates.json discovery/report.md; then
+            number="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+            if [ -n "$number" ]; then
+              gh pr close "$number" --comment "The automation branch no longer contains candidate changes." || true
+            fi
+            echo "No candidate diff versus main; no PR created."
+            exit 0
+          fi
+
+          head_sha="$(git rev-parse HEAD)"
+          closed_for_revision="$(gh pr list --head "$BRANCH" --state closed --json number,headRefOid \
+            --jq ".[] | select(.headRefOid == \"$head_sha\") | .number" | head -n1)"
+          if [ -n "$closed_for_revision" ]; then
+            echo "PR #$closed_for_revision was closed for this exact revision; not recreating it."
+            exit 0
+          fi
+
           number="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
           if [ -z "$number" ]; then
             gh pr create \
@@ -140,11 +164,24 @@ jobs:
             gh pr edit "$number" --body-file discovery/report.md
           fi
 
+      - name: Upload discovery run report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: discovery-run
+          path: artifacts/discovery-run.json
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Write job summary
         if: always()
         run: |
-          if [ -f discovery/report.md ]; then
-            cat discovery/report.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -f artifacts/discovery-run.json ]; then
+            node scripts/discovery-summary.mjs artifacts/discovery-run.json >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "No discovery report was produced." >> "$GITHUB_STEP_SUMMARY"
+            echo "Discovery run report unavailable." >> "$GITHUB_STEP_SUMMARY"
           fi
+
+      - name: Enforce discovery gate
+        if: always()
+        run: node scripts/discovery-gate.mjs artifacts/discovery-run.json
