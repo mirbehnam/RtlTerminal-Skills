@@ -45,7 +45,7 @@ Final stabilization and production-readiness milestone. Catalog schema is now **
 
 ### Tests
 
-- 53 offline tests pass (validation, foundations, discovery, promotion and reporting).
+- 54 offline tests pass (validation, foundations, discovery, promotion and reporting).
 - Promotion dry-run, successful write, double-promotion refusal and simulated post-write rollback are covered.
 - License-change, retry, rate-limit/truncated-tree, divergent-revision and candidate-security regressions are covered.
 - Full upstream and source-health checks are run before release publication.

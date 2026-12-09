@@ -362,6 +362,52 @@ test("divergent candidate revisions remain separate", async () => {
   assert.deepEqual(result.candidates[0].supersedes, []);
 });
 
+test("skill limits rotate fairly instead of starving later skills", async () => {
+  const source = sourceConfig();
+  source.discovery = { ...source.discovery, maxSkills: 1 };
+  const snapshots = {
+    "skills/demo-a": makeSnapshot({ name: "demo-a" }),
+    "skills/demo-b": makeSnapshot({ name: "demo-b" })
+  };
+  const licenseText = snapshots["skills/demo-a"].license.text;
+  const licenseDetection = detectLicense(licenseText);
+  const provider = {
+    resolveRef: async () => ({ commit: "a".repeat(40), date: "2026-12-09T00:00:00Z" }),
+    getTree: async () => [
+      treeEntry("skills/demo-a/SKILL.md", snapshots["skills/demo-a"].entryPointText),
+      treeEntry("skills/demo-a/LICENSE.txt", licenseText),
+      treeEntry("skills/demo-b/SKILL.md", snapshots["skills/demo-b"].entryPointText),
+      treeEntry("skills/demo-b/LICENSE.txt", licenseText)
+    ],
+    getLicenseFingerprint: async ({ path }) => ({
+      path,
+      exists: true,
+      evidenceHash: sha256(licenseText),
+      detectedSpdx: licenseDetection.detectedSpdx,
+      effectiveHash: sha256(`${path}:${sha256(licenseText)}`)
+    }),
+    compareRevisions: async () => ({ relation: "unknown", ancestor: null, status: null }),
+    readSnapshot: async ({ path }) => snapshots[path]
+  };
+  const first = await runDiscovery({
+    sourcesDocument: sourcesDocument(source),
+    catalog: { skills: [] },
+    provider,
+    date: DATE
+  });
+  assert.equal(first.candidates.length, 1);
+  assert.equal(first.state.sources["demo-official"].status, "truncated");
+  const second = await runDiscovery({
+    sourcesDocument: sourcesDocument(source),
+    catalog: { skills: [] },
+    provider,
+    state: first.state,
+    date: DATE
+  });
+  assert.equal(second.candidates.length, 1);
+  assert.notEqual(second.candidates[0].logicalId, first.candidates[0].logicalId);
+});
+
 test("source failures do not mutate catalog or generate candidates", async () => {
   const provider = {
     resolveRef: async () => {

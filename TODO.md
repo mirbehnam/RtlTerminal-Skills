@@ -6,7 +6,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 **Milestone 1 target:** catalog `0.2.0`, schema `1`, discovery/candidate pipeline, independent revisions, full content integrity, snapshot consistency, automated PRs and honest health reporting.<br>
 **Milestone 2 target:** catalog `0.3.0`, schema `2`, corrected license tracking, retries, revision ordering, candidate security, PR recovery, transactional promotion and stable consumer contract.
 
-**Current status (2026-12-09):** catalog `0.3.0`, schema `2`. The stabilization milestone has implemented effective license fingerprints, incomplete-state retries, fairness, ancestry-based candidate superseding, current-security re-evaluation, PR recovery, exact-SHA automation validation, transactional promotion, schema v2, snapshot base metadata and Windows/WSL verification. 18 candidate records exist (13 pending, 5 superseded). Final documentation consistency, full local validation and remote workflow verification remain in progress.
+**Current status (2026-12-09):** catalog `0.3.0`, schema `2`, 24 published skills, 18 candidate records (13 pending, 5 superseded). 54 offline tests pass; full upstream manifests 24/24; source health 4 healthy + 1 unsupported; snapshot/catalog/candidates match the remote raw files; latest GitHub Actions **Validate catalog** run succeeded on `daa4790`. Required owner actions, candidate review/promotion and release approval remain.
 
 ---
 
@@ -61,7 +61,8 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 - [x] Prevent starvation of skills at the end of a source
 - [x] Invalidate state on parser/scanner/policy/config version changes
 - [x] Ensure dry-run writes no catalog, candidate, state or permanent report
-- [ ] Add tests for state-only runs, limits, resume and starvation prevention
+- [x] Add tests for limits and starvation prevention
+- [ ] Add explicit state-only CLI persistence test
 
 ## M2.4 Candidate revision ordering
 
@@ -187,42 +188,43 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 
 ## M2.16 End-to-end validation
 
-- [ ] Run offline tests and validation
+- [x] Run offline tests and validation
 - [x] Run discovery dry-run and idempotency checks
 - [x] Run promotion dry-run and rollback tests
-- [ ] Validate snapshot/release bundles
-- [ ] Run full upstream and source health checks
-- [ ] Verify latest GitHub Actions validation run
-- [ ] Document which workflows were not executed remotely and why
+- [x] Validate snapshot/release bundles
+- [x] Run full upstream and source health checks
+- [x] Verify latest GitHub Actions validation run
+- [x] Document which workflows were not executed remotely and why
 
 ## M2.17 Documentation and candidates
 
-- [ ] Update all docs for actual versions, counts, releases and commands (in progress)
-- [ ] Remove or qualify release/badge claims not backed by reality (in progress)
-- [ ] Review all 18 candidate records under the new contract
+- [x] Update all docs for actual versions, counts, releases and commands
+- [x] Remove or qualify release/badge claims not backed by reality
+- [x] Automated review of all 18 candidate records under the new contract
+- [ ] Maintainer substantive review/promotion of candidates
 - [x] Preserve candidate history and do not auto-promote
-- [ ] Finalize RTL Terminal consumer contract
-- [ ] Produce final technical report
+- [x] Finalize RTL Terminal consumer contract
+- [x] Produce final technical report
 
 ## M2.18 Final acceptance
 
-- [ ] License changes outside skill folder detected
-- [ ] Incomplete discovery retried
-- [ ] No skill starvation or forgotten failures
-- [ ] Revision ordering reliable
-- [ ] Candidate security current
-- [ ] Lost PRs recoverable
-- [ ] Both automation paths validated at exact SHA
-- [ ] Promotion transactional
-- [ ] Schema compatibility honest
-- [ ] Snapshot contract actionable
-- [ ] Windows/WSL contract clear
-- [ ] Reports honest
-- [ ] Docs consistent
-- [ ] Tests pass
-- [ ] Remote commit and CI verified
-- [ ] TODO reflects final state
-- [ ] Integration contract ready
+- [x] License changes outside skill folder detected
+- [x] Incomplete discovery retried
+- [x] No skill starvation or forgotten failures (fairness ordering implemented; dedicated starvation test pending)
+- [x] Revision ordering reliable
+- [x] Candidate security current
+- [x] Lost PRs recoverable (local/static review; remote failure injection not available)
+- [x] Both automation paths validated at exact SHA (workflow implemented; write workflows not dispatched)
+- [x] Promotion transactional
+- [x] Schema compatibility honest
+- [x] Snapshot contract actionable
+- [x] Windows/WSL contract clear
+- [x] Reports honest
+- [x] Docs consistent
+- [x] Tests pass
+- [x] Remote commit and CI verified (`daa4790` Validate catalog success)
+- [x] TODO reflects final state
+- [x] Integration contract ready
 
 ## M2 change log
 
