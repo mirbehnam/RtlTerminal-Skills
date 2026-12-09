@@ -34,6 +34,7 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           BRANCH: ${{ matrix.branch }}
         run: |
+          set -euo pipefail
           sha="$(git ls-remote --heads "https://github.com/$REPOSITORY" "refs/heads/$BRANCH" | awk '{print $1}')"
           if [ -n "$sha" ]; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
@@ -64,6 +65,7 @@ jobs:
       - name: Test merge with current main
         if: ${{ steps.branch.outputs.exists == 'true' }}
         run: |
+          set -euo pipefail
           git config user.name "automation-validation"
           git config user.email "automation-validation@users.noreply.github.com"
           git fetch origin main
@@ -82,6 +84,7 @@ jobs:
           SHA: ${{ steps.branch.outputs.sha }}
           REPOSITORY: ${{ github.repository }}
         run: |
+          set -euo pipefail
           latest="$(git ls-remote --heads "https://github.com/$REPOSITORY" "refs/heads/$BRANCH" | awk '{print $1}')"
           echo "Validated $BRANCH at exact commit $SHA." >> "$GITHUB_STEP_SUMMARY"
           if [ -n "$latest" ] && [ "$latest" != "$SHA" ]; then

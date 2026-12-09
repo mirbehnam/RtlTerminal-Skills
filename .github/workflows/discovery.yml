@@ -75,13 +75,19 @@ jobs:
         env:
           BRANCH: automation/skill-discovery
         run: |
+          set -euo pipefail
           git config user.name "mirbehnam"
           git config user.email "mirbehnam@users.noreply.github.com"
-          git fetch origin "$BRANCH" || true
-          if git show-ref --verify --quiet "refs/remotes/origin/$BRANCH"; then
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            git fetch origin "$BRANCH"
             git checkout -B "$BRANCH" "origin/$BRANCH"
             git merge --no-edit origin/main
           else
+            status=$?
+            if [ "$status" -ne 2 ]; then
+              echo "Unable to query remote branch $BRANCH (git ls-remote exit $status)." >&2
+              exit 1
+            fi
             git checkout -B "$BRANCH" origin/main
           fi
 
@@ -118,8 +124,9 @@ jobs:
           fi
 
       - name: Commit and push candidate branch
-        if: ${{ steps.changes.outputs.changed == 'true' && inputs.dry_run != true }}
+        if: ${{ steps.discovery.outcome == 'success' && steps.changes.outputs.changed == 'true' && inputs.dry_run != true }}
         run: |
+          set -euo pipefail
           git add discovery/candidates.json discovery/report.md discovery/state.json
           if git diff --cached --name-only | grep -vE '^discovery/(candidates\.json|report\.md|state\.json)$'; then
             echo "Automation attempted to stage a path outside the discovery allowlist." >&2
@@ -129,11 +136,12 @@ jobs:
           git push origin automation/skill-discovery
 
       - name: Recover or update draft PR
-        if: ${{ inputs.dry_run != true }}
+        if: ${{ steps.discovery.outcome == 'success' && inputs.dry_run != true }}
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
           BRANCH: automation/skill-discovery
         run: |
+          set -euo pipefail
           git fetch origin main
           if git diff --quiet origin/main HEAD -- discovery/candidates.json discovery/report.md; then
             number="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
@@ -141,6 +149,14 @@ jobs:
               gh pr close "$number" --comment "The automation branch no longer contains candidate changes." || true
             fi
             echo "No candidate diff versus main; no PR created."
+            exit 0
+          fi
+
+          diff_hash="$(git diff origin/main HEAD -- discovery/candidates.json discovery/report.md | sha256sum | awk '{print $1}')"
+          closed_for_diff="$(gh pr list --head "$BRANCH" --state closed --limit 100 --json number,body \
+            --jq ".[] | select(.body != null and (.body | contains(\"<!-- automation-diff-sha256:$diff_hash -->\"))) | .number" | head -n1)"
+          if [ -n "$closed_for_diff" ]; then
+            echo "PR #$closed_for_diff was closed for this exact candidate diff; not recreating it."
             exit 0
           fi
 
@@ -152,6 +168,11 @@ jobs:
             exit 0
           fi
 
+          body_file="$(mktemp)"
+          {
+            echo "<!-- automation-diff-sha256:$diff_hash -->"
+            cat discovery/report.md
+          } > "$body_file"
           number="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
           if [ -z "$number" ]; then
             gh pr create \
@@ -159,9 +180,9 @@ jobs:
               --base main \
               --head "$BRANCH" \
               --title "chore(discovery): review candidate updates" \
-              --body-file discovery/report.md
+              --body-file "$body_file"
           else
-            gh pr edit "$number" --body-file discovery/report.md
+            gh pr edit "$number" --body-file "$body_file"
           fi
 
       - name: Upload discovery run report
