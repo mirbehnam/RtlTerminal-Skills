@@ -39,10 +39,10 @@
       "reportedCatalogVersion": "0.1.0",
       "verification": {
         "status": "self",
-        "checkedAt": null,
-        "httpStatus": null,
+        "checkedAt": "2026-12-09",
+        "httpStatus": 200,
         "commit": null,
-        "notes": "Self-referential source. Health is checked after publication and by the catalog-health workflow."
+        "notes": "Self-referential source. The raw catalog URL returned HTTP 200 on 2026-12-09. The publication commit changes on every catalog update and is therefore not stored here."
       },
       "securityConstraints": {
         "catalogMetadataOnly": true,

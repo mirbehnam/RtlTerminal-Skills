@@ -1,0 +1,58 @@
+name: Catalog health
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-health
+  cancel-in-progress: false
+
+jobs:
+  health:
+    name: Bounded source and upstream checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked development dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Verify offline validation first
+        run: npm run validate
+
+      - name: Check external catalog sources
+        continue-on-error: true
+        run: npm run check:sources -- --json --output artifacts/source-health.json
+
+      - name: Verify pinned entry points, hashes and licenses
+        continue-on-error: true
+        run: npm run check:upstream -- --json --output artifacts/upstream-health.json
+
+      - name: Write job summary
+        if: always()
+        run: node scripts/health-summary.mjs artifacts/source-health.json artifacts/upstream-health.json >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload health report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalog-health
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 14

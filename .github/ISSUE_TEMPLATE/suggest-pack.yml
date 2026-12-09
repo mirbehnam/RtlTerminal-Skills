@@ -1,0 +1,86 @@
+name: Suggest a skill pack
+description: Propose a curated group of existing catalog skills.
+title: "[Pack] "
+labels:
+  - pack-suggestion
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Packs are references to existing catalog IDs. They do not duplicate metadata and never install anything automatically.
+
+  - type: input
+    id: name
+    attributes:
+      label: Pack name
+      placeholder: Document Processing
+    validations:
+      required: true
+
+  - type: input
+    id: audience
+    attributes:
+      label: Intended audience
+      placeholder: Teams producing polished office documents
+    validations:
+      required: true
+
+  - type: textarea
+    id: skills
+    attributes:
+      label: Skill IDs
+      description: At least two existing, active catalog IDs, one per line.
+      placeholder: |
+        anthropics/skills/pdf
+        anthropics/skills/docx
+        anthropics/skills/pptx
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why these skills belong together
+      description: Explain the workflow and any caveats. Do not claim compatibility that was not tested.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Pack category
+      options:
+        - development
+        - code-quality
+        - ui-ux-design
+        - web-development
+        - browser-automation
+        - desktop-automation
+        - documents-pdf
+        - office-productivity
+        - data-analysis
+        - image-processing
+        - audio-processing
+        - video-multimedia
+        - devops
+        - security
+        - research
+        - ai-ml
+        - databases
+        - system-administration
+        - agent-development
+        - utilities
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: Every referenced skill exists and is active.
+          required: true
+        - label: The pack does not install skills, agents or dependencies automatically.
+          required: true
+        - label: The pack contains no copied skill metadata or third-party content.
+          required: true

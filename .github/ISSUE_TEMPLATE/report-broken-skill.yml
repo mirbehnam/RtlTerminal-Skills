@@ -1,0 +1,70 @@
+name: Report a broken skill
+description: Report a catalog entry whose source, hash, license or revision no longer resolves.
+title: "[Broken] "
+labels:
+  - broken-skill
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not paste secrets or third-party content. For a security problem, use the private advisory link instead of this form.
+
+  - type: input
+    id: skill-id
+    attributes:
+      label: Skill ID
+      placeholder: anthropics/skills/frontend-design
+    validations:
+      required: true
+
+  - type: dropdown
+    id: problem
+    attributes:
+      label: Problem type
+      options:
+        - Source or path returns 404
+        - Entry-point hash mismatch
+        - License file or license URL missing
+        - Wrong publisher or repository
+        - Deprecated or archived upstream
+        - Wrong category, tags or description
+        - Dependency or compatibility metadata is wrong
+        - Pack reference is broken
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: revision
+    attributes:
+      label: Catalog revision checked
+      description: The `source.commit` in the catalog entry, if known.
+      placeholder: c82f95bc9d46711013adb11f692bcd915f559ce0
+
+  - type: input
+    id: url
+    attributes:
+      label: URL checked
+      placeholder: https://raw.githubusercontent.com/...
+
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+      description: What did you see? Include HTTP status, error message or hash.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should the catalog or source do instead?
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I did not include secrets or private repository content.
+          required: true

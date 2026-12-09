@@ -1,0 +1,75 @@
+name: Update skill metadata
+description: Correct a license, dependency, version, category or lifecycle field with evidence.
+title: "[Metadata] "
+labels:
+  - metadata-update
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Metadata changes need evidence. A review of a different revision cannot be reused.
+
+  - type: input
+    id: skill-id
+    attributes:
+      label: Skill ID
+      placeholder: openai/skills/pdf
+    validations:
+      required: true
+
+  - type: input
+    id: field
+    attributes:
+      label: Field to update
+      placeholder: license, dependencies, status, compatibility
+    validations:
+      required: true
+
+  - type: textarea
+    id: current
+    attributes:
+      label: Current value
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed value
+    validations:
+      required: true
+
+  - type: input
+    id: evidence
+    attributes:
+      label: Evidence URL
+      description: Commit-pinned upstream documentation, license, manifest or advisory.
+    validations:
+      required: true
+
+  - type: input
+    id: revision
+    attributes:
+      label: Upstream revision
+      description: Full commit SHA that the evidence applies to.
+      placeholder: 49f948faa9258a0c61caceaf225e179651397431
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason and impact
+      description: What changed, which catalog files are affected, and whether any review claim must be cleared.
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: The evidence applies to the stated revision.
+          required: true
+        - label: I did not invent a version, dependency, license or security result.
+          required: true
+        - label: I understand that changing the revision invalidates prior review claims.
+          required: true

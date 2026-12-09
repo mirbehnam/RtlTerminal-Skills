@@ -1,0 +1,162 @@
+name: Submit a skill
+description: Propose a real Agent Skill from a verifiable publisher for the catalog.
+title: "[Skill] "
+labels:
+  - skill-submission
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing. Please read [CONTRIBUTING.md](https://github.com/mirbehnam/RtlTerminal-Skills/blob/main/CONTRIBUTING.md) before submitting.
+
+        This form is for **metadata only**. Do not paste skill source code, scripts, secrets or third-party content.
+
+  - type: input
+    id: skill-name
+    attributes:
+      label: Agent Skills name
+      description: The exact `name` in SKILL.md. Lowercase letters, numbers and single hyphens.
+      placeholder: frontend-design
+    validations:
+      required: true
+
+  - type: input
+    id: publisher
+    attributes:
+      label: Publisher
+      description: Official publisher or organization name.
+      placeholder: Anthropic
+    validations:
+      required: true
+
+  - type: input
+    id: repository
+    attributes:
+      label: Upstream repository URL
+      description: Official HTTPS repository.
+      placeholder: https://github.com/anthropics/skills
+    validations:
+      required: true
+
+  - type: input
+    id: commit
+    attributes:
+      label: Pinned commit
+      description: Full 40-character commit SHA, not a branch name.
+      placeholder: c82f95bc9d46711013adb11f692bcd915f559ce0
+    validations:
+      required: true
+
+  - type: input
+    id: path
+    attributes:
+      label: Repository-relative skill path
+      placeholder: skills/frontend-design
+    validations:
+      required: true
+
+  - type: input
+    id: hash
+    attributes:
+      label: SKILL.md SHA-256
+      description: Output of `npm run hash:entrypoint -- <raw-url>`.
+      placeholder: sha256:d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3
+    validations:
+      required: true
+
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: SPDX identifier and the repository-relative license path.
+      placeholder: Apache-2.0 — skills/frontend-design/LICENSE.txt
+    validations:
+      required: true
+
+  - type: input
+    id: license-url
+    attributes:
+      label: Commit-pinned license URL
+      placeholder: https://github.com/anthropics/skills/blob/<commit>/skills/frontend-design/LICENSE.txt
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Catalog description
+      description: A concise original summary, not copied marketing text.
+      placeholder: Design distinctive, intentional interfaces with coherent aesthetic direction and typography.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - development
+        - code-quality
+        - ui-ux-design
+        - web-development
+        - browser-automation
+        - desktop-automation
+        - documents-pdf
+        - office-productivity
+        - data-analysis
+        - image-processing
+        - audio-processing
+        - video-multimedia
+        - devops
+        - security
+        - research
+        - ai-ml
+        - databases
+        - system-administration
+        - agent-development
+        - utilities
+    validations:
+      required: true
+
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: Comma-separated lowercase kebab-case tags, maximum 12.
+      placeholder: design, ui, ux, typography, frontend
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and environment
+      description: Runtimes, CLIs, packages, services or elevated permissions visible in the pinned SKILL.md or manifests.
+      placeholder: |
+        Required: python, playwright
+        Optional: none
+        Network: none
+        Elevated privileges: none
+
+  - type: textarea
+    id: security
+    attributes:
+      label: Scripts and security notes
+      description: State whether scripts exist, how many, and what was not reviewed. Do not claim a security review that did not happen.
+      placeholder: Contains one script; not security-reviewed. No network access required.
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I used the official publisher source and a full commit SHA.
+          required: true
+        - label: I verified the license and used a commit-pinned license URL.
+          required: true
+        - label: I did not execute upstream scripts or install dependencies.
+          required: true
+        - label: I did not include skill source code, secrets or personal data.
+          required: true
+        - label: I understand that listing is not a security review or endorsement.
+          required: true

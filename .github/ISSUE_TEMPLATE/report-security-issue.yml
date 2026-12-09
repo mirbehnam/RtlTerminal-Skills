@@ -1,0 +1,29 @@
+name: Report a security issue
+description: Redirect security reports to private vulnerability reporting.
+title: "[Security] Private report required"
+labels:
+  - security
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Do not publish exploit details here
+
+        Use GitHub private vulnerability reporting:
+
+        **https://github.com/mirbehnam/RtlTerminal-Skills/security/advisories/new**
+
+        If private reporting is unavailable, contact the maintainer through
+        https://github.com/mirbehnam and ask for a private channel.
+
+        Public issues must not contain exploit steps, secrets, personal data or private repository content.
+
+  - type: checkboxes
+    id: acknowledgement
+    attributes:
+      label: Acknowledgement
+      options:
+        - label: I understand that this public form is not the place for exploit details.
+          required: true
+        - label: I will use the private advisory link for sensitive information.
+          required: true

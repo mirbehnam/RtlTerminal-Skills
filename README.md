@@ -356,7 +356,7 @@ Community contributions are welcome for:
 - skill packs;
 - metadata corrections.
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md). A contribution does not require changing RTL Terminal source code.
+Start with [CONTRIBUTING.md](CONTRIBUTING.md). By participating, you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). A contribution does not require changing RTL Terminal source code.
 
 Before opening a pull request:
 

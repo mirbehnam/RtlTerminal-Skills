@@ -1,0 +1,93 @@
+name: Suggest a catalog source
+description: Propose an external catalog with a stable, public, machine-readable format.
+title: "[Source] "
+labels:
+  - source-suggestion
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A source is not automatically trusted. Enabling a source grants discovery access only.
+        Do not submit login-only, API-key-only or unverified URLs.
+
+  - type: input
+    id: name
+    attributes:
+      label: Source name
+      placeholder: Example Agent Skills
+    validations:
+      required: true
+
+  - type: input
+    id: repository
+    attributes:
+      label: Repository URL
+      placeholder: https://github.com/example/agent-skills
+    validations:
+      required: true
+
+  - type: input
+    id: catalog-url
+    attributes:
+      label: Static catalog URL
+      description: Public HTTPS URL that returns the catalog without authentication.
+      placeholder: https://raw.githubusercontent.com/example/agent-skills/main/catalog.json
+    validations:
+      required: true
+
+  - type: dropdown
+    id: format
+    attributes:
+      label: Catalog format
+      options:
+        - Native RTL Terminal catalog
+        - Custom JSON
+        - Markdown awesome list
+        - Claude plugin marketplace
+        - Other / unknown
+    validations:
+      required: true
+
+  - type: input
+    id: license
+    attributes:
+      label: License and license URL
+      placeholder: MIT — https://github.com/example/agent-skills/blob/<commit>/LICENSE
+    validations:
+      required: true
+
+  - type: textarea
+    id: shape
+    attributes:
+      label: Catalog shape
+      description: Show a small real sample or describe the top-level fields. Do not paste the whole catalog.
+    validations:
+      required: true
+
+  - type: textarea
+    id: adapter
+    attributes:
+      label: Adapter plan
+      description: How should entries be normalized? What is unknown? How are failures isolated?
+    validations:
+      required: true
+
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification evidence
+      description: HTTP status, content type, approximate size, commit/revision and date checked.
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: The catalog URL is public, HTTPS and does not require an API key.
+          required: true
+        - label: I did not guess or construct a URL from a website.
+          required: true
+        - label: I understand that enabling a source is not a trust decision.
+          required: true
+        - label: I did not include secrets or private data.
+          required: true
