@@ -81,6 +81,10 @@ Setting `dry_run` to `false` creates/updates a draft PR on `automation/candidate
 
 A lifecycle candidate (`broken-source`, `deprecation` or any non-active proposed status) preserves the last valid content revision and its integrity, license and scan evidence. Promotion does not require the content to still exist at the target revision. If the skill is removed from a pack, `packs.json` and `packsVersion` are updated in the same transaction; a pack that would fall below two skills blocks promotion until a maintainer updates it.
 
+### Security status downgrade
+
+If a new automated assessment finds a serious problem in unchanged published content, discovery creates a pending `metadata-correction` security-status candidate. It preserves the published revision, integrity and license, records the flagged findings, and proposes `needs-review`. This candidate is not blocked by the unsafe finding because it does not publish changed content. Promotion removes the skill from packs; for this security downgrade only, a pack that would fall below two skills is removed instead of blocking the safety update. Normal unsafe-content candidates remain blocked and cannot be promoted.
+
 ### Test-only bypass
 
 `--skip-upstream-verify` is available only with `RTL_PROMOTION_TEST_MODE=1` and a temporary root outside the repository. It cannot be used against the real repository and is not exposed by the maintainer workflow.
@@ -94,6 +98,7 @@ The agent cannot and did not change repository settings. A maintainer must verif
 - Actions are enabled.
 - Scheduled workflows are allowed.
 - Default workflow permissions are at least read. The workflows request only the scopes they need.
+- Critical Actions are pinned to immutable commit SHAs with version comments so dependency updaters can propose updates.
 - If using the repository `GITHUB_TOKEN` to create pull requests, enable **Allow GitHub Actions to create and approve pull requests** under **Settings → Actions → General**.
 - Branch protection should require **Validate catalog** and disallow direct pushes to `main` if that matches project policy.
 - Do not enable auto-merge for automation PRs.

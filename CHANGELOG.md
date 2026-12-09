@@ -18,15 +18,19 @@ Final bug-fix and operational-verification pass on top of the unreleased `0.3.0`
 - Promotion verifies exact license path/evidence hash, fresh findings and coverage, source identity, SemVer and pack references; writes and rollback cover catalog, candidates, packs and snapshot.
 - `--skip-upstream-verify` is test-only and cannot be used against the repository root.
 - Automation branch preparation fails on Git query/fetch errors; closed PRs are content-addressed; recovery does not run after a failed step and does not misreport recovered changes as a new promotion.
+- `--force` rechecks selected skills from upstream even when their stored state is complete.
+- PR recovery diffs the remote automation branch against remote `main`; local unpushed merge commits are never used for PR, diff or SHA decisions.
+- A security regression on unchanged published content creates a pending security-status candidate that can downgrade the skill to `needs-review` without publishing changed content; normal unsafe-content candidates remain blocked.
+- Critical Actions are pinned to immutable commit SHAs with version comments for dependency updaters.
 
 ### Changed
 
 - All 24 published entries were re-enriched with scanner coverage metadata and a rules hash; `catalogVersion` is `0.3.1`.
-- Discovery queue refreshed to 30 records (14 pending, 16 superseded historical records).
+- Discovery queue refreshed to 37 records (14 pending, 23 superseded historical records).
 
 ### Tests
 
-- 72 offline tests pass, including transient-license-cache, scan-coverage, multi-run completion, queue-loss, lifecycle-promotion and pack-update regressions.
+- 80 offline tests pass, including transient-license-cache, scan-coverage, multi-run completion, queue-loss, force-discovery, security-status, lifecycle-promotion, workflow-recovery and Action-pinning regressions.
 
 ## [0.3.0] — 2026-12-09
 
@@ -84,9 +88,8 @@ Final stabilization and production-readiness milestone. Catalog schema is now **
 
 - No manual security review or agent execution test.
 - Required PR checks for bot-created PRs still need the documented GitHub App setup.
-- Critical Actions currently use major-version tags rather than pinned commit SHAs.
 - Write workflows have not been dispatched in the live GitHub environment.
-- No public `0.3.0` release is published.
+- No public `0.3.1` release is published.
 - No candidate has been promoted in this milestone.
 
 ## [0.2.0] — 2026-12-09

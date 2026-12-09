@@ -49,7 +49,7 @@ The catalog is designed to remain useful without RTL Terminal and without a serv
 | Catalog version | `0.3.1` |
 | Schema version | `2` (v1 reference preserved) |
 | Published skills | **24** (19 active, 5 deprecated upstream) |
-| Candidate records | **30** (14 pending, 16 superseded; not installable) |
+| Candidate records | **37** (14 pending, 23 superseded; not installable) |
 | Publishers | Anthropic, OpenAI, Vercel Labs, Microsoft, HeyGen |
 | Categories | **20** |
 | Skill packs | **6** |
@@ -63,7 +63,7 @@ The catalog is designed to remain useful without RTL Terminal and without a serv
 | Manually security-reviewed | **0** |
 | Agent compatibility marked `verified` | **0** — no execution tests were claimed |
 
-> **Status:** self-maintaining catalog release. All 24 full skill manifests, entry-point hashes and license texts were verified on **2026-12-09**. Discovery is configured for six publisher repositories and the review queue currently contains 14 pending candidates and 16 superseded historical records. No skill script was executed, no dependency was installed, and no agent runtime compatibility was certified.
+> **Status:** self-maintaining catalog release. All 24 full skill manifests, entry-point hashes and license texts were verified on **2026-12-09**. Discovery is configured for six publisher repositories and the review queue currently contains 14 pending candidates and 23 superseded historical records. No skill script was executed, no dependency was installed, and no agent runtime compatibility was certified.
 
 > **Trust boundary:** `metadata-checked` plus a completed automated scan is **not** a manual security review. See [SECURITY.md](SECURITY.md) and [UPSTREAM-AUDIT.md](docs/UPSTREAM-AUDIT.md).
 

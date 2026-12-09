@@ -15,7 +15,7 @@ This report records what was verified for catalog release `0.3.1`, followed by t
 | Scan findings | 0 high, 0 critical, 13 medium, 2 low |
 | Manual security reviews | 0 |
 | Verified agent compatibility | 0 |
-| Candidate records | 30 (14 pending, 16 superseded; not installable) |
+| Candidate records | 37 (14 pending, 23 superseded; not installable) |
 | Catalog sources healthy | 4 healthy / 1 unsupported |
 | Upstream entries healthy | 24 / 24 |
 
@@ -33,7 +33,7 @@ All full files, modes, sizes and SHA-256 values are recorded in `catalog.json` u
 
 ### 0.3.1 discovery candidates
 
-The review queue contains 30 records: 14 pending and 16 superseded historical records. Pending candidates come from Anthropic, Vercel Labs and HeyGen; none are published. Anthropic `claude-api`, `doc-coauthoring` and low-relevance demos are excluded by configuration or blockers.
+The review queue contains 37 records: 14 pending and 23 superseded historical records. Pending candidates come from Anthropic, Vercel Labs and HeyGen; none are published. Anthropic `claude-api`, `doc-coauthoring` and low-relevance demos are excluded by configuration or blockers.
 
 ### 0.3.1 limitations
 

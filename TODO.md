@@ -6,7 +6,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 **Milestone 1 target:** catalog `0.2.0`, schema `1`, discovery/candidate pipeline, independent revisions, full content integrity, snapshot consistency, automated PRs and honest health reporting.<br>
 **Milestone 2 target:** catalog `0.3.0`, schema `2`, corrected license tracking, retries, revision ordering, candidate security, PR recovery, transactional promotion and stable consumer contract.
 
-**Current status (2026-12-09):** catalog `0.3.1`, schema `2`, 24 published skills, 30 candidate records (14 pending, 16 superseded). 72 offline tests pass; all 24 entries were re-enriched with scan coverage metadata; snapshot/catalog/candidates match the remote raw files; latest GitHub Actions **Validate catalog** run succeeded on `7d96675`; full upstream 24/24 and source health 4 healthy + 1 unsupported. Required owner actions, candidate review/promotion and release approval remain.
+**Current status (2026-12-09):** catalog `0.3.1`, schema `2`, 24 published skills, 37 candidate records (14 pending, 23 superseded). 80 offline tests pass; all 24 entries were re-enriched with scan coverage metadata; snapshot/catalog/candidates match the remote raw files; latest GitHub Actions **Validate catalog** run succeeded on `7d96675`; full upstream 24/24 and source health 4 healthy + 1 unsupported. Required owner actions, candidate review/promotion and release approval remain.
 
 ---
 
@@ -184,7 +184,7 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 - [x] Review permissions for all six workflows
 - [x] Restrict automated file writes to allowlisted paths
 - [x] Inspect diffs before automated commits
-- [ ] Pin critical Actions where practical (currently major-version tags)
+- [x] Pin critical Actions where practical
 - [x] Document App/secrets/required checks precisely
 
 ## M2.16 End-to-end validation
@@ -201,7 +201,7 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 
 - [x] Update all docs for actual versions, counts, releases and commands
 - [x] Remove or qualify release/badge claims not backed by reality
-- [x] Automated review of all 30 candidate records under the new contract
+- [x] Automated review of all 37 candidate records under the new contract
 - [ ] Maintainer substantive review/promotion of candidates
 - [x] Preserve candidate history and do not auto-promote
 - [x] Finalize RTL Terminal consumer contract
@@ -314,7 +314,7 @@ Baseline reviewed commit: `205fb1a71badcaa8f4590f8b2253afee49aca695`. This miles
 - [x] Write state only after candidate results are persisted
 - [x] Keep automation commit allowlists minimal
 - [x] Keep external content read-only and never execute it
-- [ ] Pin critical Actions to commit SHAs where practical (currently major-version tags; documented limitation)
+- [x] Pin critical Actions to commit SHAs where practical
 
 ## M3.9 TODO reconciliation
 
@@ -338,6 +338,67 @@ Baseline reviewed commit: `205fb1a71badcaa8f4590f8b2253afee49aca695`. This miles
 - 2026-12-09: Fixed transient license cache poisoning, security re-evaluation, scan coverage reporting, bounded discovery completion, lifecycle promotion, promotion hardening, workflow recovery and cache reconciliation.
 - 2026-12-09: Re-enriched all 24 published entries with coverage metadata (`catalogVersion` `0.3.1`), refreshed the discovery queue to 30 records, and passed 72 offline tests, snapshot/release validation, 24/24 upstream checks and source health.
 - 2026-12-09: Pushed `7d96675`; **Validate catalog** succeeded and remote `catalog.json`, `snapshot.json`, `discovery/candidates.json` and `discovery/state.json` match the local files.
+
+---
+
+# Milestone 4 — Final Operational Fixes
+
+Baseline reviewed commit: `9ef8419d5fcab8ef893d1bdd30bf8ffe25a9f7b7`. This milestone fixes only confirmed operational issues; catalog schema and architecture are unchanged.
+
+## M4.1 Force discovery
+
+- [x] Force bypasses `pendingPaths`/`skillNeedsCheck` state filtering
+- [x] Force re-reads snapshots for skills whose state is complete
+- [x] Resource and candidate limits still apply under force
+- [x] Add a regression test proving force rechecks without a state change
+
+## M4.2 Automation remote consistency
+
+- [x] PR recovery diffs the remote automation branch against remote `main`
+- [x] PR recovery resolves the remote branch SHA, not local `HEAD`
+- [x] Recovery reads the remote report/candidate file
+- [x] Use remote candidate state to decide whether a promotion happened in this run
+- [x] Fail closed when remote branch query/fetch fails
+- [x] Add static workflow regression tests for branch preparation and recovery
+
+## M4.3 Published skill security status
+
+- [x] Detect a worse security outcome for unchanged published content
+- [x] Create a pending security-status candidate that is not blocked by the unsafe-content finding
+- [x] Preserve the last valid revision, integrity, license and provenance
+- [x] Allow promotion to `needs-review` without publishing changed content
+- [x] Preserve flagged findings and known concerns in the published entry
+- [x] Remove the skill from packs; drop a pack only for security downgrades when it would fall below two skills
+- [x] Keep normal unsafe-content candidates blocked
+- [x] Add discovery and promotion regression tests
+
+## M4.4 TODO and regression tests
+
+- [x] Review open technical TODO items
+- [x] Add force, security-status and workflow-recovery regression tests
+- [x] Keep owner-only items open
+- [x] Add static assertions for remote-based recovery and exact-SHA validation
+
+## M4.5 Workflow security
+
+- [x] Pin `actions/checkout`, `actions/setup-node`, `actions/cache`, `actions/upload-artifact` and `actions/create-github-app-token` to commit SHAs
+- [x] Keep version comments for dependency updaters
+- [x] Add a test that rejects unpinned Action references
+
+## M4.6 Operational verification
+
+- [x] Run the complete offline suite
+- [x] Run validation, snapshot and release checks
+- [x] Run discovery dry-run and source/upstream health checks
+- [ ] Dispatch Discovery Dry Run and Catalog Health in GitHub (blocked: no workflow-dispatch credentials in this environment)
+- [ ] Verify GitHub Actions on the final pushed commit
+- [x] Document repository settings, App, secrets and required-check blockers
+
+## M4 change log
+
+- 2026-12-09: Created the final operational-fixes milestone from the reviewed `9ef8419` baseline.
+- 2026-12-09: Fixed force discovery, remote-based PR recovery, security-status downgrades for published skills, and pinned critical Actions.
+- 2026-12-09: Refreshed discovery for a new HeyGen revision; queue is now 37 records (14 pending, 23 superseded).
 
 ---
 

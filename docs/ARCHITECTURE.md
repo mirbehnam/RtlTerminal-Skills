@@ -384,7 +384,7 @@ The current repository deliberately stops before those features. No RTL Terminal
 - Dependency metadata is derived from upstream documentation and file inventory, not runtime testing.
 - The OpenAI skills repository is deprecated upstream; its five entries are marked accordingly.
 - `Tech Leads Club` has no verified static skill catalog URL and is therefore disabled and unsupported.
-- The catalog contains 24 curated entries and 30 candidate records (14 pending, 16 superseded historical records), not a complete ecosystem index.
+- The catalog contains 24 curated entries and 37 candidate records (14 pending, 23 superseded historical records), not a complete ecosystem index.
 - Upstream sources can move or remove commits; pinned checks are point-in-time evidence.
 - License metadata is text evidence, not legal advice.
 - Discovery candidate review, category assignment and promotion remain manual.

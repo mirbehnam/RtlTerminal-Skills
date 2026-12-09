@@ -134,6 +134,7 @@ A blocked candidate must be fixed at the source or explicitly assessed. The prom
 - the observed commit and the fully checked commit;
 - source/skill status, attempts, last error and next retry run;
 - the checked revision for each skill, so bounded runs resume;
+- per-skill status: `complete`, `failed`, `missing` or `security-status`;
 - quick, effective-license and combined fingerprints;
 - last checked run for fairness.
 
@@ -151,7 +152,8 @@ It is an optimization and retry ledger, not published catalog data.
 - Transient license fetch failures are not cached as missing licenses and do not poison other skills sharing the same license.
 - State is written after candidate results; state-only changes are cached/artifacts and do not create a repository commit or PR.
 - Cached state is reconciled against the actual candidate queue. If candidates are lost, the affected skills are re-evaluated; a rejected candidate is not recreated.
-- A stale state can be bypassed with `--force`.
+- A stale state can be bypassed with `--force`. Force still respects source/skill/candidate limits, but it does not skip completed paths based on prior state; selected paths are re-read from upstream.
+- A security regression on unchanged published content creates a pending `metadata-correction` security-status candidate instead of a blocked content candidate. It preserves the last valid revision and asks the maintainer to downgrade the skill to `needs-review`.
 - The GitHub Actions workflow restores/saves `discovery/state.json` with the Actions cache. Losing the cache only causes a rescan; it never deletes candidates or changes the catalog.
 - Dry-run writes no catalog, candidate, state or permanent report file.
 
@@ -200,10 +202,11 @@ The maintainer workflow **Promote candidate** wraps the same tool in a draft PR.
 - Candidate/report changes → commit only `discovery/candidates.json`, `discovery/report.md` and `discovery/state.json`; push branch; create/update one draft PR.
 - State-only changes are written to the Actions cache/artifact and do not create a commit or PR.
 - A failed discovery step does not push partial candidates and does not run PR recovery.
-- PR creation is independent of whether the current run committed anything. A missing PR is recovered from an existing branch diff.
-- A closed PR for the same candidate diff or the exact same branch HEAD is not recreated automatically; the diff marker survives merge commits.
+- PR creation is independent of whether the current run committed anything. A missing PR is recovered from the remote branch diff.
+- A closed PR for the same candidate diff or the exact same remote branch HEAD is not recreated automatically; the diff marker survives merge commits.
 - A branch with no candidate diff closes a stale open PR and creates no duplicate.
-- The PR body is the generated discovery report with a content-addressed marker.
+- The PR body is the generated discovery report from the remote branch, with a content-addressed marker.
+- Recovery diffs `origin/<branch>` against `origin/main` and resolves the remote SHA; a local, unpushed merge commit is never used for PR decisions.
 - A Git fetch/query failure fails the step; it is never treated as an absent branch.
 - The workflow never merges and never force-pushes.
 - Dry-run is the manual default and creates no commit or PR.
@@ -232,6 +235,8 @@ The engine distinguishes:
 | Existing skill license text/SPDX changes | `license-change` |
 | `requirements.txt`, `package.json`, `pyproject.toml`, etc. changes | `dependency-change` |
 | Scanner/parser/policy change with a different security or structural outcome | `metadata-correction` or blocked candidate |
+| Security regression for unchanged published content | pending `metadata-correction` security-status candidate to `needs-review` |
+| Unsafe changed content | blocked candidate; never published automatically |
 | Scanner-version change with an identical outcome | **No candidate** |
 | Existing catalog path disappears from a successful tree | `broken-source` lifecycle candidate |
 | Repo commit changes but skill content and effective license are identical | **No candidate** |
