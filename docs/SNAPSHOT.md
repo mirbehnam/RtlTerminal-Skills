@@ -27,11 +27,17 @@ Discovery configuration, candidate state and maintenance reports are not part of
 ```json
 {
   "$schema": "./schemas/snapshot.schema.json",
-  "schemaVersion": 1,
-  "snapshotVersion": "0.2.0",
+  "schemaVersion": 2,
+  "snapshotVersion": "0.3.0",
   "catalogId": "rtl-terminal-skills",
-  "catalogVersion": "0.2.0",
+  "catalogVersion": "0.3.0",
   "catalogUpdatedAt": "2026-12-09",
+  "base": {
+    "kind": "branch",
+    "repository": "https://github.com/mirbehnam/RtlTerminal-Skills",
+    "ref": "main",
+    "commit": null
+  },
   "algorithm": "sha256-files-v1",
   "files": [
     {
@@ -50,6 +56,7 @@ Discovery configuration, candidate state and maintenance reports are not part of
 | `catalogId` | Must be `rtl-terminal-skills` |
 | `catalogVersion` | Catalog release version |
 | `catalogUpdatedAt` | Catalog date, not a build timestamp |
+| `base` | Immutable distribution locator (`branch`, `commit` or `release`) |
 | `algorithm` | `sha256-files-v1` |
 | `files` | Exactly the distribution files, sorted by path |
 | `contentId` | Deterministic aggregate over the file list |
@@ -118,7 +125,17 @@ Recommended:
 8. Replace the local cache only after all checks pass.
 9. On any mismatch, keep the last known good snapshot.
 
-For a pinned commit, use an immutable base:
+### Resolving the immutable base
+
+A branch snapshot cannot contain its own commit hash without a circular dependency. The root `main` snapshot therefore uses `base.kind: "branch"` and `commit: null`.
+
+Consumers resolve the commit once at bootstrap, without an API key:
+
+```bash
+git ls-remote https://github.com/mirbehnam/RtlTerminal-Skills refs/heads/main
+```
+
+or a single GitHub API/commit lookup. Then fetch the snapshot and files from that exact commit:
 
 ```text
 https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/<commit>/snapshot.json
@@ -126,7 +143,11 @@ https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/<commit>/catalog.
 ...
 ```
 
-For release distribution, use the release assets and `SHA256SUMS`.
+If `main` moves during the download, hashes will not match the snapshot and the consumer must retry from a newly resolved commit. Never accept a mixed snapshot.
+
+Release bundles use `base.kind: "commit"` with the release commit. Release assets are immutable and include `SHA256SUMS`; no commit resolution is required.
+
+This is a distribution locator, not a claim of publisher authenticity. Integrity still comes from the file hashes.
 
 ## 5. Release bundle
 
@@ -170,5 +191,5 @@ A self-declared hash cannot prove who produced a file. Authenticity requires a t
 ```bash
 npm run snapshot:build
 npm run snapshot:check
-npm run build:release -- --expect-tag v0.2.0
+npm run build:release -- --expect-tag v0.3.0 --base-commit <sha>
 ```

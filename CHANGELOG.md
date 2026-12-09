@@ -4,6 +4,61 @@ All notable changes to this catalog are documented here. The format follows [Kee
 
 Schema changes and catalog changes are versioned independently. See [docs/CATALOG-SPECIFICATION.md](docs/CATALOG-SPECIFICATION.md).
 
+## [0.3.0] — 2026-12-09
+
+Final stabilization and production-readiness milestone. Catalog schema is now **version 2**; v1 schemas remain under `schemas/v1/`.
+
+### Fixed
+
+- Repository-root and skill-local license changes are detected through effective license fingerprints (path, scope, evidence hash, detected SPDX).
+- License text changes with an unchanged SPDX identifier produce a license-change candidate.
+- Discovery no longer advances a fully checked commit after a skill failure, timeout, rate limit or truncated tree.
+- Failed skills are retried with bounded attempts/backoff even when the source commit is unchanged.
+- Discovery state is written independently of candidate creation; state-only changes use the Actions cache and do not create a commit or PR.
+- Skill selection uses fairness ordering to prevent starvation.
+- Candidate superseding no longer compares commit SHA strings; it uses explicit revision ancestry/observation and leaves unknown/divergent histories for review.
+- Automated blockers replace stale blockers; approved candidates are invalidated by new findings; resolved blockers can return to pending.
+- Discovery and promotion PR creation is decoupled from commit creation, so a missing PR can be recovered on the next run.
+- Closed PRs for the same branch revision are not recreated automatically.
+- Automation validation covers both discovery and promotion branches at exact commit SHAs and tests compatibility with current `main`.
+- Candidate promotion verifies source identity, revision, content integrity, license and current scan evidence; writes are transactional with full rollback.
+- Snapshot distribution has a non-circular immutable `base` contract for branch, commit and release distribution.
+- Windows/WSL verification documents and detects file-mode, CRLF, reserved-name, case-collision and link limitations.
+- Discovery reporting distinguishes completed, partial, failed, rate-limited, unavailable, truncated, unchanged and skipped states, with a non-success gate for hard failures.
+
+### Changed
+
+- Catalog schema bumped from 1 to 2 because v1 used `additionalProperties: false` and cannot validate the new fields/enums.
+- Sources schema bumped to 2; native format is `rtl-terminal-catalog-v2`.
+- Snapshot schema bumped to 2 with `base`.
+- Candidates schema bumped to 2 with observation, revision relation, superseding and review history.
+- `catalogVersion` is `0.3.0`; tooling/package version is independent.
+- Release manifest schema is 2 and includes the snapshot base/content ID.
+
+### Added
+
+- `schemas/v1/` reference contract and [MIGRATION-v1-to-v2.md](docs/MIGRATION-v1-to-v2.md).
+- [PLATFORM-INTEGRITY.md](docs/PLATFORM-INTEGRITY.md) for Windows/WSL rules.
+- Discovery gate and run-summary scripts.
+- Real-file promotion and rollback tests.
+- License-change, retry, candidate-security and SHA-order regression tests.
+
+### Tests
+
+- 53 offline tests pass (validation, foundations, discovery, promotion and reporting).
+- Promotion dry-run, successful write, double-promotion refusal and simulated post-write rollback are covered.
+- License-change, retry, rate-limit/truncated-tree, divergent-revision and candidate-security regressions are covered.
+- Full upstream and source-health checks are run before release publication.
+
+### Known limitations
+
+- No manual security review or agent execution test.
+- Automated scan coverage still does not explicitly report every binary/unscanned file.
+- Rate-limit and truncated-tree paths are implemented but do not yet have dedicated automated tests.
+- Required PR checks for bot-created PRs still need the documented GitHub App setup.
+- No public `0.3.0` release is published.
+- No candidate has been promoted in this milestone.
+
 ## [0.2.0] — 2026-12-09
 
 Self-maintaining, production-readiness milestone. `schemaVersion` remains `1`; new fields are additive and backward-compatible.

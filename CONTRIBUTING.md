@@ -48,7 +48,8 @@ Requirements:
 9. **Regenerate the snapshot** after any catalog or schema change.
 10. **Do not add candidates to `catalog.json`.** Use the candidate review and promotion flow.
 11. **One concern per pull request** when practical.
-10. **No bulk AI-generated filler entries.** Every entry needs a real upstream skill and human verification.
+12. **No bulk AI-generated filler entries.** Every entry needs a real upstream skill and human verification.
+13. **Schema v2 is the current contract.** Do not add v1 fields or bypass migration.
 
 ## Adding a skill
 
@@ -207,6 +208,8 @@ npm run validate
 npm test
 npm run check:upstream -- --only <your-skill-id> --strict
 npm run verify:skill -- --skill <your-skill-id> --dir <downloaded-skill-directory>
+# Windows checkout without executable bits:
+# npm run verify:skill -- --skill <id> --dir <dir> --ignore-modes
 ```
 
 `npm run normalize` rewrites JSON into canonical order. `npm run snapshot:build` regenerates the distribution integrity manifest. Commit both results when data or schemas change.
@@ -240,8 +243,9 @@ Candidate rules:
 - Candidates must remain outside `catalog.json` until promoted.
 - A candidate needs a valid category before promotion.
 - Blocked candidates (missing license, invalid frontmatter, high-severity scan) cannot be promoted.
-- A newer revision supersedes an older pending candidate.
-- Approved/rejected history is preserved.
+- Superseding uses explicit Git ancestry/revision relationships, never SHA string ordering.
+- Divergent or unknown revisions remain separate for review.
+- Automated blockers are current; approved/rejected history is preserved.
 - Discovery never changes an installed skill or a published revision.
 
 See [docs/DISCOVERY.md](docs/DISCOVERY.md). Maintainers promote with `npm run candidate:promote`; contributors should not promote their own candidate without review.

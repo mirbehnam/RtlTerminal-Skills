@@ -76,7 +76,7 @@ Candidate records are untrusted review artifacts. They are outside the published
 
 ### Automated static scans
 
-The static scanner reads text with size limits and reports heuristics. It does not execute code, sandbox a skill or prove safety. A completed scan is not a manual review and must not be displayed as a trust badge.
+The static scanner reads text with size limits and reports heuristics. It does not execute code, sandbox a skill or prove safety. A completed scan is not a manual review and must not be displayed as a trust badge. Binary, oversized and out-of-scope files are not fully analyzed; scan results are invalidated when the commit, content, license evidence, scanner rules or scope changes.
 
 ### Snapshots
 
@@ -176,10 +176,10 @@ Consumers must still resolve paths against a repository root and enforce that th
 
 | Version | Security support |
 | --- | --- |
-| `0.2.x` | Current release; supported |
-| `0.1.x` | Historical data; no new security fixes |
+| `0.3.x` | Current release; supported |
+| `0.2.x` | Historical data; no new security fixes |
 
-Schema version `1` is the supported contract. A security fix may change catalog data or validation scripts without a schema bump; breaking structural changes follow the migration process in [CATALOG-SPECIFICATION.md](docs/CATALOG-SPECIFICATION.md).
+Schema version `2` is the supported contract. A security fix may change catalog data or validation scripts without a schema bump; breaking structural changes follow the migration process in [CATALOG-SPECIFICATION.md](docs/CATALOG-SPECIFICATION.md).
 
 ## Disclosure
 
@@ -206,3 +206,4 @@ This policy does not authorize testing against third-party systems or violating 
 ## License
 
 This security policy is part of the repository and is provided under the repository's MIT license. It is not legal advice.
+

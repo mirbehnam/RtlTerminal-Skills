@@ -1,10 +1,12 @@
 # Catalog Specification
 
-**Schema version:** `1`<br>
-**Catalog version:** `0.2.0`<br>
+**Schema version:** `2`<br>
+**Catalog version:** `0.3.0`<br>
 **Status:** additive public contract
 
 This document is normative for the catalog, configuration and review files. JSON Schema enforces structure; the validation scripts enforce cross-file and policy invariants that JSON Schema cannot express.
+
+Schema version 2 is the current contract. The v1 reference is preserved in [`schemas/v1/`](../schemas/v1/) and the migration path is documented in [MIGRATION-v1-to-v2.md](MIGRATION-v1-to-v2.md).
 
 Normative keywords: **MUST**, **MUST NOT**, **SHOULD**, **MAY**.
 
@@ -60,8 +62,8 @@ Rules:
 ```json
 {
   "$schema": "./schemas/catalog.schema.json",
-  "schemaVersion": 1,
-  "catalogVersion": "0.2.0",
+  "schemaVersion": 2,
+  "catalogVersion": "0.3.0",
   "id": "rtl-terminal-skills",
   "name": "RTL Terminal Skills",
   "description": "An open, decentralized catalog of Agent Skills for RTL Terminal and other AI agents.",
@@ -80,7 +82,7 @@ Rules:
 | Field | Required | Type | Semantics |
 | --- | --- | --- | --- |
 | `$schema` | No | string | Editor hint only; not part of the data contract |
-| `schemaVersion` | Yes | integer | MUST be `1` for this contract |
+| `schemaVersion` | Yes | integer | MUST be `2` for this contract |
 | `catalogVersion` | Yes | SemVer string | Data release version; independent of tooling/package version |
 | `id` | Yes | slug | MUST be `rtl-terminal-skills` for the native catalog |
 | `name` | Yes | string | Human-readable catalog name |
@@ -441,7 +443,7 @@ skill/              another catalog skill, when declared
 
 Rules:
 
-- `registryId` MUST remain null in schema version 1. These IDs are not final Tool Registry identifiers.
+- `registryId` MUST remain null in schema version 2. These IDs are not final Tool Registry identifiers.
 - Required and optional IDs MUST NOT overlap.
 - Every `external-service/*` dependency MUST also appear in `security.externalServices`.
 - A dependency entry MUST NOT contain an executable shell command.
@@ -609,7 +611,7 @@ See [SOURCE-PROVIDERS.md](SOURCE-PROVIDERS.md) for formats and adapter behavior.
 | `publisher` | Yes | object | `{name, url}` |
 | `repository` | Yes | HTTPS URL | Canonical repository |
 | `catalogUrl` | Yes | HTTPS URL or null | Verified static catalog URL |
-| `catalogFormat` | Yes | enum | `rtl-terminal-catalog-v1`, `custom-json`, `markdown-awesome-list`, `claude-plugin-marketplace`, `unknown` |
+| `catalogFormat` | Yes | enum | `rtl-terminal-catalog-v2`, `rtl-terminal-catalog-v1`, `custom-json`, `markdown-awesome-list`, `claude-plugin-marketplace`, `unknown` |
 | `providerType` | Yes | enum | `native`, `json-adapter`, `markdown-adapter`, `plugin-marketplace-adapter`, `unknown` |
 | `documentationUrl` | Yes | HTTPS URL | Source documentation |
 | `license` | Yes | object | `{spdx, status, url, notes}` |
@@ -841,11 +843,17 @@ No catalog change may silently alter an installed skill, claim a review that did
 
 ```json
 {
-  "schemaVersion": 1,
-  "snapshotVersion": "0.2.0",
+  "schemaVersion": 2,
+  "snapshotVersion": "0.3.0",
   "catalogId": "rtl-terminal-skills",
-  "catalogVersion": "0.2.0",
+  "catalogVersion": "0.3.0",
   "catalogUpdatedAt": "2026-12-09",
+  "base": {
+    "kind": "branch",
+    "repository": "https://github.com/mirbehnam/RtlTerminal-Skills",
+    "ref": "main",
+    "commit": null
+  },
   "algorithm": "sha256-files-v1",
   "files": [
     {
@@ -860,7 +868,10 @@ No catalog change may silently alter an installed skill, claim a review that did
 
 - `files` MUST contain exactly the four catalog data files and all schema files, sorted by path.
 - `contentId` is the SHA-256 of sorted `<path>\t<sha256>\n` lines.
-- `snapshotVersion` MUST match `catalogVersion` in schema version 1.
+- `snapshotVersion` MUST match `catalogVersion` in schema version 2.
+- `base.kind` is `branch`, `commit` or `release`.
+- A branch base has a ref and a null commit; a commit/release base has an immutable commit SHA.
+- The base is a distribution locator, not a hash of its own commit content. Consumers resolve the branch once, then fetch from the immutable commit.
 - The snapshot is integrity evidence, not publisher authenticity.
 - A consumer MUST verify all files before replacing its local cache and keep the last known good snapshot on failure.
 

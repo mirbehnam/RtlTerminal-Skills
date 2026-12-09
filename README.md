@@ -8,7 +8,7 @@ The catalog is a discovery and metadata layer. It does not redefine the Agent Sk
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/standard-Agent%20Skills-6f42c1)](https://agentskills.io/specification)
-[![Catalog schema](https://img.shields.io/badge/catalog%20schema-1-0a7ea4)](schemas/catalog.schema.json)
+[![Catalog schema](https://img.shields.io/badge/catalog%20schema-2-0a7ea4)](schemas/catalog.schema.json)
 [![Snapshot integrity](https://img.shields.io/badge/snapshot-sha256-informational)](docs/SNAPSHOT.md)
 [![Self-maintaining](https://img.shields.io/badge/discovery-automated-success)](docs/DISCOVERY.md)
 [![No backend](https://img.shields.io/badge/backend-none-success)](#distribution-and-caching)
@@ -46,10 +46,10 @@ The catalog is designed to remain useful without RTL Terminal and without a serv
 
 | Item | Current release |
 | --- | --- |
-| Catalog version | `0.2.0` |
-| Schema version | `1` (additive fields) |
+| Catalog version | `0.3.0` |
+| Schema version | `2` (v1 reference preserved) |
 | Published skills | **24** (19 active, 5 deprecated upstream) |
-| Pending candidates | **11** (not installable) |
+| Candidate records | **16** (11 pending, 5 superseded; not installable) |
 | Publishers | Anthropic, OpenAI, Vercel Labs, Microsoft, HeyGen |
 | Categories | **20** |
 | Skill packs | **6** |
@@ -80,7 +80,7 @@ curl -fsSL https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/main/c
 
 Verify the snapshot before replacing a local cache. `snapshot.json` lists every distribution file with its SHA-256 and a deterministic aggregate `contentId`. See [docs/SNAPSHOT.md](docs/SNAPSHOT.md).
 
-The same files are published as GitHub Release assets:
+The tag workflow can publish the same files as GitHub Release assets. **No public release is currently published**; the raw `main` snapshot is the active distribution path until the owner approves a release.
 
 ```text
 https://github.com/mirbehnam/RtlTerminal-Skills/releases
@@ -136,7 +136,7 @@ npm run check:sources                          # external catalog formats and he
 npm run check:upstream -- --strict             # full manifests, hashes, frontmatter and license text
 npm run discovery:dry                          # discover candidates without writing
 npm run verify:skill -- --skill <id> --dir <dir>  # verify a downloaded skill directory
-npm run build:release -- --expect-tag v0.2.0   # deterministic release bundle in dist/
+npm run build:release -- --expect-tag v0.3.0   # deterministic release bundle in dist/
 ```
 
 ---
@@ -448,7 +448,9 @@ npm run check:upstream -- --strict
 | [SOURCE-PROVIDERS.md](docs/SOURCE-PROVIDERS.md) | External source formats, capabilities, adapters and failure isolation |
 | [INTEGRATION.md](docs/INTEGRATION.md) | Consumer guide for RTL Terminal and third parties |
 | [DISCOVERY.md](docs/DISCOVERY.md) | Discovery engine, update detection and candidate workflow |
-| [SNAPSHOT.md](docs/SNAPSHOT.md) | Snapshot integrity contract and verification |
+| [SNAPSHOT.md](docs/SNAPSHOT.md) | Snapshot integrity contract, immutable base and verification |
+| [PLATFORM-INTEGRITY.md](docs/PLATFORM-INTEGRITY.md) | Windows/WSL file modes, paths, links and verification levels |
+| [MIGRATION-v1-to-v2.md](docs/MIGRATION-v1-to-v2.md) | Schema v1 to v2 migration and compatibility |
 | [MAINTAINER-GUIDE.md](docs/MAINTAINER-GUIDE.md) | Routine maintenance, automation settings, promotion and rollback |
 | [UPSTREAM-AUDIT.md](docs/UPSTREAM-AUDIT.md) | Verified revisions, licenses, hashes and limitations |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |

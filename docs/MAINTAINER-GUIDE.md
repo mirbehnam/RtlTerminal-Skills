@@ -8,8 +8,11 @@ This guide covers routine operation of the self-maintaining catalog. The agent/a
 
 - **Discovery and update detection** runs at `02:23 UTC`.
 - It validates offline, resolves configured refs, detects content changes and writes candidates to `automation/skill-discovery`.
-- If nothing changed, no commit or PR is created.
+- If only internal state changed, it is stored in the Actions cache and no commit or PR is created.
 - If candidates changed, one draft PR is created or updated.
+- If a previous run pushed the branch but failed to create its PR, the next run recovers the PR from the existing branch diff.
+- A PR closed for the exact same branch revision is not recreated automatically; new commits allow a new PR.
+- Conflicts while merging `main` into an automation branch fail the job with a clear message; no force-push or blind conflict resolution is used.
 
 ### Weekly (automated)
 
@@ -22,6 +25,14 @@ This guide covers routine operation of the self-maintaining catalog. The agent/a
 
 - **Validate catalog** checks schemas, references, security invariants, snapshot freshness and tests.
 - It runs with `contents: read` and does not execute skill content.
+
+## 1.1 Current contract
+
+- Catalog version: `0.3.0`.
+- Schema version: `2`; v1 reference schemas remain under `schemas/v1/`.
+- Snapshot `base` uses `branch` on `main` and `commit` in release bundles.
+- Promotion is transactional and validates the exact candidate revision before writing.
+- See [MIGRATION-v1-to-v2.md](MIGRATION-v1-to-v2.md) before connecting a v1-only consumer.
 
 ## 2. Reviewing a discovery PR
 
@@ -186,12 +197,13 @@ npm ci --ignore-scripts
 npm run check
 npm run snapshot:check
 npm run discovery:dry
-npm run discovery:run -- --source anthropic-official --force
+npm run discovery:run -- --source anthropic-official --force --output artifacts/discovery-run.json
+npm run discovery:gate -- artifacts/discovery-run.json
 npm run candidate:promote -- --candidate "<id>" --category <category>
 npm run verify:skill -- --skill <id> --dir <downloaded-directory>
 npm run check:upstream -- --strict
 npm run check:sources -- --strict
-npm run build:release -- --expect-tag v0.2.0
+npm run build:release -- --expect-tag v0.3.0
 ```
 
 ## 12. What remains manual by design
@@ -204,3 +216,4 @@ npm run build:release -- --expect-tag v0.2.0
 - Any change to the published catalog revision.
 
 No automation may silently publish unreviewed content or update an installed skill.
+

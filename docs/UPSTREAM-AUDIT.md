@@ -1,8 +1,8 @@
 # Upstream Audit — 2026-12-09
 
-This report records what was verified for catalog release `0.2.0`, followed by the original `0.1.0` evidence. It is point-in-time evidence, not a continuing guarantee.
+This report records what was verified for catalog release `0.3.0`, followed by the original `0.1.0` evidence. It is point-in-time evidence, not a continuing guarantee.
 
-## 0.2.0 re-audit summary
+## 0.3.0 stabilization audit
 
 | Check | Result |
 | --- | --- |
@@ -15,13 +15,13 @@ This report records what was verified for catalog release `0.2.0`, followed by t
 | Scan findings | 0 high, 0 critical, 13 medium, 2 low |
 | Manual security reviews | 0 |
 | Verified agent compatibility | 0 |
-| Pending discovery candidates | 11 (not installable) |
+| Pending discovery candidates | 16 records (11 pending, 5 superseded; not installable) |
 | Catalog sources healthy | 4 healthy / 1 unsupported |
 | Upstream entries healthy | 24 / 24 |
 
 All full files, modes, sizes and SHA-256 values are recorded in `catalog.json` under `source.integrity`. The entry-point hash remains under `source.contentHash`. License text evidence is recorded under `license`.
 
-### 0.2.0 external catalog observations
+### 0.3.0 external catalog observations
 
 | Source | HTTP | Size | Entries | Status |
 | --- | --- | ---: | ---: | --- |
@@ -31,11 +31,11 @@ All full files, modes, sizes and SHA-256 values are recorded in `catalog.json` u
 | VoltAgent Awesome Agent Skills | 200 | ~253 KB | 1,497+ | healthy (Markdown) |
 | Tech Leads Club | repository reachable | — | — | unsupported; no static skill catalog |
 
-### 0.2.0 discovery candidates
+### 0.3.0 discovery candidates
 
 Eleven candidates were generated from Anthropic, Vercel Labs and HeyGen. They remain in `discovery/candidates.json` and are not published. The candidate set was limited to relevant skills; Anthropic `claude-api`, `doc-coauthoring` and low-relevance demos were excluded by configuration or blockers.
 
-### 0.2.0 limitations
+### 0.3.0 limitations
 
 - Static scans are heuristics, not a security audit.
 - No dependency was installed or runtime-tested.
@@ -286,3 +286,5 @@ A failure does not authorize automatic removal. Investigate whether:
 - the source now requires authentication.
 
 Update the catalog only after verifying the new revision and its license. Keep the prior last-known-good catalog in consumers.
+
+

@@ -10,7 +10,7 @@ Verified on **2026-12-09**:
 
 | ID | Catalog format | Provider | Usable as | Default | Verified URL | License |
 | --- | --- | --- | --- | --- | --- | --- |
-| `rtl-terminal-skills` | Native JSON schema v1 | `native` | `native` | **Yes** | `catalog.json` on `main` | MIT |
+| `rtl-terminal-skills` | Native JSON schema v2 | `native` | `native` | **Yes** | `catalog.json` on `main` | MIT |
 | `agentic-awesome-skills` | Custom JSON (`catalogSchemaVersion 2.0.0`) | `json-adapter` | `discovery-only` | No | `data/catalog.json` | MIT code, CC BY 4.0 written content, upstream skill licenses |
 | `agent-skill-exchange` | Custom JSON (`version 2.0`) | `json-adapter` | `reference-only` | No | `skills.json` | MIT; listed skills retain upstream licenses |
 | `tech-leads-club` | No verified static skill catalog | `unknown` | `unsupported` | No | **None** | MIT with a dual-licensing note |
@@ -161,9 +161,11 @@ Steps:
 2. Enforce the source's `refreshPolicy` limits.
 3. Parse JSON.
 4. Validate against `schemas/catalog.schema.json`.
-5. Verify `schemaVersion` is supported.
+5. Verify `schemaVersion` is supported (current native contract: 2).
 6. Cache by `catalogVersion` and content hash.
 7. Search locally.
+
+The native source format is `rtl-terminal-catalog-v2`. Health checks still recognize the historical `rtl-terminal-catalog-v1` identifier, but v1 data is reference-only and is not served as the native contract.
 
 A native source failure should keep the prior last-known-good catalog. Never delete installed-skill metadata because a refresh failed.
 

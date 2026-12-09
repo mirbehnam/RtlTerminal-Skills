@@ -1,6 +1,6 @@
 # Architecture
 
-This document describes how RTL Terminal Skills is structured, why it is static-first, and where the trust boundaries sit. It is a design record for the self-maintaining `0.2.0` catalog and schema version `1`.
+This document describes how RTL Terminal Skills is structured, why it is static-first, and where the trust boundaries sit. It is a design record for the stabilized `0.3.0` catalog and schema version `2`.
 
 ## 1. Goals and non-goals
 
@@ -254,7 +254,7 @@ See [SECURITY.md](../SECURITY.md) for reporting and the threat model.
 | `packsVersion` | Pack collection release | Independent SemVer for pack changes |
 | `updatedAt` | Last meaningful catalog change | Date only; do not touch for cosmetic churn |
 
-Additive optional fields may appear in a minor catalog release while `schemaVersion` stays the same. Removing fields, changing semantics, renaming enums or making optional fields required requires a new schema version.
+Additive optional fields may appear in a minor catalog release while `schemaVersion` stays the same **only if existing strict validators still accept them**. Because v1 objects use `additionalProperties: false`, new optional fields and enum values can be breaking for v1 consumers. That is why the stabilized contract is schema v2. Removing fields, changing semantics, renaming enums or making optional fields required always requires a new schema version. v1 reference schemas remain under `schemas/v1/`; see [MIGRATION-v1-to-v2.md](MIGRATION-v1-to-v2.md).
 
 ## 9. Key design decisions
 
@@ -384,7 +384,7 @@ The current repository deliberately stops before those features. No RTL Terminal
 - Dependency metadata is derived from upstream documentation and file inventory, not runtime testing.
 - The OpenAI skills repository is deprecated upstream; its five entries are marked accordingly.
 - `Tech Leads Club` has no verified static skill catalog URL and is therefore disabled and unsupported.
-- The catalog contains 24 curated entries and 11 pending candidates, not a complete ecosystem index.
+- The catalog contains 24 curated entries and 16 candidate records (11 pending, 5 superseded), not a complete ecosystem index.
 - Upstream sources can move or remove commits; pinned checks are point-in-time evidence.
 - License metadata is text evidence, not legal advice.
 - Discovery candidate review, category assignment and promotion remain manual.

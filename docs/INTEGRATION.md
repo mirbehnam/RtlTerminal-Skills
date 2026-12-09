@@ -75,7 +75,12 @@ https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/main/snapshot.jso
 https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/main/catalog.json
 ```
 
-Fetch `snapshot.json` first. It lists every distribution file with its byte size and SHA-256 plus a deterministic `contentId`. Download the listed files from the same commit or release, verify them, and only then replace the local cache. See [SNAPSHOT.md](SNAPSHOT.md).
+Fetch `snapshot.json` first. It lists every distribution file with its byte size and SHA-256 plus a deterministic `contentId`. The snapshot also has a `base` locator:
+
+- `base.kind: "branch"` on `main`: resolve the current commit once with `git ls-remote` or a single API call, then fetch `snapshot.json` and every file from that exact commit.
+- `base.kind: "commit"` in a release: use the immutable release assets.
+
+Download the listed files from the same base, verify them, and only then replace the local cache. If `main` moves mid-download, hash validation fails and the consumer retries from a newly resolved commit. See [SNAPSHOT.md](SNAPSHOT.md).
 
 **Release assets:**
 
@@ -163,7 +168,7 @@ Python's standard library does not validate JSON Schema. Add a local validator o
 
 ## 5. Validation
 
-Validate against the schema shipped in `schemas/` and pinned to the catalog's `schemaVersion`.
+Validate against the schema shipped in `schemas/` and pinned to the catalog's `schemaVersion`. The current native contract is schema version 2; v1 is reference-only. See [MIGRATION-v1-to-v2.md](MIGRATION-v1-to-v2.md).
 
 Checks to perform:
 
@@ -197,6 +202,7 @@ snapshotVersion
 catalogVersion
 schemaVersion
 snapshotContentId
+base (kind, repository, ref, commit)
 files[] (path, bytes, sha256)
 fetchedAt
 etag
@@ -368,7 +374,7 @@ python-package/openai
 external-service/openai-api
 ```
 
-`registryId` is `null` in schema version 1. The RTL Terminal Tool Registry contract has not been verified.
+`registryId` remains `null` in schema version 2. The RTL Terminal Tool Registry contract has not been verified.
 
 Integration rules:
 

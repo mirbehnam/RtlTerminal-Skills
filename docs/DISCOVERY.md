@@ -74,12 +74,14 @@ configured source
 
 The full snapshot is produced by `scripts/lib/skill-source.mjs`. No downloaded content is executed.
 
-### Quick fingerprint vs full tree hash
+### Effective fingerprint vs full tree hash
 
-- **Quick fingerprint** is computed from Git tree entries (`mode`, `type`, `size`, blob SHA, path). It avoids downloading unchanged skills.
+- **Quick tree fingerprint** is computed from Git tree entries (`mode`, `type`, `size`, blob SHA, path).
+- **Effective license fingerprint** covers the actual license path, scope, evidence SHA-256 and detected SPDX. A repository-root license change therefore changes the effective fingerprint of every skill using it; a skill-local license change affects only that skill.
+- **Combined fingerprint** combines the quick tree fingerprint, effective license fingerprint and parser/scanner/config versions.
 - **Full tree hash** is `sha256-tree-v1` over per-file SHA-256 values. It is stored in the catalog for install-time verification.
 
-A repository can change without changing a particular skill. Discovery compares per-skill content and does not emit an update when the skill's full content ID is unchanged.
+A repository can change without changing a particular skill. Discovery compares per-skill content **and effective license evidence**. It does not emit an update when both content and license are unchanged. A license text change with the same SPDX identifier still changes the evidence hash and produces a `license-change` candidate.
 
 ## 4. Candidate records
 
@@ -94,7 +96,9 @@ Each candidate includes:
 - a proposed catalog entry;
 - file change summary;
 - license, frontmatter and security-scan evidence;
-- blockers and reasons.
+- `observation` (run ID, observed commit) and `revisionRelation`;
+- explicit `supersedes` / `supersededBy` relationships;
+- current blockers and review/invalidation history.
 
 `pending` candidates are review artifacts. They are not returned by the published catalog and are not installable.
 
@@ -113,21 +117,39 @@ A blocked candidate must be fixed at the source or explicitly assessed. The prom
 ### Candidate status changes
 
 - Discovery sets new findings to `pending` or `blocked`.
-- A newer revision supersedes an older pending candidate.
-- Approved and rejected history is preserved.
+- Superseding is explicit and uses Git ancestry or direct revision relationships, never SHA string ordering.
+- If revision ancestry is divergent or unknown, both candidates remain for review; neither is auto-superseded.
+- Automated blockers are replaced by the current assessment on every merge.
+- A previously approved candidate that receives a new blocker becomes `blocked` with an invalidation record.
+- A resolved blocker can return a candidate to `pending`.
+- Approved/rejected history is preserved, but a decision is never transferred to a different revision.
 - Running the same discovery twice does not rewrite unchanged records.
 
 ## 5. State and idempotency
 
-`discovery/state.json` records the resolved commit and quick fingerprint per source skill. It is an optimization, not published catalog data.
+`discovery/state.json` is schema version 2 and records:
 
-- No candidates → no candidate/report/state write in the repository.
-- Same source commit → source is skipped.
-- Content-identical change → no update candidate.
-- Same candidate → no file rewrite.
+- engine, parser and scanner versions;
+- a configuration fingerprint;
+- the observed commit and the fully checked commit;
+- source/skill status, attempts, last error and next retry run;
+- quick, effective-license and combined fingerprints;
+- last checked run for fairness.
+
+It is an optimization and retry ledger, not published catalog data.
+
+- Same source commit is skipped only when the source is **complete**, the configuration/version fingerprint matches and all skills are complete.
+- A source is complete only when every relevant skill was checked successfully and no candidate/skill limit truncated the run.
+- Failed skills are retried on later runs even when the source commit is unchanged.
+- Retry has bounded attempts and a small next-retry-run backoff; it is not an infinite loop.
+- Fair ordering prioritizes failed skills, then unseen skills, then the least-recently-checked skills, preventing starvation.
+- A truncated Git tree is never used to infer deletion.
+- A content-identical change with unchanged license evidence produces no candidate, but state may still advance.
+- State is written even when no candidate is produced; state-only changes are cached/artifacts and do not create a repository commit or PR.
+- Candidate/report changes are separate from state changes.
 - A stale state can be bypassed with `--force`.
-- The GitHub Actions workflow restores/saves `discovery/state.json` with the Actions cache, so an unchanged source does not require a commit just to advance optimization state.
-- Local runs do not use the Actions cache. A content-identical repository change may be rescanned on the next local run; this is a performance cost, not a correctness issue.
+- The GitHub Actions workflow restores/saves `discovery/state.json` with the Actions cache. Losing the cache only causes a rescan; it never deletes candidates or changes the catalog.
+- Dry-run writes no catalog, candidate, state or permanent report file.
 
 ## 6. Promotion
 
@@ -166,9 +188,13 @@ The maintainer workflow **Promote candidate** wraps the same tool in a draft PR.
 - Offline validation runs before network discovery.
 - A stable branch `automation/skill-discovery` is reused.
 - No changes → no commit and no PR.
-- Changes → commit `discovery/`, push branch, create/update one draft PR.
+- Candidate/report changes → commit only `discovery/candidates.json`, `discovery/report.md` and `discovery/state.json`; push branch; create/update one draft PR.
+- State-only changes are written to the Actions cache/artifact and do not create a commit or PR.
+- PR creation is independent of whether the current run committed anything. A missing PR is recovered from an existing branch diff.
+- A closed PR for the exact same branch HEAD is not recreated automatically.
+- A branch with no candidate diff closes a stale open PR and creates no duplicate.
 - The PR body is the generated discovery report.
-- The workflow never merges.
+- The workflow never merges and never force-pushes.
 - Dry-run is the manual default.
 
 ### GitHub token limitation
@@ -178,8 +204,9 @@ GitHub does not start new workflow runs for events caused by the repository `GIT
 This repository handles that honestly:
 
 1. The discovery job validates the catalog and candidate schema before pushing.
-2. `validate-automation.yml` runs after the discovery workflow and checks out `automation/skill-discovery` with a read-only token.
-3. For required PR checks, configure a GitHub App token as documented in [MAINTAINER-GUIDE.md](MAINTAINER-GUIDE.md). An App-created PR triggers normal workflows.
+2. `validate-automation.yml` runs after discovery **and** promotion, resolves both automation branches, checks out the exact SHA, merges current `main`, and validates with a read-only token.
+3. The exact SHA is recorded in the job summary; if the branch moves during validation, the result is marked as applying only to the old SHA.
+4. This fallback is **not equivalent** to a required PR check. For normal required checks, configure a GitHub App token as documented in [MAINTAINER-GUIDE.md](MAINTAINER-GUIDE.md). An App-created PR triggers normal workflows.
 
 No security setting is bypassed. No long-lived PAT is stored.
 
@@ -194,8 +221,11 @@ The engine distinguishes:
 | Existing skill license text/SPDX changes | `license-change` |
 | `requirements.txt`, `package.json`, `pyproject.toml`, etc. changes | `dependency-change` |
 | Existing catalog path disappears from a successful tree | `broken-source` |
-| Repo commit changes but skill content is identical | **No candidate** |
-| Network timeout/rate limit/404 | **No candidate and no deprecation** |
+| Repo commit changes but skill content and effective license are identical | **No candidate** |
+| Repository-root license text changes | `license-change` for every skill using it |
+| Skill-local license text changes | `license-change` only for that skill |
+| License removed/renamed/unknown | Blocked candidate with explicit reason |
+| Network timeout/rate limit/404/truncated tree | **No candidate, no deprecation, retry later** |
 | Skill path renamed | New/broken candidates for review; provenance must be resolved manually |
 
 Lifecycle states are never changed automatically by a failed network check.
