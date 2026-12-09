@@ -6,7 +6,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 **Milestone 1 target:** catalog `0.2.0`, schema `1`, discovery/candidate pipeline, independent revisions, full content integrity, snapshot consistency, automated PRs and honest health reporting.<br>
 **Milestone 2 target:** catalog `0.3.0`, schema `2`, corrected license tracking, retries, revision ordering, candidate security, PR recovery, transactional promotion and stable consumer contract.
 
-**Current status (2026-12-09):** catalog `0.3.1`, schema `2`, 24 published skills, 30 candidate records (14 pending, 16 superseded). 72 offline tests pass; all 24 entries were re-enriched with scan coverage metadata; snapshot/catalog/candidates are locally validated. Final push and remote CI verification are in progress. Required owner actions, candidate review/promotion and release approval remain.
+**Current status (2026-12-09):** catalog `0.3.1`, schema `2`, 24 published skills, 30 candidate records (14 pending, 16 superseded). 72 offline tests pass; all 24 entries were re-enriched with scan coverage metadata; snapshot/catalog/candidates match the remote raw files; latest GitHub Actions **Validate catalog** run succeeded on `38e3504`; full upstream 24/24 and source health 4 healthy + 1 unsupported. Required owner actions, candidate review/promotion and release approval remain.
 
 ---
 
@@ -223,7 +223,7 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 - [x] Reports honest
 - [x] Docs consistent
 - [x] Tests pass
-- [x] Remote commit and CI verified (`daa4790` Validate catalog success)
+- [x] Remote commit and CI verified (`38e3504` Validate catalog success)
 - [x] TODO reflects final state
 - [x] Integration contract ready
 
@@ -329,7 +329,7 @@ Baseline reviewed commit: `205fb1a71badcaa8f4590f8b2253afee49aca695`. This miles
 - [x] Run discovery dry-run and state-only checks
 - [x] Validate snapshot and release bundles
 - [x] Run upstream and source health checks
-- [ ] Verify GitHub Actions on the final pushed commit
+- [x] Verify GitHub Actions on the final pushed commit
 - [x] Update README, CHANGELOG and technical docs for final counts and limitations
 
 ## M3 change log
@@ -337,6 +337,7 @@ Baseline reviewed commit: `205fb1a71badcaa8f4590f8b2253afee49aca695`. This miles
 - 2026-12-09: Created the final bug-fix milestone from the reviewed `205fb1a` baseline.
 - 2026-12-09: Fixed transient license cache poisoning, security re-evaluation, scan coverage reporting, bounded discovery completion, lifecycle promotion, promotion hardening, workflow recovery and cache reconciliation.
 - 2026-12-09: Re-enriched all 24 published entries with coverage metadata (`catalogVersion` `0.3.1`), refreshed the discovery queue to 30 records, and passed 72 offline tests, snapshot/release validation, 24/24 upstream checks and source health.
+- 2026-12-09: Pushed `38e3504`; **Validate catalog** succeeded and remote `catalog.json`, `snapshot.json`, `discovery/candidates.json` and `discovery/state.json` match the local files.
 
 ---
 
