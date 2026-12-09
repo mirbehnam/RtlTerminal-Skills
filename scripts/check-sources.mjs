@@ -31,15 +31,16 @@ function validatePayload(source, text) {
     }
     return { status: "healthy", reportedTotal: parsed.total ?? parsed.skills.length };
   }
-  if (source.catalogFormat === "rtl-terminal-catalog-v1") {
+  if (source.catalogFormat === "rtl-terminal-catalog-v1" || source.catalogFormat === "rtl-terminal-catalog-v2") {
     let parsed;
     try {
       parsed = JSON.parse(text);
     } catch {
       return { status: "invalid-format", error: "Response is not valid JSON." };
     }
-    if (parsed.schemaVersion !== 1) {
-      return { status: "unsupported-schema", error: `Unsupported schemaVersion: ${parsed.schemaVersion}` };
+    const expected = source.catalogFormat === "rtl-terminal-catalog-v2" ? 2 : 1;
+    if (parsed.schemaVersion !== expected) {
+      return { status: "unsupported-schema", error: `Unsupported schemaVersion: ${parsed.schemaVersion}; expected ${expected}` };
     }
     if (!Array.isArray(parsed.skills)) {
       return { status: "invalid-format", error: "Missing skills[] array." };

@@ -15,6 +15,7 @@ import {
 import { detectLicense } from "./license.mjs";
 
 const treeCache = new Map();
+const licenseFingerprintCache = new Map();
 
 export class UpstreamError extends Error {
   constructor(message, { status = null, code = "upstream-error", retryable = false } = {}) {
@@ -96,6 +97,53 @@ export async function fetchRawFile(repository, commit, repoPath, limits = {}) {
   });
   if (!result.ok) throw new UpstreamError(`Unable to read ${repoPath}: HTTP ${result.status}`, { status: result.status });
   return result;
+}
+
+export async function getLicenseFingerprint({ repository, commit, path: licensePath, limits = {} }) {
+  if (!licensePath) {
+    return {
+      path: null,
+      exists: false,
+      evidenceHash: null,
+      detectedSpdx: null,
+      effectiveHash: sha256("no-license")
+    };
+  }
+  const cacheKey = `${repository}@${commit}:${licensePath}`;
+  if (licenseFingerprintCache.has(cacheKey)) return licenseFingerprintCache.get(cacheKey);
+
+  try {
+    const result = await fetchRawFile(repository, commit, licensePath, {
+      ...limits,
+      maxFileBytes: limits.maxFileBytes ?? 1024 * 1024
+    });
+    const text = result.buffer.toString("utf8");
+    const detection = detectLicense(text);
+    const evidenceHash = sha256(result.buffer);
+    const fingerprint = {
+      path: licensePath,
+      exists: true,
+      evidenceHash,
+      detectedSpdx: detection.detectedSpdx,
+      effectiveHash: sha256(
+        JSON.stringify({ path: licensePath, evidenceHash, detectedSpdx: detection.detectedSpdx })
+      )
+    };
+    licenseFingerprintCache.set(cacheKey, fingerprint);
+    return fingerprint;
+  } catch (error) {
+    const missing = error instanceof UpstreamError && error.status === 404;
+    const fingerprint = {
+      path: licensePath,
+      exists: false,
+      evidenceHash: null,
+      detectedSpdx: null,
+      effectiveHash: sha256(JSON.stringify({ path: licensePath, missing, error: missing ? "missing" : "error" }))
+    };
+    licenseFingerprintCache.set(cacheKey, fingerprint);
+    if (!missing) throw error;
+    return fingerprint;
+  }
 }
 
 export function quickTreeFingerprint(tree, skillPath) {

@@ -23,7 +23,7 @@ export function candidateIdFor({ kind, logicalId, fromRevision = null, toRevisio
 export function loadCandidateFile(root) {
   const file = path.join(root, "discovery", "candidates.json");
   if (!fs.existsSync(file)) {
-    return { schemaVersion: 1, candidates: [] };
+    return { schemaVersion: 2, candidates: [] };
   }
   return JSON.parse(fs.readFileSync(file, "utf8"));
 }
@@ -65,7 +65,7 @@ export function validateCandidate(candidate) {
 export function validateCandidateFile(document) {
   const errors = [];
   if (!document || typeof document !== "object") return ["Candidate file must be an object."];
-  if (document.schemaVersion !== 1) errors.push("Candidate schemaVersion must be 1.");
+  if (document.schemaVersion !== 2) errors.push("Candidate schemaVersion must be 2.");
   if (!Array.isArray(document.candidates)) {
     errors.push("candidates must be an array.");
     return errors;
@@ -85,9 +85,10 @@ export function validateCandidateFile(document) {
 
 /**
  * Merge discovered candidates idempotently.
- * - Existing statuses are preserved for the same candidateId.
- * - Pending/blocked candidates for the same logical skill are superseded by a newer revision.
- * - Approved/rejected history is never rewritten.
+ * - Maintainer decisions are preserved.
+ * - Automated blockers are always replaced by the current assessment.
+ * - Superseding is explicit (`supersedes` from revision ancestry), never SHA string ordering.
+ * - Approved/rejected history is preserved; an approved candidate can be invalidated by new blockers.
  */
 function comparable(candidate) {
   const copy = { ...candidate };
@@ -95,58 +96,89 @@ function comparable(candidate) {
   return canonicalJson(copy);
 }
 
+function historyEntry(candidate, reason, date) {
+  const history = Array.isArray(candidate.reviewHistory) ? [...candidate.reviewHistory] : [];
+  history.push({ at: date, reason });
+  return history;
+}
+
 export function upsertCandidates(existingCandidates, discoveredCandidates, date = new Date().toISOString().slice(0, 10)) {
   const byId = new Map(existingCandidates.map((candidate) => [candidate.candidateId, structuredClone(candidate)]));
-  const latestByLogicalId = new Map();
 
   for (const discovered of discoveredCandidates) {
     const candidate = { ...structuredClone(discovered) };
     const existing = byId.get(candidate.candidateId);
     if (existing) {
-      candidate.status = existing.status;
       candidate.createdAt = existing.createdAt;
       candidate.approvedAt = existing.approvedAt ?? null;
       candidate.reviewNotes = existing.reviewNotes ?? null;
-      candidate.blockers = existing.blockers ?? candidate.blockers ?? [];
+      candidate.reviewHistory = existing.reviewHistory ?? [];
+      candidate.supersedes = existing.supersedes ?? candidate.supersedes ?? [];
+      candidate.supersededBy = existing.supersededBy ?? null;
+      candidate.invalidatedAt = existing.invalidatedAt ?? null;
+      candidate.invalidatedReason = existing.invalidatedReason ?? null;
       candidate.updatedAt = date;
+
+      // Automated findings are current, not historical.
+      candidate.blockers = candidate.blockers ?? [];
+
+      if (existing.status === "approved") {
+        if (candidate.blockers.length > 0) {
+          candidate.status = "blocked";
+          candidate.invalidatedAt = date;
+          candidate.invalidatedReason = "New automated findings require re-review.";
+          candidate.reviewHistory = historyEntry(existing, candidate.invalidatedReason, date);
+        } else {
+          candidate.status = "approved";
+        }
+      } else if (existing.status === "rejected") {
+        candidate.status = "rejected";
+      } else if (existing.status === "superseded") {
+        candidate.status = "superseded";
+        candidate.supersededBy = existing.supersededBy ?? null;
+      } else {
+        candidate.status = candidate.blockers.length > 0 ? "blocked" : "pending";
+      }
+
       if (comparable(candidate) === comparable(existing)) {
         byId.set(candidate.candidateId, existing);
-        const prior = latestByLogicalId.get(candidate.logicalId);
-        if (!prior || String(candidate.toRevision || "").localeCompare(String(prior.toRevision || "")) > 0) {
-          latestByLogicalId.set(candidate.logicalId, existing);
-        }
         continue;
       }
     } else {
-      candidate.status = candidate.status ?? "pending";
+      candidate.status = candidate.status ?? (candidate.blockers?.length ? "blocked" : "pending");
       candidate.createdAt = date;
       candidate.updatedAt = date;
       candidate.approvedAt = null;
       candidate.reviewNotes = null;
+      candidate.reviewHistory = [];
+      candidate.supersedes = candidate.supersedes ?? [];
+      candidate.supersededBy = null;
+      candidate.invalidatedAt = null;
+      candidate.invalidatedReason = null;
       candidate.blockers = candidate.blockers ?? [];
     }
     byId.set(candidate.candidateId, candidate);
-    const prior = latestByLogicalId.get(candidate.logicalId);
-    if (!prior || String(candidate.toRevision || "").localeCompare(String(prior.toRevision || "")) > 0) {
-      latestByLogicalId.set(candidate.logicalId, candidate);
-    }
   }
 
+  // Explicit supersede instructions only. No SHA or date guessing.
   for (const [id, candidate] of byId) {
-    if (candidate.status !== "pending" && candidate.status !== "blocked") continue;
-    const latest = latestByLogicalId.get(candidate.logicalId);
-    if (latest && latest.candidateId !== id) {
-      byId.set(id, {
-        ...candidate,
+    if (!Array.isArray(candidate.supersedes)) continue;
+    for (const supersededId of candidate.supersedes) {
+      const target = byId.get(supersededId);
+      if (!target) continue;
+      if (target.status !== "pending" && target.status !== "blocked") continue;
+      byId.set(supersededId, {
+        ...target,
         status: "superseded",
+        supersededBy: id,
         updatedAt: date,
-        reviewNotes: `Superseded by ${latest.candidateId}.`
+        reviewHistory: historyEntry(target, `Superseded by ${id}.`, date)
       });
     }
   }
 
   const candidates = sortCandidates([...byId.values()]);
-  return { schemaVersion: 1, candidates };
+  return { schemaVersion: 2, candidates };
 }
 
 export function writeCandidateFile(root, document) {

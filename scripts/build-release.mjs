@@ -4,11 +4,13 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { ROOT, readJson, canonicalJson } from "./lib/repository.mjs";
 import { validateRepository } from "./lib/validation.mjs";
+import { buildSnapshot } from "./lib/snapshot.mjs";
 
 function parseArgs(argv) {
-  const options = { expectTag: null };
+  const options = { expectTag: null, baseCommit: null };
   for (let index = 0; index < argv.length; index += 1) {
     if (argv[index] === "--expect-tag") options.expectTag = argv[++index];
+    else if (argv[index] === "--base-commit") options.baseCommit = argv[++index];
     else throw new Error(`Unknown argument: ${argv[index]}`);
   }
   return options;
@@ -61,13 +63,30 @@ const files = [
   "LICENSE"
 ];
 
-const checksums = [];
 for (const relativePath of files.sort()) {
   const source = path.join(ROOT, relativePath);
   const target = path.join(dist, relativePath);
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.copyFileSync(source, target);
-  const buffer = fs.readFileSync(target);
+}
+
+let releaseSnapshot = snapshot;
+if (options.baseCommit) {
+  const generated = buildSnapshot(ROOT, {
+    base: {
+      kind: "commit",
+      repository: catalog.repository,
+      ref: null,
+      commit: options.baseCommit
+    }
+  });
+  fs.writeFileSync(path.join(dist, "snapshot.json"), generated.output, "utf8");
+  releaseSnapshot = generated.snapshot;
+}
+
+const checksums = [];
+for (const relativePath of files.sort()) {
+  const buffer = fs.readFileSync(path.join(dist, relativePath));
   checksums.push({
     path: relativePath,
     bytes: buffer.length,
@@ -76,13 +95,14 @@ for (const relativePath of files.sort()) {
 }
 
 const manifest = {
-  schemaVersion: 1,
+  schemaVersion: 2,
   catalogId: catalog.id,
   catalogVersion: catalog.catalogVersion,
   packsVersion: packs.packsVersion,
   catalogUpdatedAt: catalog.updatedAt,
-  snapshotVersion: snapshot.snapshotVersion,
-  snapshotContentId: snapshot.contentId,
+  snapshotVersion: releaseSnapshot.snapshotVersion,
+  snapshotContentId: releaseSnapshot.contentId,
+  snapshotBase: releaseSnapshot.base,
   skillCount: catalog.skills.length,
   packCount: packs.packs.length,
   files: checksums

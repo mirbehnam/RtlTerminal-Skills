@@ -14,7 +14,7 @@
       "type": "string"
     },
     "schemaVersion": {
-      "const": 1
+      "const": 2
     },
     "candidates": {
       "type": "array",
@@ -289,6 +289,88 @@
             "type": "string",
             "maxLength": 500
           }
+        },
+        "observation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "runId",
+            "observedAt",
+            "observedCommit"
+          ],
+          "properties": {
+            "runId": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "observedAt": {
+              "$ref": "#/$defs/date"
+            },
+            "observedCommit": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            }
+          }
+        },
+        "revisionRelation": {
+          "type": "string",
+          "enum": [
+            "same",
+            "newer",
+            "older",
+            "divergent",
+            "unknown"
+          ]
+        },
+        "supersedes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "supersededBy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "at",
+              "reason"
+            ],
+            "properties": {
+              "at": {
+                "$ref": "#/$defs/date"
+              },
+              "reason": {
+                "type": "string",
+                "maxLength": 500
+              }
+            }
+          }
+        },
+        "invalidatedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "invalidatedReason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
         },
         "createdAt": {
           "$ref": "#/$defs/date"

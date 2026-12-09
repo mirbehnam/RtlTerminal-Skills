@@ -11,6 +11,7 @@
     "catalogId",
     "catalogVersion",
     "catalogUpdatedAt",
+    "base",
     "algorithm",
     "files",
     "contentId"
@@ -20,7 +21,7 @@
       "type": "string"
     },
     "schemaVersion": {
-      "const": 1
+      "const": 2
     },
     "snapshotVersion": {
       "type": "string",
@@ -37,6 +38,49 @@
     "catalogUpdatedAt": {
       "type": "string",
       "format": "date"
+    },
+    "base": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "repository",
+        "ref",
+        "commit"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "branch",
+            "commit",
+            "release"
+          ]
+        },
+        "repository": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 250
+        },
+        "commit": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
     },
     "algorithm": {
       "const": "sha256-files-v1"

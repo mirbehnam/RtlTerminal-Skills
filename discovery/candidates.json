@@ -1,6 +1,6 @@
 {
   "$schema": "../schemas/candidates.schema.json",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "candidates": [
     {
       "candidateId": "new-skill:anthropics/skills/internal-comms:c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -234,6 +234,13 @@
           "name": "internal-comms",
           "descriptionLength": 329
         },
+        "licenseFingerprint": {
+          "path": "skills/internal-comms/LICENSE.txt",
+          "exists": true,
+          "evidenceHash": "sha256:bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+          "detectedSpdx": "Apache-2.0",
+          "effectiveHash": "sha256:e828ef7499a523d5c03c693087757cfb1f00851f6f81ffb1991a106a53f5b64c"
+        },
         "licenseDetection": {
           "detectedSpdx": "Apache-2.0",
           "confidence": "high",
@@ -250,6 +257,13 @@
         "scanScopeCount": 6,
         "dependencyFiles": []
       },
+      "observation": {
+        "runId": 1,
+        "observedAt": "2026-12-09",
+        "observedCommit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+      },
+      "revisionRelation": "unknown",
+      "supersedes": [],
       "blockers": [],
       "reasons": [
         "Category is not assigned; maintainer must select a valid category before promotion."
@@ -257,7 +271,11 @@
       "createdAt": "2026-12-09",
       "updatedAt": "2026-12-09",
       "approvedAt": null,
-      "reviewNotes": null
+      "reviewNotes": null,
+      "reviewHistory": [],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
     },
     {
       "candidateId": "new-skill:anthropics/skills/slack-gif-creator:c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -266,8 +284,8 @@
       "logicalId": "anthropics/skills/slack-gif-creator",
       "sourceId": "github:anthropics/skills",
       "sourcePath": "skills/slack-gif-creator",
-      "title": "New skill: Slack Gif Creator",
-      "summary": "Discovered Slack Gif Creator at c82f95bc9d46...",
+      "title": "New skill: Slack GIF Creator",
+      "summary": "Discovered Slack GIF Creator at c82f95bc9d46...",
       "publisher": {
         "id": "anthropics",
         "name": "Anthropic",
@@ -503,6 +521,13 @@
           "name": "slack-gif-creator",
           "descriptionLength": 227
         },
+        "licenseFingerprint": {
+          "path": "skills/slack-gif-creator/LICENSE.txt",
+          "exists": true,
+          "evidenceHash": "sha256:bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+          "detectedSpdx": "Apache-2.0",
+          "effectiveHash": "sha256:e93f5e08d5e6f08e0e5dd3fd82a60aa79a10e0a8438efd5fd64b945829cf0f7b"
+        },
         "licenseDetection": {
           "detectedSpdx": "Apache-2.0",
           "confidence": "high",
@@ -519,6 +544,13 @@
         "scanScopeCount": 7,
         "dependencyFiles": []
       },
+      "observation": {
+        "runId": 1,
+        "observedAt": "2026-12-09",
+        "observedCommit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+      },
+      "revisionRelation": "unknown",
+      "supersedes": [],
       "blockers": [],
       "reasons": [
         "Category is not assigned; maintainer must select a valid category before promotion."
@@ -526,12 +558,280 @@
       "createdAt": "2026-12-09",
       "updatedAt": "2026-12-09",
       "approvedAt": null,
-      "reviewNotes": null
+      "reviewNotes": null,
+      "reviewHistory": [],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
+    },
+    {
+      "candidateId": "new-skill:heygen-com/hyperframes/figma:1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "kind": "new-skill",
+      "status": "pending",
+      "logicalId": "heygen-com/hyperframes/figma",
+      "sourceId": "github:heygen-com/hyperframes",
+      "sourcePath": "skills/figma",
+      "title": "New skill: Figma",
+      "summary": "Discovered Figma at 1302343e59bd...",
+      "publisher": {
+        "id": "heygen-com",
+        "name": "HeyGen",
+        "url": "https://github.com/heygen-com"
+      },
+      "source": {
+        "repository": "https://github.com/heygen-com/hyperframes",
+        "ref": "main",
+        "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+        "path": "skills/figma",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": null,
+      "toRevision": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "proposedSkill": {
+        "id": "heygen-com/hyperframes/figma",
+        "name": "figma",
+        "displayName": "Figma",
+        "description": "Bring Figma into a HyperFrames video - rendered assets, brand tokens, components, storyboard frames as reconstructed motion (frames read as states, not slides), shaders and connector-assisted motion. Use when the person asks to use a Figma design, frame, logo or brand in a video; a bare figma.com link is not that ask.",
+        "publisher": {
+          "id": "heygen-com",
+          "name": "HeyGen",
+          "url": "https://github.com/heygen-com"
+        },
+        "category": null,
+        "tags": [
+          "figma"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/heygen-com/hyperframes",
+          "ref": "main",
+          "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+          "tag": null,
+          "path": "skills/figma",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:af8c3893a1dc775baee7d86815ae4f7dbded62675d81f2aee4b09406dbb236ab",
+          "contentHashScope": "entryPoint",
+          "licensePath": "LICENSE",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:af8c3893a1dc775baee7d86815ae4f7dbded62675d81f2aee4b09406dbb236ab",
+            "contentId": "sha256:b7ee36df73ff454c2e6522af7d190379c5682d5070dce8cd31aa955c33618fbd",
+            "fileCount": 4,
+            "totalBytes": 14928,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6545,
+                "sha256": "sha256:af8c3893a1dc775baee7d86815ae4f7dbded62675d81f2aee4b09406dbb236ab",
+                "target": null
+              },
+              {
+                "path": "scripts/lib/literal-media-input.mjs",
+                "type": "file",
+                "mode": "100644",
+                "size": 2185,
+                "sha256": "sha256:4722a6864661fab65d46b76eb23c1342fe1bc493275a5c73eb63208bdb0d0016",
+                "target": null
+              },
+              {
+                "path": "scripts/lib/windows-exe-search.mjs",
+                "type": "file",
+                "mode": "100644",
+                "size": 640,
+                "sha256": "sha256:6a301aa13e97d3e2e3ba7520c350ebec1b09ecafba24afd6a6866d5c3eb3b10f",
+                "target": null
+              },
+              {
+                "path": "scripts/verify-motion.mjs",
+                "type": "file",
+                "mode": "100644",
+                "size": 5558,
+                "sha256": "sha256:6821f8a917d2c3d323f4e0b80f442bbd154abcb6979890aa741625b739fe5a0a",
+                "target": null
+              }
+            ],
+            "externalPathReferences": [
+              "../hyperframes/references/plugin-installation.md",
+              "/media-use",
+              "/v1/images"
+            ]
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "Apache-2.0",
+          "status": "declared",
+          "path": "LICENSE",
+          "url": "https://github.com/heygen-com/hyperframes/blob/1302343e59bd3222c14ddbbe3b61b30821673cdd/LICENSE",
+          "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "Apache-2.0",
+          "evidenceHash": "sha256:4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
+          "verifiedAt": "2026-12-09",
+          "verifiedCommit": "1302343e59bd3222c14ddbbe3b61b30821673cdd"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": true,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "evidence": [
+            "Discovered from the pinned file inventory; dependency manifests were not interpreted."
+          ],
+          "required": [],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "metadata-checked",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "passed",
+            "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+            "checkedAt": "2026-12-09"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/1",
+            "checkedAt": "2026-12-09",
+            "reportUrl": null,
+            "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+            "scope": [
+              "SKILL.md",
+              "scripts/lib/literal-media-input.mjs",
+              "scripts/lib/windows-exe-search.mjs",
+              "scripts/verify-motion.mjs"
+            ],
+            "scannedFiles": 4,
+            "scannedBytes": 14928,
+            "findings": [],
+            "summary": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            },
+            "rulesVersion": "1"
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": true,
+          "scriptCount": 3,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": [
+            "Bundled scripts have not been manually security-reviewed."
+          ]
+        },
+        "status": "active",
+        "statusNotes": null,
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/heygen-com/hyperframes/tree/1302343e59bd3222c14ddbbe3b61b30821673cdd/skills/figma",
+        "addedAt": "2026-12-09",
+        "updatedAt": "2026-12-09",
+        "identity": {
+          "logicalId": "heygen-com/hyperframes/figma",
+          "catalogEntryId": "heygen-com/hyperframes/figma",
+          "sourceId": "github:heygen-com/hyperframes",
+          "sourcePath": "skills/figma",
+          "revisionId": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+          "contentId": "sha256:b7ee36df73ff454c2e6522af7d190379c5682d5070dce8cd31aa955c33618fbd",
+          "aliases": []
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/heygen-com/hyperframes/1302343e59bd3222c14ddbbe3b61b30821673cdd/skills/figma/SKILL.md",
+        "licenseUrl": "https://github.com/heygen-com/hyperframes/blob/1302343e59bd3222c14ddbbe3b61b30821673cdd/LICENSE",
+        "treeHash": "sha256:b7ee36df73ff454c2e6522af7d190379c5682d5070dce8cd31aa955c33618fbd",
+        "fileCount": 4,
+        "totalBytes": 14928,
+        "frontmatter": {
+          "valid": true,
+          "name": "figma",
+          "descriptionLength": 319
+        },
+        "licenseFingerprint": {
+          "path": "LICENSE",
+          "exists": true,
+          "evidenceHash": "sha256:4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
+          "detectedSpdx": "Apache-2.0",
+          "effectiveHash": "sha256:80b5828b3c165e8d013ca9590ae00ecea5ad3111b4538b2bbcff3e60a70ab0b2"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "Apache-2.0",
+          "confidence": "high",
+          "reason": "SPDX or license-title marker found.",
+          "evidenceHash": "sha256:4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "scanScopeCount": 4,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 1,
+        "observedAt": "2026-12-09",
+        "observedCommit": "1302343e59bd3222c14ddbbe3b61b30821673cdd"
+      },
+      "revisionRelation": "newer",
+      "supersedes": [
+        "new-skill:heygen-com/hyperframes/figma:8c3a2924c43177a44e3c64f43105db24b9f66cb1"
+      ],
+      "blockers": [],
+      "reasons": [
+        "Category is not assigned; maintainer must select a valid category before promotion."
+      ],
+      "createdAt": "2026-12-09",
+      "updatedAt": "2026-12-09",
+      "approvedAt": null,
+      "reviewNotes": null,
+      "reviewHistory": [],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
     },
     {
       "candidateId": "new-skill:heygen-com/hyperframes/figma:8c3a2924c43177a44e3c64f43105db24b9f66cb1",
       "kind": "new-skill",
-      "status": "pending",
+      "status": "superseded",
       "logicalId": "heygen-com/hyperframes/figma",
       "sourceId": "github:heygen-com/hyperframes",
       "sourcePath": "skills/figma",
@@ -770,12 +1070,936 @@
       "createdAt": "2026-12-09",
       "updatedAt": "2026-12-09",
       "approvedAt": null,
-      "reviewNotes": null
+      "reviewNotes": null,
+      "supersededBy": "new-skill:heygen-com/hyperframes/figma:1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "reviewHistory": [
+        {
+          "at": "2026-12-09",
+          "reason": "Superseded by new-skill:heygen-com/hyperframes/figma:1302343e59bd3222c14ddbbe3b61b30821673cdd."
+        }
+      ]
+    },
+    {
+      "candidateId": "new-skill:heygen-com/hyperframes/remotion-to-hyperframes:1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "kind": "new-skill",
+      "status": "pending",
+      "logicalId": "heygen-com/hyperframes/remotion-to-hyperframes",
+      "sourceId": "github:heygen-com/hyperframes",
+      "sourcePath": "skills/remotion-to-hyperframes",
+      "title": "New skill: Remotion to HyperFrames",
+      "summary": "Discovered Remotion to HyperFrames at 1302343e59bd...",
+      "publisher": {
+        "id": "heygen-com",
+        "name": "HeyGen",
+        "url": "https://github.com/heygen-com"
+      },
+      "source": {
+        "repository": "https://github.com/heygen-com/hyperframes",
+        "ref": "main",
+        "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+        "path": "skills/remotion-to-hyperframes",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": null,
+      "toRevision": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "proposedSkill": {
+        "id": "heygen-com/hyperframes/remotion-to-hyperframes",
+        "name": "remotion-to-hyperframes",
+        "displayName": "Remotion to HyperFrames",
+        "description": "Bring existing video code or footage into HyperFrames and verify it frame by frame against the original - Remotion first, also Motion Canvas, Lottie, Three.js, p5.js, canvas or plain HTML/CSS animation, or renders from Manim, After Effects or Blender. Use to port, convert, migrate or reuse work made with another tool.",
+        "publisher": {
+          "id": "heygen-com",
+          "name": "HeyGen",
+          "url": "https://github.com/heygen-com"
+        },
+        "category": null,
+        "tags": [
+          "remotion",
+          "to",
+          "hyperframes"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/heygen-com/hyperframes",
+          "ref": "main",
+          "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+          "tag": null,
+          "path": "skills/remotion-to-hyperframes",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:f023772845aefbf83ba688082fca5eb41531ee3e363f97ba873d7570a7bc34cd",
+          "contentHashScope": "entryPoint",
+          "licensePath": "LICENSE",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:f023772845aefbf83ba688082fca5eb41531ee3e363f97ba873d7570a7bc34cd",
+            "contentId": "sha256:4d8403279547ca0dc293e78ab28b8cc7fc9e3014bc392aea60d52dd54e26e0b4",
+            "fileCount": 77,
+            "totalBytes": 172857,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5368,
+                "sha256": "sha256:f023772845aefbf83ba688082fca5eb41531ee3e363f97ba873d7570a7bc34cd",
+                "target": null
+              },
+              {
+                "path": "assets/.gitkeep",
+                "type": "file",
+                "mode": "100644",
+                "size": 0,
+                "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/.gitignore",
+                "type": "file",
+                "mode": "100644",
+                "size": 16,
+                "sha256": "sha256:975bd96543101813e4923824631bbca68bfba96107a4c872a74def48d8b001e6",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/run.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 8790,
+                "sha256": "sha256:b8811b07b51df1bb5c24afc2c7f6ad27f80ca3e2c90fd8f9970ce900ef0f809b",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-1-title-card/.gitignore",
+                "type": "file",
+                "mode": "100644",
+                "size": 128,
+                "sha256": "sha256:dfeca00985d7133f301ce322e69359f20b7df359c9724067fcee6079b605ab8e",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-1-title-card/README.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 2191,
+                "sha256": "sha256:6d11a1012e3e0b48caed58350f86c1a3ee8a3031b1390472e78ca303e4a35f15",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-1-title-card/expected.json",
+                "type": "file",
+                "mode": "100644",
+                "size": 1791,
+                "sha256": "sha256:7bae1fbcd11d3bc18d3b83fc2604da2d84845578dc6fb2f181c9f927550b6cd3",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-1-title-card/hf-src/compositions/title.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 1099,
+                "sha256": "sha256:94012cda014dc1007badb8c9cf02850410e3d080e74a07ab214fb9b9fc0893d7",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-1-title-card/hf-src/index.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 1147,
+                "sha256": "sha256:ea04e4d0c59b5792ce729521c82290c44c058255aa30718de104c2e4882d3268",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-1-title-card/remotion-src/package.json",
+                "type": "file",
+                "mode": "100644",
+                "size": 296,
+                "sha256": "sha256:f9037f73cfc4bc7ad28fcd4bb140d7e6fa6cccf282e52bc27164ccc56a40cf9c",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-1-title-card/remotion-src/remotion.config.ts",
+                "type": "file",
+                "mode": "100644",
+                "size": 497,
+                "sha256": "sha256:105f9af576e76af26840b1ba6ccfd0f98415a26ecf00c2895490ae77fc1d9a06",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-1-title-card/remotion-src/src/Root.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 259,
+                "sha256": "sha256:e3e158828c415ba90c158755d997eff6d5034e4ccd5c16dec7c5f271bcb3cc06",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-1-title-card/remotion-src/src/TitleCard.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 773,
+                "sha256": "sha256:6ffcc488718b52a5206332881186331a9424e9c14d06c64ecc8219bff7718f8f",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-1-title-card/remotion-src/src/index.ts",
+                "type": "file",
+                "mode": "100644",
+                "size": 109,
+                "sha256": "sha256:957e481dd33a29b4a55ae0e95dbf763b7e48c37c427ca4bd1275faf34bc07a74",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-1-title-card/remotion-src/tsconfig.json",
+                "type": "file",
+                "mode": "100644",
+                "size": 337,
+                "sha256": "sha256:cc24d56b89415ebbfdff594c246957974a16c8603803fedeff515edbee5f5c58",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-2-multi-scene/.gitignore",
+                "type": "file",
+                "mode": "100644",
+                "size": 215,
+                "sha256": "sha256:cbb4f717d6250eaee0f2c345417c80ef82b7db570d37f1128ad2c02f7788727e",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-2-multi-scene/README.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3272,
+                "sha256": "sha256:53fe6c23d8ab34c5bbbc2ccde1a50f7e65214b235b75a0419ea973e7cb625d24",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-2-multi-scene/expected.json",
+                "type": "file",
+                "mode": "100644",
+                "size": 2117,
+                "sha256": "sha256:aefb204abb7faa5b33da4d1f686164438b92e50f4b6daa9c0da3f8cb193e632f",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-2-multi-scene/hf-src/compositions/scene-1.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 1152,
+                "sha256": "sha256:ee628f2c828c8f321be8e0b31c821a19e7971ec77fab5be457bc1b2960114bb3",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-2-multi-scene/hf-src/compositions/scene-2.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 1158,
+                "sha256": "sha256:a315bd07762052858eabf1570c42398f9417c5c30c1b94fc6c44a10063c48b9d",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-2-multi-scene/hf-src/compositions/scene-3.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 1004,
+                "sha256": "sha256:2e5eb665cacc575e9c8dc45d004db9dfab2407fc140e9200117c947aa1cbe521",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-2-multi-scene/hf-src/index.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 1819,
+                "sha256": "sha256:1aa68e478eb8d4ad01564806bd245d840a9ea33d2c4b0cc4cd6a49ff28d58a70",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-2-multi-scene/remotion-src/package.json",
+                "type": "file",
+                "mode": "100644",
+                "size": 298,
+                "sha256": "sha256:54130e2f8e546c5a0d22e8f90cb08e13d3c0e4efa0bf258796f0503c47e87a58",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-2-multi-scene/remotion-src/remotion.config.ts",
+                "type": "file",
+                "mode": "100644",
+                "size": 497,
+                "sha256": "sha256:105f9af576e76af26840b1ba6ccfd0f98415a26ecf00c2895490ae77fc1d9a06",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-2-multi-scene/remotion-src/src/MultiScene.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 2367,
+                "sha256": "sha256:a6c10fcbe7668cd0b8aca25d1423e53be4acb6cf37e51fa03bd73b8152a60fc8",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-2-multi-scene/remotion-src/src/Root.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 264,
+                "sha256": "sha256:0d17fc76061ebcddfeabeea2caeb721b0f0fe7d2c6cd1e2fea116d5832dc49c1",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-2-multi-scene/remotion-src/src/index.ts",
+                "type": "file",
+                "mode": "100644",
+                "size": 109,
+                "sha256": "sha256:957e481dd33a29b4a55ae0e95dbf763b7e48c37c427ca4bd1275faf34bc07a74",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-2-multi-scene/remotion-src/tsconfig.json",
+                "type": "file",
+                "mode": "100644",
+                "size": 337,
+                "sha256": "sha256:cc24d56b89415ebbfdff594c246957974a16c8603803fedeff515edbee5f5c58",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-2-multi-scene/setup.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 1244,
+                "sha256": "sha256:312bf8f2958afd8ebc21dc73479eef4b92c30623584b99293614b984965a553c",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-3-data-driven/.gitignore",
+                "type": "file",
+                "mode": "100644",
+                "size": 128,
+                "sha256": "sha256:dfeca00985d7133f301ce322e69359f20b7df359c9724067fcee6079b605ab8e",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-3-data-driven/README.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5089,
+                "sha256": "sha256:2a03db3d8f40250810e645c90cdb5202ee4751f205c68260de3f2cffbf6539be",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-3-data-driven/expected.json",
+                "type": "file",
+                "mode": "100644",
+                "size": 3343,
+                "sha256": "sha256:4ec6f9818a55252ddb82072c4ff8cdd8b0e6abc593cfc3042072aee39b205cc1",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-3-data-driven/hf-src/compositions/scene-1.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 1648,
+                "sha256": "sha256:dd79cb58bb73be0a10d168cd1a157889180e8627e9487d23d82db0c6298bac25",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-3-data-driven/hf-src/compositions/scene-2.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 3043,
+                "sha256": "sha256:8f79201c4ad2cca45c3a9c4079c91f250d46c1e4765371c503e233d2d48b3dcc",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-3-data-driven/hf-src/compositions/scene-3.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 1654,
+                "sha256": "sha256:93996c065ac3ea39cde3e89cd96c798901f01ff106c0598172a21e5fb94ee8e8",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-3-data-driven/hf-src/index.html",
+                "type": "file",
+                "mode": "100644",
+                "size": 1757,
+                "sha256": "sha256:340d555c8ea9637fa5b30f55e42edba4264e92cdb3b22a5cd1c083a54711f038",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-3-data-driven/remotion-src/package.json",
+                "type": "file",
+                "mode": "100644",
+                "size": 318,
+                "sha256": "sha256:c3e3079555d56273b78860129cd2540752232356f12bcdc4af6ae52d848beb8e",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-3-data-driven/remotion-src/remotion.config.ts",
+                "type": "file",
+                "mode": "100644",
+                "size": 497,
+                "sha256": "sha256:105f9af576e76af26840b1ba6ccfd0f98415a26ecf00c2895490ae77fc1d9a06",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-3-data-driven/remotion-src/src/Root.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 681,
+                "sha256": "sha256:113fdac2ac92f90f135abbcc1e24ace0fd2ff50f861c93db94599f82771f1985",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-3-data-driven/remotion-src/src/Stargazed.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 970,
+                "sha256": "sha256:151be9c45dbb626de4ad148f6a099b94b8cf1e717b79e98f9409a398cf4d8bb6",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-3-data-driven/remotion-src/src/components/AnimatedNumber.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 740,
+                "sha256": "sha256:0f10007f91bc101fc4ad583b2456b6283cdf08b15a64f0028e43d45f1e3fd4b0",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-3-data-driven/remotion-src/src/components/StatCard.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 1474,
+                "sha256": "sha256:e22d82bcdac1848059667ad9dc78f748337743cefa13fbb2514d0df20054b5d7",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-3-data-driven/remotion-src/src/components/UnderlinedText.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 1154,
+                "sha256": "sha256:356978f113c97f9ca3fb7dd81b830d1abf91bad67b36a7fb10641816e2df9b34",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-3-data-driven/remotion-src/src/index.ts",
+                "type": "file",
+                "mode": "100644",
+                "size": 109,
+                "sha256": "sha256:957e481dd33a29b4a55ae0e95dbf763b7e48c37c427ca4bd1275faf34bc07a74",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-3-data-driven/remotion-src/src/scenes/OutroScene.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 423,
+                "sha256": "sha256:356071b5cb883c9c637ccb97a17732839d885e4a3cdac31d2734a474050036e0",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-3-data-driven/remotion-src/src/scenes/StatsScene.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 676,
+                "sha256": "sha256:6a7b3f777ce4762f54fe86961f2050b696a4810d06616cf3bd0db6d9addcad38",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-3-data-driven/remotion-src/src/scenes/TitleScene.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 1230,
+                "sha256": "sha256:24cabaabcd364c3e434aa8ac46929830c54eca3edaf355c143f0bac8b1d851c3",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-3-data-driven/remotion-src/tsconfig.json",
+                "type": "file",
+                "mode": "100644",
+                "size": 337,
+                "sha256": "sha256:cc24d56b89415ebbfdff594c246957974a16c8603803fedeff515edbee5f5c58",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-4-escape-hatch/README.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 2825,
+                "sha256": "sha256:1ecada7bc9e9313d188cc3e1d2c731ab5e41f4ab7b9ee157dfec91a63afe4b9d",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-4-escape-hatch/cases/01-use-state.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 1000,
+                "sha256": "sha256:9e22cd1f74df87f34a0c3682e4aa7e948c582b4031b6226a054e384d609cc816",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-4-escape-hatch/cases/02-use-effect-deps.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 954,
+                "sha256": "sha256:5fb0307fd81f712a2e8109940201af26f925acab1d840b0f9539e1a8b615d077",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-4-escape-hatch/cases/03-async-metadata.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 1128,
+                "sha256": "sha256:62cf1868ef9bbef0bc2173118a0e90e894cb94f5dfa54ab8ad632c0a3da7fa0f",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-4-escape-hatch/cases/04-third-party-react.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 1183,
+                "sha256": "sha256:74b145ed7e3c0568dda453f01b9ec6cdaec37478791a5edd3941447f1490f5e3",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-4-escape-hatch/cases/05-lambda-config.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 1425,
+                "sha256": "sha256:961b9d599dab03e167775a14ee23cbee2d0c80ff8da4da34818d9433603c7ad8",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-4-escape-hatch/cases/06-warnings-only.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 1387,
+                "sha256": "sha256:38a93a2eeb5a4935afc56fba76eef263885e357901331e96a001f68417c269d4",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-4-escape-hatch/cases/07-custom-hook.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 1094,
+                "sha256": "sha256:eafc07dfb99f2e78246663219ea251a2b98f1a6daff94d8689aa4f8a34fab41c",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-4-escape-hatch/cases/08-mixed.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 1166,
+                "sha256": "sha256:4a3c2c65c563ff4af123dee0a90082a1e408f7fbfd6c14795940821956d2baa1",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-4-escape-hatch/expected.json",
+                "type": "file",
+                "mode": "100644",
+                "size": 2784,
+                "sha256": "sha256:fff7f57d87ec185c3f4b95debabcb1c8dd3ea8012af7b6b3a83486900fc095c5",
+                "target": null
+              },
+              {
+                "path": "assets/test-corpus/tier-4-escape-hatch/validate.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 3534,
+                "sha256": "sha256:75abb2f5a9d39591e75712113fd2a9ebe6bcae911b7bda33a1209aff101446b7",
+                "target": null
+              },
+              {
+                "path": "references/api-map.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 16521,
+                "sha256": "sha256:4240f00b7d4bf3d16d048e4ad233767e112702af8be5008b3c1e697941e4fba4",
+                "target": null
+              },
+              {
+                "path": "references/escape-hatch.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5403,
+                "sha256": "sha256:047472599b5f38502f8419839740e3fcb2198ddba96211d70331c4ad3b6774c7",
+                "target": null
+              },
+              {
+                "path": "references/eval.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4832,
+                "sha256": "sha256:53791ea415844b513d360212663f6487e990afed2754b57637f03918690abeea",
+                "target": null
+              },
+              {
+                "path": "references/fonts.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3246,
+                "sha256": "sha256:c7f59567c1f6d560c8c6f95577a86fabfafdc7517a5d7eaebb73d564ad955ad6",
+                "target": null
+              },
+              {
+                "path": "references/limitations.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5042,
+                "sha256": "sha256:fe5f721523952b454ca5a7bc7bc0579d81f1cd4a1dfb3d010b327f3d1963f4bc",
+                "target": null
+              },
+              {
+                "path": "references/lottie.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5988,
+                "sha256": "sha256:4ecc2c472eb59f8245ddd43486c68f2d17bcb1c10b94d094aa47940367c75071",
+                "target": null
+              },
+              {
+                "path": "references/media.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4528,
+                "sha256": "sha256:0e9861f959298f7171ec709399a236b4575e9530d095a87224bca3365bfb0947",
+                "target": null
+              },
+              {
+                "path": "references/parameters.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4916,
+                "sha256": "sha256:eabfa937f1613fb5d14e6e1d160d48864682c04edd5ff843d179fa9e786f362a",
+                "target": null
+              },
+              {
+                "path": "references/sequencing.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6992,
+                "sha256": "sha256:67899c16e5970bc675e8dbcc523d41ed0cbd9d9644974a8af3353ef231aad30e",
+                "target": null
+              },
+              {
+                "path": "references/timing.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 7021,
+                "sha256": "sha256:597bad21c9229ef790c2e122879cdbf6e7fc11aa1e3694d5ede0014a1e734192",
+                "target": null
+              },
+              {
+                "path": "references/transitions.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4500,
+                "sha256": "sha256:4d32d654ba5872fc8e55f0559415f61feafcdf20f1918ae724e4d14b76486873",
+                "target": null
+              },
+              {
+                "path": "scripts/.gitkeep",
+                "type": "file",
+                "mode": "100644",
+                "size": 0,
+                "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "target": null
+              },
+              {
+                "path": "scripts/lint_source.py",
+                "type": "file",
+                "mode": "100755",
+                "size": 12978,
+                "sha256": "sha256:6043611ad04ce16d2ef5596822eb2887e865ed9759c8e528471b994dff7d88b1",
+                "target": null
+              },
+              {
+                "path": "scripts/tests/boxSizing.test.mjs",
+                "type": "file",
+                "mode": "100644",
+                "size": 939,
+                "sha256": "sha256:f860a1b0d1cb67f6ca64e0bf2d980e1dbbb8cf620603e04ec58d20172acf536f",
+                "target": null
+              },
+              {
+                "path": "scripts/tests/corpusCli.test.mjs",
+                "type": "file",
+                "mode": "100644",
+                "size": 2819,
+                "sha256": "sha256:cf6b8d09047a07ccf564e4881fefcc254db821b43ed6e09f77950ad654a31f38",
+                "target": null
+              },
+              {
+                "path": "scripts/tests/fixtures/blocker.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 1853,
+                "sha256": "sha256:e12bc7d06340b71cebbdbc8aae9f948a21f7487dbccafcdea6be9f1936f7e4c0",
+                "target": null
+              },
+              {
+                "path": "scripts/tests/fixtures/clean.tsx",
+                "type": "file",
+                "mode": "100644",
+                "size": 1379,
+                "sha256": "sha256:912f5a176e8b4eee7acbdf9a9334e1edcb14f6859cab397846ed8a63f13d080d",
+                "target": null
+              },
+              {
+                "path": "scripts/tests/smoke.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 1495,
+                "sha256": "sha256:2ba20a80cf6082004ee6dc043b90cde7361eff4affd2d66460bdfe9fbdf20fa0",
+                "target": null
+              }
+            ],
+            "externalPathReferences": [
+              "../hyperframes/references/plugin-installation.md",
+              "../hyperframes/references/runtimes.md",
+              "/hyperframes"
+            ]
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "Apache-2.0",
+          "status": "declared",
+          "path": "LICENSE",
+          "url": "https://github.com/heygen-com/hyperframes/blob/1302343e59bd3222c14ddbbe3b61b30821673cdd/LICENSE",
+          "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "Apache-2.0",
+          "evidenceHash": "sha256:4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
+          "verifiedAt": "2026-12-09",
+          "verifiedCommit": "1302343e59bd3222c14ddbbe3b61b30821673cdd"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": true,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "evidence": [
+            "Discovered from the pinned file inventory; dependency manifests were not interpreted."
+          ],
+          "required": [],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "metadata-checked",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "passed",
+            "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+            "checkedAt": "2026-12-09"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/1",
+            "checkedAt": "2026-12-09",
+            "reportUrl": null,
+            "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+            "scope": [
+              "SKILL.md",
+              "assets/test-corpus/run.sh",
+              "assets/test-corpus/tier-1-title-card/README.md",
+              "assets/test-corpus/tier-1-title-card/expected.json",
+              "assets/test-corpus/tier-1-title-card/hf-src/compositions/title.html",
+              "assets/test-corpus/tier-1-title-card/hf-src/index.html",
+              "assets/test-corpus/tier-1-title-card/remotion-src/package.json",
+              "assets/test-corpus/tier-1-title-card/remotion-src/remotion.config.ts",
+              "assets/test-corpus/tier-1-title-card/remotion-src/src/Root.tsx",
+              "assets/test-corpus/tier-1-title-card/remotion-src/src/TitleCard.tsx",
+              "assets/test-corpus/tier-1-title-card/remotion-src/src/index.ts",
+              "assets/test-corpus/tier-1-title-card/remotion-src/tsconfig.json",
+              "assets/test-corpus/tier-2-multi-scene/README.md",
+              "assets/test-corpus/tier-2-multi-scene/expected.json",
+              "assets/test-corpus/tier-2-multi-scene/hf-src/compositions/scene-1.html",
+              "assets/test-corpus/tier-2-multi-scene/hf-src/compositions/scene-2.html",
+              "assets/test-corpus/tier-2-multi-scene/hf-src/compositions/scene-3.html",
+              "assets/test-corpus/tier-2-multi-scene/hf-src/index.html",
+              "assets/test-corpus/tier-2-multi-scene/remotion-src/package.json",
+              "assets/test-corpus/tier-2-multi-scene/remotion-src/remotion.config.ts",
+              "assets/test-corpus/tier-2-multi-scene/remotion-src/src/MultiScene.tsx",
+              "assets/test-corpus/tier-2-multi-scene/remotion-src/src/Root.tsx",
+              "assets/test-corpus/tier-2-multi-scene/remotion-src/src/index.ts",
+              "assets/test-corpus/tier-2-multi-scene/remotion-src/tsconfig.json",
+              "assets/test-corpus/tier-2-multi-scene/setup.sh",
+              "assets/test-corpus/tier-3-data-driven/README.md",
+              "assets/test-corpus/tier-3-data-driven/expected.json",
+              "assets/test-corpus/tier-3-data-driven/hf-src/compositions/scene-1.html",
+              "assets/test-corpus/tier-3-data-driven/hf-src/compositions/scene-2.html",
+              "assets/test-corpus/tier-3-data-driven/hf-src/compositions/scene-3.html",
+              "assets/test-corpus/tier-3-data-driven/hf-src/index.html",
+              "assets/test-corpus/tier-3-data-driven/remotion-src/package.json",
+              "assets/test-corpus/tier-3-data-driven/remotion-src/remotion.config.ts",
+              "assets/test-corpus/tier-3-data-driven/remotion-src/src/Root.tsx",
+              "assets/test-corpus/tier-3-data-driven/remotion-src/src/Stargazed.tsx",
+              "assets/test-corpus/tier-3-data-driven/remotion-src/src/components/AnimatedNumber.tsx",
+              "assets/test-corpus/tier-3-data-driven/remotion-src/src/components/StatCard.tsx",
+              "assets/test-corpus/tier-3-data-driven/remotion-src/src/components/UnderlinedText.tsx",
+              "assets/test-corpus/tier-3-data-driven/remotion-src/src/index.ts",
+              "assets/test-corpus/tier-3-data-driven/remotion-src/src/scenes/OutroScene.tsx",
+              "assets/test-corpus/tier-3-data-driven/remotion-src/src/scenes/StatsScene.tsx",
+              "assets/test-corpus/tier-3-data-driven/remotion-src/src/scenes/TitleScene.tsx",
+              "assets/test-corpus/tier-3-data-driven/remotion-src/tsconfig.json",
+              "assets/test-corpus/tier-4-escape-hatch/README.md",
+              "assets/test-corpus/tier-4-escape-hatch/cases/01-use-state.tsx",
+              "assets/test-corpus/tier-4-escape-hatch/cases/02-use-effect-deps.tsx",
+              "assets/test-corpus/tier-4-escape-hatch/cases/03-async-metadata.tsx",
+              "assets/test-corpus/tier-4-escape-hatch/cases/04-third-party-react.tsx",
+              "assets/test-corpus/tier-4-escape-hatch/cases/05-lambda-config.tsx",
+              "assets/test-corpus/tier-4-escape-hatch/cases/06-warnings-only.tsx",
+              "assets/test-corpus/tier-4-escape-hatch/cases/07-custom-hook.tsx",
+              "assets/test-corpus/tier-4-escape-hatch/cases/08-mixed.tsx",
+              "assets/test-corpus/tier-4-escape-hatch/expected.json",
+              "assets/test-corpus/tier-4-escape-hatch/validate.sh",
+              "references/api-map.md",
+              "references/escape-hatch.md",
+              "references/eval.md",
+              "references/fonts.md",
+              "references/limitations.md",
+              "references/lottie.md",
+              "references/media.md",
+              "references/parameters.md",
+              "references/sequencing.md",
+              "references/timing.md",
+              "references/transitions.md",
+              "scripts/lint_source.py",
+              "scripts/tests/boxSizing.test.mjs",
+              "scripts/tests/corpusCli.test.mjs",
+              "scripts/tests/fixtures/blocker.tsx",
+              "scripts/tests/fixtures/clean.tsx",
+              "scripts/tests/smoke.sh"
+            ],
+            "scannedFiles": 71,
+            "scannedBytes": 172370,
+            "findings": [],
+            "summary": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            },
+            "rulesVersion": "1"
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": true,
+          "scriptCount": 10,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": [
+            "Bundled scripts have not been manually security-reviewed."
+          ]
+        },
+        "status": "active",
+        "statusNotes": null,
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/heygen-com/hyperframes/tree/1302343e59bd3222c14ddbbe3b61b30821673cdd/skills/remotion-to-hyperframes",
+        "addedAt": "2026-12-09",
+        "updatedAt": "2026-12-09",
+        "identity": {
+          "logicalId": "heygen-com/hyperframes/remotion-to-hyperframes",
+          "catalogEntryId": "heygen-com/hyperframes/remotion-to-hyperframes",
+          "sourceId": "github:heygen-com/hyperframes",
+          "sourcePath": "skills/remotion-to-hyperframes",
+          "revisionId": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+          "contentId": "sha256:4d8403279547ca0dc293e78ab28b8cc7fc9e3014bc392aea60d52dd54e26e0b4",
+          "aliases": []
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/heygen-com/hyperframes/1302343e59bd3222c14ddbbe3b61b30821673cdd/skills/remotion-to-hyperframes/SKILL.md",
+        "licenseUrl": "https://github.com/heygen-com/hyperframes/blob/1302343e59bd3222c14ddbbe3b61b30821673cdd/LICENSE",
+        "treeHash": "sha256:4d8403279547ca0dc293e78ab28b8cc7fc9e3014bc392aea60d52dd54e26e0b4",
+        "fileCount": 77,
+        "totalBytes": 172857,
+        "frontmatter": {
+          "valid": true,
+          "name": "remotion-to-hyperframes",
+          "descriptionLength": 319
+        },
+        "licenseFingerprint": {
+          "path": "LICENSE",
+          "exists": true,
+          "evidenceHash": "sha256:4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
+          "detectedSpdx": "Apache-2.0",
+          "effectiveHash": "sha256:80b5828b3c165e8d013ca9590ae00ecea5ad3111b4538b2bbcff3e60a70ab0b2"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "Apache-2.0",
+          "confidence": "high",
+          "reason": "SPDX or license-title marker found.",
+          "evidenceHash": "sha256:4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "scanScopeCount": 71,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 1,
+        "observedAt": "2026-12-09",
+        "observedCommit": "1302343e59bd3222c14ddbbe3b61b30821673cdd"
+      },
+      "revisionRelation": "newer",
+      "supersedes": [
+        "new-skill:heygen-com/hyperframes/remotion-to-hyperframes:8c3a2924c43177a44e3c64f43105db24b9f66cb1"
+      ],
+      "blockers": [],
+      "reasons": [
+        "Category is not assigned; maintainer must select a valid category before promotion."
+      ],
+      "createdAt": "2026-12-09",
+      "updatedAt": "2026-12-09",
+      "approvedAt": null,
+      "reviewNotes": null,
+      "reviewHistory": [],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
     },
     {
       "candidateId": "new-skill:heygen-com/hyperframes/remotion-to-hyperframes:8c3a2924c43177a44e3c64f43105db24b9f66cb1",
       "kind": "new-skill",
-      "status": "pending",
+      "status": "superseded",
       "logicalId": "heygen-com/hyperframes/remotion-to-hyperframes",
       "sourceId": "github:heygen-com/hyperframes",
       "sourcePath": "skills/remotion-to-hyperframes",
@@ -1667,12 +2891,291 @@
       "createdAt": "2026-12-09",
       "updatedAt": "2026-12-09",
       "approvedAt": null,
-      "reviewNotes": null
+      "reviewNotes": null,
+      "supersededBy": "new-skill:heygen-com/hyperframes/remotion-to-hyperframes:1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "reviewHistory": [
+        {
+          "at": "2026-12-09",
+          "reason": "Superseded by new-skill:heygen-com/hyperframes/remotion-to-hyperframes:1302343e59bd3222c14ddbbe3b61b30821673cdd."
+        }
+      ]
+    },
+    {
+      "candidateId": "new-skill:heygen-com/hyperframes/reverse-any-video:1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "kind": "new-skill",
+      "status": "pending",
+      "logicalId": "heygen-com/hyperframes/reverse-any-video",
+      "sourceId": "github:heygen-com/hyperframes",
+      "sourcePath": "skills/reverse-any-video",
+      "title": "New skill: Reverse Any Video",
+      "summary": "Discovered Reverse Any Video at 1302343e59bd...",
+      "publisher": {
+        "id": "heygen-com",
+        "name": "HeyGen",
+        "url": "https://github.com/heygen-com"
+      },
+      "source": {
+        "repository": "https://github.com/heygen-com/hyperframes",
+        "ref": "main",
+        "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+        "path": "skills/reverse-any-video",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": null,
+      "toRevision": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "proposedSkill": {
+        "id": "heygen-com/hyperframes/reverse-any-video",
+        "name": "reverse-any-video",
+        "displayName": "Reverse Any Video",
+        "description": "Rebuild any video file as an editable HyperFrames project - motion graphics, talking heads, live action or AI-generated footage - checked against the original frame by frame. Use to reverse, recreate, remake, replicate or copy a video, or 「复刻这个视频」「照着这个视频做一个」.",
+        "publisher": {
+          "id": "heygen-com",
+          "name": "HeyGen",
+          "url": "https://github.com/heygen-com"
+        },
+        "category": null,
+        "tags": [
+          "reverse",
+          "any",
+          "video"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/heygen-com/hyperframes",
+          "ref": "main",
+          "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+          "tag": null,
+          "path": "skills/reverse-any-video",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:9038cadd1a7b4090f990588498106ca9eb3ca9424df93eb3f9e414d2dae5c0d7",
+          "contentHashScope": "entryPoint",
+          "licensePath": "LICENSE",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:9038cadd1a7b4090f990588498106ca9eb3ca9424df93eb3f9e414d2dae5c0d7",
+            "contentId": "sha256:9b099212c837ca9da499146793c96dae7be04d2f8391f0e8828414b39e999338",
+            "fileCount": 5,
+            "totalBytes": 23706,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5469,
+                "sha256": "sha256:9038cadd1a7b4090f990588498106ca9eb3ca9424df93eb3f9e414d2dae5c0d7",
+                "target": null
+              },
+              {
+                "path": "references/animated.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 2599,
+                "sha256": "sha256:98fac6e20f30a0c8b0f5ab22475e7305808e64839876273142f8d1d860f296f2",
+                "target": null
+              },
+              {
+                "path": "references/match.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4292,
+                "sha256": "sha256:be8b2100b0a50c0f4a770d58b43b7e46538d472f9e87e0847b2d2f1f6700e5df",
+                "target": null
+              },
+              {
+                "path": "references/people.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4057,
+                "sha256": "sha256:8a6468815e339dca6a9a24b72d95e2ac478f4598ceb226080dbae5e9e7c57870",
+                "target": null
+              },
+              {
+                "path": "references/start.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 7289,
+                "sha256": "sha256:def248aace3b16bf1fa267dfcb21d60ecf434c5854d55edae2d71dc01661a4b2",
+                "target": null
+              }
+            ],
+            "externalPathReferences": [
+              "../hyperframes/references/plugin-installation.md",
+              "/hyperframes"
+            ]
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "Apache-2.0",
+          "status": "declared",
+          "path": "LICENSE",
+          "url": "https://github.com/heygen-com/hyperframes/blob/1302343e59bd3222c14ddbbe3b61b30821673cdd/LICENSE",
+          "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "Apache-2.0",
+          "evidenceHash": "sha256:4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
+          "verifiedAt": "2026-12-09",
+          "verifiedCommit": "1302343e59bd3222c14ddbbe3b61b30821673cdd"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": true,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "evidence": [
+            "Discovered from the pinned file inventory; dependency manifests were not interpreted."
+          ],
+          "required": [],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "metadata-checked",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "passed",
+            "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+            "checkedAt": "2026-12-09"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/1",
+            "checkedAt": "2026-12-09",
+            "reportUrl": null,
+            "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+            "scope": [
+              "SKILL.md",
+              "references/animated.md",
+              "references/match.md",
+              "references/people.md",
+              "references/start.md"
+            ],
+            "scannedFiles": 5,
+            "scannedBytes": 23706,
+            "findings": [],
+            "summary": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            },
+            "rulesVersion": "1"
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": false,
+          "scriptCount": 0,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": []
+        },
+        "status": "active",
+        "statusNotes": null,
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/heygen-com/hyperframes/tree/1302343e59bd3222c14ddbbe3b61b30821673cdd/skills/reverse-any-video",
+        "addedAt": "2026-12-09",
+        "updatedAt": "2026-12-09",
+        "identity": {
+          "logicalId": "heygen-com/hyperframes/reverse-any-video",
+          "catalogEntryId": "heygen-com/hyperframes/reverse-any-video",
+          "sourceId": "github:heygen-com/hyperframes",
+          "sourcePath": "skills/reverse-any-video",
+          "revisionId": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+          "contentId": "sha256:9b099212c837ca9da499146793c96dae7be04d2f8391f0e8828414b39e999338",
+          "aliases": []
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/heygen-com/hyperframes/1302343e59bd3222c14ddbbe3b61b30821673cdd/skills/reverse-any-video/SKILL.md",
+        "licenseUrl": "https://github.com/heygen-com/hyperframes/blob/1302343e59bd3222c14ddbbe3b61b30821673cdd/LICENSE",
+        "treeHash": "sha256:9b099212c837ca9da499146793c96dae7be04d2f8391f0e8828414b39e999338",
+        "fileCount": 5,
+        "totalBytes": 23706,
+        "frontmatter": {
+          "valid": true,
+          "name": "reverse-any-video",
+          "descriptionLength": 259
+        },
+        "licenseFingerprint": {
+          "path": "LICENSE",
+          "exists": true,
+          "evidenceHash": "sha256:4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
+          "detectedSpdx": "Apache-2.0",
+          "effectiveHash": "sha256:80b5828b3c165e8d013ca9590ae00ecea5ad3111b4538b2bbcff3e60a70ab0b2"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "Apache-2.0",
+          "confidence": "high",
+          "reason": "SPDX or license-title marker found.",
+          "evidenceHash": "sha256:4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "scanScopeCount": 5,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 1,
+        "observedAt": "2026-12-09",
+        "observedCommit": "1302343e59bd3222c14ddbbe3b61b30821673cdd"
+      },
+      "revisionRelation": "newer",
+      "supersedes": [
+        "new-skill:heygen-com/hyperframes/reverse-any-video:8c3a2924c43177a44e3c64f43105db24b9f66cb1"
+      ],
+      "blockers": [],
+      "reasons": [
+        "Category is not assigned; maintainer must select a valid category before promotion."
+      ],
+      "createdAt": "2026-12-09",
+      "updatedAt": "2026-12-09",
+      "approvedAt": null,
+      "reviewNotes": null,
+      "reviewHistory": [],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
     },
     {
       "candidateId": "new-skill:heygen-com/hyperframes/reverse-any-video:8c3a2924c43177a44e3c64f43105db24b9f66cb1",
       "kind": "new-skill",
-      "status": "pending",
+      "status": "superseded",
       "logicalId": "heygen-com/hyperframes/reverse-any-video",
       "sourceId": "github:heygen-com/hyperframes",
       "sourcePath": "skills/reverse-any-video",
@@ -1919,12 +3422,262 @@
       "createdAt": "2026-12-09",
       "updatedAt": "2026-12-09",
       "approvedAt": null,
-      "reviewNotes": null
+      "reviewNotes": null,
+      "supersededBy": "new-skill:heygen-com/hyperframes/reverse-any-video:1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "reviewHistory": [
+        {
+          "at": "2026-12-09",
+          "reason": "Superseded by new-skill:heygen-com/hyperframes/reverse-any-video:1302343e59bd3222c14ddbbe3b61b30821673cdd."
+        }
+      ]
+    },
+    {
+      "candidateId": "new-skill:heygen-com/hyperframes/slideshow:1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "kind": "new-skill",
+      "status": "pending",
+      "logicalId": "heygen-com/hyperframes/slideshow",
+      "sourceId": "github:heygen-com/hyperframes",
+      "sourcePath": "skills/slideshow",
+      "title": "New skill: Slideshow",
+      "summary": "Discovered Slideshow at 1302343e59bd...",
+      "publisher": {
+        "id": "heygen-com",
+        "name": "HeyGen",
+        "url": "https://github.com/heygen-com"
+      },
+      "source": {
+        "repository": "https://github.com/heygen-com/hyperframes",
+        "ref": "main",
+        "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+        "path": "skills/slideshow",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": null,
+      "toRevision": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "proposedSkill": {
+        "id": "heygen-com/hyperframes/slideshow",
+        "name": "slideshow",
+        "displayName": "Slideshow",
+        "description": "Build a HyperFrames slideshow to present live - slides, fragment reveals, branching hotspots and presenter mode with speaker notes, served by `hyperframes present` - or turn an existing page into one. Use when the person wants a deck or presentation rather than a rendered video.",
+        "publisher": {
+          "id": "heygen-com",
+          "name": "HeyGen",
+          "url": "https://github.com/heygen-com"
+        },
+        "category": null,
+        "tags": [
+          "slideshow"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/heygen-com/hyperframes",
+          "ref": "main",
+          "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+          "tag": null,
+          "path": "skills/slideshow",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:d6f1cc17e75d86614ef55e9c06fa61df34080de92f77992c0a889edd54e89c27",
+          "contentHashScope": "entryPoint",
+          "licensePath": "LICENSE",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:d6f1cc17e75d86614ef55e9c06fa61df34080de92f77992c0a889edd54e89c27",
+            "contentId": "sha256:662943c30a23557fed581684bbcd1e3289f36a7de1f7c12d2ffb23f1f00dd793",
+            "fileCount": 2,
+            "totalBytes": 49528,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5257,
+                "sha256": "sha256:d6f1cc17e75d86614ef55e9c06fa61df34080de92f77992c0a889edd54e89c27",
+                "target": null
+              },
+              {
+                "path": "references/standalone-harness.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 44271,
+                "sha256": "sha256:6a1f1ac6c423ae7f03ba9e9428c5a9ed23e95f4417064e27fe4b3727cc5908a7",
+                "target": null
+              }
+            ],
+            "externalPathReferences": [
+              "../hyperframes/references/plugin-installation.md",
+              "/hyperframes"
+            ]
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "Apache-2.0",
+          "status": "declared",
+          "path": "LICENSE",
+          "url": "https://github.com/heygen-com/hyperframes/blob/1302343e59bd3222c14ddbbe3b61b30821673cdd/LICENSE",
+          "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "Apache-2.0",
+          "evidenceHash": "sha256:4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
+          "verifiedAt": "2026-12-09",
+          "verifiedCommit": "1302343e59bd3222c14ddbbe3b61b30821673cdd"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": true,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "evidence": [
+            "Discovered from the pinned file inventory; dependency manifests were not interpreted."
+          ],
+          "required": [],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "metadata-checked",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "passed",
+            "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+            "checkedAt": "2026-12-09"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/1",
+            "checkedAt": "2026-12-09",
+            "reportUrl": null,
+            "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+            "scope": [
+              "SKILL.md",
+              "references/standalone-harness.md"
+            ],
+            "scannedFiles": 2,
+            "scannedBytes": 49528,
+            "findings": [],
+            "summary": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            },
+            "rulesVersion": "1"
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": false,
+          "scriptCount": 0,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": []
+        },
+        "status": "active",
+        "statusNotes": null,
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/heygen-com/hyperframes/tree/1302343e59bd3222c14ddbbe3b61b30821673cdd/skills/slideshow",
+        "addedAt": "2026-12-09",
+        "updatedAt": "2026-12-09",
+        "identity": {
+          "logicalId": "heygen-com/hyperframes/slideshow",
+          "catalogEntryId": "heygen-com/hyperframes/slideshow",
+          "sourceId": "github:heygen-com/hyperframes",
+          "sourcePath": "skills/slideshow",
+          "revisionId": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+          "contentId": "sha256:662943c30a23557fed581684bbcd1e3289f36a7de1f7c12d2ffb23f1f00dd793",
+          "aliases": []
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/heygen-com/hyperframes/1302343e59bd3222c14ddbbe3b61b30821673cdd/skills/slideshow/SKILL.md",
+        "licenseUrl": "https://github.com/heygen-com/hyperframes/blob/1302343e59bd3222c14ddbbe3b61b30821673cdd/LICENSE",
+        "treeHash": "sha256:662943c30a23557fed581684bbcd1e3289f36a7de1f7c12d2ffb23f1f00dd793",
+        "fileCount": 2,
+        "totalBytes": 49528,
+        "frontmatter": {
+          "valid": true,
+          "name": "slideshow",
+          "descriptionLength": 279
+        },
+        "licenseFingerprint": {
+          "path": "LICENSE",
+          "exists": true,
+          "evidenceHash": "sha256:4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
+          "detectedSpdx": "Apache-2.0",
+          "effectiveHash": "sha256:80b5828b3c165e8d013ca9590ae00ecea5ad3111b4538b2bbcff3e60a70ab0b2"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "Apache-2.0",
+          "confidence": "high",
+          "reason": "SPDX or license-title marker found.",
+          "evidenceHash": "sha256:4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "scanScopeCount": 2,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 1,
+        "observedAt": "2026-12-09",
+        "observedCommit": "1302343e59bd3222c14ddbbe3b61b30821673cdd"
+      },
+      "revisionRelation": "newer",
+      "supersedes": [
+        "new-skill:heygen-com/hyperframes/slideshow:8c3a2924c43177a44e3c64f43105db24b9f66cb1"
+      ],
+      "blockers": [],
+      "reasons": [
+        "Category is not assigned; maintainer must select a valid category before promotion."
+      ],
+      "createdAt": "2026-12-09",
+      "updatedAt": "2026-12-09",
+      "approvedAt": null,
+      "reviewNotes": null,
+      "reviewHistory": [],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
     },
     {
       "candidateId": "new-skill:heygen-com/hyperframes/slideshow:8c3a2924c43177a44e3c64f43105db24b9f66cb1",
       "kind": "new-skill",
-      "status": "pending",
+      "status": "superseded",
       "logicalId": "heygen-com/hyperframes/slideshow",
       "sourceId": "github:heygen-com/hyperframes",
       "sourcePath": "skills/slideshow",
@@ -2142,12 +3895,265 @@
       "createdAt": "2026-12-09",
       "updatedAt": "2026-12-09",
       "approvedAt": null,
-      "reviewNotes": null
+      "reviewNotes": null,
+      "supersededBy": "new-skill:heygen-com/hyperframes/slideshow:1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "reviewHistory": [
+        {
+          "at": "2026-12-09",
+          "reason": "Superseded by new-skill:heygen-com/hyperframes/slideshow:1302343e59bd3222c14ddbbe3b61b30821673cdd."
+        }
+      ]
+    },
+    {
+      "candidateId": "new-skill:heygen-com/hyperframes/style-sampling:1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "kind": "new-skill",
+      "status": "pending",
+      "logicalId": "heygen-com/hyperframes/style-sampling",
+      "sourceId": "github:heygen-com/hyperframes",
+      "sourcePath": "skills/style-sampling",
+      "title": "New skill: Style Sampling",
+      "summary": "Discovered Style Sampling at 1302343e59bd...",
+      "publisher": {
+        "id": "heygen-com",
+        "name": "HeyGen",
+        "url": "https://github.com/heygen-com"
+      },
+      "source": {
+        "repository": "https://github.com/heygen-com/hyperframes",
+        "ref": "main",
+        "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+        "path": "skills/style-sampling",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": null,
+      "toRevision": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "proposedSkill": {
+        "id": "heygen-com/hyperframes/style-sampling",
+        "name": "style-sampling",
+        "displayName": "Style Sampling",
+        "description": "Make a new episode in a proven video style - Collage Explainer, Finance Explainer, Animated Science Explainer, 3D Brand Explainer, 3D True Crime - on the person's topic. Use for \"an episode of\", \"in the style of\", \"sample this style\", 「用这个风格做一集」. One video to copy is reverse-any-video.",
+        "publisher": {
+          "id": "heygen-com",
+          "name": "HeyGen",
+          "url": "https://github.com/heygen-com"
+        },
+        "category": null,
+        "tags": [
+          "style",
+          "sampling"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/heygen-com/hyperframes",
+          "ref": "main",
+          "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+          "tag": null,
+          "path": "skills/style-sampling",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:e53526e3561c6ca0e1cd6e2c6b912585b40be4858a58c2025b1f27f734a178b1",
+          "contentHashScope": "entryPoint",
+          "licensePath": "LICENSE",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:e53526e3561c6ca0e1cd6e2c6b912585b40be4858a58c2025b1f27f734a178b1",
+            "contentId": "sha256:61d436ee16c243dfaa086d5135ef4807796d937bc231e7917913b1e9ab4d3b3f",
+            "fileCount": 2,
+            "totalBytes": 16602,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5452,
+                "sha256": "sha256:e53526e3561c6ca0e1cd6e2c6b912585b40be4858a58c2025b1f27f734a178b1",
+                "target": null
+              },
+              {
+                "path": "references/remix.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 11150,
+                "sha256": "sha256:b48db5a270ae600adf4638dde259a5509206f523cd99f76d81f189803700472d",
+                "target": null
+              }
+            ],
+            "externalPathReferences": [
+              "../hyperframes/references/look.md",
+              "../hyperframes/references/plugin-installation.md",
+              "/hyperframes",
+              "/reverse-any-video"
+            ]
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "Apache-2.0",
+          "status": "declared",
+          "path": "LICENSE",
+          "url": "https://github.com/heygen-com/hyperframes/blob/1302343e59bd3222c14ddbbe3b61b30821673cdd/LICENSE",
+          "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "Apache-2.0",
+          "evidenceHash": "sha256:4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
+          "verifiedAt": "2026-12-09",
+          "verifiedCommit": "1302343e59bd3222c14ddbbe3b61b30821673cdd"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": true,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "evidence": [
+            "Discovered from the pinned file inventory; dependency manifests were not interpreted."
+          ],
+          "required": [],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "metadata-checked",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "passed",
+            "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+            "checkedAt": "2026-12-09"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/1",
+            "checkedAt": "2026-12-09",
+            "reportUrl": null,
+            "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+            "scope": [
+              "SKILL.md",
+              "references/remix.md"
+            ],
+            "scannedFiles": 2,
+            "scannedBytes": 16602,
+            "findings": [],
+            "summary": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            },
+            "rulesVersion": "1"
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": false,
+          "scriptCount": 0,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": []
+        },
+        "status": "active",
+        "statusNotes": null,
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/heygen-com/hyperframes/tree/1302343e59bd3222c14ddbbe3b61b30821673cdd/skills/style-sampling",
+        "addedAt": "2026-12-09",
+        "updatedAt": "2026-12-09",
+        "identity": {
+          "logicalId": "heygen-com/hyperframes/style-sampling",
+          "catalogEntryId": "heygen-com/hyperframes/style-sampling",
+          "sourceId": "github:heygen-com/hyperframes",
+          "sourcePath": "skills/style-sampling",
+          "revisionId": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+          "contentId": "sha256:61d436ee16c243dfaa086d5135ef4807796d937bc231e7917913b1e9ab4d3b3f",
+          "aliases": []
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/heygen-com/hyperframes/1302343e59bd3222c14ddbbe3b61b30821673cdd/skills/style-sampling/SKILL.md",
+        "licenseUrl": "https://github.com/heygen-com/hyperframes/blob/1302343e59bd3222c14ddbbe3b61b30821673cdd/LICENSE",
+        "treeHash": "sha256:61d436ee16c243dfaa086d5135ef4807796d937bc231e7917913b1e9ab4d3b3f",
+        "fileCount": 2,
+        "totalBytes": 16602,
+        "frontmatter": {
+          "valid": true,
+          "name": "style-sampling",
+          "descriptionLength": 286
+        },
+        "licenseFingerprint": {
+          "path": "LICENSE",
+          "exists": true,
+          "evidenceHash": "sha256:4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
+          "detectedSpdx": "Apache-2.0",
+          "effectiveHash": "sha256:80b5828b3c165e8d013ca9590ae00ecea5ad3111b4538b2bbcff3e60a70ab0b2"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "Apache-2.0",
+          "confidence": "high",
+          "reason": "SPDX or license-title marker found.",
+          "evidenceHash": "sha256:4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "scanScopeCount": 2,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 1,
+        "observedAt": "2026-12-09",
+        "observedCommit": "1302343e59bd3222c14ddbbe3b61b30821673cdd"
+      },
+      "revisionRelation": "newer",
+      "supersedes": [
+        "new-skill:heygen-com/hyperframes/style-sampling:8c3a2924c43177a44e3c64f43105db24b9f66cb1"
+      ],
+      "blockers": [],
+      "reasons": [
+        "Category is not assigned; maintainer must select a valid category before promotion."
+      ],
+      "createdAt": "2026-12-09",
+      "updatedAt": "2026-12-09",
+      "approvedAt": null,
+      "reviewNotes": null,
+      "reviewHistory": [],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
     },
     {
       "candidateId": "new-skill:heygen-com/hyperframes/style-sampling:8c3a2924c43177a44e3c64f43105db24b9f66cb1",
       "kind": "new-skill",
-      "status": "pending",
+      "status": "superseded",
       "logicalId": "heygen-com/hyperframes/style-sampling",
       "sourceId": "github:heygen-com/hyperframes",
       "sourcePath": "skills/style-sampling",
@@ -2368,7 +4374,14 @@
       "createdAt": "2026-12-09",
       "updatedAt": "2026-12-09",
       "approvedAt": null,
-      "reviewNotes": null
+      "reviewNotes": null,
+      "supersededBy": "new-skill:heygen-com/hyperframes/style-sampling:1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "reviewHistory": [
+        {
+          "at": "2026-12-09",
+          "reason": "Superseded by new-skill:heygen-com/hyperframes/style-sampling:1302343e59bd3222c14ddbbe3b61b30821673cdd."
+        }
+      ]
     },
     {
       "candidateId": "new-skill:vercel-labs/agent-desktop/agent-desktop-ffi:76cee7d3800d2031c2b67da1f5f04b463ed88e2a",
@@ -2377,8 +4390,8 @@
       "logicalId": "vercel-labs/agent-desktop/agent-desktop-ffi",
       "sourceId": "github:vercel-labs/agent-desktop",
       "sourcePath": "skills/agent-desktop-ffi",
-      "title": "New skill: Agent Desktop Ffi",
-      "summary": "Discovered Agent Desktop Ffi at 76cee7d3800d...",
+      "title": "New skill: Agent Desktop FFI",
+      "summary": "Discovered Agent Desktop FFI at 76cee7d3800d...",
       "publisher": {
         "id": "vercel-labs",
         "name": "Vercel Labs",
@@ -2596,6 +4609,13 @@
           "name": "agent-desktop-ffi",
           "descriptionLength": 440
         },
+        "licenseFingerprint": {
+          "path": "LICENSE",
+          "exists": true,
+          "evidenceHash": "sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "detectedSpdx": "Apache-2.0",
+          "effectiveHash": "sha256:8b50984336b5f17e96ff663d662cc418d08ad2aa9cb2a583d8bec4a829ba9ac2"
+        },
         "licenseDetection": {
           "detectedSpdx": "Apache-2.0",
           "confidence": "high",
@@ -2612,6 +4632,13 @@
         "scanScopeCount": 5,
         "dependencyFiles": []
       },
+      "observation": {
+        "runId": 1,
+        "observedAt": "2026-12-09",
+        "observedCommit": "76cee7d3800d2031c2b67da1f5f04b463ed88e2a"
+      },
+      "revisionRelation": "unknown",
+      "supersedes": [],
       "blockers": [],
       "reasons": [
         "Category is not assigned; maintainer must select a valid category before promotion."
@@ -2619,7 +4646,11 @@
       "createdAt": "2026-12-09",
       "updatedAt": "2026-12-09",
       "approvedAt": null,
-      "reviewNotes": null
+      "reviewNotes": null,
+      "reviewHistory": [],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
     },
     {
       "candidateId": "new-skill:vercel-labs/agent-desktop/agent-desktop-linux:76cee7d3800d2031c2b67da1f5f04b463ed88e2a",
@@ -2809,6 +4840,13 @@
           "name": "agent-desktop-linux",
           "descriptionLength": 145
         },
+        "licenseFingerprint": {
+          "path": "LICENSE",
+          "exists": true,
+          "evidenceHash": "sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "detectedSpdx": "Apache-2.0",
+          "effectiveHash": "sha256:8b50984336b5f17e96ff663d662cc418d08ad2aa9cb2a583d8bec4a829ba9ac2"
+        },
         "licenseDetection": {
           "detectedSpdx": "Apache-2.0",
           "confidence": "high",
@@ -2825,6 +4863,13 @@
         "scanScopeCount": 1,
         "dependencyFiles": []
       },
+      "observation": {
+        "runId": 1,
+        "observedAt": "2026-12-09",
+        "observedCommit": "76cee7d3800d2031c2b67da1f5f04b463ed88e2a"
+      },
+      "revisionRelation": "unknown",
+      "supersedes": [],
       "blockers": [],
       "reasons": [
         "Category is not assigned; maintainer must select a valid category before promotion."
@@ -2832,7 +4877,11 @@
       "createdAt": "2026-12-09",
       "updatedAt": "2026-12-09",
       "approvedAt": null,
-      "reviewNotes": null
+      "reviewNotes": null,
+      "reviewHistory": [],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
     },
     {
       "candidateId": "new-skill:vercel-labs/agent-desktop/agent-desktop-macos:76cee7d3800d2031c2b67da1f5f04b463ed88e2a",
@@ -2841,8 +4890,8 @@
       "logicalId": "vercel-labs/agent-desktop/agent-desktop-macos",
       "sourceId": "github:vercel-labs/agent-desktop",
       "sourcePath": "skills/agent-desktop-macos",
-      "title": "New skill: Agent Desktop Macos",
-      "summary": "Discovered Agent Desktop Macos at 76cee7d3800d...",
+      "title": "New skill: Agent Desktop macOS",
+      "summary": "Discovered Agent Desktop macOS at 76cee7d3800d...",
       "publisher": {
         "id": "vercel-labs",
         "name": "Vercel Labs",
@@ -3024,6 +5073,13 @@
           "name": "agent-desktop-macos",
           "descriptionLength": 154
         },
+        "licenseFingerprint": {
+          "path": "LICENSE",
+          "exists": true,
+          "evidenceHash": "sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "detectedSpdx": "Apache-2.0",
+          "effectiveHash": "sha256:8b50984336b5f17e96ff663d662cc418d08ad2aa9cb2a583d8bec4a829ba9ac2"
+        },
         "licenseDetection": {
           "detectedSpdx": "Apache-2.0",
           "confidence": "high",
@@ -3040,6 +5096,13 @@
         "scanScopeCount": 1,
         "dependencyFiles": []
       },
+      "observation": {
+        "runId": 1,
+        "observedAt": "2026-12-09",
+        "observedCommit": "76cee7d3800d2031c2b67da1f5f04b463ed88e2a"
+      },
+      "revisionRelation": "unknown",
+      "supersedes": [],
       "blockers": [],
       "reasons": [
         "Category is not assigned; maintainer must select a valid category before promotion."
@@ -3047,7 +5110,11 @@
       "createdAt": "2026-12-09",
       "updatedAt": "2026-12-09",
       "approvedAt": null,
-      "reviewNotes": null
+      "reviewNotes": null,
+      "reviewHistory": [],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
     },
     {
       "candidateId": "new-skill:vercel-labs/agent-desktop/agent-desktop-windows:76cee7d3800d2031c2b67da1f5f04b463ed88e2a",
@@ -3239,6 +5306,13 @@
           "name": "agent-desktop-windows",
           "descriptionLength": 140
         },
+        "licenseFingerprint": {
+          "path": "LICENSE",
+          "exists": true,
+          "evidenceHash": "sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "detectedSpdx": "Apache-2.0",
+          "effectiveHash": "sha256:8b50984336b5f17e96ff663d662cc418d08ad2aa9cb2a583d8bec4a829ba9ac2"
+        },
         "licenseDetection": {
           "detectedSpdx": "Apache-2.0",
           "confidence": "high",
@@ -3255,6 +5329,13 @@
         "scanScopeCount": 1,
         "dependencyFiles": []
       },
+      "observation": {
+        "runId": 1,
+        "observedAt": "2026-12-09",
+        "observedCommit": "76cee7d3800d2031c2b67da1f5f04b463ed88e2a"
+      },
+      "revisionRelation": "unknown",
+      "supersedes": [],
       "blockers": [],
       "reasons": [
         "Category is not assigned; maintainer must select a valid category before promotion."
@@ -3262,7 +5343,11 @@
       "createdAt": "2026-12-09",
       "updatedAt": "2026-12-09",
       "approvedAt": null,
-      "reviewNotes": null
+      "reviewNotes": null,
+      "reviewHistory": [],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
     }
   ]
 }

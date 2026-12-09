@@ -18,6 +18,7 @@ import {
 } from "../lib/identity.mjs";
 import { assertSafeUrl } from "../lib/http.mjs";
 import { upsertCandidates, validateCandidateFile } from "../lib/candidates.mjs";
+import { windowsPathIssues } from "../lib/platform.mjs";
 
 test("frontmatter parser handles multiline YAML and unicode", () => {
   const result = extractFrontmatter(`---
@@ -143,6 +144,89 @@ test("URL guard rejects local, private, IP-literal and non-HTTPS destinations", 
   assert.equal(assertSafeUrl("https://raw.githubusercontent.com/a/b", ["raw.githubusercontent.com"]).hostname, "raw.githubusercontent.com");
 });
 
+test("Windows path checks detect reserved names, collisions and invalid characters", () => {
+  const entries = [
+    fileEntry("CON.txt", "100644", Buffer.from("x")),
+    fileEntry("Folder/File.txt", "100644", Buffer.from("x")),
+    fileEntry("folder/file.txt", "100644", Buffer.from("x")),
+    fileEntry("bad:name.txt", "100644", Buffer.from("x")),
+    fileEntry("trailing.", "100644", Buffer.from("x"))
+  ];
+  const issues = windowsPathIssues(entries);
+  assert.ok(issues.some((issue) => /reserved/i.test(issue)));
+  assert.ok(issues.some((issue) => /collision/i.test(issue)));
+  assert.ok(issues.some((issue) => /reserved character/i.test(issue)));
+  assert.ok(issues.some((issue) => /dot or space/i.test(issue)));
+});
+
+test("candidate upsert replaces stale blockers and invalidates an approved candidate", () => {
+  const base = {
+    candidateId: "new-skill:demo/skill:abc",
+    logicalId: "demo/skill",
+    kind: "new-skill",
+    status: "approved",
+    approvedAt: "2026-12-09",
+    reviewNotes: "looks good",
+    source: { repository: "https://github.com/demo/skills", path: "skills/demo" },
+    publisher: { id: "demo", name: "Demo", url: "https://github.com/demo" },
+    toRevision: "a".repeat(40),
+    blockers: [],
+    createdAt: "2026-12-09",
+    updatedAt: "2026-12-09"
+  };
+  const withFinding = { ...base, blockers: ["New high-severity scan finding."] };
+  const merged = upsertCandidates([base], [withFinding], "2026-12-10");
+  const result = merged.candidates[0];
+  assert.equal(result.status, "blocked");
+  assert.deepEqual(result.blockers, ["New high-severity scan finding."]);
+  assert.equal(result.approvedAt, "2026-12-09");
+  assert.equal(result.reviewNotes, "looks good");
+  assert.ok(result.invalidatedAt);
+  assert.ok(result.reviewHistory.length > 0);
+});
+
+test("a resolved blocker returns a blocked candidate to pending", () => {
+  const blocked = {
+    candidateId: "new-skill:demo/skill:abc",
+    logicalId: "demo/skill",
+    kind: "new-skill",
+    status: "blocked",
+    source: { repository: "https://github.com/demo/skills", path: "skills/demo" },
+    publisher: { id: "demo", name: "Demo", url: "https://github.com/demo" },
+    toRevision: "a".repeat(40),
+    blockers: ["No license file was detected."],
+    createdAt: "2026-12-09",
+    updatedAt: "2026-12-09"
+  };
+  const resolved = { ...blocked, blockers: [] };
+  const merged = upsertCandidates([blocked], [resolved], "2026-12-10");
+  assert.equal(merged.candidates[0].status, "pending");
+  assert.deepEqual(merged.candidates[0].blockers, []);
+});
+
+test("candidate upsert never infers newer revisions from SHA ordering", () => {
+  const first = {
+    candidateId: "update:demo/skill:old->fff",
+    logicalId: "demo/skill",
+    kind: "update",
+    status: "pending",
+    source: { repository: "https://github.com/demo/skills", path: "skills/demo" },
+    publisher: { id: "demo", name: "Demo", url: "https://github.com/demo" },
+    toRevision: "f".repeat(40),
+    blockers: [],
+    createdAt: "2026-12-09",
+    updatedAt: "2026-12-09"
+  };
+  const second = {
+    ...first,
+    candidateId: "update:demo/skill:old->000",
+    toRevision: "0".repeat(40)
+  };
+  const merged = upsertCandidates([first], [second], "2026-12-10");
+  assert.equal(merged.candidates.find((candidate) => candidate.candidateId === first.candidateId).status, "pending");
+  assert.equal(merged.candidates.find((candidate) => candidate.candidateId === second.candidateId).status, "pending");
+});
+
 test("candidate upsert is idempotent and supersedes older pending revisions", () => {
   const base = {
     candidateId: "update:demo/skill:old->new",
@@ -160,7 +244,12 @@ test("candidate upsert is idempotent and supersedes older pending revisions", ()
   const second = upsertCandidates(first.candidates, [base], "2026-12-10");
   assert.deepEqual(second, first);
 
-  const newer = { ...base, candidateId: "update:demo/skill:new->newer", toRevision: "d".repeat(40) };
+  const newer = {
+    ...base,
+    candidateId: "update:demo/skill:new->newer",
+    toRevision: "d".repeat(40),
+    supersedes: [base.candidateId]
+  };
   const third = upsertCandidates(second.candidates, [newer], "2026-12-10");
   const old = third.candidates.find((candidate) => candidate.candidateId === base.candidateId);
   assert.equal(old.status, "superseded");

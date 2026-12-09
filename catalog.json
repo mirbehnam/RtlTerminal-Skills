@@ -1,7 +1,7 @@
 {
   "$schema": "./schemas/catalog.schema.json",
-  "schemaVersion": 1,
-  "catalogVersion": "0.2.0",
+  "schemaVersion": 2,
+  "catalogVersion": "0.3.0",
   "id": "rtl-terminal-skills",
   "name": "RTL Terminal Skills",
   "description": "An open, decentralized catalog of Agent Skills for RTL Terminal and other AI agents.",

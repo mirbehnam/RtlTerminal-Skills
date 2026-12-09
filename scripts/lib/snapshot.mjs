@@ -3,7 +3,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { DATA_FILES, SCHEMA_FILES, readJson, canonicalJson } from "./repository.mjs";
 
-export function buildSnapshot(root) {
+export function buildSnapshot(root, options = {}) {
   const catalog = readJson(root, "catalog.json").data;
   const distributionFiles = [
     DATA_FILES.catalog,
@@ -27,13 +27,20 @@ export function buildSnapshot(root) {
     .update(files.map((file) => `${file.path}\t${file.sha256}\n`).join(""))
     .digest("hex")}`;
 
+  const base = options.base ?? {
+    kind: "branch",
+    repository: catalog.repository,
+    ref: "main",
+    commit: null
+  };
   const snapshot = {
     $schema: "./schemas/snapshot.schema.json",
-    schemaVersion: 1,
+    schemaVersion: 2,
     snapshotVersion: catalog.catalogVersion,
     catalogId: catalog.id,
     catalogVersion: catalog.catalogVersion,
     catalogUpdatedAt: catalog.updatedAt,
+    base,
     algorithm: "sha256-files-v1",
     files,
     contentId
@@ -42,8 +49,8 @@ export function buildSnapshot(root) {
   return { snapshot, output: canonicalJson(snapshot), files, contentId };
 }
 
-export function writeSnapshot(root) {
-  const result = buildSnapshot(root);
+export function writeSnapshot(root, options = {}) {
+  const result = buildSnapshot(root, options);
   fs.writeFileSync(path.join(root, "snapshot.json"), result.output, "utf8");
   return result;
 }

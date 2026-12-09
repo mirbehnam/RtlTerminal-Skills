@@ -200,6 +200,27 @@ test("license mismatches must be flagged before publication", () => {
   assert.ok(codes.includes("skill.license.mismatch"));
 });
 
+test("schema v1 data is rejected by the v2 contract", () => {
+  const codes = codesFor((docs) => {
+    docs.catalog.schemaVersion = 1;
+    docs.sources.schemaVersion = 1;
+    docs.candidates.schemaVersion = 1;
+  });
+  assert.ok(codes.includes("schema.validation"));
+});
+
+test("commit snapshots require an immutable commit", () => {
+  const codes = codesFor((docs) => {
+    docs.snapshot.base = {
+      kind: "commit",
+      repository: docs.catalog.repository,
+      ref: null,
+      commit: null
+    };
+  });
+  assert.ok(codes.includes("snapshot.base.commit"));
+});
+
 test("snapshot content ids detect tampering", () => {
   const codes = codesFor((docs) => {
     docs.snapshot.files[0].sha256 = `sha256:${"0".repeat(64)}`;

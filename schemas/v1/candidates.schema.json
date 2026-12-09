@@ -1,0 +1,319 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/main/schemas/candidates.schema.json",
+  "title": "RTL Terminal Skills Candidates",
+  "description": "Review queue for discovered skills and revisions. Candidates are never installable catalog entries until explicitly promoted by a maintainer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "candidates"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/candidate"
+      }
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "httpsUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidateId",
+        "kind",
+        "status",
+        "logicalId",
+        "sourceId",
+        "sourcePath",
+        "title",
+        "summary",
+        "publisher",
+        "source",
+        "fromRevision",
+        "toRevision",
+        "proposedSkill",
+        "changes",
+        "evidence",
+        "blockers",
+        "reasons",
+        "createdAt",
+        "updatedAt",
+        "approvedAt",
+        "reviewNotes"
+      ],
+      "properties": {
+        "candidateId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "new-skill",
+            "update",
+            "deprecation",
+            "license-change",
+            "dependency-change",
+            "metadata-correction",
+            "broken-source"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "approved",
+            "rejected",
+            "blocked",
+            "superseded"
+          ]
+        },
+        "logicalId": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "sourceId": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "sourcePath": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "publisher": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repository",
+            "ref",
+            "commit",
+            "path",
+            "entryPoint"
+          ],
+          "properties": {
+            "repository": {
+              "$ref": "#/$defs/httpsUrl"
+            },
+            "ref": {
+              "type": "string"
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "path": {
+              "type": "string"
+            },
+            "entryPoint": {
+              "type": "string"
+            }
+          }
+        },
+        "fromRevision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "toRevision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "proposedSkill": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "id",
+            "name",
+            "displayName",
+            "description",
+            "publisher",
+            "category",
+            "tags",
+            "source",
+            "license",
+            "compatibility",
+            "dependencies",
+            "security",
+            "status",
+            "statusNotes"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "displayName": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "publisher": {
+              "type": "object"
+            },
+            "category": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "source": {
+              "type": "object"
+            },
+            "license": {
+              "type": "object"
+            },
+            "compatibility": {
+              "type": "object"
+            },
+            "dependencies": {
+              "type": "object"
+            },
+            "security": {
+              "type": "object"
+            },
+            "status": {
+              "type": "string"
+            },
+            "statusNotes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "changes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "filesAdded",
+            "filesRemoved",
+            "filesModified",
+            "licenseChanged",
+            "dependenciesChanged",
+            "lifecycleChanged"
+          ],
+          "properties": {
+            "filesAdded": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "filesRemoved": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "filesModified": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "licenseChanged": {
+              "type": "boolean"
+            },
+            "dependenciesChanged": {
+              "type": "boolean"
+            },
+            "lifecycleChanged": {
+              "type": "boolean"
+            }
+          }
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "createdAt": {
+          "$ref": "#/$defs/date"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/date"
+        },
+        "approvedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewNotes": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        }
+      }
+    }
+  }
+}

@@ -6,6 +6,7 @@ import crypto from "node:crypto";
 import { ROOT, loadDocuments } from "../lib/repository.mjs";
 import { loadSchemas, validateDocuments } from "../lib/validation.mjs";
 import { runDiscovery } from "../lib/discovery.mjs";
+import { UpstreamError } from "../lib/skill-source.mjs";
 import { fileEntry, treeHash, sha256 } from "../lib/manifest.mjs";
 import { detectLicense } from "../lib/license.mjs";
 import { validateCandidateFile } from "../lib/candidates.mjs";
@@ -94,22 +95,47 @@ function makeSnapshot({ name = "demo-a", description = "A demo skill for discove
 }
 
 function makeProvider({ commit = "a".repeat(40), snapshot = makeSnapshot(), tree } = {}) {
+  const licenseText = snapshot.license.text;
+  const licenseDetection = detectLicense(licenseText);
+  const licenseFingerprint = {
+    path: "skills/demo-a/LICENSE.txt",
+    exists: true,
+    evidenceHash: sha256(licenseText),
+    detectedSpdx: licenseDetection.detectedSpdx,
+    effectiveHash: sha256(
+      JSON.stringify({
+        path: "skills/demo-a/LICENSE.txt",
+        evidenceHash: sha256(licenseText),
+        detectedSpdx: licenseDetection.detectedSpdx
+      })
+    )
+  };
   return {
     resolveRef: async () => ({ commit, date: "2026-12-09T00:00:00Z" }),
     getTree: async () => tree || [
       treeEntry("skills/demo-a/SKILL.md", snapshot.entryPointText),
-      treeEntry("skills/demo-a/LICENSE.txt", "Apache License\nVersion 2.0, January 2004")
+      treeEntry("skills/demo-a/LICENSE.txt", licenseText)
     ],
+    getLicenseFingerprint: async () => licenseFingerprint,
+    compareRevisions: async () => ({ relation: "newer", ancestor: true, status: "ahead" }),
     readSnapshot: async () => snapshot
   };
 }
 
 function makeExisting(snapshot, commit = "b".repeat(40)) {
+  const licenseText = snapshot.license.text;
+  const detection = detectLicense(licenseText);
   return {
     id: "demo/skills/demo-a",
     name: "demo-a",
     source: { repository: "https://github.com/demo/skills", path: "skills/demo-a", commit, integrity: snapshot.integrity },
-    identity: { sourceId: "github:demo/skills", sourcePath: "skills/demo-a" }
+    identity: { sourceId: "github:demo/skills", sourcePath: "skills/demo-a" },
+    license: {
+      path: "skills/demo-a/LICENSE.txt",
+      evidenceHash: sha256(licenseText),
+      detectedSpdx: detection.detectedSpdx,
+      verificationStatus: "matched"
+    }
   };
 }
 
@@ -126,7 +152,7 @@ test("discovery produces a pending candidate for a new valid skill", async () =>
   assert.equal(candidate.status, "pending");
   assert.equal(candidate.logicalId, "demo/skills/demo-a");
   assert.ok(candidate.proposedSkill.source.integrity);
-  assert.equal(validateCandidateFile({ schemaVersion: 1, candidates: result.candidates }).length, 0);
+  assert.equal(validateCandidateFile({ schemaVersion: 2, candidates: result.candidates }).length, 0);
 });
 
 test("discovery is idempotent for an unchanged source state", async () => {
@@ -203,6 +229,137 @@ test("a reviewed candidate proposedSkill is promotion-ready", () => {
     schemas
   );
   assert.deepEqual(issues, []);
+});
+
+test("a license fingerprint change produces a license-change candidate even when skill content is unchanged", async () => {
+  const oldSnapshot = makeSnapshot();
+  const existing = makeExisting(oldSnapshot);
+  const provider = makeProvider({ commit: "c".repeat(40), snapshot: oldSnapshot });
+  provider.getLicenseFingerprint = async () => ({
+    path: "LICENSE",
+    exists: true,
+    evidenceHash: sha256("new repository license text"),
+    detectedSpdx: "MIT",
+    effectiveHash: sha256("new-license-fingerprint")
+  });
+  const result = await runDiscovery({
+    sourcesDocument: sourcesDocument(),
+    catalog: { skills: [existing] },
+    provider,
+    date: DATE
+  });
+  assert.equal(result.candidates.length, 1);
+  assert.equal(result.candidates[0].kind, "license-change");
+  assert.equal(result.candidates[0].changes.licenseChanged, true);
+  assert.equal(result.candidates[0].proposedSkill.license.detectedSpdx, "MIT");
+});
+
+test("a failed skill is retried even when the source commit is unchanged", async () => {
+  const snapshot = makeSnapshot();
+  let attempts = 0;
+  const provider = makeProvider({ commit: "a".repeat(40), snapshot });
+  provider.readSnapshot = async () => {
+    attempts += 1;
+    if (attempts === 1) throw new Error("temporary timeout");
+    return snapshot;
+  };
+  const first = await runDiscovery({
+    sourcesDocument: sourcesDocument(),
+    catalog: { skills: [] },
+    provider,
+    date: DATE
+  });
+  assert.equal(first.candidates.length, 0);
+  assert.equal(first.state.sources["demo-official"].status, "partial");
+  assert.equal(first.state.sources["demo-official"].checkedCommit, null);
+  assert.equal(first.state.sources["demo-official"].skills["skills/demo-a"].status, "failed");
+
+  const second = await runDiscovery({
+    sourcesDocument: sourcesDocument(),
+    catalog: { skills: [] },
+    provider,
+    state: first.state,
+    date: DATE
+  });
+  assert.equal(second.candidates.length, 1);
+  assert.equal(second.state.sources["demo-official"].status, "complete");
+  assert.equal(second.state.sources["demo-official"].checkedCommit, "a".repeat(40));
+});
+
+test("a missing license blocks a candidate", async () => {
+  const provider = makeProvider();
+  provider.getLicenseFingerprint = async () => ({
+    path: null,
+    exists: false,
+    evidenceHash: null,
+    detectedSpdx: null,
+    effectiveHash: sha256("missing-license")
+  });
+  const result = await runDiscovery({
+    sourcesDocument: sourcesDocument(),
+    catalog: { skills: [] },
+    provider,
+    date: DATE
+  });
+  assert.equal(result.candidates.length, 1);
+  assert.equal(result.candidates[0].status, "blocked");
+  assert.ok(result.candidates[0].blockers.some((blocker) => /license/i.test(blocker)));
+});
+
+test("rate limits and truncated trees do not advance the checked commit", async () => {
+  const rateLimited = makeProvider();
+  rateLimited.resolveRef = async () => {
+    throw new UpstreamError("rate limited", { code: "rate-limited", status: 403 });
+  };
+  const first = await runDiscovery({
+    sourcesDocument: sourcesDocument(),
+    catalog: { skills: [] },
+    provider: rateLimited,
+    date: DATE
+  });
+  assert.equal(first.summary.status, "rate-limited");
+  assert.equal(first.state.sources["demo-official"].status, "rate-limited");
+  assert.equal(first.state.sources["demo-official"].checkedCommit, null);
+
+  const truncated = makeProvider();
+  truncated.getTree = async () => {
+    throw new UpstreamError("truncated tree", { code: "truncated-tree" });
+  };
+  const second = await runDiscovery({
+    sourcesDocument: sourcesDocument(),
+    catalog: { skills: [] },
+    provider: truncated,
+    date: DATE
+  });
+  assert.equal(second.candidates.length, 0);
+  assert.equal(second.state.sources["demo-official"].checkedCommit, null);
+});
+
+test("divergent candidate revisions remain separate", async () => {
+  const provider = makeProvider({ commit: "c".repeat(40) });
+  provider.compareRevisions = async () => ({ relation: "divergent", ancestor: false, status: "diverged" });
+  const existingCandidate = {
+    candidateId: "update:demo/skills/demo-a:old->d",
+    logicalId: "demo/skills/demo-a",
+    kind: "update",
+    status: "pending",
+    source: { repository: "https://github.com/demo/skills", path: "skills/demo-a" },
+    publisher: { id: "demo", name: "Demo", url: "https://github.com/demo" },
+    toRevision: "d".repeat(40),
+    blockers: [],
+    createdAt: DATE,
+    updatedAt: DATE
+  };
+  const result = await runDiscovery({
+    sourcesDocument: sourcesDocument(),
+    catalog: { skills: [] },
+    existingCandidates: [existingCandidate],
+    provider,
+    date: DATE
+  });
+  assert.equal(result.candidates.length, 1);
+  assert.equal(result.candidates[0].revisionRelation, "divergent");
+  assert.deepEqual(result.candidates[0].supersedes, []);
 });
 
 test("source failures do not mutate catalog or generate candidates", async () => {

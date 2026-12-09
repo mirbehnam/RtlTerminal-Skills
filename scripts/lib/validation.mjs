@@ -782,7 +782,7 @@ function validateSourcesDocument(sources) {
     }
 
     const mapping = {
-      native: "rtl-terminal-catalog-v1",
+      native: "rtl-terminal-catalog-v2",
       "json-adapter": "custom-json",
       "markdown-adapter": "markdown-awesome-list",
       "plugin-marketplace-adapter": "claude-plugin-marketplace"
@@ -1008,6 +1008,17 @@ function validateSnapshotDocument(snapshot, documents, options = {}) {
   }
   if (snapshot.catalogUpdatedAt !== catalog.updatedAt) {
     issues.push(issue("snapshot.date", file, "Snapshot catalogUpdatedAt does not match catalog.updatedAt."));
+  }
+  if (snapshot.base) {
+    if (snapshot.base.repository !== catalog.repository) {
+      issues.push(issue("snapshot.base.repository", file, "Snapshot base repository must match catalog.repository."));
+    }
+    if (snapshot.base.kind === "branch" && (snapshot.base.ref === null || snapshot.base.commit !== null)) {
+      issues.push(issue("snapshot.base.branch", file, "Branch snapshots require a ref and a null commit."));
+    }
+    if (["commit", "release"].includes(snapshot.base.kind) && !snapshot.base.commit) {
+      issues.push(issue("snapshot.base.commit", file, "Commit/release snapshots require a commit SHA."));
+    }
   }
 
   const expectedPaths = [
