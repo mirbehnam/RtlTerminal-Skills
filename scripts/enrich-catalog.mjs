@@ -20,6 +20,12 @@ function parseArgs(argv) {
   return options;
 }
 
+function bumpPatch(version) {
+  const match = String(version).match(/^(\d+)\.(\d+)\.(\d+)$/);
+  if (!match) throw new Error(`Catalog version is not stable semver: ${version}`);
+  return `${match[1]}.${match[2]}.${Number(match[3]) + 1}`;
+}
+
 function addConcern(skill, message) {
   if (!skill.security.knownConcerns.includes(message)) skill.security.knownConcerns.push(message);
 }
@@ -96,11 +102,12 @@ for (const skill of selected) {
 
     const scan = scanSkill({
       entryPointText: snapshot.entryPointText,
-      textFiles: snapshot.textFiles
+      textFiles: snapshot.textFiles,
+      coverage: snapshot.scanCoverage
     });
     skill.security.automatedScan = {
-      status: "completed",
-      tool: "rtl-skills-static-scan/1",
+      status: scan.status,
+      tool: "rtl-skills-static-scan/2",
       checkedAt: date,
       reportUrl: null,
       commit: source.commit,
@@ -109,13 +116,21 @@ for (const skill of selected) {
       scannedBytes: scan.scannedBytes,
       findings: scan.findings,
       summary: scan.summary,
-      rulesVersion: scan.rulesVersion
+      rulesVersion: scan.rulesVersion,
+      rulesHash: scan.rulesHash,
+      coverage: scan.coverage
     };
     if (hasBlockingFindings(scan.summary)) {
       skill.security.reviewStatus = "flagged";
       addConcern(
         skill,
         "Automated static scan found high-severity patterns; manual review is required before use."
+      );
+    } else if (scan.incomplete) {
+      skill.security.reviewStatus = "flagged";
+      addConcern(
+        skill,
+        "Automated static scan coverage is incomplete; review unscanned or truncated content manually."
       );
     } else {
       skill.security.reviewStatus = "metadata-checked";
@@ -159,7 +174,7 @@ if (failed > 0) {
 }
 
 if (options.write) {
-  catalog.catalogVersion = "0.2.0";
+  catalog.catalogVersion = bumpPatch(catalog.catalogVersion);
   catalog.updatedAt = date;
   fs.writeFileSync(path.join(ROOT, "catalog.json"), canonicalJson(catalog), "utf8");
   console.log(`\nWrote catalog.json for ${results.length} skill(s). Run npm run normalize && npm run snapshot:build.`);

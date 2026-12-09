@@ -1,5 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { extractFrontmatter, validateNameMatchesDirectory } from "../lib/frontmatter.mjs";
 import {
   fileEntry,
@@ -19,6 +22,9 @@ import {
 import { assertSafeUrl } from "../lib/http.mjs";
 import { upsertCandidates, validateCandidateFile } from "../lib/candidates.mjs";
 import { windowsPathIssues } from "../lib/platform.mjs";
+import { getLicenseFingerprint, UpstreamError } from "../lib/skill-source.mjs";
+import { scanSkill } from "../lib/security-scan.mjs";
+import { persistDiscovery } from "../lib/discovery-persist.mjs";
 
 test("frontmatter parser handles multiline YAML and unicode", () => {
   const result = extractFrontmatter(`---
@@ -142,6 +148,163 @@ test("URL guard rejects local, private, IP-literal and non-HTTPS destinations", 
   assert.throws(() => assertSafeUrl("https://user:pass@example.com/x"));
   assert.throws(() => assertSafeUrl("https://evil.example/x", ["raw.githubusercontent.com"]));
   assert.equal(assertSafeUrl("https://raw.githubusercontent.com/a/b", ["raw.githubusercontent.com"]).hostname, "raw.githubusercontent.com");
+});
+
+test("transient license failures are not cached as missing licenses", async () => {
+  let calls = 0;
+  const fetcher = async () => {
+    calls += 1;
+    if (calls === 1) {
+      throw new UpstreamError("temporary timeout", { code: "temporarily-unavailable", retryable: true });
+    }
+    return { buffer: Buffer.from("Apache License\nVersion 2.0, January 2004") };
+  };
+  const args = {
+    repository: "https://github.com/cache-test/transient",
+    commit: "a".repeat(40),
+    path: "LICENSE",
+    fetcher
+  };
+  await assert.rejects(getLicenseFingerprint(args));
+  const second = await getLicenseFingerprint(args);
+  assert.equal(second.status, "verified");
+  assert.equal(second.detectedSpdx, "Apache-2.0");
+  const third = await getLicenseFingerprint(args);
+  assert.equal(third.evidenceHash, second.evidenceHash);
+  assert.equal(calls, 2, "verified license should be cached after a successful retry");
+});
+
+test("definitive 404 license results are cached as missing", async () => {
+  let calls = 0;
+  const fetcher = async () => {
+    calls += 1;
+    throw new UpstreamError("not found", { status: 404 });
+  };
+  const args = {
+    repository: "https://github.com/cache-test/missing",
+    commit: "b".repeat(40),
+    path: "LICENSE",
+    fetcher
+  };
+  const first = await getLicenseFingerprint(args);
+  const second = await getLicenseFingerprint(args);
+  assert.equal(first.status, "missing");
+  assert.equal(second.status, "missing");
+  assert.equal(calls, 1);
+});
+
+test("scan coverage distinguishes scanned, skipped, binary, unsupported and oversized files", () => {
+  const result = scanSkill({
+    entryPointText: "---\nname: coverage\n---\n",
+    textFiles: [{ path: "LICENSE.txt", text: "Apache License\nVersion 2.0, January 2004" }],
+    coverage: {
+      totalFiles: 12,
+      eligibleFiles: 5,
+      skippedFiles: 2,
+      binaryFiles: 3,
+      unsupportedFiles: 1,
+      oversizedFiles: 1
+    }
+  });
+  assert.equal(result.coverage.totalFiles, 12);
+  assert.equal(result.coverage.eligibleFiles, 5);
+  assert.equal(result.coverage.scannedFiles, 2);
+  assert.equal(result.coverage.skippedFiles, 2);
+  assert.equal(result.coverage.binaryFiles, 3);
+  assert.equal(result.coverage.unsupportedFiles, 1);
+  assert.equal(result.coverage.oversizedFiles, 1);
+  assert.equal(result.coverage.incomplete, true);
+  assert.equal(result.status, "partial");
+});
+
+test("a maintainer decision is not transferred to a different revision", () => {
+  const approved = {
+    candidateId: "new-skill:demo/skills/demo-a:old",
+    kind: "new-skill",
+    status: "approved",
+    logicalId: "demo/skills/demo-a",
+    sourceId: "github:demo/skills",
+    sourcePath: "skills/demo-a",
+    title: "Demo",
+    summary: "Demo",
+    publisher: { id: "demo", name: "Demo", url: "https://github.com/demo" },
+    source: { repository: "https://github.com/demo/skills", path: "skills/demo-a" },
+    fromRevision: null,
+    toRevision: "a".repeat(40),
+    proposedSkill: { id: "demo/skills/demo-a" },
+    changes: {},
+    evidence: {},
+    blockers: [],
+    reasons: [],
+    createdAt: "2026-12-09",
+    updatedAt: "2026-12-09",
+    approvedAt: "2026-12-09",
+    reviewNotes: "Approved."
+  };
+  const next = {
+    ...approved,
+    candidateId: "new-skill:demo/skills/demo-a:new",
+    status: "pending",
+    toRevision: "b".repeat(40),
+    approvedAt: null,
+    reviewNotes: null,
+    updatedAt: "2026-12-09"
+  };
+  const merged = upsertCandidates([approved], [next], "2026-12-09");
+  const byId = new Map(merged.candidates.map((candidate) => [candidate.candidateId, candidate]));
+  assert.equal(byId.get(approved.candidateId).status, "approved");
+  assert.equal(byId.get(next.candidateId).status, "pending");
+});
+
+test("state-only discovery persistence writes state without touching candidates", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "rtl-discovery-persist-"));
+  const discovery = path.join(root, "discovery");
+  fs.mkdirSync(discovery, { recursive: true });
+  const candidateFile = { schemaVersion: 2, candidates: [] };
+  const candidatePath = path.join(discovery, "candidates.json");
+  const statePath = path.join(discovery, "state.json");
+  const candidateText = `${JSON.stringify(candidateFile, null, 2)}\n`;
+  fs.writeFileSync(candidatePath, candidateText, "utf8");
+  const result = {
+    state: { schemaVersion: 2, runCounter: 1, sources: {} },
+    report: "# Discovery\n"
+  };
+
+  const first = persistDiscovery({
+    root,
+    candidateFile,
+    merged: candidateFile,
+    result,
+    statePath,
+    write: true
+  });
+  assert.equal(first.candidatesChanged, false);
+  assert.equal(first.stateChanged, true);
+  assert.ok(fs.existsSync(statePath));
+  assert.equal(fs.readFileSync(candidatePath, "utf8"), candidateText);
+
+  const second = persistDiscovery({
+    root,
+    candidateFile,
+    merged: candidateFile,
+    result,
+    statePath,
+    write: true
+  });
+  assert.equal(second.candidatesChanged, false);
+  assert.equal(second.stateChanged, false);
+
+  const dryStatePath = path.join(discovery, "dry-state.json");
+  const dry = persistDiscovery({
+    root,
+    candidateFile,
+    merged: candidateFile,
+    result,
+    statePath: dryStatePath,
+    write: false
+  });
+  assert.equal(dry.stateChanged, true);
+  assert.equal(fs.existsSync(dryStatePath), false);
 });
 
 test("Windows path checks detect reserved names, collisions and invalid characters", () => {

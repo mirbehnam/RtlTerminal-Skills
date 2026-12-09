@@ -228,6 +228,19 @@ test("snapshot content ids detect tampering", () => {
   assert.ok(codes.includes("snapshot.contentId"));
 });
 
+test("snapshot version mismatches and stale file pointers are rejected", () => {
+  const versionCodes = codesFor((docs) => {
+    docs.snapshot.catalogVersion = "0.0.1";
+    docs.snapshot.snapshotVersion = "0.0.1";
+  });
+  assert.ok(versionCodes.includes("snapshot.version"));
+
+  const staleCodes = codesFor((docs) => {
+    docs.snapshot.files[0].bytes += 1;
+  }, { root: ROOT });
+  assert.ok(staleCodes.includes("snapshot.bytes") || staleCodes.includes("snapshot.hash"));
+});
+
 test("normalization is deterministic and idempotent", () => {
   const normalized = normalizeDocuments(structuredClone(baseline));
   const ids = normalized.catalog.skills.map((skill) => skill.id);

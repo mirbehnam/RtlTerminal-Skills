@@ -1,3 +1,5 @@
+import crypto from "node:crypto";
+
 const RULES = [
   {
     id: "remote-pipe-shell",
@@ -80,6 +82,20 @@ const RULES = [
 ];
 
 const MAX_FINDINGS = 300;
+export const SCANNER_RULES_HASH = `sha256:${crypto
+  .createHash("sha256")
+  .update(
+    JSON.stringify(
+      RULES.map((rule) => ({
+        id: rule.id,
+        severity: rule.severity,
+        message: rule.message,
+        source: rule.test.source,
+        flags: rule.test.flags
+      }))
+    )
+  )
+  .digest("hex")}`;
 
 function lineNumberAt(text, index) {
   return text.slice(0, index).split("\n").length;
@@ -123,27 +139,60 @@ export function scanTextFile(path, text) {
   return findings;
 }
 
-export function scanSkill({ entryPointText, textFiles = [] }) {
+export function scanSkill({ entryPointText, textFiles = [], coverage = {} }) {
   const files = [{ path: "SKILL.md", text: entryPointText }, ...textFiles.filter((file) => file.path !== "SKILL.md")];
   const findings = [];
   let scannedBytes = 0;
+  let processedFiles = 0;
   const scope = [];
+  let findingsTruncated = false;
   for (const file of files) {
+    if (findings.length >= MAX_FINDINGS) {
+      findingsTruncated = true;
+      break;
+    }
     const bytes = Buffer.byteLength(file.text, "utf8");
     scannedBytes += bytes;
+    processedFiles += 1;
     scope.push(file.path);
     findings.push(...scanTextFile(file.path, file.text));
-    if (findings.length >= MAX_FINDINGS) break;
   }
+  if (findings.length > MAX_FINDINGS) findings.length = MAX_FINDINGS;
+  if (findings.length >= MAX_FINDINGS) findingsTruncated = true;
   const summary = { info: 0, low: 0, medium: 0, high: 0, critical: 0 };
   for (const finding of findings) summary[finding.severity] += 1;
+
+  const totalFiles = coverage.totalFiles ?? files.length;
+  const eligibleFiles = coverage.eligibleFiles ?? files.length;
+  const binaryFiles = coverage.binaryFiles ?? 0;
+  const unsupportedFiles = coverage.unsupportedFiles ?? 0;
+  const oversizedFiles = coverage.oversizedFiles ?? 0;
+  const skippedFiles = coverage.skippedFiles ?? 0;
+  const incomplete = findingsTruncated || processedFiles < eligibleFiles;
+  const coverageReport = {
+    totalFiles,
+    eligibleFiles,
+    scannedFiles: processedFiles,
+    skippedFiles,
+    binaryFiles,
+    unsupportedFiles,
+    oversizedFiles,
+    findingsTruncated,
+    incomplete,
+    complete: !incomplete
+  };
   return {
-    findings: findings.slice(0, MAX_FINDINGS),
+    status: incomplete ? "partial" : "completed",
+    findings,
     summary,
-    scannedFiles: scope.length,
+    scannedFiles: processedFiles,
     scannedBytes,
     scope: [...new Set(scope)].sort(),
-    rulesVersion: "1"
+    rulesVersion: "1",
+    rulesHash: SCANNER_RULES_HASH,
+    coverage: coverageReport,
+    incomplete,
+    complete: !incomplete
   };
 }
 

@@ -95,15 +95,36 @@ export async function fetchRawFile(repository, commit, repoPath, limits = {}) {
     timeoutMs: limits.timeoutMs ?? 20000,
     maxBytes: limits.maxFileBytes ?? 1024 * 1024
   });
+  if (result.status === 403 || result.status === 429) {
+    throw new UpstreamError(`Rate limit reached while reading ${repoPath}: HTTP ${result.status}`, {
+      status: result.status,
+      code: "rate-limited",
+      retryable: true
+    });
+  }
+  if (result.status >= 500 && result.status <= 599) {
+    throw new UpstreamError(`Temporary upstream failure while reading ${repoPath}: HTTP ${result.status}`, {
+      status: result.status,
+      code: "temporarily-unavailable",
+      retryable: true
+    });
+  }
   if (!result.ok) throw new UpstreamError(`Unable to read ${repoPath}: HTTP ${result.status}`, { status: result.status });
   return result;
 }
 
-export async function getLicenseFingerprint({ repository, commit, path: licensePath, limits = {} }) {
+export async function getLicenseFingerprint({
+  repository,
+  commit,
+  path: licensePath,
+  limits = {},
+  fetcher = fetchRawFile
+}) {
   if (!licensePath) {
     return {
       path: null,
       exists: false,
+      status: "missing",
       evidenceHash: null,
       detectedSpdx: null,
       effectiveHash: sha256("no-license")
@@ -113,7 +134,7 @@ export async function getLicenseFingerprint({ repository, commit, path: licenseP
   if (licenseFingerprintCache.has(cacheKey)) return licenseFingerprintCache.get(cacheKey);
 
   try {
-    const result = await fetchRawFile(repository, commit, licensePath, {
+    const result = await fetcher(repository, commit, licensePath, {
       ...limits,
       maxFileBytes: limits.maxFileBytes ?? 1024 * 1024
     });
@@ -123,26 +144,44 @@ export async function getLicenseFingerprint({ repository, commit, path: licenseP
     const fingerprint = {
       path: licensePath,
       exists: true,
+      status: detection.detectedSpdx ? "verified" : "unknown",
       evidenceHash,
       detectedSpdx: detection.detectedSpdx,
       effectiveHash: sha256(
-        JSON.stringify({ path: licensePath, evidenceHash, detectedSpdx: detection.detectedSpdx })
+        JSON.stringify({
+          path: licensePath,
+          status: detection.detectedSpdx ? "verified" : "unknown",
+          evidenceHash,
+          detectedSpdx: detection.detectedSpdx
+        })
       )
     };
+    // Only definitive, successfully read license results are cached.
     licenseFingerprintCache.set(cacheKey, fingerprint);
     return fingerprint;
   } catch (error) {
-    const missing = error instanceof UpstreamError && error.status === 404;
-    const fingerprint = {
-      path: licensePath,
-      exists: false,
-      evidenceHash: null,
-      detectedSpdx: null,
-      effectiveHash: sha256(JSON.stringify({ path: licensePath, missing, error: missing ? "missing" : "error" }))
-    };
-    licenseFingerprintCache.set(cacheKey, fingerprint);
-    if (!missing) throw error;
-    return fingerprint;
+    if (error instanceof UpstreamError && error.status === 404) {
+      const fingerprint = {
+        path: licensePath,
+        exists: false,
+        status: "missing",
+        evidenceHash: null,
+        detectedSpdx: null,
+        effectiveHash: sha256(JSON.stringify({ path: licensePath, status: "missing" }))
+      };
+      licenseFingerprintCache.set(cacheKey, fingerprint);
+      return fingerprint;
+    }
+
+    // Transient failures must not poison the shared license cache or become
+    // "missing license" evidence for other skills using the same file.
+    if (error instanceof UpstreamError) {
+      throw error;
+    }
+    throw new UpstreamError(
+      `Temporary license fetch failure for ${licensePath}: ${error instanceof Error ? error.message : String(error)}`,
+      { code: "temporarily-unavailable", retryable: true }
+    );
   }
 }
 
@@ -196,16 +235,26 @@ export async function readSkillSnapshot({
 
   const entries = [];
   const textFiles = [];
+  const scanCoverage = {
+    totalFiles: selected.length,
+    eligibleFiles: 0,
+    skippedFiles: 0,
+    binaryFiles: 0,
+    unsupportedFiles: 0,
+    oversizedFiles: 0
+  };
   let totalBytes = 0;
   let entryPointBuffer = null;
 
   await mapLimit(selected, limits.concurrency ?? 4, async (entry) => {
     const relativePath = entry.path.slice(prefix.length);
     if (entry.type === "commit" || entry.mode === "160000") {
+      scanCoverage.skippedFiles += 1;
       entries.push(submoduleEntry(relativePath, entry.sha));
       return;
     }
     if (entry.mode === "120000") {
+      scanCoverage.skippedFiles += 1;
       const result = await fetchRawFile(repository, commit, entry.path, limits);
       const target = result.buffer.toString("utf8").trim();
       entries.push(symlinkEntry(relativePath, target));
@@ -221,7 +270,14 @@ export async function readSkillSnapshot({
     }
     entries.push(fileEntry(relativePath, entry.mode, result.buffer));
     if (relativePath === entryPoint) entryPointBuffer = result.buffer;
-    if (isTextCandidate(relativePath) && isProbablyText(result.buffer) && result.bytes <= 512 * 1024) {
+    if (!isTextCandidate(relativePath)) {
+      scanCoverage.unsupportedFiles += 1;
+    } else if (!isProbablyText(result.buffer)) {
+      scanCoverage.binaryFiles += 1;
+    } else if (result.bytes > 512 * 1024) {
+      scanCoverage.oversizedFiles += 1;
+    } else {
+      scanCoverage.eligibleFiles += 1;
       textFiles.push({ path: relativePath, text: result.buffer.toString("utf8") });
     }
   });
@@ -260,8 +316,12 @@ export async function readSkillSnapshot({
         const result = await fetchRawFile(repository, commit, candidate, limits);
         license = { path: candidate, text: result.buffer.toString("utf8") };
         break;
-      } catch {
-        // Try the next license candidate.
+      } catch (error) {
+        if (error instanceof UpstreamError && error.status === 404) {
+          // Try the next license candidate.
+          continue;
+        }
+        throw error;
       }
     }
   }
@@ -283,6 +343,7 @@ export async function readSkillSnapshot({
     entryPointText: entryPointBuffer.toString("utf8"),
     entryPointBytes: entryPointBuffer.byteLength,
     textFiles,
+    scanCoverage,
     license,
     licenseDetection: license ? detectLicense(license.text) : null,
     totalBytes

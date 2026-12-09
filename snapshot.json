@@ -1,9 +1,9 @@
 {
   "$schema": "./schemas/snapshot.schema.json",
   "schemaVersion": 2,
-  "snapshotVersion": "0.3.0",
+  "snapshotVersion": "0.3.1",
   "catalogId": "rtl-terminal-skills",
-  "catalogVersion": "0.3.0",
+  "catalogVersion": "0.3.1",
   "catalogUpdatedAt": "2026-12-09",
   "base": {
     "kind": "branch",
@@ -15,8 +15,8 @@
   "files": [
     {
       "path": "catalog.json",
-      "bytes": 373704,
-      "sha256": "sha256:1353e6230e212ba3232ce2ba584bcf61cc59256c5cc90b9854e2cdda6446443f"
+      "bytes": 384749,
+      "sha256": "sha256:bd1d9dc9e4460c345aa75afb679feb2970526dd8951aad6344093a208b05ad94"
     },
     {
       "path": "categories.json",
@@ -35,8 +35,8 @@
     },
     {
       "path": "schemas/catalog.schema.json",
-      "bytes": 28105,
-      "sha256": "sha256:2e2edef03d8d93f95911e93055d528cc40513be8b9738f050807fd0886d458d5"
+      "bytes": 29942,
+      "sha256": "sha256:e4dbc72606ccc8947b0325bc65d1d2d04b3e391f872b8ab254c2253f2fcaf3d7"
     },
     {
       "path": "schemas/categories.schema.json",
@@ -69,5 +69,5 @@
       "sha256": "sha256:b4eafba7feb3c3369ab26992ec1c3bc00ce2df551e68d8f66413866d9b173481"
     }
   ],
-  "contentId": "sha256:ce89fdfc5f5a933ffe3876e64b9bc1a2a937f062825f9d7e21b636bbc99ef5e6"
+  "contentId": "sha256:df3f992a38bd39455de19d1152349e51d3ba5f84978d3f8eadb7aad031edfe05"
 }

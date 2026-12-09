@@ -1,7 +1,7 @@
 {
   "$schema": "./schemas/catalog.schema.json",
   "schemaVersion": 2,
-  "catalogVersion": "0.3.0",
+  "catalogVersion": "0.3.1",
   "id": "rtl-terminal-skills",
   "name": "RTL Terminal Skills",
   "description": "An open, decentralized catalog of Agent Skills for RTL Terminal and other AI agents.",
@@ -154,7 +154,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -174,7 +174,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 4,
+            "eligibleFiles": 4,
+            "scannedFiles": 4,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 0,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -971,7 +984,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -1016,7 +1029,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 83,
+            "eligibleFiles": 29,
+            "scannedFiles": 29,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 54,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -1689,7 +1715,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -1722,7 +1748,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 61,
+            "eligibleFiles": 17,
+            "scannedFiles": 17,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 44,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -1873,7 +1912,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -1891,7 +1930,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 2,
+            "eligibleFiles": 2,
+            "scannedFiles": 2,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 0,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -2162,7 +2214,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -2196,7 +2248,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 11,
+            "eligibleFiles": 10,
+            "scannedFiles": 10,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 1,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -2481,7 +2546,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -2509,7 +2574,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 12,
+            "eligibleFiles": 12,
+            "scannedFiles": 12,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 0,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -3163,7 +3241,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -3198,7 +3276,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 58,
+            "eligibleFiles": 19,
+            "scannedFiles": 19,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 39,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -3491,7 +3582,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -3533,7 +3624,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 18,
+            "eligibleFiles": 18,
+            "scannedFiles": 18,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 0,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -3772,7 +3876,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -3800,7 +3904,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 13,
+            "eligibleFiles": 12,
+            "scannedFiles": 12,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 1,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -3999,7 +4116,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -4019,7 +4136,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 5,
+            "eligibleFiles": 4,
+            "scannedFiles": 4,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 1,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -4224,7 +4354,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -4268,7 +4398,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 6,
+            "eligibleFiles": 6,
+            "scannedFiles": 6,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 0,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -4868,7 +5011,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -4898,7 +5041,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 53,
+            "eligibleFiles": 14,
+            "scannedFiles": 14,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 39,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -5769,7 +5925,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "f2aa3c60e2860f37228a0c7b0405189e52304f60",
@@ -5888,7 +6044,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 87,
+            "eligibleFiles": 81,
+            "scannedFiles": 81,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 6,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -6180,7 +6349,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "f2aa3c60e2860f37228a0c7b0405189e52304f60",
@@ -6218,7 +6387,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 14,
+            "eligibleFiles": 14,
+            "scannedFiles": 14,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 0,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -6478,7 +6660,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "f2aa3c60e2860f37228a0c7b0405189e52304f60",
@@ -6507,7 +6689,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 13,
+            "eligibleFiles": 13,
+            "scannedFiles": 13,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 0,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -7800,7 +7995,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "f2aa3c60e2860f37228a0c7b0405189e52304f60",
@@ -7972,7 +8167,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 140,
+            "eligibleFiles": 120,
+            "scannedFiles": 120,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 20,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -8219,7 +8427,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "57a222af808cdabefb76413a8f4f10f8562e4ca2",
@@ -8246,7 +8454,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 11,
+            "eligibleFiles": 11,
+            "scannedFiles": 11,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 0,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -8465,7 +8686,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "49f948faa9258a0c61caceaf225e179651397431",
@@ -8492,7 +8713,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 4,
+            "eligibleFiles": 3,
+            "scannedFiles": 3,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 1,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -8742,7 +8976,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "49f948faa9258a0c61caceaf225e179651397431",
@@ -8771,7 +9005,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 13,
+            "eligibleFiles": 13,
+            "scannedFiles": 13,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 0,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -8968,7 +9215,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "49f948faa9258a0c61caceaf225e179651397431",
@@ -8991,7 +9238,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 7,
+            "eligibleFiles": 7,
+            "scannedFiles": 7,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 0,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -9287,7 +9547,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "49f948faa9258a0c61caceaf225e179651397431",
@@ -9318,7 +9578,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 16,
+            "eligibleFiles": 15,
+            "scannedFiles": 15,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 1,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -9546,7 +9819,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "49f948faa9258a0c61caceaf225e179651397431",
@@ -9568,7 +9841,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 7,
+            "eligibleFiles": 6,
+            "scannedFiles": 6,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 1,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -9730,7 +10016,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "95bad4a1944efb5f38824f9a81ab0b4c27825be6",
@@ -9747,7 +10033,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 1,
+            "eligibleFiles": 1,
+            "scannedFiles": 1,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 0,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,
@@ -9920,7 +10219,7 @@
         },
         "automatedScan": {
           "status": "completed",
-          "tool": "rtl-skills-static-scan/1",
+          "tool": "rtl-skills-static-scan/2",
           "checkedAt": "2026-12-09",
           "reportUrl": null,
           "commit": "76cee7d3800d2031c2b67da1f5f04b463ed88e2a",
@@ -9937,7 +10236,20 @@
             "high": 0,
             "critical": 0
           },
-          "rulesVersion": "1"
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 1,
+            "eligibleFiles": 1,
+            "scannedFiles": 1,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 0,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
         },
         "reviewedCommit": null,
         "reviewedAt": null,

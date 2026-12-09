@@ -626,14 +626,15 @@ function validateCatalogDocument(catalog, documents, packageVersion) {
     if (!uniqueValues(security.knownConcerns || [])) {
       issues.push(issue("skill.security.concerns", file, "knownConcerns must be unique.", pointer));
     }
-    if (security.automatedScan.status === "completed") {
+    if (security.automatedScan.status === "completed" || security.automatedScan.status === "partial") {
       const scan = security.automatedScan;
+      const partial = scan.status === "partial";
       if (scan.commit !== source.commit || !scan.checkedAt || !scan.tool) {
         issues.push(
           issue(
             "skill.security.scanRevision",
             file,
-            "Completed automated scans require the pinned commit, tool and check date.",
+            "Automated scans require the pinned commit, tool and check date.",
             pointer
           )
         );
@@ -643,7 +644,7 @@ function validateCatalogDocument(catalog, documents, packageVersion) {
           issue(
             "skill.security.scanScope",
             file,
-            "Completed automated scans require a content scope and finding summary.",
+            "Automated scans require a content scope and finding summary.",
             pointer
           )
         );
@@ -687,6 +688,37 @@ function validateCatalogDocument(catalog, documents, packageVersion) {
             );
           }
         }
+      }
+      if (partial && security.reviewStatus !== "flagged") {
+        issues.push(
+          issue("skill.security.partialFlagged", file, "Incomplete automated scans must be flagged for review.", pointer)
+        );
+      }
+      if (scan.coverage) {
+        if (scan.coverage.complete === scan.coverage.incomplete) {
+          issues.push(
+            issue("skill.security.coverageFlags", file, "Scan coverage complete and incomplete flags are inconsistent.", pointer)
+          );
+        }
+        if (partial !== Boolean(scan.coverage.incomplete)) {
+          issues.push(
+            issue("skill.security.coverageStatus", file, "Scan status must match coverage.incomplete.", pointer)
+          );
+        }
+        if (scan.coverage.scannedFiles !== scan.scannedFiles) {
+          issues.push(
+            issue("skill.security.coverageCount", file, "Coverage scannedFiles must match scannedFiles.", pointer)
+          );
+        }
+        if (scan.coverage.eligibleFiles < scan.coverage.scannedFiles) {
+          issues.push(
+            issue("skill.security.coverageEligible", file, "Coverage eligibleFiles cannot be smaller than scannedFiles.", pointer)
+          );
+        }
+      } else if (partial) {
+        issues.push(
+          issue("skill.security.coverageMissing", file, "Incomplete automated scans require coverage metadata.", pointer)
+        );
       }
     }
     if (security.reviewStatus === "metadata-checked" && security.structuralValidation.status !== "passed") {
@@ -984,8 +1016,25 @@ function validateCandidatesDocument(candidateFile, documents) {
     if (candidate.source?.path !== candidate.sourcePath) {
       issues.push(issue("candidate.path", file, "candidate.source.path must match sourcePath.", pointer));
     }
-    if (candidate.proposedSkill?.source?.commit !== candidate.toRevision) {
-      issues.push(issue("candidate.proposedRevision", file, "proposedSkill source commit must match toRevision.", pointer));
+    const lifecycleCandidate =
+      candidate.kind === "broken-source" ||
+      candidate.kind === "deprecation" ||
+      candidate.proposedSkill?.status !== "active";
+    const proposedRevision = candidate.proposedSkill?.source?.commit;
+    const allowedRevisions = lifecycleCandidate
+      ? [candidate.fromRevision, candidate.toRevision]
+      : [candidate.toRevision];
+    if (!allowedRevisions.includes(proposedRevision)) {
+      issues.push(
+        issue(
+          "candidate.proposedRevision",
+          file,
+          lifecycleCandidate
+            ? "proposedSkill source commit must match the last valid or target revision."
+            : "proposedSkill source commit must match toRevision.",
+          pointer
+        )
+      );
     }
     if (candidate.status === "approved" && !catalogSkills.has(candidate.logicalId)) {
       // An approved candidate may be waiting for a promotion PR; it must not be treated as catalog data.

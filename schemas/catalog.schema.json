@@ -1038,6 +1038,7 @@
               "enum": [
                 "not-run",
                 "completed",
+                "partial",
                 "passed",
                 "failed"
               ]
@@ -1102,6 +1103,68 @@
                 "null"
               ],
               "maxLength": 50
+            },
+            "rulesHash": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 100
+            },
+            "coverage": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "totalFiles",
+                "eligibleFiles",
+                "scannedFiles",
+                "skippedFiles",
+                "binaryFiles",
+                "unsupportedFiles",
+                "oversizedFiles",
+                "findingsTruncated",
+                "incomplete",
+                "complete"
+              ],
+              "properties": {
+                "totalFiles": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "eligibleFiles": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "scannedFiles": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "skippedFiles": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "binaryFiles": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "unsupportedFiles": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "oversizedFiles": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "findingsTruncated": {
+                  "type": "boolean"
+                },
+                "incomplete": {
+                  "type": "boolean"
+                },
+                "complete": {
+                  "type": "boolean"
+                }
+              }
             }
           }
         },

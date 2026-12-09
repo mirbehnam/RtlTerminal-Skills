@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, readJson, canonicalJson } from "./lib/repository.mjs";
+import { ROOT, readJson } from "./lib/repository.mjs";
 import { runDiscovery, STATE_VERSION } from "./lib/discovery.mjs";
+import { persistDiscovery } from "./lib/discovery-persist.mjs";
 import {
   resolveGitRef,
   getTree,
@@ -13,8 +14,6 @@ import { compareRevisions } from "./lib/revision.mjs";
 import {
   loadCandidateFile,
   upsertCandidates,
-  writeCandidateFile,
-  writeReport,
   validateCandidateFile
 } from "./lib/candidates.mjs";
 
@@ -106,20 +105,15 @@ if (candidateErrors.length > 0) {
   process.exit(1);
 }
 
-const candidatesChanged = canonicalJson(merged) !== canonicalJson(candidateFile);
-const hasCandidates = result.candidates.length > 0;
-const reportPath = path.join(ROOT, "discovery", "report.md");
-const stateChanged = !fs.existsSync(statePath) || fs.readFileSync(statePath, "utf8") !== canonicalJson(result.state);
-
+const { candidatesChanged, stateChanged } = persistDiscovery({
+  root: ROOT,
+  candidateFile,
+  merged,
+  result,
+  statePath,
+  write: options.write
+});
 if (options.write) {
-  if (candidatesChanged) {
-    writeCandidateFile(ROOT, merged);
-    writeReport(ROOT, result.report);
-  }
-  if (stateChanged) {
-    fs.mkdirSync(path.join(ROOT, "discovery"), { recursive: true });
-    fs.writeFileSync(statePath, canonicalJson(result.state), "utf8");
-  }
   if (candidatesChanged || stateChanged) {
     console.log(
       `Discovery state updated${candidatesChanged ? `; candidate queue now has ${merged.candidates.length} record(s)` : ""}.`

@@ -13,14 +13,14 @@ import {
 } from "./skill-source.mjs";
 import { extractFrontmatter, validateNameMatchesDirectory } from "./frontmatter.mjs";
 import { verifyLicenseText } from "./license.mjs";
-import { scanSkill, hasBlockingFindings } from "./security-scan.mjs";
+import { scanSkill, hasBlockingFindings, SCANNER_RULES_HASH } from "./security-scan.mjs";
 import { compareManifests, sha256 } from "./manifest.mjs";
 import { buildIdentity, sourceIdFromRepository, identityKey } from "./identity.mjs";
 import { candidateIdFor } from "./candidates.mjs";
 
-const ENGINE_VERSION = "2";
+const ENGINE_VERSION = "3";
 const PARSER_VERSION = "2";
-const SCANNER_VERSION = "1";
+const SCANNER_VERSION = "2";
 const STATE_VERSION = 2;
 
 const DEPENDENCY_FILES = /(^|\/)(requirements?.*\.txt|package\.json|pyproject\.toml|setup\.py|environment\.ya?ml|uv\.lock|Cargo\.toml)$/i;
@@ -76,6 +76,7 @@ function configFingerprint(sourcesDocument) {
       engineVersion: ENGINE_VERSION,
       parserVersion: PARSER_VERSION,
       scannerVersion: SCANNER_VERSION,
+      scannerRulesHash: SCANNER_RULES_HASH,
       policy: sourcesDocument.policy,
       sources: sourcesDocument.sources
     })
@@ -111,9 +112,12 @@ function buildProposedSkill({
   if (!licensePath) concerns.push("No license file was detected at the pinned revision.");
   if (!detected) concerns.push("License text could not be matched to a supported SPDX identifier.");
   if (!frontmatterValid) concerns.push("Agent Skills frontmatter validation failed.");
+  if (scan.incomplete) {
+    concerns.push("Automated static scan did not cover all eligible content; manual review is required.");
+  }
 
   const reviewStatus =
-    hasBlockingFindings(scan.summary) || !licensePath || !detected || !frontmatterValid
+    hasBlockingFindings(scan.summary) || scan.incomplete || !licensePath || !detected || !frontmatterValid
       ? "flagged"
       : "metadata-checked";
   const statusNotes = blockers.length > 0 ? blockers.join(" ") : existing?.statusNotes ?? null;
@@ -184,8 +188,8 @@ function buildProposedSkill({
       },
       manualReview: { status: "not-reviewed", reviewer: null, reviewedAt: null, scope: null },
       automatedScan: {
-        status: "completed",
-        tool: "rtl-skills-static-scan/1",
+        status: scan.status,
+        tool: "rtl-skills-static-scan/2",
         checkedAt: date,
         reportUrl: null,
         commit,
@@ -194,7 +198,9 @@ function buildProposedSkill({
         scannedBytes: scan.scannedBytes,
         findings: scan.findings,
         summary: scan.summary,
-        rulesVersion: scan.rulesVersion
+        rulesVersion: scan.rulesVersion,
+        rulesHash: scan.rulesHash,
+        coverage: scan.coverage
       },
       reviewedCommit: null,
       reviewedAt: null,
@@ -247,6 +253,71 @@ function skillRank(stateSkill, cataloged, path) {
   return 3;
 }
 
+function sourceRank(state, runCounter) {
+  if (state?.nextRetryRun && state.nextRetryRun > runCounter) return 3;
+  if (!state?.checkedCommit) return 0;
+  if (state.status === "failed" || state.status === "rate-limited") return 0;
+  if (state.status === "partial" || state.status === "truncated") return 1;
+  return 2;
+}
+
+function candidateRevisionKey(sourceId, sourcePath, commit) {
+  return `${sourceId}:${sourcePath}:${commit}`;
+}
+
+function skillNeedsCheck({
+  sourceId,
+  sourcePath,
+  stateSkill,
+  cataloged,
+  candidateRevisions,
+  resolvedCommit,
+  configCurrent
+}) {
+  if (!configCurrent || !stateSkill) return true;
+  const hasCandidate = candidateRevisions.has(
+    candidateRevisionKey(sourceId, sourcePath, resolvedCommit)
+  );
+  if (stateSkill.status === "missing") return !hasCandidate;
+  if (stateSkill.status !== "complete") return true;
+  if (stateSkill.commit !== resolvedCommit) return true;
+  if (cataloged) {
+    if (cataloged.source.integrity?.contentId !== stateSkill.contentId && !hasCandidate) return true;
+  } else if (!hasCandidate) {
+    return true;
+  }
+  return false;
+}
+
+function sourceStateReconciled({
+  sourceId,
+  sourceState,
+  catalogBySourcePath,
+  candidateRevisions,
+  resolvedCommit
+}) {
+  const skills = sourceState.skills || {};
+  for (const [sourcePath, skillState] of Object.entries(skills)) {
+    if (
+      skillNeedsCheck({
+        sourceId,
+        sourcePath,
+        stateSkill: skillState,
+        cataloged: catalogBySourcePath.get(sourcePath),
+        candidateRevisions,
+        resolvedCommit,
+        configCurrent: true
+      })
+    ) {
+      return false;
+    }
+  }
+  for (const sourcePath of catalogBySourcePath.keys()) {
+    if (!skills[sourcePath]) return false;
+  }
+  return true;
+}
+
 function fingerprintFor(quickHash, licenseFingerprint, configHash) {
   return sha256(
     JSON.stringify({
@@ -267,6 +338,37 @@ function licenseChangedFor(existing, licenseFingerprint) {
     existing.license?.detectedSpdx !== licenseFingerprint.detectedSpdx ||
     existing.license?.verificationStatus !== "matched"
   );
+}
+
+function securityOutcomeSignature(security) {
+  if (!security) return null;
+  const scan = security.automatedScan || {};
+  const findings = (scan.findings || [])
+    .map((finding) => `${finding.rule}|${finding.severity}|${finding.file}|${finding.line}`)
+    .sort();
+  return JSON.stringify({
+    reviewStatus: security.reviewStatus,
+    structural: security.structuralValidation?.status ?? null,
+    scanStatus: scan.status ?? null,
+    summary: scan.summary ?? null,
+    findings
+  });
+}
+
+function securityOutcomeChanged(existingSecurity, proposedSecurity) {
+  if (!proposedSecurity) return false;
+  const proposedSignature = securityOutcomeSignature(proposedSecurity);
+  const existingSignature = securityOutcomeSignature(existingSecurity);
+  // Catalog entries created before security evidence was recorded have no
+  // baseline. A clean first scan is not a change; a flagged or incomplete
+  // result is actionable and must be reviewed.
+  if (existingSignature === null) {
+    return (
+      proposedSecurity.reviewStatus === "flagged" ||
+      proposedSecurity.automatedScan?.status === "partial"
+    );
+  }
+  return existingSignature !== proposedSignature;
 }
 
 export async function runDiscovery({
@@ -301,9 +403,27 @@ export async function runDiscovery({
   const existingById = new Map(catalog.skills.map((skill) => [skill.id, skill]));
   const generatedIds = new Set();
 
+  const candidateRevisions = new Set(
+    existingCandidates
+      .filter((candidate) => candidate.toRevision && candidate.sourcePath)
+      .map((candidate) =>
+        candidateRevisionKey(candidate.sourceId, candidate.sourcePath, candidate.toRevision)
+      )
+  );
+
   const enabledSources = sourcesDocument.sources
     .filter((source) => source.discovery?.enabled)
     .filter((source) => !sourceFilter || source.id === sourceFilter)
+    .sort((a, b) => {
+      const stateA = nextState.sources[a.id];
+      const stateB = nextState.sources[b.id];
+      return (
+        sourceRank(stateA, runCounter) - sourceRank(stateB, runCounter) ||
+        (stateA?.lastCheckedRun ?? 0) - (stateB?.lastCheckedRun ?? 0) ||
+        (a.priority ?? 100) - (b.priority ?? 100) ||
+        a.id.localeCompare(b.id, "en")
+      );
+    })
     .slice(0, policy.maxSourcesPerRun);
 
   for (const source of enabledSources) {
@@ -316,6 +436,11 @@ export async function runDiscovery({
     const sourceState = nextState.sources[source.id] || { skills: {} };
     const nextStateSkills = { ...(sourceState.skills || {}) };
     const previousCheckedCommit = sourceState.checkedCommit ?? null;
+    const catalogBySourcePath = new Map(
+      catalog.skills
+        .filter((entry) => identityKey(entry).startsWith(`${sourceId}:`))
+        .map((entry) => [entry.source.path, entry])
+    );
     let resolved;
     let tree;
     try {
@@ -326,7 +451,14 @@ export async function runDiscovery({
         sourceState.configFingerprint === configHash &&
         sourceState.engineVersion === ENGINE_VERSION &&
         sourceState.parserVersion === PARSER_VERSION &&
-        sourceState.scannerVersion === SCANNER_VERSION;
+        sourceState.scannerVersion === SCANNER_VERSION &&
+        sourceStateReconciled({
+          sourceId,
+          sourceState,
+          catalogBySourcePath,
+          candidateRevisions,
+          resolvedCommit: resolved.commit
+        });
       if (!force && stateIsCurrent) {
         nextState.sources[source.id] = {
           ...sourceState,
@@ -335,6 +467,7 @@ export async function runDiscovery({
           status: "complete",
           attempts: 0,
           lastError: null,
+          nextRetryRun: null,
           lastCheckedRun: runCounter,
           configFingerprint: configHash,
           engineVersion: ENGINE_VERSION,
@@ -354,13 +487,15 @@ export async function runDiscovery({
       tree = await provider.getTree(source, resolved.commit);
     } catch (error) {
       const code = error instanceof UpstreamError ? error.code : "error";
+      const attempts = (sourceState.attempts || 0) + 1;
       errors.push({ sourceId: source.id, code, message: error instanceof Error ? error.message : String(error) });
       nextState.sources[source.id] = {
         ...sourceState,
         observedCommit: resolved?.commit ?? sourceState.observedCommit ?? null,
         checkedCommit: previousCheckedCommit,
         status: code === "rate-limited" ? "rate-limited" : "failed",
-        attempts: (sourceState.attempts || 0) + 1,
+        attempts,
+        nextRetryRun: runCounter + Math.min(3, attempts),
         lastError: error instanceof Error ? error.message : String(error),
         lastCheckedRun: runCounter,
         configFingerprint: configHash,
@@ -389,7 +524,18 @@ export async function runDiscovery({
     const relevantPaths = allSkillPaths.filter((sourcePath) =>
       catalogPaths.has(sourcePath) ? source.discovery.includeUpdates !== false : source.discovery.includeNew !== false
     );
-    const selectedPaths = [...relevantPaths]
+    const pendingPaths = relevantPaths.filter((sourcePath) =>
+      skillNeedsCheck({
+        sourceId,
+        sourcePath,
+        stateSkill: nextStateSkills[sourcePath],
+        cataloged: existingBySourceKey.get(`${sourceId}:${sourcePath}`),
+        candidateRevisions,
+        resolvedCommit: resolved.commit,
+        configCurrent: sourceState.configFingerprint === configHash
+      })
+    );
+    const selectedPaths = [...pendingPaths]
       .sort(
         (a, b) =>
           skillRank(nextStateSkills[a], catalogPaths.has(a), a) -
@@ -401,7 +547,8 @@ export async function runDiscovery({
 
     let sourceCandidates = 0;
     let sourceBlocked = 0;
-    let sourceTruncated = relevantPaths.length > selectedPaths.length;
+    let sourceTruncated = pendingPaths.length > selectedPaths.length;
+    let lifecycleDeferred = false;
     const failedSkills = [];
     const deferredSkills = [];
 
@@ -430,9 +577,19 @@ export async function runDiscovery({
         });
         fingerprint = fingerprintFor(quickHash, licenseFingerprint, configHash);
 
-        if (priorState?.status === "complete" && priorState.fingerprint === fingerprint) {
+        const hasCandidateForRevision = candidateRevisions.has(
+          candidateRevisionKey(sourceId, sourcePath, resolved.commit)
+        );
+        const stateCanSkip =
+          priorState?.status === "complete" &&
+          priorState.fingerprint === fingerprint &&
+          (cataloged
+            ? cataloged.source.integrity?.contentId === priorState.contentId || hasCandidateForRevision
+            : hasCandidateForRevision);
+        if (stateCanSkip) {
           nextStateSkills[sourcePath] = {
             ...priorState,
+            commit: resolved.commit,
             lastCheckedRun: runCounter
           };
           continue;
@@ -441,6 +598,7 @@ export async function runDiscovery({
           nextStateSkills[sourcePath] = {
             ...(priorState || {}),
             status: "complete",
+            commit: resolved.commit,
             quickHash,
             fingerprint,
             licenseFingerprint,
@@ -452,6 +610,7 @@ export async function runDiscovery({
           nextStateSkills[sourcePath] = {
             ...(priorState || {}),
             status: "complete",
+            commit: resolved.commit,
             quickHash,
             fingerprint,
             licenseFingerprint,
@@ -496,9 +655,16 @@ export async function runDiscovery({
         }
         generatedIds.add(logicalId);
 
-        const scan = scanSkill({ entryPointText: snapshot.entryPointText, textFiles: snapshot.textFiles });
+        const scan = scanSkill({
+          entryPointText: snapshot.entryPointText,
+          textFiles: snapshot.textFiles,
+          coverage: snapshot.scanCoverage
+        });
         if (hasBlockingFindings(scan.summary) && !blockers.includes("Automated static scan produced high-severity findings.")) {
           blockers.push("Automated static scan produced high-severity findings.");
+        }
+        if (scan.incomplete) {
+          blockers.push("Automated static scan coverage is incomplete.");
         }
 
         const identity = buildIdentity({
@@ -533,9 +699,12 @@ export async function runDiscovery({
         const contentUnchanged =
           existingKeyMatches &&
           proposedSkill.source.integrity?.contentId === existing.source.integrity?.contentId;
-        if (contentUnchanged && !licenseChanged) {
+        const securityChanged =
+          existingKeyMatches && securityOutcomeChanged(existing.security, proposedSkill.security);
+        if (contentUnchanged && !licenseChanged && !securityChanged) {
           nextStateSkills[sourcePath] = {
             status: "complete",
+            commit: resolved.commit,
             quickHash,
             fingerprint,
             licenseFingerprint,
@@ -554,9 +723,14 @@ export async function runDiscovery({
           ? "new-skill"
           : licenseChanged
             ? "license-change"
-            : dependencyChanged
-              ? "dependency-change"
-              : "update";
+            : securityChanged
+              ? "metadata-correction"
+              : dependencyChanged
+                ? "dependency-change"
+                : "update";
+        if (securityChanged) {
+          reasons.push("Security scan, structural validation or review outcome changed for the pinned content.");
+        }
         const candidateId = candidateIdFor({
           kind,
           logicalId,
@@ -633,6 +807,8 @@ export async function runDiscovery({
             licenseFingerprint,
             licenseDetection: snapshot.licenseDetection,
             securitySummary: scan.summary,
+            securityChanged,
+            scanCoverage: scan.coverage,
             scanScopeCount: scan.scope.length,
             dependencyFiles
           },
@@ -652,6 +828,7 @@ export async function runDiscovery({
         });
         nextStateSkills[sourcePath] = {
           status: "complete",
+          commit: resolved.commit,
           quickHash,
           fingerprint,
           licenseFingerprint,
@@ -669,6 +846,7 @@ export async function runDiscovery({
         nextStateSkills[sourcePath] = {
           ...(priorState || {}),
           status: "failed",
+          commit: resolved.commit,
           attempts,
           nextRetryRun: runCounter + Math.min(3, attempts),
           lastError: message,
@@ -684,7 +862,23 @@ export async function runDiscovery({
     if (failedSkills.length === 0 && !sourceTruncated) {
       for (const skill of catalog.skills.filter((entry) => identityKey(entry).startsWith(`${sourceId}:`))) {
         if (allSkillPaths.includes(skill.source.path)) continue;
-        if (candidates.length >= candidateLimit) break;
+        const hasCandidateForRevision = candidateRevisions.has(
+          candidateRevisionKey(sourceId, skill.source.path, resolved.commit)
+        );
+        if (hasCandidateForRevision) {
+          nextStateSkills[skill.source.path] = {
+            ...(nextStateSkills[skill.source.path] || {}),
+            status: "missing",
+            commit: resolved.commit,
+            lastCheckedRun: runCounter
+          };
+          continue;
+        }
+        if (candidates.length >= candidateLimit) {
+          lifecycleDeferred = true;
+          sourceTruncated = true;
+          break;
+        }
         const candidateId = candidateIdFor({
           kind: "broken-source",
           logicalId: skill.id,
@@ -707,7 +901,12 @@ export async function runDiscovery({
           toRevision: resolved.commit,
           proposedSkill: { ...structuredClone(skill), status: "needs-review", statusNotes: "Source path is missing at the latest tree; verify a move or removal." },
           changes: { filesAdded: [], filesRemoved: [], filesModified: [], licenseChanged: false, dependenciesChanged: false, lifecycleChanged: true },
-          evidence: { reason: "Path missing from repository tree; no network failure occurred." },
+          evidence: {
+            reason: "Path missing from repository tree; no network failure occurred.",
+            observedRevision: resolved.commit,
+            lastValidRevision: skill.source.commit,
+            contentId: skill.source.integrity?.contentId ?? null
+          },
           observation: { runId: runCounter, observedAt: date, observedCommit: resolved.commit },
           blockers: [],
           reasons: ["Review whether the skill moved or was removed. Do not deprecate automatically."],
@@ -716,15 +915,31 @@ export async function runDiscovery({
           approvedAt: null,
           reviewNotes: null
         });
+        candidateRevisions.add(candidateRevisionKey(sourceId, skill.source.path, resolved.commit));
+        nextStateSkills[skill.source.path] = {
+          ...(nextStateSkills[skill.source.path] || {}),
+          status: "missing",
+          commit: resolved.commit,
+          lastCheckedRun: runCounter
+        };
       }
     }
 
-    const sourceComplete = failedSkills.length === 0 && deferredSkills.length === 0 && !sourceTruncated;
+    const sourceComplete =
+      failedSkills.length === 0 &&
+      deferredSkills.length === 0 &&
+      !sourceTruncated &&
+      !lifecycleDeferred;
+    const keepPaths = new Set([...relevantPaths, ...catalogPaths]);
+    for (const sourcePath of Object.keys(nextStateSkills)) {
+      if (!keepPaths.has(sourcePath)) delete nextStateSkills[sourcePath];
+    }
     nextState.sources[source.id] = {
       observedCommit: resolved.commit,
       checkedCommit: sourceComplete ? resolved.commit : previousCheckedCommit,
       status: sourceComplete ? "complete" : sourceTruncated ? "truncated" : "partial",
       attempts: sourceComplete ? 0 : (sourceState.attempts || 0) + 1,
+      nextRetryRun: sourceComplete ? null : sourceState.nextRetryRun ?? null,
       lastError: failedSkills[0]?.message ?? null,
       lastCheckedRun: runCounter,
       configFingerprint: configHash,
