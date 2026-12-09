@@ -286,5 +286,3 @@ A failure does not authorize automatic removal. Investigate whether:
 - the source now requires authentication.
 
 Update the catalog only after verifying the new revision and its license. Keep the prior last-known-good catalog in consumers.
-
-

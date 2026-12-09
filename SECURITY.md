@@ -206,4 +206,3 @@ This policy does not authorize testing against third-party systems or violating 
 ## License
 
 This security policy is part of the repository and is provided under the repository's MIT license. It is not legal advice.
-

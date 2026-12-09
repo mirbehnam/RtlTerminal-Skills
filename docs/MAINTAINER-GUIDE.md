@@ -216,4 +216,3 @@ npm run build:release -- --expect-tag v0.3.0
 - Any change to the published catalog revision.
 
 No automation may silently publish unreviewed content or update an installed skill.
-
