@@ -39,13 +39,15 @@ Requirements:
 
 1. **Do not vendor skill content.** Add metadata that points to the original source.
 2. **Do not invent data.** If a version, license, dependency or compatibility result is unknown, use `null`, `unverified` or `unknown`.
-3. **Do not claim a review that did not happen.** `reviewed` and `verified` are evidence-bearing statuses.
+3. **Do not claim a review that did not happen.** `reviewed`, `verified` and completed scans are evidence-bearing statuses.
 4. **Preserve upstream licenses and notices.** Never relicense third-party work.
 5. **Do not include executable install commands.** Dependencies are descriptive metadata.
 6. **Do not execute cataloged scripts.** Validation and review do not run upstream code.
 7. **Do not submit secrets or personal data.**
 8. **Keep entries deterministic.** Run `npm run normalize`.
-9. **One concern per pull request** when practical.
+9. **Regenerate the snapshot** after any catalog or schema change.
+10. **Do not add candidates to `catalog.json`.** Use the candidate review and promotion flow.
+11. **One concern per pull request** when practical.
 10. **No bulk AI-generated filler entries.** Every entry needs a real upstream skill and human verification.
 
 ## Adding a skill
@@ -87,6 +89,14 @@ bytes: 9363
 ```
 
 Add both `source.commit` and `source.contentHash`.
+
+Do not hand-write the full tree manifest. It is generated from the pinned revision by:
+
+```bash
+npm run enrich -- --only <skill-id>
+```
+
+The command performs reads only in dry-run mode. Review the output before using `--write`. The manifest covers every file, mode and binary content hash and must match `source.integrity.contentId`.
 
 ### 4. Verify the license
 
@@ -192,12 +202,14 @@ For scripts, `containsScripts` and `scriptCount` must be accurate, and `knownCon
 
 ```bash
 npm run normalize
+npm run snapshot:build
 npm run validate
 npm test
 npm run check:upstream -- --only <your-skill-id> --strict
+npm run verify:skill -- --skill <your-skill-id> --dir <downloaded-skill-directory>
 ```
 
-`npm run normalize` rewrites JSON into canonical order. Commit the result.
+`npm run normalize` rewrites JSON into canonical order. `npm run snapshot:build` regenerates the distribution integrity manifest. Commit both results when data or schemas change.
 
 If your change adds a source or changes a source URL:
 
@@ -210,12 +222,29 @@ npm run check:sources -- --only <source-id> --strict
 Use the pull request template. Include:
 
 - the skill or source being added;
-- the pinned revision and hash;
-- license evidence;
-- what you inspected and what you did not;
+- the pinned revision, entry hash and full tree manifest;
+- license text evidence;
+- what you inspected, scanned and did not review;
+- the candidate ID if the change came from discovery;
+- snapshot regeneration;
 - any known limitations.
 
 A maintainer will verify the hash, license URL, file inventory and security claims. Contributions that cannot be verified will be marked as pending or declined—not silently guessed.
+
+## Discovery candidates
+
+A discovered skill or update is not a published catalog entry. It is a candidate in `discovery/candidates.json`.
+
+Candidate rules:
+
+- Candidates must remain outside `catalog.json` until promoted.
+- A candidate needs a valid category before promotion.
+- Blocked candidates (missing license, invalid frontmatter, high-severity scan) cannot be promoted.
+- A newer revision supersedes an older pending candidate.
+- Approved/rejected history is preserved.
+- Discovery never changes an installed skill or a published revision.
+
+See [docs/DISCOVERY.md](docs/DISCOVERY.md). Maintainers promote with `npm run candidate:promote`; contributors should not promote their own candidate without review.
 
 ## Adding or updating metadata
 

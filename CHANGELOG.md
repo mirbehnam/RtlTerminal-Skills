@@ -4,6 +4,66 @@ All notable changes to this catalog are documented here. The format follows [Kee
 
 Schema changes and catalog changes are versioned independently. See [docs/CATALOG-SPECIFICATION.md](docs/CATALOG-SPECIFICATION.md).
 
+## [0.2.0] — 2026-12-09
+
+Self-maintaining, production-readiness milestone. `schemaVersion` remains `1`; new fields are additive and backward-compatible.
+
+### Added
+
+- Full `sha256-tree-v1` content manifests for all 24 published skills, covering every file, mode, size and SHA-256 hash.
+- Deterministic entry-point hashes retained for backward compatibility.
+- License text detection and revision-bound evidence for all 24 entries (`24/24` matched Apache-2.0).
+- Static security scanning for `SKILL.md`, scripts and references, with rule IDs, severity, file/line findings and summaries. No skill code is executed.
+- Stable identity metadata separating logical, catalog-entry, source, revision and content identity.
+- Independent per-skill revisions; a repository may now contain skills pinned to different commits.
+- Lifecycle states for `moved`, `temporarily-unavailable` and `needs-review`, plus provenance fields.
+- `snapshot.json` with per-file SHA-256 values and a deterministic `contentId`.
+- Source capability metadata: native, adapter-ready, discovery-only, reference-only and unsupported.
+- `discovery-sources.json` for six approved publisher repositories.
+- Configuration-driven discovery engine with allowed paths, bounded network operations, quick fingerprints, full revision snapshots, license checks and static scans.
+- Candidate review queue `discovery/candidates.json` with pending, approved, rejected, blocked and superseded states.
+- Initial discovery run with **11 pending candidates** from Anthropic, Vercel Labs and HeyGen; none are published.
+- Maintainer-only candidate promotion tool with category validation, in-memory validation and rollback.
+- Offline `verify:skill` tool for comparing a downloaded skill directory against its pinned manifest.
+- Scheduled/manual discovery workflow, draft candidate PR creation, automation-branch validation, manual promotion workflow and health gating.
+- Full-manifest upstream verification, license-text verification and snapshot-aware health reporting.
+- New documentation: [DISCOVERY.md](docs/DISCOVERY.md), [SNAPSHOT.md](docs/SNAPSHOT.md), [MAINTAINER-GUIDE.md](docs/MAINTAINER-GUIDE.md).
+
+### Changed
+
+- Catalog version and tooling/package version are independent.
+- `check:upstream` now verifies full content manifests, license text and frontmatter, not only HTTP status and `SKILL.md`.
+- `catalog-health` reports real statuses and fails on hard failures instead of always succeeding.
+- `sources.json` now distinguishes install-resolvable, discovery-only, reference-only and unsupported catalogs.
+- Release bundles include `snapshot.json` and the additional schemas.
+
+### Security
+
+- All 24 published entries are `metadata-checked` with a completed static scan; none are manually security-reviewed.
+- Static scan summary: 0 high, 0 critical, 13 medium, 2 low findings at the audited revisions.
+- Automated scan results are tied to the exact source commit and invalidated when content changes.
+- High-severity candidate findings block promotion.
+- Discovery and health workflows have bounded timeouts, sizes, concurrency and redirect allowlists.
+- Only the native catalog source remains enabled by default.
+
+### Tests and validation
+
+- 37 automated tests pass offline.
+- All 24 full skill manifests, entry-point hashes and license texts matched upstream on 2026-12-09.
+- Four external catalog URLs were healthy; Tech Leads Club remained unsupported; one source was skipped by design.
+- Snapshot freshness, schema, cross-reference, lifecycle, scan, license and independent-revision invariants are validated offline.
+
+### Known limitations
+
+- No manual security review, malware scan, dependency audit or agent execution test was performed.
+- Automated scans are heuristics and can produce false positives or miss issues.
+- No agent compatibility is marked `verified`.
+- Dependency metadata remains documentation-derived; `registryId` remains `null`.
+- OpenAI entries still point to the deprecated `openai/skills` repository and remain `deprecated`.
+- Tech Leads Club still has no verified static skill catalog URL and remains unsupported.
+- Automated PR checks may require the optional GitHub App configuration documented in [MAINTAINER-GUIDE.md](docs/MAINTAINER-GUIDE.md).
+- No release is published by this change.
+
 ## [0.1.0] — 2026-12-09
 
 Initial public catalog and schema version `1`.
@@ -36,7 +96,7 @@ Initial public catalog and schema version `1`.
 
 ### Security
 
-- Every entry is marked `reviewStatus: not-reviewed`; no security review was performed.
+- Every entry was originally marked `reviewStatus: not-reviewed`; no security review was performed.
 - **13 skills** contain bundled scripts; each records a script count and an unreviewed-scripts concern.
 - Every published entry pins a full commit and a SHA-256 `SKILL.md` hash.
 - Every published entry declares an Apache-2.0 upstream license with commit-pinned evidence.
@@ -63,4 +123,5 @@ All 24 pinned entry points and license URLs returned HTTP 200 and matched their 
 - Tech Leads Club cannot be adapted until a stable static catalog contract is published.
 - The catalog is curated, not exhaustive.
 
+[0.2.0]: https://github.com/mirbehnam/RtlTerminal-Skills/releases/tag/v0.2.0
 [0.1.0]: https://github.com/mirbehnam/RtlTerminal-Skills/releases/tag/v0.1.0

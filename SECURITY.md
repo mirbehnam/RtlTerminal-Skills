@@ -62,13 +62,25 @@ We do **not** promise:
 - that an upstream license is appropriate for your use case;
 - a bug bounty.
 
-No catalog entry is marked `reviewed`, `verified` or `safe` unless the evidence exists. In the initial release, no skill has a security review.
+No catalog entry is marked `reviewed`, `verified` or `safe` unless the evidence exists. In `0.2.0`, all published entries are `metadata-checked` with a completed automated scan, but none has a manual security review.
 
 ## Trust model
 
 ### Catalog metadata
 
 Catalog metadata is authored and reviewed by this project's contributors. It is still data from the internet. Consumers should validate it, cache it and apply their own trust policy.
+
+### Discovery candidates
+
+Candidate records are untrusted review artifacts. They are outside the published catalog and cannot be installed, promoted or merged automatically. A candidate may contain incomplete metadata, a license mismatch, a high-severity scan finding or a source-identity collision.
+
+### Automated static scans
+
+The static scanner reads text with size limits and reports heuristics. It does not execute code, sandbox a skill or prove safety. A completed scan is not a manual review and must not be displayed as a trust badge.
+
+### Snapshots
+
+`snapshot.json` provides file integrity for one snapshot. It does not prove publisher authenticity. A self-declared hash cannot establish who produced the data. Consumers must keep the last known good snapshot when verification fails.
 
 ### Upstream skills
 
@@ -100,24 +112,29 @@ A failure or compromise of one source must not affect other sources.
 The repository enforces these invariants in validation and CI:
 
 1. **No upstream execution.** Validation and CI never run scripts from cataloged skills or external catalogs.
-2. **Pinned revisions.** Published entries pin a 40-character commit and a SHA-256 entry-point hash.
-3. **Commit-pinned evidence.** License and documentation URLs point at the resolved commit.
-4. **Review tied to revision.** A review claim must reference the exact source commit; changing the commit invalidates the claim.
+2. **Pinned revisions and full content.** Published entries pin a 40-character commit, a SHA-256 entry-point hash and a deterministic full tree manifest.
+3. **Commit-pinned evidence.** License and documentation URLs point at the resolved commit; license text evidence is hashed and revision-bound.
+4. **Review tied to revision.** A review or scan claim must reference the exact source commit and content; changing content invalidates the claim.
 5. **No verified status without evidence.** Agent and environment `verified` statuses require a date, environment and evidence URL.
 6. **Scripts are disclosed.** Script-bearing skills record the count and an unreviewed-scripts concern.
-7. **No automatic source enablement.** Only the native catalog is enabled by default.
-8. **Least privilege CI.** Validation and health workflows use `contents: read`; release publishing is isolated.
-9. **No install commands.** Dependencies are descriptive metadata, not executable shell instructions.
-10. **Deterministic review surface.** Normalized JSON makes unexpected changes visible in review.
+7. **No automatic source enablement.** Only the native catalog is enabled by default; discovery sources are separate and do not publish.
+8. **Candidates are not installable.** Candidate data cannot enter `catalog.json` without explicit maintainer promotion and full validation.
+9. **Least privilege CI.** Validation and health workflows use `contents: read`; write workflows run only trusted scheduled/manual code and never check out untrusted PR code.
+10. **No install commands.** Dependencies are descriptive metadata, not executable shell instructions.
+11. **Deterministic review surface.** Normalized JSON, snapshots and manifests make unexpected changes visible in review.
+12. **Network failures never mutate lifecycle.** Timeouts, rate limits and 404s do not deprecate, delete or unpublish a skill.
 
 ## CI and supply chain
 
 - Validation runs with `npm ci --ignore-scripts`.
 - Pull-request workflows use read-only tokens and no secrets.
 - `actions/checkout` uses `persist-credentials: false` where appropriate.
-- Network health checks are bounded by timeout and response size.
-- External-source failures are non-blocking and cannot remove catalog entries.
-- Release publishing runs only from a version tag or explicit manual dispatch and has a separate `contents: write` permission.
+- Discovery workflows run only on schedule or explicit manual dispatch and never execute pull-request content.
+- Candidate PRs are draft and never auto-merged.
+- The optional GitHub App token is scoped to contents and pull requests; no long-lived PAT is stored.
+- Network health checks are bounded by timeout, response size, concurrency and redirect allowlists.
+- External-source failures are isolated and cannot remove catalog entries.
+- Release publishing runs only from a version tag and uses a separate `contents: write` workflow.
 - Dependencies are locked in `package-lock.json`.
 
 Dependabot may propose updates to GitHub Actions and development dependencies. A dependency update is reviewed like code; it is not auto-merged.
@@ -159,8 +176,8 @@ Consumers must still resolve paths against a repository root and enforce that th
 
 | Version | Security support |
 | --- | --- |
-| `0.1.x` | Current initial release; supported |
-| Older pre-release data | Not published; unsupported |
+| `0.2.x` | Current release; supported |
+| `0.1.x` | Historical data; no new security fixes |
 
 Schema version `1` is the supported contract. A security fix may change catalog data or validation scripts without a schema bump; breaking structural changes follow the migration process in [CATALOG-SPECIFICATION.md](docs/CATALOG-SPECIFICATION.md).
 

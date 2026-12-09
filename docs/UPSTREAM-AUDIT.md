@@ -1,5 +1,55 @@
 # Upstream Audit — 2026-12-09
 
+This report records what was verified for catalog release `0.2.0`, followed by the original `0.1.0` evidence. It is point-in-time evidence, not a continuing guarantee.
+
+## 0.2.0 re-audit summary
+
+| Check | Result |
+| --- | --- |
+| Published skills | 24 |
+| Full tree manifests | 24 / 24 |
+| Entry-point hashes | 24 / 24 matched |
+| License text detection | 24 / 24 Apache-2.0 matched |
+| Skill frontmatter | 24 / 24 valid |
+| Automated static scans | 24 completed |
+| Scan findings | 0 high, 0 critical, 13 medium, 2 low |
+| Manual security reviews | 0 |
+| Verified agent compatibility | 0 |
+| Pending discovery candidates | 11 (not installable) |
+| Catalog sources healthy | 4 healthy / 1 unsupported |
+| Upstream entries healthy | 24 / 24 |
+
+All full files, modes, sizes and SHA-256 values are recorded in `catalog.json` under `source.integrity`. The entry-point hash remains under `source.contentHash`. License text evidence is recorded under `license`.
+
+### 0.2.0 external catalog observations
+
+| Source | HTTP | Size | Entries | Status |
+| --- | --- | ---: | ---: | --- |
+| RTL Terminal Skills | 200 | native | 24 | healthy |
+| Agentic Awesome Skills | 200 | ~3.00 MB | 3,412 | healthy (adapter required) |
+| Agent Skill Exchange | 200 | ~2.33 MB | 3,355 | healthy (adapter required) |
+| VoltAgent Awesome Agent Skills | 200 | ~253 KB | 1,497+ | healthy (Markdown) |
+| Tech Leads Club | repository reachable | — | — | unsupported; no static skill catalog |
+
+### 0.2.0 discovery candidates
+
+Eleven candidates were generated from Anthropic, Vercel Labs and HeyGen. They remain in `discovery/candidates.json` and are not published. The candidate set was limited to relevant skills; Anthropic `claude-api`, `doc-coauthoring` and low-relevance demos were excluded by configuration or blockers.
+
+### 0.2.0 limitations
+
+- Static scans are heuristics, not a security audit.
+- No dependency was installed or runtime-tested.
+- No agent or platform compatibility was executed.
+- License detection is text matching, not legal advice.
+- Full manifest verification downloads skill files; it does not execute them.
+- Discovery candidate review and promotion remain manual.
+
+The sections below preserve the original `0.1.0` audit.
+
+---
+
+## 0.1.0 audit
+
 This report records what was verified for catalog release `0.1.0`. It is point-in-time evidence, not a continuing guarantee.
 
 ## 1. Scope and method

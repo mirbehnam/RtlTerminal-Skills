@@ -9,6 +9,8 @@ The catalog is a discovery and metadata layer. It does not redefine the Agent Sk
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/standard-Agent%20Skills-6f42c1)](https://agentskills.io/specification)
 [![Catalog schema](https://img.shields.io/badge/catalog%20schema-1-0a7ea4)](schemas/catalog.schema.json)
+[![Snapshot integrity](https://img.shields.io/badge/snapshot-sha256-informational)](docs/SNAPSHOT.md)
+[![Self-maintaining](https://img.shields.io/badge/discovery-automated-success)](docs/DISCOVERY.md)
 [![No backend](https://img.shields.io/badge/backend-none-success)](#distribution-and-caching)
 
 ---
@@ -33,7 +35,7 @@ The catalog is designed to remain useful without RTL Terminal and without a serv
 
 - Not a new skill format and not a fork of the Agent Skills specification.
 - Not a copy of third-party skills. Every entry resolves to its original source.
-- Not a security certification. Most entries are explicitly **not reviewed**.
+- Not a security certification. All entries are **metadata-checked and statically scanned, not manually reviewed**.
 - Not an installer or dependency manager. No bundled shell commands are executed.
 - Not a backend, API gateway, database or hosted search service.
 - Not a replacement for upstream licenses, notices or attribution.
@@ -42,20 +44,28 @@ The catalog is designed to remain useful without RTL Terminal and without a serv
 
 ## Catalog at a glance
 
-| Item | Initial release |
+| Item | Current release |
 | --- | --- |
-| Catalog version | `0.1.0` |
-| Schema version | `1` |
-| Skills | **24** (19 active, 5 deprecated upstream) |
+| Catalog version | `0.2.0` |
+| Schema version | `1` (additive fields) |
+| Published skills | **24** (19 active, 5 deprecated upstream) |
+| Pending candidates | **11** (not installable) |
 | Publishers | Anthropic, OpenAI, Vercel Labs, Microsoft, HeyGen |
 | Categories | **20** |
 | Skill packs | **6** |
-| External catalog sources | **5** (1 native, 4 external; only the native source is enabled by default) |
+| Catalog sources | **5** (1 native, 4 external; only native is enabled) |
+| Discovery sources | **6** configured publisher repositories |
 | Featured skills | **6** |
-| Skills with bundled scripts | **13** (marked unreviewed) |
+| Skills with bundled scripts | **13** |
+| Full content manifests | **24** |
+| License text verified | **24 / 24 Apache-2.0 matches** |
+| Automated static scans | **24 completed** (0 high/critical findings) |
+| Manually security-reviewed | **0** |
 | Agent compatibility marked `verified` | **0** — no execution tests were claimed |
 
-> **Status:** initial curated release. All 24 pinned entry points and license URLs were verified on **2026-12-09**. No skill script was executed, no dependency was installed, and no agent runtime compatibility was certified. See [UPSTREAM-AUDIT.md](docs/UPSTREAM-AUDIT.md) for the evidence and limitations.
+> **Status:** self-maintaining catalog release. All 24 full skill manifests, entry-point hashes and license texts were verified on **2026-12-09**. Discovery is configured for six publisher repositories and has produced 11 review candidates. No skill script was executed, no dependency was installed, and no agent runtime compatibility was certified.
+
+> **Trust boundary:** `metadata-checked` plus a completed automated scan is **not** a manual security review. See [SECURITY.md](SECURITY.md) and [UPSTREAM-AUDIT.md](docs/UPSTREAM-AUDIT.md).
 
 ---
 
@@ -64,10 +74,13 @@ The catalog is designed to remain useful without RTL Terminal and without a serv
 ### Fetch the catalog
 
 ```bash
+curl -fsSL https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/main/snapshot.json -o snapshot.json
 curl -fsSL https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/main/catalog.json -o catalog.json
 ```
 
-The same files are designed to be published as GitHub Release assets:
+Verify the snapshot before replacing a local cache. `snapshot.json` lists every distribution file with its SHA-256 and a deterministic aggregate `contentId`. See [docs/SNAPSHOT.md](docs/SNAPSHOT.md).
+
+The same files are published as GitHub Release assets:
 
 ```text
 https://github.com/mirbehnam/RtlTerminal-Skills/releases
@@ -115,12 +128,15 @@ npm run check
 
 `npm run check` runs JSON Schema validation, cross-file reference checks, security and lifecycle invariants, deterministic formatting checks and the test suite. It requires no network access.
 
-Optional network checks:
+Optional network and maintenance checks:
 
 ```bash
-npm run check:sources                         # external catalog availability
-npm run check:upstream -- --strict            # pinned entry points, hashes and licenses
-npm run build:release -- --expect-tag v0.1.0  # deterministic release bundle in dist/
+npm run snapshot:check                         # snapshot is current
+npm run check:sources                          # external catalog formats and health
+npm run check:upstream -- --strict             # full manifests, hashes, frontmatter and license text
+npm run discovery:dry                          # discover candidates without writing
+npm run verify:skill -- --skill <id> --dir <dir>  # verify a downloaded skill directory
+npm run build:release -- --expect-tag v0.2.0   # deterministic release bundle in dist/
 ```
 
 ---
@@ -155,12 +171,16 @@ npm run build:release -- --expect-tag v0.1.0  # deterministic release bundle in 
 
 1. **Standard first.** Skill content follows the official Agent Skills specification. This repository adds catalog metadata only.
 2. **Static distribution.** Catalog files are normal UTF-8 JSON files served from GitHub Raw and, when needed, attached to GitHub Releases. No API key or backend is required.
-3. **Pinned resolution.** Every published entry pins a 40-character commit and a SHA-256 hash of `SKILL.md`. Branch names are discovery hints, not trusted installation targets.
+3. **Pinned resolution and full integrity.** Every published entry pins a 40-character commit, a SHA-256 entry-point hash and a `sha256-tree-v1` manifest covering every file, mode and binary. Branch names are discovery hints, not trusted installation targets.
 4. **Explicit unknown state.** `null`, `unverified`, `not-reviewed`, `unknown` and `[]` have documented meanings. An empty dependency list with `status: unverified` never means "no dependencies".
 5. **No silent mutation.** Updating the catalog never changes an installed skill. Consumers resolve the pinned revision and decide whether to update.
 6. **Opt-in external sources.** Only the native catalog source is enabled by default. Enabling another source grants discovery access, not trust or execution permission.
 7. **No vendoring.** External skills are never copied into this repository merely to list them. Licenses and publisher rights stay with the original source.
 8. **Deterministic files.** JSON is UTF-8, LF-terminated, two-space indented and normalized. Release bundles contain checksums and no gratuitous timestamps.
+9. **Discovered is not published.** Publisher repositories are scanned by a configuration-driven discovery engine. Results become candidates; they do not enter `catalog.json` without maintainer promotion.
+10. **Independent skill revisions.** Skills in one repository may pin different commits. A catalog update never forces all skills from a repository onto one revision.
+11. **Snapshot consistency.** `snapshot.json` binds the data files and schemas with per-file hashes and a deterministic content ID. Consumers can reject mixed or incomplete downloads.
+12. **Scanned is not reviewed.** Automated static scans are recorded with findings and a revision. They are not a manual security review, sandbox or safety certification.
 
 The full design rationale is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -170,31 +190,47 @@ The full design rationale is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ```text
 .
-├── catalog.json                  # Skill metadata and pinned source resolution
+├── catalog.json                  # Published skill metadata and full source resolution
 ├── categories.json               # Stable discovery taxonomy
-├── sources.json                  # External catalog registry and trust boundaries
+├── sources.json                  # External catalog registry and capabilities
 ├── packs.json                    # Curated groups of skill IDs
+├── snapshot.json                 # Integrity manifest for one catalog snapshot
+├── discovery-sources.json        # Publisher repositories the discovery engine may scan
+├── discovery/
+│   ├── candidates.json           # Review queue; never installable
+│   ├── state.json                # Incremental discovery state
+│   └── report.md                 # Human-readable discovery report
 ├── schemas/
 │   ├── catalog.schema.json
 │   ├── categories.schema.json
 │   ├── sources.schema.json
-│   └── packs.schema.json
+│   ├── packs.schema.json
+│   ├── snapshot.schema.json
+│   ├── discovery-sources.schema.json
+│   └── candidates.schema.json
 ├── skills/README.md              # Why skills are not vendored here
 ├── scripts/
 │   ├── validate.mjs              # Offline schema + semantic validation
 │   ├── normalize.mjs             # Deterministic JSON ordering/formatting
+│   ├── enrich-catalog.mjs        # Full manifest, license and scan enrichment
+│   ├── discover.mjs              # Configured discovery and update detection
+│   ├── promote-candidate.mjs     # Maintainer-only candidate promotion
+│   ├── verify-skill-dir.mjs      # Offline verifier for a downloaded skill
 │   ├── check-sources.mjs         # Bounded external catalog health checks
-│   ├── check-upstream.mjs        # Pinned entry/hash/license verification
-│   ├── hash-entrypoint.mjs       # Contributor helper for sha256 hashes
+│   ├── check-upstream.mjs        # Full pinned manifest/license verification
+│   ├── build-snapshot.mjs        # Snapshot generation/check
 │   ├── build-release.mjs         # Checksummed static release bundle
-│   ├── lib/                      # Repository loading and validation rules
+│   ├── lib/                      # Shared parsers, HTTP, integrity and validation
 │   └── tests/                    # Node test runner suites
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   ├── CATALOG-SPECIFICATION.md
 │   ├── SOURCE-PROVIDERS.md
 │   ├── INTEGRATION.md
-│   └── UPSTREAM-AUDIT.md
+│   ├── UPSTREAM-AUDIT.md
+│   ├── DISCOVERY.md
+│   ├── SNAPSHOT.md
+│   └── MAINTAINER-GUIDE.md
 ├── .github/
 │   ├── workflows/
 │   ├── ISSUE_TEMPLATE/
@@ -214,14 +250,16 @@ Every skill has a stable ID in the form `<publisher-id>/<source-id>/<skill-name>
 
 | Area | Key fields | Notes |
 | --- | --- | --- |
-| Identity | `id`, `name`, `displayName`, `description` | `name` follows Agent Skills rules and matches the source directory |
+| Identity | `id`, `identity` | Logical, catalog-entry, source and content identity are distinct; revisions do not change the logical ID |
 | Discovery | `publisher`, `category`, `tags`, `featured` | Categories and tags are stable, lowercase identifiers |
-| Source | `source.type`, `provider`, `repository`, `ref`, `commit`, `path`, `entryPoint`, `contentHash` | Commit + path + entry hash make resolution reproducible |
-| Rights | `license` | SPDX identifier, status, evidence path and commit-pinned URL |
-| Compatibility | `compatibility` | `agent-skills` standard, per-agent status, platform status |
-| Requirements | `dependencies` | Typed tools with provisional IDs, required/optional split and evidence |
-| Trust | `security` | Review status, structural validation, scripts, network, privileges, services, concerns |
-| Lifecycle | `status`, `statusNotes`, dates | `active`, `deprecated` or `archived`; deprecated entries stay discoverable with a reason |
+| Source | `source.repository`, `ref`, `commit`, `path`, `entryPoint`, `contentHash`, `integrity` | Commit + skill-relative tree manifest make resolution and installation reproducible |
+| Rights | `license` | SPDX, declaration status, detected text, evidence hash, commit-pinned URL |
+| Compatibility | `compatibility` | `agent-skills` standard, per-agent and per-platform status |
+| Requirements | `dependencies` | Typed tools with provisional IDs, required/optional split, evidence and `registryMapping` |
+| Trust | `security` | Review status, structural validation, static scan scope/findings, scripts, network, privileges, services, concerns |
+| Lifecycle | `status`, `statusNotes`, `previousLocations` | `active`, `deprecated`, `archived`, `moved`, `temporarily-unavailable`, `needs-review` |
+
+The full tree hash covers every file, mode and binary under the skill root. It is independent of the download OS, extraction order and local path. See [CATALOG-SPECIFICATION.md](docs/CATALOG-SPECIFICATION.md) and [SNAPSHOT.md](docs/SNAPSHOT.md).
 
 **No claim without evidence.** A `compatible` or `verified` status has a specific meaning. `verified` requires a date, an environment and an evidence URL. No entry in this release claims verified agent compatibility.
 
@@ -248,13 +286,15 @@ Validation rejects packs that reference missing, deprecated or frontmatter-inval
 
 ## External catalog sources
 
-| Source | Format | Default | Verified catalog URL |
-| --- | --- | --- | --- |
-| RTL Terminal Skills | Native JSON | **Enabled** | `catalog.json` |
-| Agentic Awesome Skills | Custom JSON (`catalogSchemaVersion 2.0.0`) | Disabled | `data/catalog.json` |
-| Agent Skill Exchange | Custom JSON (`version 2.0`) | Disabled | `skills.json` |
-| Tech Leads Club | No verified static skill catalog | Disabled | **None** — documented, no adapter |
-| VoltAgent Awesome Agent Skills | Markdown awesome list | Disabled | `README.md` |
+| Source | Format | Usable as | Default | Verified catalog URL |
+| --- | --- | --- | --- | --- |
+| RTL Terminal Skills | Native JSON | `native` (install-resolvable) | **Enabled** | `catalog.json` |
+| Agentic Awesome Skills | Custom JSON (`catalogSchemaVersion 2.0.0`) | `discovery-only` | Disabled | `data/catalog.json` |
+| Agent Skill Exchange | Custom JSON (`version 2.0`) | `reference-only` | Disabled | `skills.json` |
+| Tech Leads Club | No verified static skill catalog | `unsupported` | Disabled | **None** - documented, no adapter |
+| VoltAgent Awesome Agent Skills | Markdown awesome list | `reference-only` | Disabled | `README.md` |
+
+The source schema records capability flags (`hasSkillContent`, `hasPinnedRevisions`, `hasLicenseMetadata`, `hasDependencyMetadata`, `canResolveInstall`) so a consumer does not assume every external record is installable.
 
 Source adapters are consumer responsibilities. A failing or changing external source must not affect other sources, and must never remove native catalog entries automatically. See [docs/SOURCE-PROVIDERS.md](docs/SOURCE-PROVIDERS.md).
 
@@ -279,17 +319,22 @@ Agent Skills can contain instructions, scripts, configuration and references. Tr
 
 This release records:
 
-- `reviewStatus: not-reviewed` for every skill;
+- `reviewStatus: metadata-checked` for every published skill;
+- a completed automated static scan with scope, file count, findings and summary;
 - whether scripts are present and how many;
 - network requirements and external services;
 - elevated-permission requirements;
-- publisher verification status (none verified);
-- structural validation against the pinned entry point;
+- publisher verification status (none independently verified);
+- structural validation against the pinned entry point and full content manifest;
+- license text detection and mismatch status;
 - known concerns, including unreviewed scripts.
+
+All 24 entries currently have matched Apache-2.0 license text and zero high/critical automated findings. That is **not** a manual security review.
 
 What it does not claim:
 
 - that any skill is safe, trusted or free of vulnerabilities;
+- that a static heuristic scan is a sandbox, malware scanner or complete audit;
 - that any dependency list is runtime-tested;
 - that any agent or platform compatibility is verified;
 - that an upstream license grants rights beyond its own terms.
@@ -302,13 +347,15 @@ Security reporting and the full threat model are in [SECURITY.md](SECURITY.md). 
 
 Recommended consumer behavior:
 
-1. Fetch static files from GitHub Raw or a release asset.
+1. Fetch `snapshot.json` first, then the listed files from the same commit or release.
 2. Send `If-None-Match` / `If-Modified-Since` when the host provides `ETag` or `Last-Modified`.
-3. Enforce a response-size cap and a timeout.
-4. Validate against the local JSON Schema.
-5. Cache by content hash or version, not just by fetch time.
-6. Keep the last known good catalog when a refresh fails or is invalid.
-7. Search, filter and group locally.
+3. Enforce per-file and total response-size caps and a timeout.
+4. Verify every file's byte size and SHA-256, then the snapshot `contentId`.
+5. Validate against the local JSON Schema.
+6. Cache by content hash or version, not just by fetch time.
+7. Replace the cache only after all checks pass.
+8. Keep the last known good catalog when a refresh fails or is invalid.
+9. Search, filter and group locally.
 
 Provider expectations:
 
@@ -337,6 +384,14 @@ The future UI and installer are intentionally **not implemented here**. RTL Term
 source ID + repository + skill path + pinned revision
 ```
 
+The catalog also exposes:
+
+- `snapshot.json` for atomic cache replacement;
+- `identity.sourceId` / `identity.sourcePath` for logical dedupe;
+- `source.integrity.contentId` for content identity;
+- candidate status only in `discovery/`, never in the published catalog;
+- `sources.json.capabilities` to distinguish native, discovery-only, reference-only and unsupported sources.
+
 Two skills with the same name are not automatically the same skill. The catalog does not merge them by name.
 
 Dependency `id` values such as `runtime/python` or `cli/agent-browser` are deliberately provisional. `registryId` remains `null` until the real RTL Terminal Tool Registry contract is verified. AI Setup Doctor integration is a future consumer concern, and this catalog never authorizes automatic installation.
@@ -362,18 +417,24 @@ Before opening a pull request:
 
 ```bash
 npm ci --ignore-scripts
+npm run normalize
+npm run snapshot:build
 npm run check
 npm run check:upstream -- --strict
 ```
 
 ### Ground rules
 
-- Pin a real upstream commit and compute the exact `SKILL.md` hash.
-- Confirm the upstream license and preserve notices.
+- Pin a real upstream commit, the exact `SKILL.md` hash and the full skill manifest.
+- Confirm the upstream license from its text, not only its HTTP status.
+- Preserve notices and publisher rights; never relicense upstream content.
 - Do not vendor third-party skill content.
 - Do not invent versions, dependencies, security results or compatibility claims.
+- Do not treat an automated scan as a manual security review.
 - Do not include shell commands as auto-executable installation instructions.
 - Mark uncertain information as unknown; never guess.
+- Keep candidates out of `catalog.json` until a maintainer explicitly promotes them.
+- Regenerate `snapshot.json` after any catalog or schema change.
 - Do not submit secrets, personal data or private repository content.
 
 ---
@@ -384,8 +445,11 @@ npm run check:upstream -- --strict
 | --- | --- |
 | [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Principles, components, trust boundaries and design decisions |
 | [CATALOG-SPECIFICATION.md](docs/CATALOG-SPECIFICATION.md) | Complete schema and field semantics |
-| [SOURCE-PROVIDERS.md](docs/SOURCE-PROVIDERS.md) | External source formats, adapters and failure isolation |
+| [SOURCE-PROVIDERS.md](docs/SOURCE-PROVIDERS.md) | External source formats, capabilities, adapters and failure isolation |
 | [INTEGRATION.md](docs/INTEGRATION.md) | Consumer guide for RTL Terminal and third parties |
+| [DISCOVERY.md](docs/DISCOVERY.md) | Discovery engine, update detection and candidate workflow |
+| [SNAPSHOT.md](docs/SNAPSHOT.md) | Snapshot integrity contract and verification |
+| [MAINTAINER-GUIDE.md](docs/MAINTAINER-GUIDE.md) | Routine maintenance, automation settings, promotion and rollback |
 | [UPSTREAM-AUDIT.md](docs/UPSTREAM-AUDIT.md) | Verified revisions, licenses, hashes and limitations |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 

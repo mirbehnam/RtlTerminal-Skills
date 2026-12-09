@@ -5,7 +5,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 **Baseline:** catalog `0.1.0`, schema `1`, 24 skills, 20 categories, 5 sources, 6 packs.  
 **Target:** catalog `0.2.0`, schema `1` with backward-compatible additive fields, discovery/candidate pipeline, independent revisions, full content integrity, snapshot consistency, automated PRs and honest health reporting.
 
-**Current status (2026-12-09):** catalog `0.2.0` with full SHA-256 manifests, license-text evidence, static scan results, snapshot contract, discovery configuration, discovery engine, 11 pending candidates and health gating. Automated PR workflows and final documentation are still in progress.
+**Current status (2026-12-09):** catalog `0.2.0` with full SHA-256 manifests, license-text evidence, static scan results, snapshot contract, discovery configuration, discovery engine, 11 pending candidates, health gating and automation workflows. Offline tests, full upstream verification, source health and discovery idempotency passed locally. GitHub Actions execution and final report remain after the final push.
 
 **Authorized by the project owner:** incremental commits and pushes to `RtlTerminal-Skills`.  
 **Still prohibited without explicit approval:** public releases, repository settings changes, RTL Terminal source changes.
@@ -21,7 +21,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 - [x] Confirm current source health behavior and GitHub Actions permissions
 - [x] Create this living roadmap before implementation
 - [x] Re-verify all current external source URLs, formats and licenses for this milestone
-- [ ] Record final baseline test results (final validation pending)
+- [x] Record final baseline test results
 
 ## 1. Shared foundations
 
@@ -32,7 +32,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 - [x] Ensure GitHub credentials are never sent to unrelated hosts
 - [x] Add deterministic SHA-256 file and tree manifest helpers
 - [x] Add canonical `sha256-tree-v1` manifest serialization
-- [ ] Document `sha256-tree-v1` in the catalog specification (final docs phase)
+- [x] Document `sha256-tree-v1` in the catalog specification
 - [x] Add license text detection for common SPDX licenses
 - [x] Add stable skill identity/source/revision/content identity helpers
 - [x] Add unit tests for the shared primitives
@@ -49,7 +49,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 - [x] Add `snapshot.json` schema and contract
 - [x] Add `discovery-sources.json` schema
 - [x] Add `discovery/candidates.json` schema
-- [ ] Document additive-vs-breaking schema policy and migration rules (final docs phase)
+- [x] Document additive-vs-breaking schema policy and migration rules
 - [x] Add schema tests for new fields and invalid combinations
 
 ## 3. Full content integrity for existing catalog
@@ -63,7 +63,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 - [x] Populate integrity manifests for all 24 published skills
 - [x] Keep the existing entry-point hash for backward compatibility
 - [x] Add validation that rejects incomplete or mismatched manifests
-- [ ] Add an offline verifier for a downloaded skill directory
+- [x] Add an offline verifier for a downloaded skill directory
 - [x] Add tests for deterministic manifests, file changes, binary files and path escapes
 
 ## 4. Independent skill revisions
@@ -74,7 +74,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 - [x] Confirm no shared repository snapshot is required as a constraint
 - [x] Add tests proving independent revisions are accepted
 - [x] Add tests proving cross-revision security review reuse is rejected
-- [ ] Document the independent revision model (final docs phase)
+- [x] Document the independent revision model
 
 ## 5. Discovery source configuration
 
@@ -85,7 +85,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 - [x] Add discovery policy: enabled, max skills, max files, timeout, concurrency, candidate cap
 - [x] Validate discovery sources offline
 - [x] Ensure adding a publisher does not require engine code changes
-- [ ] Document the configuration contract (final docs phase)
+- [x] Document the configuration contract
 
 ## 6. Automated discovery engine
 
@@ -115,7 +115,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 - [x] Add candidate review states: pending, approved, rejected, blocked
 - [x] Add a promote tool that requires explicit candidate approval and runs full validation
 - [x] Ensure candidates never become installable automatically
-- [ ] Add tests for idempotency, no-op runs and candidate promotion (promotion test pending)
+- [x] Add tests for idempotency, no-op runs and candidate promotion
 - [x] Add tests for discovery idempotency and no-op runs
 
 ## 8. Security review pipeline
@@ -130,7 +130,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 - [x] Run scans for candidates and existing revisions
 - [x] Expire scan results when the reviewed content changes
 - [x] Add fixture tests for findings and false-positive boundaries
-- [ ] Document the security status model and limitations (final docs phase)
+- [x] Document the security status model and limitations
 
 ## 9. License verification
 
@@ -150,7 +150,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 - [x] Include file sizes, SHA-256 hashes and a deterministic aggregate hash
 - [x] Validate snapshot freshness and exact file hashes offline
 - [x] Include snapshot in release bundles and checksums
-- [ ] Document consumer verification and last-known-good behavior (final docs phase)
+- [x] Document consumer verification and last-known-good behavior
 - [x] Add tests for tampering and snapshot content ids
 - [x] Keep integrity and authenticity explicitly separate
 
@@ -163,22 +163,22 @@ This file is the authoritative development state for the **self-maintaining, pro
 - [x] Add a final health gate that fails the workflow on real failures without hiding reports
 - [x] Improve GitHub job summaries and machine-readable artifacts
 - [x] Deduplicate and avoid noisy notifications
-- [ ] Document scheduled workflow limitations and delays (final docs phase)
+- [x] Document scheduled workflow limitations and delays
 
 ## 12. GitHub Actions automation
 
-- [ ] Add scheduled and manual discovery workflow
-- [ ] Add candidate validation workflow for automation branches
-- [ ] Open/update a single idempotent candidate PR
-- [x] Avoid commits/PRs when nothing changed (local idempotency implemented)
-- [ ] Validate generated candidates before PR creation (script validation done; workflow pending)
-- [ ] Use least-privilege permissions and no untrusted PR code execution with write tokens
-- [ ] Document the `GITHUB_TOKEN`-created PR workflow-trigger limitation and the official validation workaround
-- [ ] Add optional GitHub App token path for required checks, documented as maintainer setup
-- [ ] Add manual promotion workflow (maintainer-triggered, not auto-merge)
+- [x] Add scheduled and manual discovery workflow
+- [x] Add candidate validation workflow for automation branches
+- [x] Open/update a single idempotent candidate PR
+- [x] Avoid commits/PRs when nothing changed
+- [x] Validate generated candidates before PR creation
+- [x] Use least-privilege permissions and no untrusted PR code execution with write tokens
+- [x] Document the `GITHUB_TOKEN`-created PR workflow-trigger limitation and the official validation workaround
+- [x] Add optional GitHub App token path for required checks, documented as maintainer setup
+- [x] Add manual promotion workflow (maintainer-triggered, not auto-merge)
 - [x] Keep release workflow restricted to version tags
-- [ ] Update validation workflow for snapshot, candidates and integrity
-- [ ] Add tests/dry runs for automation scripts
+- [x] Update validation workflow for snapshot, candidates and integrity
+- [x] Add tests/dry runs for automation scripts
 
 ## 13. Initial discovery expansion
 
@@ -192,29 +192,33 @@ This file is the authoritative development state for the **self-maintaining, pro
 
 ## 14. Documentation and final validation
 
-- [ ] Update README counts, architecture, badges and status claims
-- [ ] Add discovery and maintainer guides
-- [ ] Update catalog specification for integrity, identity, lifecycle, licenses and scans
-- [ ] Update source-provider guide for discovery-only/unsupported sources
-- [ ] Update integration guide for snapshots, independent revisions and dedupe
-- [ ] Update SECURITY.md for scan scope and limitations
-- [ ] Update CONTRIBUTING.md for candidates, snapshots and integrity
-- [ ] Update CHANGELOG.md for `0.2.0`
-- [ ] Update this TODO.md to reflect actual status
-- [ ] Run offline validation, unit tests, upstream checks and source health checks
-- [ ] Run a dry-run discovery and verify idempotency
-- [ ] Verify GitHub Actions on pushed commits
+- [x] Update README counts, architecture, badges and status claims
+- [x] Add discovery and maintainer guides
+- [x] Update catalog specification for integrity, identity, lifecycle, licenses and scans
+- [x] Update source-provider guide for discovery-only/unsupported sources
+- [x] Update integration guide for snapshots, independent revisions and dedupe
+- [x] Update SECURITY.md for scan scope and limitations
+- [x] Update CONTRIBUTING.md for candidates, snapshots and integrity
+- [x] Update CHANGELOG.md for `0.2.0`
+- [x] Update this TODO.md to reflect actual status
+- [x] Run offline validation, unit tests, upstream checks and source health checks
+- [x] Run a dry-run discovery and verify idempotency
+- [ ] Verify GitHub Actions on pushed commits (final remote verification)
 - [ ] Produce final technical report
-- [ ] Commit and push each completed phase separately
+- [ ] Commit and push the final documentation/automation phase
 
 ---
 
 ## Known blockers / decisions pending
 
-- [ ] Whether to configure a GitHub App for fully triggered automated PR checks (requires repository-owner secrets; not available to the agent)
-- [ ] Whether to publish a `0.2.0` release (explicitly requires owner approval)
-- [ ] Whether to promote any discovered candidate into the published catalog (requires maintainer review)
+- [ ] **Blocked:** configure a GitHub App for fully triggered automated PR checks (requires repository-owner secrets; not available to the agent)
+- [ ] **Pending owner approval:** publish a `0.2.0` release
+- [ ] **Pending maintainer review:** promote any of the 11 discovered candidates into the published catalog
+- [ ] **Pending repository settings:** enable "Allow GitHub Actions to create and approve pull requests" or configure the App token; require Validate catalog on `main`
 
 ## Change log for this roadmap
 
 - 2026-12-09: Created baseline roadmap for the self-maintaining catalog milestone.
+- 2026-12-09: Completed schema/integrity, license evidence, static scans, discovery engine, candidate queue, snapshot contract, health gating, automation workflows and documentation.
+- 2026-12-09: Local validation passed: 37 tests, 24/24 full upstream manifests, 4/4 healthy catalog sources, 0 discovery changes on an idempotency dry run.
+- 2026-12-09: Remaining work is remote workflow verification, optional GitHub App/settings setup, maintainer promotion and release approval.

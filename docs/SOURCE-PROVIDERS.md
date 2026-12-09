@@ -8,27 +8,31 @@ This repository ships the native catalog and declares external catalogs. Consume
 
 Verified on **2026-12-09**:
 
-| ID | Catalog format | Provider | Default | Verified URL | License |
-| --- | --- | --- | --- | --- | --- |
-| `rtl-terminal-skills` | Native JSON schema v1 | `native` | **Yes** | `catalog.json` on `main` | MIT |
-| `agentic-awesome-skills` | Custom JSON (`catalogSchemaVersion 2.0.0`) | `json-adapter` | No | `data/catalog.json` | MIT code, CC BY 4.0 written content, upstream skill licenses |
-| `agent-skill-exchange` | Custom JSON (`version 2.0`) | `json-adapter` | No | `skills.json` | MIT; listed skills retain upstream licenses |
-| `tech-leads-club` | No verified static skill catalog | `unknown` | No | **None** | MIT with a dual-licensing note |
-| `voltagent-awesome-agent-skills` | Markdown awesome list | `markdown-adapter` | No | `README.md` | MIT; linked skills retain upstream licenses |
+| ID | Catalog format | Provider | Usable as | Default | Verified URL | License |
+| --- | --- | --- | --- | --- | --- | --- |
+| `rtl-terminal-skills` | Native JSON schema v1 | `native` | `native` | **Yes** | `catalog.json` on `main` | MIT |
+| `agentic-awesome-skills` | Custom JSON (`catalogSchemaVersion 2.0.0`) | `json-adapter` | `discovery-only` | No | `data/catalog.json` | MIT code, CC BY 4.0 written content, upstream skill licenses |
+| `agent-skill-exchange` | Custom JSON (`version 2.0`) | `json-adapter` | `reference-only` | No | `skills.json` | MIT; listed skills retain upstream licenses |
+| `tech-leads-club` | No verified static skill catalog | `unknown` | `unsupported` | No | **None** | MIT with a dual-licensing note |
+| `voltagent-awesome-agent-skills` | Markdown awesome list | `markdown-adapter` | `reference-only` | No | `README.md` | MIT; linked skills retain upstream licenses |
 
-Only the native source is enabled by default. This is a security boundary, not a popularity ranking.
+Only the native source is enabled by default. This is a security boundary, not a popularity ranking. `sources.json` also records `capabilities.hasSkillContent`, `hasPinnedRevisions`, `hasLicenseMetadata`, `hasDependencyMetadata` and `canResolveInstall` so consumers do not assume every external record is installable.
 
 ### Data observed during verification
 
 | Source | HTTP | Size | Reported entries | Notes |
 | --- | --- | --- | --- | --- |
-| Agentic Awesome Skills | 200 | ~2.95 MB | 3,355 | Custom JSON plus a versioned manifest |
+| Agentic Awesome Skills | 200 | ~3.00 MB | 3,412 | Custom JSON plus a versioned manifest |
 | Agent Skill Exchange | 200 | ~2.33 MB | 3,355 | Custom JSON with `source_url` and verification fields |
 | VoltAgent Awesome Agent Skills | 200 | ~253 KB | 1,497+ in the README | Markdown headings and links only |
-| Tech Leads Club | Repository reachable | — | — | No static skill catalog URL accepted |
-| RTL Terminal Skills | 200 after publication | — | 24 | Native canonical catalog |
+| Tech Leads Club | Repository reachable | - | - | No static skill catalog URL accepted |
+| RTL Terminal Skills | 200 | 24 | 24 | Native canonical catalog with snapshot integrity |
 
-The two large catalogs report the same total. They may share entries or provenance. **Do not merge them by name.** Preserve source identity and let the consumer deduplicate with evidence.
+The external catalogs may share entries or provenance. **Do not merge them by name.** Preserve source identity and let the consumer deduplicate with evidence.
+
+### Discovery sources are separate
+
+`discovery-sources.json` configures publisher repositories that the maintenance automation may scan. It is not a consumer catalog source. See [DISCOVERY.md](DISCOVERY.md).
 
 ## 2. Provider types
 
@@ -41,6 +45,19 @@ The two large catalogs report the same total. They may share entries or provenan
 | `unknown` | Unverified or unsupported | Do not fetch or adapt; display documentation only |
 
 A provider type is not a trust level. `native` means the data shape is known, not that every entry is safe.
+
+### Capability flags
+
+Each catalog source records:
+
+- `usableAs`: `native`, `adapter-ready`, `discovery-only`, `reference-only` or `unsupported`;
+- `capabilities.hasSkillContent`;
+- `capabilities.hasPinnedRevisions`;
+- `capabilities.hasLicenseMetadata`;
+- `capabilities.hasDependencyMetadata`;
+- `capabilities.canResolveInstall`.
+
+A consumer MUST NOT show an install action unless `canResolveInstall` is true and the source adapter is implemented and tested. Discovery-only and reference-only entries may be displayed as links, but not as install-ready skills.
 
 ## 3. Shared normalized model
 

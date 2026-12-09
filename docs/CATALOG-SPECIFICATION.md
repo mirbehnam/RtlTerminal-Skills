@@ -1,10 +1,10 @@
 # Catalog Specification
 
-**Schema version:** `1`  
-**Catalog version:** `0.1.0`  
-**Status:** initial public contract
+**Schema version:** `1`<br>
+**Catalog version:** `0.2.0`<br>
+**Status:** additive public contract
 
-This document is normative for the four catalog files. JSON Schema enforces structure; the validation scripts enforce cross-file and policy invariants that JSON Schema cannot express.
+This document is normative for the catalog, configuration and review files. JSON Schema enforces structure; the validation scripts enforce cross-file and policy invariants that JSON Schema cannot express.
 
 Normative keywords: **MUST**, **MUST NOT**, **SHOULD**, **MAY**.
 
@@ -12,10 +12,15 @@ Normative keywords: **MUST**, **MUST NOT**, **SHOULD**, **MAY**.
 
 | File | Purpose | Schema |
 | --- | --- | --- |
-| `catalog.json` | Skill identity, discovery, source resolution, dependencies and trust metadata | `schemas/catalog.schema.json` |
+| `catalog.json` | Skill identity, full integrity, source resolution, dependencies and trust metadata | `schemas/catalog.schema.json` |
 | `categories.json` | Stable taxonomy and framework-neutral icons | `schemas/categories.schema.json` |
-| `sources.json` | External catalog registry and provider policy | `schemas/sources.schema.json` |
+| `sources.json` | External catalog registry, capabilities and provider policy | `schemas/sources.schema.json` |
 | `packs.json` | Curated groups of skill IDs | `schemas/packs.schema.json` |
+| `snapshot.json` | Deterministic integrity manifest for one distribution snapshot | `schemas/snapshot.schema.json` |
+| `discovery-sources.json` | Publisher repositories the discovery engine may inspect | `schemas/discovery-sources.schema.json` |
+| `discovery/candidates.json` | Review queue; never installable catalog data | `schemas/candidates.schema.json` |
+
+`discovery-sources.json`, `discovery/candidates.json` and `discovery/state.json` are maintenance inputs, not part of the published consumer snapshot.
 
 All files:
 
@@ -56,7 +61,7 @@ Rules:
 {
   "$schema": "./schemas/catalog.schema.json",
   "schemaVersion": 1,
-  "catalogVersion": "0.1.0",
+  "catalogVersion": "0.2.0",
   "id": "rtl-terminal-skills",
   "name": "RTL Terminal Skills",
   "description": "An open, decentralized catalog of Agent Skills for RTL Terminal and other AI agents.",
@@ -76,7 +81,7 @@ Rules:
 | --- | --- | --- | --- |
 | `$schema` | No | string | Editor hint only; not part of the data contract |
 | `schemaVersion` | Yes | integer | MUST be `1` for this contract |
-| `catalogVersion` | Yes | SemVer string | Data release version; MUST match `package.json` |
+| `catalogVersion` | Yes | SemVer string | Data release version; independent of tooling/package version |
 | `id` | Yes | slug | MUST be `rtl-terminal-skills` for the native catalog |
 | `name` | Yes | string | Human-readable catalog name |
 | `description` | Yes | string | Short catalog description, max 500 characters |
@@ -133,15 +138,22 @@ Rules:
 
 | Field | Required | Type | Semantics |
 | --- | --- | --- | --- |
-| `status` | Yes | enum | `active`, `deprecated`, `archived` |
+| `status` | Yes | enum | `active`, `deprecated`, `archived`, `moved`, `temporarily-unavailable`, `needs-review` |
 | `statusNotes` | Yes | string or null | REQUIRED and non-empty when status is not `active` |
+| `replacementUrl` | No | HTTPS URL or null | Suggested replacement for deprecated/moved skills |
+| `previousLocations` | No | array | Prior repository/path/commit provenance |
+| `identity` | No | object | Logical, source and content identity |
 
 Rules:
 
 - Deprecated entries remain discoverable so existing consumers can resolve them.
 - Deprecated entries MUST explain the upstream state and, when applicable, the replacement.
-- Deprecated or archived skills MUST NOT be featured or included in packs.
-- `archive` is reserved for a skill whose upstream source is no longer resolvable and should not be installed, but whose metadata is retained for migration.
+- Non-active skills MUST NOT be featured or included in packs.
+- `moved` requires a `replacementUrl` or `previousLocations`.
+- `temporarily-unavailable` is a manual state for a known temporary outage. Network failures MUST NOT set it automatically.
+- `needs-review` is a manual safety/lifecycle state and cannot be promoted as install-ready.
+- `archived` is reserved for a skill whose upstream source is no longer resolvable and should not be installed, but whose metadata is retained for migration.
+- Deprecated/archived entries MUST NOT be deleted from consumer installs; presence in the catalog is separate from installed state.
 
 ### 4.3 Source resolution
 
@@ -160,6 +172,9 @@ Rules:
 | `contentHash` | Yes | `sha256:<64 hex>` or null | MUST be present for published entries |
 | `contentHashScope` | Yes | `entryPoint` or `tree` or null | Initial release supports `entryPoint` only |
 | `licensePath` | Yes | relative path or null | Repository-relative license file; MUST equal `license.path` |
+| `integrity` | No | object | Full `sha256-tree-v1` manifest; required by publication policy from `0.2.0` |
+
+Source-type support is not implied by the enum. The initial catalog publishes only `git` sources from GitHub. `github-release`, `https-archive` and `rtl-terminal-native` are reserved future contracts and MUST NOT be claimed as supported until their resolution, integrity and consumer behavior are implemented and tested.
 
 Path rules:
 
@@ -168,6 +183,60 @@ Path rules:
 - No backslashes.
 - No shell metacharacters in path segments.
 - Paths are case-sensitive and interpreted against the repository root.
+
+#### Source integrity
+
+`source.integrity` is required for published entries in catalog `0.2.0` and later.
+
+```json
+{
+  "algorithm": "sha256-tree-v1",
+  "scope": "skill-root",
+  "entryPointHash": "sha256:...",
+  "contentId": "sha256:...",
+  "fileCount": 2,
+  "totalBytes": 19564,
+  "symlinkCount": 0,
+  "submoduleCount": 0,
+  "manifest": [
+    {
+      "path": "SKILL.md",
+      "type": "file",
+      "mode": "100644",
+      "size": 9363,
+      "sha256": "sha256:...",
+      "target": null
+    }
+  ],
+  "externalPathReferences": []
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `algorithm` | Must be `sha256-tree-v1` |
+| `scope` | Must be `skill-root` |
+| `entryPointHash` | SHA-256 of the entry point; must equal `source.contentHash` |
+| `contentId` | SHA-256 of the canonical manifest |
+| `fileCount` | Number of manifest entries |
+| `totalBytes` | Sum of entry sizes |
+| `symlinkCount` / `submoduleCount` | Counts of special entries |
+| `manifest` | Sorted file, symlink and submodule entries |
+| `externalPathReferences` | Relative references that point outside the skill root |
+
+Manifest canonicalization:
+
+```text
+sha256-tree-v1
+<type>\t<mode>\t<size>\t<sha256>\t<path>\t<target>
+```
+
+- Entries are sorted by UTF-8 path bytes.
+- File modes are `100644` or `100755`; symlink `120000`; submodule `160000`.
+- Paths are relative to the skill root and MUST reject `..`, absolute paths, backslashes and duplicate entries.
+- Symlink targets escaping the skill root are rejected.
+- Submodules are recorded but never fetched or executed.
+- The commit remains the tree-level trust anchor; the manifest makes verification installable and OS-independent.
 
 Resolution algorithm:
 
@@ -188,7 +257,12 @@ Branch names such as `main` are allowed in `ref` for discovery, but MUST NOT be 
   "status": "declared",
   "path": "skills/frontend-design/LICENSE.txt",
   "url": "https://github.com/anthropics/skills/blob/<commit>/skills/frontend-design/LICENSE.txt",
-  "notes": "Apache-2.0 license bundled with the skill directory. Upstream notices must be retained."
+  "notes": "Apache-2.0 license bundled with the skill directory. Upstream notices must be retained.",
+  "verificationStatus": "matched",
+  "detectedSpdx": "Apache-2.0",
+  "evidenceHash": "sha256:...",
+  "verifiedAt": "2026-12-09",
+  "verifiedCommit": "<40-char commit>"
 }
 ```
 
@@ -199,6 +273,11 @@ Branch names such as `main` are allowed in `ref` for discovery, but MUST NOT be 
 | `path` | Yes | path or null | Repository-relative license file |
 | `url` | Yes | HTTPS URL or null | MUST be commit-pinned for declared licenses |
 | `notes` | Yes | string or null | Attribution or scope notes |
+| `verificationStatus` | No | enum | `not-checked`, `matched`, `mismatch`, `unknown` |
+| `detectedSpdx` | No | SPDX string or null | Result of text matching |
+| `evidenceHash` | No | SHA-256 or null | Hash of the exact license text |
+| `verifiedAt` | No | date or null | Text-verification date |
+| `verifiedCommit` | No | commit or null | Revision the evidence applies to |
 
 Rules:
 
@@ -206,13 +285,50 @@ Rules:
 - If `status` is `declared`, `spdx`, `path`, `url` and `notes` MUST be present.
 - If `status` is not `declared`, `spdx` MUST be null.
 - A per-skill license file takes precedence over a repository-level license.
+- Active published skills MUST have `verificationStatus: "matched"` and evidence tied to the pinned commit.
+- A mismatch or unknown result MUST be flagged and explained; it cannot be treated as install-ready.
+- Text matching is evidence, not legal advice.
 - The catalog's MIT license does not relicense any skill.
 
 ### 4.5 Version
 
 `version` is a string or null. Use the upstream-declared version when one exists. Do not derive a version from a commit, date, package manifest or branch. `null` is the correct value when the upstream skill does not declare a version.
 
-### 4.6 Compatibility
+### 4.6 Identity
+
+Identity fields separate the stable logical skill from one source revision.
+
+```json
+{
+  "logicalId": "anthropics/skills/frontend-design",
+  "catalogEntryId": "anthropics/skills/frontend-design",
+  "sourceId": "github:anthropics/skills",
+  "sourcePath": "skills/frontend-design",
+  "revisionId": "<40-char commit>",
+  "contentId": "sha256:<tree hash>",
+  "aliases": []
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `logicalId` | Stable identity across revisions and catalog entries; must equal the skill ID |
+| `catalogEntryId` | Identity of this catalog record; may differ in future multi-catalog models |
+| `sourceId` | Stable source identity, e.g. `github:anthropics/skills` |
+| `sourcePath` | Path to the skill within the source |
+| `revisionId` | Revision identity; normally the pinned commit |
+| `contentId` | Content identity; the full skill tree hash |
+| `aliases` | Prior logical IDs or accepted aliases |
+
+A new commit is a new revision of the same logical skill, not a new skill. A skill moved to another path or repository must preserve its logical ID and record provenance/aliases for review. Content equality alone does not prove publisher, license or logical identity equality.
+
+An installer identity is consumer-generated:
+
+```text
+sourceId + logicalId + revisionId
+```
+
+### 4.7 Compatibility
 
 ```json
 {
@@ -267,7 +383,7 @@ Environment object:
 
 Important: compatibility with the Agent Skills standard is not proof of compatibility with every agent. `frontmatterValid: true` is a format check, not an execution test.
 
-### 4.7 Dependencies
+### 4.8 Dependencies
 
 ```json
 {
@@ -277,7 +393,8 @@ Important: compatibility with the Agent Skills standard is not proof of compatib
     "File inventory inspected at the pinned commit"
   ],
   "required": [],
-  "optional": []
+  "optional": [],
+  "registryMapping": "unmapped"
 }
 ```
 
@@ -287,6 +404,7 @@ Important: compatibility with the Agent Skills standard is not proof of compatib
 | `evidence` | Yes | array | Sources used to derive the list |
 | `required` | Yes | array | Required tools |
 | `optional` | Yes | array | Optional tools |
+| `registryMapping` | No | enum | `unmapped`, `partial`, `mapped`; must remain `unmapped` while all `registryId` values are null |
 | `version` constraints | Per dependency | string or null | Only when upstream declares one |
 
 Dependency status:
@@ -329,11 +447,11 @@ Rules:
 - A dependency entry MUST NOT contain an executable shell command.
 - Existence of a dependency does not authorize installation. AI Setup Doctor or another trusted provider owns installation.
 
-### 4.8 Security
+### 4.9 Security
 
 ```json
 {
-  "reviewStatus": "not-reviewed",
+  "reviewStatus": "metadata-checked",
   "publisherVerification": {
     "status": "not-verified",
     "evidenceUrl": null,
@@ -351,10 +469,23 @@ Rules:
     "scope": null
   },
   "automatedScan": {
-    "status": "not-run",
-    "tool": null,
-    "checkedAt": null,
-    "reportUrl": null
+    "status": "completed",
+    "tool": "rtl-skills-static-scan/1",
+    "checkedAt": "2026-12-09",
+    "reportUrl": null,
+    "commit": "<40-char sha>",
+    "scope": ["SKILL.md"],
+    "scannedFiles": 1,
+    "scannedBytes": 9363,
+    "findings": [],
+    "summary": {
+      "info": 0,
+      "low": 0,
+      "medium": 0,
+      "high": 0,
+      "critical": 0
+    },
+    "rulesVersion": "1"
   },
   "reviewedCommit": null,
   "reviewedAt": null,
@@ -373,7 +504,11 @@ Rules:
 | `publisherVerification` | Yes | object | Publisher identity evidence |
 | `structuralValidation` | Yes | object | Mechanical entry-point check |
 | `manualReview` | Yes | object | Human review record |
-| `automatedScan` | Yes | object | Tool-based scan record |
+| `automatedScan` | Yes | object | Tool, revision, scope, findings and summary |
+| `automatedScan.status` | Yes | enum | `not-run`, `completed`, `passed`, `failed` |
+| `automatedScan.commit` | No | SHA or null | Revision scanned |
+| `automatedScan.findings` | No | array | Rule, severity, file, line, message |
+| `automatedScan.summary` | No | object | Counts by severity |
 | `reviewedCommit` | Yes | SHA or null | Exact reviewed revision |
 | `reviewedAt` | Yes | date or null | Review date |
 | `containsScripts` | Yes | boolean or null | Script presence |
@@ -385,15 +520,32 @@ Rules:
 
 Rules:
 
-- `reviewStatus: not-reviewed` requires `reviewedCommit`, `reviewedAt`, `manualReview.reviewedAt` and a passed automated scan to remain empty/not-run.
+- `reviewStatus: not-reviewed` requires `reviewedCommit` and `reviewedAt` to remain null; `manualReview` must not claim a review.
+- `reviewStatus: metadata-checked` requires passed structural validation.
 - `reviewStatus: reviewed` requires `reviewedCommit` equal to `source.commit`, a review date, and a completed manual review.
+- `reviewStatus: flagged` requires at least one known concern.
 - `structuralValidation.status: passed` requires `structuralValidation.commit === source.commit` and a check date.
+- `automatedScan.status: completed` requires `tool`, `checkedAt`, `commit`, `scope` and `summary`.
+- High or critical scan findings require `reviewStatus: flagged` and a known concern.
+- Scan summaries MUST match the recorded findings.
 - `containsScripts` MUST equal `scriptCount > 0`.
 - Skills with scripts MUST include a known concern stating that scripts are unreviewed.
 - `verified` publisher status requires an evidence URL.
 - `networkRequirements: required` requires at least one external service/target.
 - `elevatedPrivileges: required` requires at least one known concern.
-- A review of a different revision MUST NOT be reused after the source content changes.
+- A review or scan of a different revision MUST NOT be reused after the source content changes.
+
+Recommended status mapping:
+
+| State | Representation |
+| --- | --- |
+| Not reviewed | `reviewStatus: not-reviewed` |
+| Structurally validated | `structuralValidation.status: passed` |
+| Metadata checked | `reviewStatus: metadata-checked` |
+| Automated scan completed | `automatedScan.status: completed` plus findings |
+| Manually reviewed | `reviewStatus: reviewed` plus `manualReview` |
+| Flagged | `reviewStatus: flagged` plus concerns |
+| Unknown | Missing/unknown fields, never inferred as safe |
 
 #### Structural validation is not a security review
 
@@ -503,26 +655,28 @@ The normalizer applies:
 
 Offline validation (`npm run validate`) enforces, among others:
 
-1. All four documents parse and match their schemas.
-2. `catalogVersion` equals `package.json` version.
-3. Skill, category, source and pack IDs are unique.
+1. All seven data/config documents parse and match their schemas.
+2. Catalog and tooling versions are independent; neither silently overwrites the other.
+3. Skill, category, source, discovery-source and pack IDs are unique.
 4. Skill categories resolve.
 5. Pack skill references resolve.
-6. Published skills declare a license and a commit-pinned license URL.
-7. Published skills pin a 40-character commit and SHA-256 entry hash.
+6. Published skills declare a license, verify its text and use a commit-pinned license URL.
+7. Published skills pin a 40-character commit, a SHA-256 entry hash and a complete `sha256-tree-v1` manifest.
 8. `documentationUrl` resolves to the pinned commit.
 9. Skill names match the source directory and Agent Skills name rules.
-10. Repositories do not mix commits.
-11. Source identities are unique.
+10. Skills in one repository MAY pin different commits; review/integrity evidence is scoped per skill.
+11. Source identities are unique and contain no duplicate repository/path/revision tuples.
 12. Only the native source is enabled by default.
 13. External sources cannot enable other sources or execute code.
 14. Security review claims reference the pinned revision.
 15. `verified` agent or environment compatibility has evidence.
 16. Dependency IDs are unique and registry IDs remain null.
 17. Script presence matches the script count.
-18. Packs exclude deprecated and frontmatter-invalid skills.
-19. JSON is canonical and deterministic.
-20. Dates are ordered and do not exceed the catalog update date.
+18. Packs exclude non-active and frontmatter-invalid skills.
+19. `snapshot.json` hashes exactly match the current distribution files.
+20. JSON is canonical and deterministic.
+21. Dates are ordered and do not exceed the catalog update date.
+22. Candidates remain outside the published catalog until explicitly promoted.
 
 The test suite adds negative cases for these rules.
 
@@ -565,7 +719,7 @@ A review applies only to the revision in `reviewedCommit`. If the source commit 
 
 ## 11. Example entry
 
-Abbreviated `anthropics/skills/frontend-design`:
+Abbreviated `anthropics/skills/frontend-design` (the published entry also contains `identity`, `source.integrity`, license verification and automated scan metadata; see `catalog.json` for the complete record):
 
 ```json
 {
@@ -678,3 +832,74 @@ Abbreviated `anthropics/skills/frontend-design`:
 7. Open a pull request.
 
 No catalog change may silently alter an installed skill, claim a review that did not happen or publish an unverified source URL.
+
+## 13. Snapshot, discovery and candidate files
+
+### 13.1 `snapshot.json`
+
+`snapshot.json` binds the distribution files and schemas of one catalog version.
+
+```json
+{
+  "schemaVersion": 1,
+  "snapshotVersion": "0.2.0",
+  "catalogId": "rtl-terminal-skills",
+  "catalogVersion": "0.2.0",
+  "catalogUpdatedAt": "2026-12-09",
+  "algorithm": "sha256-files-v1",
+  "files": [
+    {
+      "path": "catalog.json",
+      "bytes": 373000,
+      "sha256": "sha256:..."
+    }
+  ],
+  "contentId": "sha256:..."
+}
+```
+
+- `files` MUST contain exactly the four catalog data files and all schema files, sorted by path.
+- `contentId` is the SHA-256 of sorted `<path>\t<sha256>\n` lines.
+- `snapshotVersion` MUST match `catalogVersion` in schema version 1.
+- The snapshot is integrity evidence, not publisher authenticity.
+- A consumer MUST verify all files before replacing its local cache and keep the last known good snapshot on failure.
+
+Full consumer behavior is documented in [SNAPSHOT.md](SNAPSHOT.md).
+
+### 13.2 `discovery-sources.json`
+
+Separate from `sources.json`, this file configures publisher repositories that the discovery engine may scan. It contains a resource `policy` and an ordered `sources` array with repository, ref, allowed/excluded paths, catalog mapping, license hints, limits and priority.
+
+- Discovery sources do not become catalog sources automatically.
+- Only configured GitHub repositories and allowed paths are scanned.
+- Adding a publisher is a configuration change.
+- Full contract: [DISCOVERY.md](DISCOVERY.md).
+
+### 13.3 `discovery/candidates.json`
+
+The candidate queue is a review artifact:
+
+- candidates are NEVER part of the published catalog;
+- candidate IDs are deterministic;
+- statuses are `pending`, `approved`, `rejected`, `blocked`, `superseded`;
+- blocked candidates cannot be promoted;
+- approval is a maintainer action and runs full validation;
+- `discovery/state.json` is incremental optimization state, not catalog data.
+
+Full workflow: [DISCOVERY.md](DISCOVERY.md) and [MAINTAINER-GUIDE.md](MAINTAINER-GUIDE.md).
+
+## 14. Catalog, schema, tooling and revision versions
+
+These versions are independent:
+
+| Version | Scope |
+| --- | --- |
+| `schemaVersion` | Structural catalog contract |
+| `catalogVersion` | Published catalog data |
+| `packsVersion` | Pack collection |
+| `package.json` version | Maintenance/tooling package |
+| `source.commit` / `revisionId` | One skill source revision |
+| `source.integrity.contentId` | One skill content tree |
+| `snapshotVersion` | One distribution snapshot |
+
+Do not force the catalog version to equal the tooling package version. Do not force all skills from one repository onto one commit. Do not treat a content hash as proof of publisher authenticity.

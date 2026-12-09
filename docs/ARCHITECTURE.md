@@ -1,6 +1,6 @@
 # Architecture
 
-This document describes how RTL Terminal Skills is structured, why it is static-first, and where the trust boundaries sit. It is a design record for the initial `0.1.0` catalog and schema version `1`.
+This document describes how RTL Terminal Skills is structured, why it is static-first, and where the trust boundaries sit. It is a design record for the self-maintaining `0.2.0` catalog and schema version `1`.
 
 ## 1. Goals and non-goals
 
@@ -121,6 +121,20 @@ Zero-runtime-framework maintenance tools:
 | `check-sources.mjs` | Yes, bounded | External catalog health report |
 | `check-upstream.mjs` | Yes, bounded | Pinned entry/hash/frontmatter/license verification |
 | `build-release.mjs` | No | Deterministic release assets with checksums |
+
+### 3.7 `discovery-sources.json` and `discovery/`
+
+The discovery configuration defines approved publisher repositories, allowed paths, limits and catalog mapping. `discovery/candidates.json` is the review queue; `discovery/state.json` is incremental optimization state; `discovery/report.md` is the human summary.
+
+No candidate is part of the published catalog.
+
+### 3.8 `snapshot.json`
+
+A deterministic manifest of the distribution files and schemas. It provides integrity for cache replacement; it does not provide authenticity.
+
+### 3.9 Static scan and license evidence
+
+`security.automatedScan` records non-executing static findings scoped to a commit. `license` records detected license text, evidence hash and the exact revision. Neither is a manual approval.
 
 CI uses Node.js 22, Ajv for development-time schema validation, and no runtime framework.
 
@@ -316,6 +330,36 @@ Additive optional fields may appear in a minor catalog release while `schemaVers
 
 **Rationale:** The real Tool Registry contract has not been verified. Finalizing IDs now would create false integration confidence. AI Setup Doctor must map or reject these IDs explicitly.
 
+### ADR-013 — Full skill tree integrity, not only `SKILL.md`
+
+**Decision:** Add a `sha256-tree-v1` manifest covering every file, mode, size and SHA-256 value under the skill root, while retaining the entry-point hash.
+
+**Rationale:** Skills with scripts, references, binaries and assets need install-time integrity. A commit alone is not a consumer-friendly verification contract. The algorithm is deterministic, OS-independent and documented.
+
+### ADR-014 — Discovery and publication are separate systems
+
+**Decision:** Configure discovery sources separately from catalog sources. Discovery writes candidates; only maintainer promotion can update `catalog.json`.
+
+**Rationale:** Automated discovery is valuable but cannot replace review. A candidate queue prevents unreviewed content from becoming installable and keeps automation idempotent.
+
+### ADR-015 — Snapshot integrity, not authenticity
+
+**Decision:** Publish `snapshot.json` with per-file hashes and a deterministic aggregate ID.
+
+**Rationale:** Consumers need to reject mixed or incomplete downloads. A self-declared hash cannot prove publisher identity, so integrity and authenticity remain distinct.
+
+### ADR-016 — Independent revisions per skill
+
+**Decision:** Remove the repository-wide single-commit constraint. Each skill carries its own commit, integrity, license and review evidence.
+
+**Rationale:** Publishers update skills at different times. Forcing a whole repository onto one commit creates unnecessary churn and invalidates unrelated reviews. A repository snapshot may be auxiliary but is not a constraint.
+
+### ADR-017 — Static security scans are evidence, not approval
+
+**Decision:** Run a non-executing heuristic scanner and record scope, findings and revision. Never mark a skill safe solely because a scan completed.
+
+**Rationale:** Automation improves review throughput but cannot replace manual review. High-severity findings block candidates; all results expire with content changes.
+
 ## 10. Future RTL Terminal integration
 
 The catalog is ready for a future provider layer that:
@@ -335,13 +379,17 @@ The current repository deliberately stops before those features. No RTL Terminal
 ## 11. Known limitations
 
 - No agent or runtime execution was performed; compatibility is publisher intent plus structural checks.
-- No security review, malware scan or dependency audit was performed on upstream skills.
+- No manual security review, malware scan or dependency audit was performed on upstream skills.
+- Automated scans are heuristics and may produce false positives or miss issues.
 - Dependency metadata is derived from upstream documentation and file inventory, not runtime testing.
 - The OpenAI skills repository is deprecated upstream; its five entries are marked accordingly.
-- `Tech Leads Club` has no verified static skill catalog URL and is therefore disabled and adapter-less.
-- The catalog contains 24 curated entries, not a complete ecosystem index.
-- Upstream sources can move or remove commits; the pinned checks are point-in-time evidence.
-- License metadata is evidence of declaration, not legal advice.
+- `Tech Leads Club` has no verified static skill catalog URL and is therefore disabled and unsupported.
+- The catalog contains 24 curated entries and 11 pending candidates, not a complete ecosystem index.
+- Upstream sources can move or remove commits; pinned checks are point-in-time evidence.
+- License metadata is text evidence, not legal advice.
+- Discovery candidate review, category assignment and promotion remain manual.
+- Automated PR checks may require the optional GitHub App configuration.
+- GitHub scheduled workflows can be delayed or disabled after inactivity.
 
 ## 12. References
 

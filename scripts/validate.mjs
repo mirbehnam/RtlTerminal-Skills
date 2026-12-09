@@ -24,7 +24,11 @@ if (asJson) {
     console.log("RTL Terminal Skills — catalog validation");
     console.log(
       `Skills: ${result.stats.skills} (${result.stats.activeSkills} active, ${result.stats.deprecatedSkills} deprecated) | ` +
-        `Categories: ${result.stats.categories} | Sources: ${result.stats.sources} | Packs: ${result.stats.packs}`
+        `Categories: ${result.stats.categories} | Catalog sources: ${result.stats.sources} | Packs: ${result.stats.packs}`
+    );
+    console.log(
+      `Discovery sources: ${result.stats.discoverySources} (${result.stats.enabledDiscoverySources} enabled) | ` +
+        `Candidates: ${result.stats.candidates} (${result.stats.pendingCandidates} pending)`
     );
     console.log(`Featured: ${result.stats.featuredSkills} | Skills with scripts: ${result.stats.skillScripts}`);
     console.log("");

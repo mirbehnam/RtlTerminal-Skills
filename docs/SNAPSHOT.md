@@ -1,0 +1,174 @@
+# Snapshot Distribution and Verification
+
+`snapshot.json` binds one complete catalog snapshot together. It lets a consumer verify that `catalog.json`, `categories.json`, `sources.json`, `packs.json` and their schemas were downloaded together and have not been altered or mixed with another version.
+
+Snapshot verification provides **integrity**, not publisher authenticity.
+
+## 1. Files in a snapshot
+
+```text
+catalog.json
+categories.json
+sources.json
+packs.json
+schemas/catalog.schema.json
+schemas/categories.schema.json
+schemas/sources.schema.json
+schemas/packs.schema.json
+schemas/snapshot.schema.json
+schemas/discovery-sources.schema.json
+schemas/candidates.schema.json
+```
+
+Discovery configuration, candidate state and maintenance reports are not part of the published catalog snapshot.
+
+## 2. Snapshot contract
+
+```json
+{
+  "$schema": "./schemas/snapshot.schema.json",
+  "schemaVersion": 1,
+  "snapshotVersion": "0.2.0",
+  "catalogId": "rtl-terminal-skills",
+  "catalogVersion": "0.2.0",
+  "catalogUpdatedAt": "2026-12-09",
+  "algorithm": "sha256-files-v1",
+  "files": [
+    {
+      "path": "catalog.json",
+      "bytes": 373000,
+      "sha256": "sha256:..."
+    }
+  ],
+  "contentId": "sha256:..."
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `snapshotVersion` | Version of this snapshot; currently equal to `catalogVersion` |
+| `catalogId` | Must be `rtl-terminal-skills` |
+| `catalogVersion` | Catalog release version |
+| `catalogUpdatedAt` | Catalog date, not a build timestamp |
+| `algorithm` | `sha256-files-v1` |
+| `files` | Exactly the distribution files, sorted by path |
+| `contentId` | Deterministic aggregate over the file list |
+
+## 3. Algorithms
+
+### Per-file SHA-256
+
+For each file:
+
+```text
+sha256:<hex of raw file bytes>
+```
+
+No normalization, encoding conversion or line-ending conversion is applied. The file bytes are hashed exactly as published.
+
+### `contentId` (`sha256-files-v1`)
+
+For each file in sorted path order, form one UTF-8 line:
+
+```text
+<path>\t<sha256>\n
+```
+
+Then:
+
+```text
+contentId = "sha256:" + SHA-256(concatenated lines)
+```
+
+No timestamp, host, checkout path or download order is included. The result is deterministic across operating systems.
+
+### Skill content (`sha256-tree-v1`)
+
+Separate from the snapshot, each skill has a full content manifest in `catalog.json`:
+
+```text
+sha256-tree-v1
+<type>\t<mode>\t<size>\t<sha256>\t<path>\t<target>
+```
+
+- Entries are sorted by UTF-8 path bytes.
+- `type` is `file`, `symlink` or `submodule`.
+- Modes are `100644`, `100755`, `120000`, `160000`.
+- `sha256` is the SHA-256 of raw file bytes, symlink target bytes or submodule commit string.
+- `target` is empty for files, the symlink target, or the submodule commit.
+- `contentId` is the SHA-256 of the complete canonical text.
+- Paths are relative to the skill root.
+- Absolute paths, traversal, backslashes and duplicate paths are rejected.
+- Symlinks escaping the skill root are rejected.
+- Submodules are recorded, never fetched or executed.
+
+The entry-point hash in `source.contentHash` remains available for fast checks and backward compatibility. It is also duplicated as `source.integrity.entryPointHash`.
+
+## 4. Consumer fetch sequence
+
+Recommended:
+
+1. Fetch `snapshot.json` first.
+2. Check `schemaVersion`, `catalogId`, `catalogVersion` and `snapshotVersion`.
+3. Fetch every listed file from the same immutable snapshot base.
+4. Enforce a per-file size cap and a total cap.
+5. Verify each file's byte length and SHA-256.
+6. Verify `contentId` over the downloaded file list.
+7. Validate each file against its schema.
+8. Replace the local cache only after all checks pass.
+9. On any mismatch, keep the last known good snapshot.
+
+For a pinned commit, use an immutable base:
+
+```text
+https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/<commit>/snapshot.json
+https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/<commit>/catalog.json
+...
+```
+
+For release distribution, use the release assets and `SHA256SUMS`.
+
+## 5. Release bundle
+
+`npm run build:release` creates `dist/` containing:
+
+- the four catalog data files;
+- `snapshot.json`;
+- all schemas;
+- `manifest.json` with file sizes, hashes, catalog version, skill count, pack count and snapshot content ID;
+- `SHA256SUMS`;
+- `README.md` and `LICENSE`.
+
+The release workflow publishes only from a `v*` tag after validation. A release is not created for routine discovery runs.
+
+## 6. Last known good
+
+A consumer should keep:
+
+- the previous valid snapshot;
+- its `catalogVersion` and `contentId`;
+- the download time;
+- the source URL.
+
+If a refresh is incomplete, invalid or inconsistent, retain the previous snapshot and surface a source-health warning. Do not delete installed-skill metadata because a refresh failed.
+
+## 7. Integrity vs authenticity
+
+| Property | Meaning | Provided by snapshot |
+| --- | --- | --- |
+| Integrity | Files match a declared manifest and were not mixed | Yes |
+| Authenticity | The publisher really produced this data | **No** |
+
+A self-declared hash cannot prove who produced a file. Authenticity requires a trusted distribution channel, a signed release, or independent verification. This catalog does not claim signed releases or publisher identity verification.
+
+## 8. Freshness validation
+
+`npm run snapshot:check` recomputes the snapshot from the current files and fails if it differs. CI runs it on every pull request. Any change to catalog data or schemas must include a regenerated `snapshot.json`.
+
+## 9. Manual commands
+
+```bash
+npm run snapshot:build
+npm run snapshot:check
+npm run build:release -- --expect-tag v0.2.0
+```

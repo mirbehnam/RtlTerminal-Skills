@@ -68,11 +68,14 @@ This mirrors a local-first desktop application: cached data is the working set; 
 
 ## 4. Fetching the native catalog
 
-**URL:**
+**URLs:**
 
 ```text
+https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/main/snapshot.json
 https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/main/catalog.json
 ```
+
+Fetch `snapshot.json` first. It lists every distribution file with its byte size and SHA-256 plus a deterministic `contentId`. Download the listed files from the same commit or release, verify them, and only then replace the local cache. See [SNAPSHOT.md](SNAPSHOT.md).
 
 **Release assets:**
 
@@ -190,9 +193,11 @@ The validator expects the full repository layout, not only `catalog.json`. It is
 Cache at least:
 
 ```text
+snapshotVersion
 catalogVersion
 schemaVersion
-contentHash
+snapshotContentId
+files[] (path, bytes, sha256)
 fetchedAt
 etag
 lastModified
@@ -202,10 +207,11 @@ payload
 
 Rules:
 
-- Keep one last-known-good payload per source.
+- Keep one last-known-good snapshot per source.
 - Keep a separate index for offline search.
-- Never overwrite a good cache with an unvalidated response.
-- Do not use a fetch timestamp as the only identity; use version and hash.
+- Never overwrite a good cache with an unvalidated or incomplete snapshot.
+- Verify every listed file before replacing the cache.
+- Do not use a fetch timestamp as the only identity; use version and content hash.
 - Provide a manual "clear cache" action.
 - Report the cache age without implying it is invalid.
 
@@ -234,10 +240,26 @@ Recommended search behavior:
 
 ## 8. Skill identity and deduplication
 
-The canonical identity is:
+Five identity layers are distinct:
+
+| Layer | Example | Stability |
+| --- | --- | --- |
+| Logical skill | `anthropics/skills/pdf` | Stable across revisions |
+| Catalog entry | `anthropics/skills/pdf` | Stable for this catalog |
+| Source | `github:anthropics/skills` + `skills/pdf` | Stable while the source path is stable |
+| Revision | 40-character commit | Changes per update |
+| Content | `source.integrity.contentId` | Changes when any skill file changes |
+
+The canonical dedupe key is:
 
 ```text
-source ID + repository + skill path + pinned revision
+sourceId + sourcePath
+```
+
+The installed identity is consumer-generated:
+
+```text
+sourceId + logicalId + revisionId
 ```
 
 Use all components. A name-only merge is incorrect.
@@ -249,15 +271,16 @@ anthropics/skills/pdf
 openai/skills/pdf
 ```
 
-Both are PDF skills with the same `name`. They have different publishers, paths, licenses and revisions. Keep them separate.
+Both are PDF skills with the same `name`. They have different publishers, paths, licenses, revisions and content IDs. Keep them separate.
 
 Deduplication algorithm:
 
-1. Match exact `id` first.
-2. Otherwise match `repository + path + commit`.
+1. Match exact `id` / `logicalId` first.
+2. Otherwise match `identity.sourceId + identity.sourcePath`.
 3. If only `name` matches, present both and show publisher/source.
-4. Never delete one entry because another has the same display name.
-5. For installed skills, store the source identity with the installed revision.
+4. If only content hashes match, report a content alias but do NOT merge publishers, licenses or logical IDs.
+5. Never delete one entry because another has the same display name.
+6. For installed skills, store the source identity, logical identity, revision and content ID.
 
 ## 9. Source management
 
@@ -429,7 +452,32 @@ You do not need RTL Terminal to use this catalog. A read-only tool can:
 
 Please preserve attribution and upstream licenses when displaying catalog data.
 
-## 18. Integration anti-patterns
+## 18. Discovery and candidates are not consumer data
+
+The published catalog does not include the discovery queue. A consumer should not read `discovery/candidates.json` as an installable extension of the catalog.
+
+If a future RTL Terminal build exposes candidate review:
+
+- label candidates clearly as unpublished;
+- never auto-install or auto-update from a candidate;
+- require the same source, license, integrity and security checks as a published entry;
+- show blockers and scan findings;
+- keep candidate source identity separate from installed state;
+- never treat a candidate approval as a release.
+
+The normal consumer source is `catalog.json` plus `snapshot.json`.
+
+## 19. Independent revisions
+
+A repository may contain skills pinned to different commits. The consumer must resolve each entry independently:
+
+- do not cache by repository alone;
+- do not assume all entries from a publisher share a revision;
+- compare installed revision per skill;
+- validate the full content manifest per skill;
+- treat a repository snapshot as auxiliary, never as the install identity.
+
+## 20. Integration anti-patterns
 
 - Fetching the catalog for every search.
 - Treating a branch name as an immutable revision.
@@ -439,11 +487,15 @@ Please preserve attribution and upstream licenses when displaying catalog data.
 - Installing dependencies from metadata.
 - Storing a fetched README or external catalog as native content.
 - Claiming verified compatibility from `frontmatterValid`.
-- Showing a green "trusted" badge for `reviewStatus: not-reviewed`.
+- Showing a green "trusted" badge for `reviewStatus: metadata-checked` or a completed automated scan.
 - Deleting catalog entries because a network check failed.
 - Calling GitHub's REST API for each search.
+- Replacing a cache without verifying `snapshot.json`.
+- Treating a snapshot checksum as publisher authenticity.
+- Requiring all skills from one repository to share a commit.
+- Treating discovery candidates as installable catalog entries.
 
-## 19. Reference data flow
+## 21. Reference data flow
 
 ```text
 Start
