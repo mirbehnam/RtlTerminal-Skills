@@ -54,14 +54,14 @@
     },
     {
       "path": "schemas/sources.schema.json",
-      "bytes": 8414,
-      "sha256": "sha256:2d96544276758b97388ce2b3fb4fa1a42fbd30b1d9035b2aef4cab20fe84823e"
+      "bytes": 9406,
+      "sha256": "sha256:b16aeb02a6aae42f3e87dce80c2c9dd6008599b18844e651d4b38617982c9810"
     },
     {
       "path": "sources.json",
-      "bytes": 10964,
-      "sha256": "sha256:d3416d394b080b9430a3e81bf246eb37907cb602e765eba79a0f6849d71772ed"
+      "bytes": 12228,
+      "sha256": "sha256:609c6ffb1437253964fc80957c218e5e9e0012e33ec5493826e30297e74934be"
     }
   ],
-  "contentId": "sha256:f92e788aa004635808e9c1d9c2d0654240c37f97bc63fa5e9c508c94f85e68d2"
+  "contentId": "sha256:0d6444c0f0d6caf0d47d69c12441bfc3edfc4f9a43fa8d562a3d559345b78584"
 }

@@ -1,0 +1,151 @@
+name: Discovery and update detection
+
+on:
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run discovery without writing candidates"
+        type: boolean
+        default: true
+      source:
+        description: "Optional discovery source ID"
+        type: string
+        required: false
+        default: ""
+      force:
+        description: "Ignore incremental state and rescan the source"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    name: Discover candidates and update the review PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Create optional automation token
+        id: app-token
+        if: ${{ env.DISCOVERY_APP_ID != '' && env.DISCOVERY_APP_PRIVATE_KEY != '' }}
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ env.DISCOVERY_APP_ID }}
+          private-key: ${{ env.DISCOVERY_APP_PRIVATE_KEY }}
+        env:
+          DISCOVERY_APP_ID: ${{ secrets.DISCOVERY_APP_ID }}
+          DISCOVERY_APP_PRIVATE_KEY: ${{ secrets.DISCOVERY_APP_PRIVATE_KEY }}
+
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          token: ${{ steps.app-token.outputs.token || github.token }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked development dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Restore incremental discovery state
+        uses: actions/cache@v6
+        with:
+          path: discovery/state.json
+          key: discovery-state-${{ github.run_id }}
+          restore-keys: |
+            discovery-state-
+
+      - name: Validate current catalog offline
+        run: npm run check
+
+      - name: Prepare automation branch
+        env:
+          BRANCH: automation/skill-discovery
+        run: |
+          git config user.name "mirbehnam"
+          git config user.email "mirbehnam@users.noreply.github.com"
+          git fetch origin "$BRANCH" || true
+          if git show-ref --verify --quiet "refs/remotes/origin/$BRANCH"; then
+            git checkout -B "$BRANCH" "origin/$BRANCH"
+            git merge --no-edit origin/main
+          else
+            git checkout -B "$BRANCH" origin/main
+          fi
+
+      - name: Run configured discovery
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          SOURCE: ${{ inputs.source }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=(--date "$(date -u +%F)")
+          if [ "$DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+          else
+            args+=(--write)
+          fi
+          if [ -n "$SOURCE" ]; then
+            args+=(--source "$SOURCE")
+          fi
+          if [ "$FORCE" = "true" ]; then
+            args+=(--force)
+          fi
+          node scripts/discover.mjs "${args[@]}"
+
+      - name: Detect candidate changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain discovery)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit and push candidate branch
+        if: ${{ steps.changes.outputs.changed == 'true' && inputs.dry_run != true }}
+        run: |
+          git add discovery
+          git commit -m "chore(discovery): update candidate review queue"
+          git push origin automation/skill-discovery
+
+      - name: Create or update draft PR
+        if: ${{ steps.changes.outputs.changed == 'true' && inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          BRANCH: automation/skill-discovery
+        run: |
+          number="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -z "$number" ]; then
+            gh pr create \
+              --draft \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(discovery): review candidate updates" \
+              --body-file discovery/report.md
+          else
+            gh pr edit "$number" --body-file discovery/report.md
+          fi
+
+      - name: Write job summary
+        if: always()
+        run: |
+          if [ -f discovery/report.md ]; then
+            cat discovery/report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No discovery report was produced." >> "$GITHUB_STEP_SUMMARY"
+          fi
+

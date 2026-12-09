@@ -34,9 +34,17 @@
         "timeoutMs": 5000,
         "maxBytes": 5242880
       },
+      "usableAs": "native",
+      "capabilities": {
+        "hasSkillContent": true,
+        "hasPinnedRevisions": true,
+        "hasLicenseMetadata": true,
+        "hasDependencyMetadata": true,
+        "canResolveInstall": true
+      },
       "priority": 10,
       "status": "active",
-      "reportedCatalogVersion": "0.1.0",
+      "reportedCatalogVersion": "0.2.0",
       "verification": {
         "status": "self",
         "checkedAt": "2026-12-09",
@@ -83,6 +91,14 @@
         "timeoutMs": 15000,
         "maxBytes": 6291456
       },
+      "usableAs": "discovery-only",
+      "capabilities": {
+        "hasSkillContent": true,
+        "hasPinnedRevisions": false,
+        "hasLicenseMetadata": false,
+        "hasDependencyMetadata": false,
+        "canResolveInstall": false
+      },
       "priority": 20,
       "status": "active",
       "reportedCatalogVersion": "21.12.0",
@@ -91,7 +107,7 @@
         "checkedAt": "2026-12-09",
         "httpStatus": 200,
         "commit": "595eabf38537b79382c29f56f585cfc69e9052c9",
-        "notes": "Raw catalog and manifest returned HTTP 200 on 2026-12-09. Catalog size was about 2.95 MB."
+        "notes": "Raw catalog and manifest returned HTTP 200 on 2026-12-09. The catalog reported 3,412 entries and about 3.0 MB."
       },
       "securityConstraints": {
         "catalogMetadataOnly": true,
@@ -131,6 +147,14 @@
         "maxAgeHours": 24,
         "timeoutMs": 15000,
         "maxBytes": 5242880
+      },
+      "usableAs": "reference-only",
+      "capabilities": {
+        "hasSkillContent": false,
+        "hasPinnedRevisions": false,
+        "hasLicenseMetadata": false,
+        "hasDependencyMetadata": false,
+        "canResolveInstall": false
       },
       "priority": 30,
       "status": "active",
@@ -181,6 +205,14 @@
         "timeoutMs": 15000,
         "maxBytes": 5242880
       },
+      "usableAs": "unsupported",
+      "capabilities": {
+        "hasSkillContent": false,
+        "hasPinnedRevisions": false,
+        "hasLicenseMetadata": false,
+        "hasDependencyMetadata": false,
+        "canResolveInstall": false
+      },
       "priority": 40,
       "status": "active",
       "reportedCatalogVersion": null,
@@ -229,6 +261,14 @@
         "maxAgeHours": 168,
         "timeoutMs": 15000,
         "maxBytes": 2097152
+      },
+      "usableAs": "reference-only",
+      "capabilities": {
+        "hasSkillContent": false,
+        "hasPinnedRevisions": false,
+        "hasLicenseMetadata": false,
+        "hasDependencyMetadata": false,
+        "canResolveInstall": false
       },
       "priority": 50,
       "status": "active",

@@ -20,6 +20,7 @@
     "normalize": "node scripts/normalize.mjs",
     "enrich": "node scripts/enrich-catalog.mjs",
     "hash:entrypoint": "node scripts/hash-entrypoint.mjs",
+    "verify:skill": "node scripts/verify-skill-dir.mjs",
     "check:sources": "node scripts/check-sources.mjs",
     "check:upstream": "node scripts/check-upstream.mjs",
     "discovery:run": "node scripts/discover.mjs",

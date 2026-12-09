@@ -252,6 +252,44 @@
             }
           }
         },
+        "usableAs": {
+          "type": "string",
+          "enum": [
+            "native",
+            "adapter-ready",
+            "discovery-only",
+            "reference-only",
+            "unsupported"
+          ]
+        },
+        "capabilities": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "hasSkillContent",
+            "hasPinnedRevisions",
+            "hasLicenseMetadata",
+            "hasDependencyMetadata",
+            "canResolveInstall"
+          ],
+          "properties": {
+            "hasSkillContent": {
+              "type": "boolean"
+            },
+            "hasPinnedRevisions": {
+              "type": "boolean"
+            },
+            "hasLicenseMetadata": {
+              "type": "boolean"
+            },
+            "hasDependencyMetadata": {
+              "type": "boolean"
+            },
+            "canResolveInstall": {
+              "type": "boolean"
+            }
+          }
+        },
         "priority": {
           "type": "integer",
           "minimum": 1,

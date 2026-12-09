@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import crypto from "node:crypto";
+import { ROOT, loadDocuments } from "../lib/repository.mjs";
+import { loadSchemas, validateDocuments } from "../lib/validation.mjs";
 import { runDiscovery } from "../lib/discovery.mjs";
 import { fileEntry, treeHash, sha256 } from "../lib/manifest.mjs";
 import { detectLicense } from "../lib/license.mjs";
@@ -177,6 +181,28 @@ test("high-severity scan findings block a candidate", async () => {
   assert.equal(result.candidates.length, 1);
   assert.equal(result.candidates[0].status, "blocked");
   assert.ok(result.candidates[0].blockers.length > 0);
+});
+
+test("a reviewed candidate proposedSkill is promotion-ready", () => {
+  const candidateFile = JSON.parse(
+    fs.readFileSync(path.join(ROOT, "discovery", "candidates.json"), "utf8")
+  );
+  const candidate = candidateFile.candidates.find(
+    (entry) => entry.logicalId === "anthropics/skills/slack-gif-creator"
+  );
+  assert.ok(candidate, "expected the initial discovery candidate to exist");
+  const { documents } = loadDocuments(ROOT);
+  const { schemas } = loadSchemas(ROOT);
+  const skill = structuredClone(candidate.proposedSkill);
+  skill.category = "image-processing";
+  const catalog = structuredClone(documents.catalog);
+  catalog.skills.push(skill);
+  catalog.skills.sort((a, b) => a.id.localeCompare(b.id));
+  const issues = validateDocuments(
+    { ...documents, catalog, snapshot: undefined },
+    schemas
+  );
+  assert.deepEqual(issues, []);
 });
 
 test("source failures do not mutate catalog or generate candidates", async () => {

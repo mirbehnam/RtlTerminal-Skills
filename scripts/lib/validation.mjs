@@ -808,6 +808,33 @@ function validateSourcesDocument(sources) {
     if (source.license.status === "declared" && (!source.license.spdx || !source.license.url)) {
       issues.push(issue("source.license", file, "Declared source licenses require spdx and url.", `/sources/${source.id}`));
     }
+    if (source.capabilities) {
+      if (source.usableAs === "native" && (!source.capabilities.canResolveInstall || !source.capabilities.hasPinnedRevisions)) {
+        issues.push(
+          issue(
+            "source.capabilities.native",
+            file,
+            "Native sources must support install resolution and pinned revisions.",
+            `/sources/${source.id}`
+          )
+        );
+      }
+      if (["discovery-only", "reference-only", "unsupported"].includes(source.usableAs) && source.capabilities.canResolveInstall) {
+        issues.push(
+          issue(
+            "source.capabilities.install",
+            file,
+            "Discovery/reference/unsupported sources cannot claim install resolution.",
+            `/sources/${source.id}`
+          )
+        );
+      }
+    }
+    if (source.catalogFormat === "unknown" && source.usableAs !== "unsupported") {
+      issues.push(
+        issue("source.usableAs", file, "Unknown catalog formats must be marked unsupported.", `/sources/${source.id}`)
+      );
+    }
 
     if (source.verification.status === "verified") {
       if (

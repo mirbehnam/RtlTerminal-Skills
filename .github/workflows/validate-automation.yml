@@ -1,0 +1,64 @@
+name: Validate automation branch
+
+on:
+  workflow_run:
+    workflows:
+      - Discovery and update detection
+    types:
+      - completed
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-automation
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate candidate branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check for automation branch
+        id: branch
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          if git ls-remote --exit-code --heads "https://github.com/$REPOSITORY" "refs/heads/automation/skill-discovery" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out automation branch
+        if: ${{ steps.branch.outputs.exists == 'true' }}
+        uses: actions/checkout@v7
+        with:
+          ref: automation/skill-discovery
+          persist-credentials: false
+
+      - name: Set up Node.js
+        if: ${{ steps.branch.outputs.exists == 'true' }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked development dependencies
+        if: ${{ steps.branch.outputs.exists == 'true' }}
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Validate catalog, snapshot and candidates
+        if: ${{ steps.branch.outputs.exists == 'true' }}
+        run: npm run check
+
+      - name: Verify snapshot freshness
+        if: ${{ steps.branch.outputs.exists == 'true' }}
+        run: npm run snapshot:check
+
+      - name: Report skipped validation
+        if: ${{ steps.branch.outputs.exists != 'true' }}
+        run: echo "No automation/skill-discovery branch exists; nothing to validate." >> "$GITHUB_STEP_SUMMARY"

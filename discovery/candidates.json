@@ -285,7 +285,7 @@
       "proposedSkill": {
         "id": "anthropics/skills/slack-gif-creator",
         "name": "slack-gif-creator",
-        "displayName": "Slack Gif Creator",
+        "displayName": "Slack GIF Creator",
         "description": "Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like \"make me a GIF of X doing Y for Slack.\"",
         "publisher": {
           "id": "anthropics",
@@ -798,7 +798,7 @@
       "proposedSkill": {
         "id": "heygen-com/hyperframes/remotion-to-hyperframes",
         "name": "remotion-to-hyperframes",
-        "displayName": "Remotion To Hyperframes",
+        "displayName": "Remotion to HyperFrames",
         "description": "Bring existing video code or footage into HyperFrames and verify it frame by frame against the original - Remotion first, also Motion Canvas, Lottie, Three.js, p5.js, canvas or plain HTML/CSS animation, or renders from Manim, After Effects or Blender. Use to port, convert, migrate or reuse work made with another tool.",
         "publisher": {
           "id": "heygen-com",
@@ -2396,7 +2396,7 @@
       "proposedSkill": {
         "id": "vercel-labs/agent-desktop/agent-desktop-ffi",
         "name": "agent-desktop-ffi",
-        "displayName": "Agent Desktop Ffi",
+        "displayName": "Agent Desktop FFI",
         "description": "C-ABI bindings over agent-desktop's PlatformAdapter. Consumers (Python ctypes, Swift, Node ffi-napi, Go cgo, C++, Ruby fiddle) link libagent_desktop_ffi.{dylib,so,dll} and call `ad_*` functions directly instead of spawning the CLI binary per call. The canonical observe-act workflow is: ad_init → ad_adapter_create[_with_session] → ad_snapshot → read qualified refs (@s8f3k2p9:e5) → ad_execute_by_ref → ad_free_string → ad_adapter_destroy.",
         "publisher": {
           "id": "vercel-labs",
@@ -2860,7 +2860,7 @@
       "proposedSkill": {
         "id": "vercel-labs/agent-desktop/agent-desktop-macos",
         "name": "agent-desktop-macos",
-        "displayName": "Agent Desktop Macos",
+        "displayName": "Agent Desktop macOS",
         "description": "macOS setup and troubleshooting for agent-desktop: accessibility permissions, native element identity, application-owned surfaces, and headless refusals.",
         "publisher": {
           "id": "vercel-labs",
