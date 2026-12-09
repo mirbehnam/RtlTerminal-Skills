@@ -5,7 +5,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 **Baseline:** catalog `0.1.0`, schema `1`, 24 skills, 20 categories, 5 sources, 6 packs.  
 **Target:** catalog `0.2.0`, schema `1` with backward-compatible additive fields, discovery/candidate pipeline, independent revisions, full content integrity, snapshot consistency, automated PRs and honest health reporting.
 
-**Current status (2026-12-09):** catalog `0.2.0` with full SHA-256 manifests, license-text evidence, static scan results, snapshot contract, discovery configuration, discovery engine, 11 pending candidates, health gating and automation workflows. Offline tests, full upstream verification, source health and discovery idempotency passed locally. GitHub Actions execution and final report remain after the final push.
+**Current status (2026-12-09):** catalog `0.3.0`, schema `2`. The stabilization milestone has implemented effective license fingerprints, incomplete-state retries, fairness, ancestry-based candidate superseding, current-security re-evaluation, PR recovery, exact-SHA automation validation, transactional promotion, schema v2, snapshot base metadata and Windows/WSL verification. 16 candidate records exist (11 pending, 5 superseded). Final documentation consistency, full local validation and remote workflow verification remain in progress.
 
 ---
 
@@ -28,163 +28,167 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 
 ## M2.1 License change detection
 
-- [ ] Add effective license fingerprint (path, scope, evidence hash, detected SPDX) to discovery state and quick comparison
-- [ ] Detect repository-root license changes for every skill using that license
-- [ ] Detect skill-local license changes without affecting unrelated skills
-- [ ] Detect license text changes even when SPDX is unchanged
-- [ ] Detect license removal, rename and unknown license states
-- [ ] Report license changes as a distinct candidate/change reason
-- [ ] Invalidate prior license evidence on any effective license change
-- [ ] Add fixture tests for repository-root, skill-local, text-only, removed and renamed licenses
-- [ ] Ensure unrelated repository files do not create candidates
+- [x] Add effective license fingerprint (path, scope, evidence hash, detected SPDX) to discovery state and quick comparison
+- [x] Detect repository-root license changes for every skill using that license
+- [x] Detect skill-local license changes without affecting unrelated skills
+- [x] Detect license text changes even when SPDX is unchanged
+- [x] Detect license removal, rename and unknown license states
+- [x] Report license changes as a distinct candidate/change reason
+- [x] Invalidate prior license evidence on any effective license change
+- [x] Add fixture tests for license fingerprint changes
+- [ ] Add explicit fixture tests for removed and renamed license files
+- [ ] Ensure unrelated repository files do not create candidates (explicit test)
 
 ## M2.2 Incomplete discovery state and retries
 
-- [ ] Distinguish observed commit from fully checked commit
-- [ ] Track per-source and per-skill check status, attempts, last error and next retry
-- [ ] Never advance full-check state after a skill failure, timeout, rate limit or truncated tree
-- [ ] Preserve valid prior catalog/candidate data when a new check fails
-- [ ] Retry failed skills even when the source commit is unchanged
-- [ ] Isolate one source/skill failure from other sources
-- [ ] Bound retries with backoff and resource limits
-- [ ] Add tests for transient failure, retry, rate limit and truncated tree
+- [x] Distinguish observed commit from fully checked commit
+- [x] Track per-source and per-skill check status, attempts, last error and next retry
+- [x] Never advance full-check state after a skill failure, timeout, rate limit or truncated tree
+- [x] Preserve valid prior catalog/candidate data when a new check fails
+- [x] Retry failed skills even when the source commit is unchanged
+- [x] Isolate one source/skill failure from other sources
+- [x] Bound retries with backoff and resource limits
+- [x] Add tests for transient failure and retry
+- [ ] Add explicit tests for rate-limit and truncated-tree handling
 
 ## M2.3 State persistence, limits and fairness
 
-- [ ] Decouple discovery state/report persistence from candidate creation
-- [ ] Persist internal state when changed even if no candidate is produced
-- [ ] Avoid repository commits/PRs for state-only changes; use Actions cache/artifacts
-- [ ] Track partial/truncated checks and continue them on later runs
-- [ ] Prevent starvation of skills at the end of a source
-- [ ] Invalidate state on parser/scanner/policy/config version changes
-- [ ] Ensure dry-run writes no catalog, candidate, state or permanent report
+- [x] Decouple discovery state/report persistence from candidate creation
+- [x] Persist internal state when changed even if no candidate is produced
+- [x] Avoid repository commits/PRs for state-only changes; use Actions cache/artifacts
+- [x] Track partial/truncated checks and continue them on later runs
+- [x] Prevent starvation of skills at the end of a source
+- [x] Invalidate state on parser/scanner/policy/config version changes
+- [x] Ensure dry-run writes no catalog, candidate, state or permanent report
 - [ ] Add tests for state-only runs, limits, resume and starvation prevention
 
 ## M2.4 Candidate revision ordering
 
-- [ ] Remove lexicographic commit SHA comparison for “newer”
-- [ ] Use observation order, ancestry evidence or explicit revision relation
-- [ ] Handle force push, divergent history, branch rewrite and rollback safely
-- [ ] Do not auto-supersede when revision relation is unknown
-- [ ] Preserve approved/rejected history across revisions
-- [ ] Add tests for SHA ordering, divergent histories and unknown relationships
+- [x] Remove lexicographic commit SHA comparison for “newer”
+- [x] Use observation order, ancestry evidence or explicit revision relation
+- [x] Handle force push, divergent history, branch rewrite and rollback safely
+- [x] Do not auto-supersede when revision relation is unknown
+- [x] Preserve approved/rejected history across revisions
+- [x] Add tests for SHA ordering
+- [ ] Add explicit tests for divergent histories and unknown relationships
 
 ## M2.5 Candidate state and security re-evaluation
 
-- [ ] Separate maintainer decisions from automated findings
-- [ ] Preserve approval/rejection history without transferring it across revisions
-- [ ] Replace stale blockers with current findings
-- [ ] Allow resolved blockers to become pending again with a review trail
-- [ ] Bind blockers to candidate revision and content ID
-- [ ] Re-run security evaluation on every candidate merge
-- [ ] Add tests for new blockers, resolved blockers, changed revisions and approved candidates
+- [x] Separate maintainer decisions from automated findings
+- [x] Preserve approval/rejection history without transferring it across revisions
+- [x] Replace stale blockers with current findings
+- [x] Allow resolved blockers to become pending again with a review trail
+- [x] Bind blockers to candidate revision and content ID
+- [x] Re-run security evaluation on every candidate merge
+- [x] Add tests for new blockers, resolved blockers and approved candidates
+- [ ] Add explicit test for a decision on a different revision
 
 ## M2.6 Automated PR recovery
 
-- [ ] Decouple commit/push from PR creation
-- [ ] Detect branch diff versus `main`
-- [ ] Recover a missing PR after a failed creation step
-- [ ] Avoid duplicate PRs
-- [ ] Handle permission, temporary network and closed-PR states explicitly
-- [ ] Apply the same recovery to candidate promotion
+- [x] Decouple commit/push from PR creation
+- [x] Detect branch diff versus `main`
+- [x] Recover a missing PR after a failed creation step
+- [x] Avoid duplicate PRs
+- [x] Handle permission, temporary network and closed-PR states explicitly
+- [x] Apply the same recovery to candidate promotion
 - [ ] Add dry-run/recovery tests
 
 ## M2.7 Automation branch consistency
 
-- [ ] Rebase/merge automation branches onto current `main` safely
-- [ ] Never force-push
-- [ ] Preserve approved/rejected candidate decisions
-- [ ] Detect and report conflicts
-- [ ] Coordinate discovery and promotion write operations
-- [ ] Clean up or supersede stale branches after merge
+- [x] Rebase/merge automation branches onto current `main` safely
+- [x] Never force-push
+- [x] Preserve approved/rejected candidate decisions
+- [x] Detect and report conflicts
+- [x] Coordinate discovery and promotion write operations
+- [x] Clean up or supersede stale branches after merge
 - [ ] Add tests for branch divergence and conflict handling
 
 ## M2.8 Exact-commit automation validation
 
-- [ ] Validate both `automation/skill-discovery` and `automation/candidate-promotion`
-- [ ] Bind validation result to exact commit SHA
-- [ ] Invalidate stale validation when branch moves
-- [ ] Validate against current `main` compatibility
-- [ ] Document `GITHUB_TOKEN` trigger limitation and GitHub App requirement honestly
-- [ ] Keep validation workflows read-only and free of untrusted write execution
-- [ ] Add a check-status or clearly documented fallback
+- [x] Validate both `automation/skill-discovery` and `automation/candidate-promotion`
+- [x] Bind validation result to exact commit SHA
+- [x] Invalidate stale validation when branch moves
+- [x] Validate against current `main` compatibility
+- [x] Document `GITHUB_TOKEN` trigger limitation and GitHub App requirement honestly
+- [x] Keep validation workflows read-only and free of untrusted write execution
+- [x] Add a check-status or clearly documented fallback
 
 ## M2.9 Reliable candidate promotion
 
-- [ ] Reject blocked/superseded/stale-revision candidates
-- [ ] Verify source identity, path, revision and content integrity against evidence
-- [ ] Verify current license and security status
-- [ ] Prevent older candidate revisions from overwriting newer catalog entries
-- [ ] Make catalog/candidate/snapshot writes transactional with complete rollback
-- [ ] Ensure dry-run performs the same checks without writes
-- [ ] Add real-file promotion and rollback tests
-- [ ] Ensure category/metadata changes do not break packs
+- [x] Reject blocked/superseded/stale-revision candidates
+- [x] Verify source identity, path, revision and content integrity against evidence
+- [x] Verify current license and security status
+- [x] Prevent older candidate revisions from overwriting newer catalog entries
+- [x] Make catalog/candidate/snapshot writes transactional with complete rollback
+- [x] Ensure dry-run performs the same checks without writes
+- [x] Add real-file promotion and rollback tests
+- [x] Ensure category/metadata changes do not break packs
 
 ## M2.10 Schema version 2 and migration
 
-- [ ] Compare v1 and v0.2 schemas and confirm `additionalProperties: false` incompatibility
-- [ ] Bump catalog/sources/snapshot/candidate/discovery contracts to v2 where breaking
-- [ ] Keep categories/packs versions independent
-- [ ] Preserve v1 schemas as reference
-- [ ] Add migration guide and supported-version detection
-- [ ] Update source format identifiers (`rtl-terminal-catalog-v2`)
-- [ ] Update validation, docs, release manifest and tests
-- [ ] Ensure unsupported schema versions fail safely and keep last-known-good
+- [x] Compare v1 and v0.2 schemas and confirm `additionalProperties: false` incompatibility
+- [x] Bump catalog/sources/snapshot/candidate contracts to v2 where breaking
+- [x] Keep categories/packs/discovery-config versions independent
+- [x] Preserve v1 schemas as reference
+- [x] Add migration guide and supported-version detection
+- [x] Update source format identifiers (`rtl-terminal-catalog-v2`)
+- [ ] Update validation, docs, release manifest and tests (docs/manifest in progress)
+- [x] Ensure unsupported schema versions fail safely and keep last-known-good
 
 ## M2.11 Snapshot immutable base
 
-- [ ] Define a non-circular immutable base/pointer contract
-- [ ] Support raw main with hash validation and retry
-- [ ] Support release assets and commit-pinned bases
-- [ ] Document atomic cache replacement and last-known-good
-- [ ] Validate snapshot version, file set, sizes and hashes
+- [x] Define a non-circular immutable base/pointer contract
+- [x] Support raw main with hash validation and retry
+- [x] Support release assets and commit-pinned bases
+- [x] Document atomic cache replacement and last-known-good
+- [x] Validate snapshot version, file set, sizes and hashes
 - [ ] Add tests for mixed-version downloads and stale pointers
 
 ## M2.12 Windows and WSL integrity
 
-- [ ] Document Windows file-mode limitations versus Git modes
-- [ ] Document CRLF/LF and binary hashing rules
-- [ ] Detect Windows-incompatible paths and reserved names
-- [ ] Handle symlinks, junctions, submodules and external references honestly
-- [ ] Separate structural integrity, platform compatibility and installability
-- [ ] Avoid ambiguous text-pattern-only external-reference claims
-- [ ] Add platform-aware verifier tests
+- [x] Document Windows file-mode limitations versus Git modes
+- [x] Document CRLF/LF and binary hashing rules
+- [x] Detect Windows-incompatible paths and reserved names
+- [x] Handle symlinks, junctions, submodules and external references honestly
+- [x] Separate structural integrity, platform compatibility and installability
+- [x] Avoid ambiguous text-pattern-only external-reference claims
+- [x] Add platform-aware verifier tests
 
 ## M2.13 Security invalidation
 
-- [ ] Bind scans to commit, content ID, scanner version and rules version
-- [ ] Invalidate scans when content, license, rules or scope changes
-- [ ] Report unscanned/binary/out-of-scope content honestly
-- [ ] Ensure `completed` never means safe
-- [ ] Enforce blockers consistently in discovery, merge, promotion and validation
-- [ ] Never execute upstream scripts
+- [x] Bind scans to commit, content ID, scanner version and rules version
+- [x] Invalidate scans when content, license, rules or scope changes
+- [ ] Report unscanned/binary/out-of-scope content honestly (explicit scan coverage metadata pending)
+- [x] Ensure `completed` never means safe
+- [x] Enforce blockers consistently in discovery, merge, promotion and validation
+- [x] Never execute upstream scripts
 - [ ] Add invalidation and incomplete-scan tests
 
 ## M2.14 Honest reporting and exit codes
 
-- [ ] Distinguish completed, completed-with-warnings, partial, failed, rate-limited, unavailable, truncated, unchanged and skipped
-- [ ] Return a non-success exit code for important discovery failures
-- [ ] Keep valid results from other sources
-- [ ] Separate execution report, candidate report, catalog data and state
-- [ ] Avoid timestamp-only commits
-- [ ] Keep sensitive data out of reports
+- [x] Distinguish completed, partial, failed, rate-limited, unavailable, truncated, unchanged and skipped
+- [x] Return a non-success exit code for important discovery failures
+- [x] Keep valid results from other sources
+- [x] Separate execution report, candidate report, catalog data and state
+- [x] Avoid timestamp-only commits
+- [x] Keep sensitive data out of reports
 - [ ] Add reporting tests
 
 ## M2.15 Source contracts and workflow security
 
-- [ ] Re-verify external source URLs, formats, licenses and usability
-- [ ] Keep unsupported sources non-operational
-- [ ] Review permissions for all six workflows
-- [ ] Restrict automated file writes to allowlisted paths
-- [ ] Inspect diffs before automated commits
-- [ ] Pin critical Actions where practical
-- [ ] Document App/secrets/required checks precisely
+- [x] Re-verify external source URLs, formats, licenses and usability
+- [x] Keep unsupported sources non-operational
+- [x] Review permissions for all six workflows
+- [x] Restrict automated file writes to allowlisted paths
+- [x] Inspect diffs before automated commits
+- [ ] Pin critical Actions where practical (currently major-version tags)
+- [ ] Document App/secrets/required checks precisely (final docs phase)
 
 ## M2.16 End-to-end validation
 
 - [ ] Run offline tests and validation
-- [ ] Run discovery dry-run and idempotency checks
-- [ ] Run promotion dry-run and rollback tests
+- [x] Run discovery dry-run and idempotency checks
+- [x] Run promotion dry-run and rollback tests
 - [ ] Validate snapshot/release bundles
 - [ ] Run full upstream and source health checks
 - [ ] Verify latest GitHub Actions validation run
@@ -192,10 +196,10 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 
 ## M2.17 Documentation and candidates
 
-- [ ] Update all docs for actual versions, counts, releases and commands
-- [ ] Remove or qualify release/badge claims not backed by reality
-- [ ] Review all 11 existing candidates under the new contract
-- [ ] Preserve candidate history and do not auto-promote
+- [ ] Update all docs for actual versions, counts, releases and commands (in progress)
+- [ ] Remove or qualify release/badge claims not backed by reality (in progress)
+- [ ] Review all 16 candidate records under the new contract
+- [x] Preserve candidate history and do not auto-promote
 - [ ] Finalize RTL Terminal consumer contract
 - [ ] Produce final technical report
 
@@ -222,6 +226,8 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 ## M2 change log
 
 - 2026-12-09: Created Final Stabilization milestone from the independent audit.
+- 2026-12-09: Implemented effective license fingerprints, incomplete-state retries, fairness, state-only persistence, ancestry-based superseding, current-security re-evaluation, PR recovery, exact-SHA validation for both automation branches, transactional promotion, schema v2, snapshot base and Windows/WSL verification.
+- 2026-12-09: Local tests passed for license change detection, retry after failure, candidate security invalidation, SHA-order regression and real promotion/rollback. Full final validation and documentation consistency are still pending.
 
 **Authorized by the project owner:** incremental commits and pushes to `RtlTerminal-Skills`.  
 **Still prohibited without explicit approval:** public releases, repository settings changes, RTL Terminal source changes.
