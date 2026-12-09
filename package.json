@@ -1,0 +1,30 @@
+{
+  "name": "rtl-terminal-skills",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An open, decentralized catalog of Agent Skills for RTL Terminal and other AI agents.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/mirbehnam/RtlTerminal-Skills",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mirbehnam/RtlTerminal-Skills.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test scripts/tests/validation.test.mjs",
+    "check": "npm run validate && npm test",
+    "normalize": "node scripts/normalize.mjs",
+    "hash:entrypoint": "node scripts/hash-entrypoint.mjs",
+    "check:sources": "node scripts/check-sources.mjs",
+    "check:upstream": "node scripts/check-upstream.mjs",
+    "build:release": "node scripts/build-release.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

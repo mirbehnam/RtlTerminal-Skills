@@ -1,0 +1,3253 @@
+{
+  "$schema": "./schemas/catalog.schema.json",
+  "schemaVersion": 1,
+  "catalogVersion": "0.1.0",
+  "id": "rtl-terminal-skills",
+  "name": "RTL Terminal Skills",
+  "description": "An open, decentralized catalog of Agent Skills for RTL Terminal and other AI agents.",
+  "maintainer": {
+    "name": "mirbehnam",
+    "url": "https://github.com/mirbehnam"
+  },
+  "homepage": "https://github.com/mirbehnam/RtlTerminal-Skills",
+  "repository": "https://github.com/mirbehnam/RtlTerminal-Skills",
+  "license": "MIT",
+  "updatedAt": "2026-12-09",
+  "skills": [
+    {
+      "id": "anthropics/skills/algorithmic-art",
+      "name": "algorithmic-art",
+      "displayName": "Algorithmic Art",
+      "description": "Create seeded p5.js generative art with interactive parameter controls and self-contained HTML output.",
+      "publisher": {
+        "id": "anthropics",
+        "name": "Anthropic",
+        "url": "https://github.com/anthropics"
+      },
+      "category": "image-processing",
+      "tags": [
+        "creative-coding",
+        "generative-art",
+        "interactive",
+        "p5js",
+        "particles"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/anthropics/skills",
+        "ref": "main",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "tag": null,
+        "path": "skills/algorithmic-art",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:3bc4092c09804853186524c826bc0621b940bb6122c05b84496dff95388e6eef",
+        "contentHashScope": "entryPoint",
+        "licensePath": "skills/algorithmic-art/LICENSE.txt"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "skills/algorithmic-art/LICENSE.txt",
+        "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/algorithmic-art/LICENSE.txt",
+        "notes": "Apache-2.0 license bundled with the skill directory. Upstream notices must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "compatible",
+            "agentVersion": null,
+            "environment": null,
+            "verifiedAt": null,
+            "evidenceUrl": null,
+            "notes": "Publisher intent only: Anthropic publishes this skill for Claude. Not execution-tested by this catalog."
+          }
+        ],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [],
+        "optional": []
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": false,
+        "scriptCount": 0,
+        "networkRequirements": "none",
+        "elevatedPrivileges": "none",
+        "externalServices": [],
+        "knownConcerns": []
+      },
+      "status": "active",
+      "statusNotes": null,
+      "featured": false,
+      "documentationUrl": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/algorithmic-art",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "anthropics/skills/canvas-design",
+      "name": "canvas-design",
+      "displayName": "Canvas Design",
+      "description": "Produce original posters and static visual art as PNG or PDF using a structured design philosophy.",
+      "publisher": {
+        "id": "anthropics",
+        "name": "Anthropic",
+        "url": "https://github.com/anthropics"
+      },
+      "category": "image-processing",
+      "tags": [
+        "art",
+        "design",
+        "pdf",
+        "png",
+        "poster",
+        "visual"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/anthropics/skills",
+        "ref": "main",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "tag": null,
+        "path": "skills/canvas-design",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:a1f288079624402f30682753c1d43920b6664785698d21d3e7aa197450a6448b",
+        "contentHashScope": "entryPoint",
+        "licensePath": "skills/canvas-design/LICENSE.txt"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "skills/canvas-design/LICENSE.txt",
+        "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/LICENSE.txt",
+        "notes": "Apache-2.0 license bundled with the skill directory. Upstream notices must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "compatible",
+            "agentVersion": null,
+            "environment": null,
+            "verifiedAt": null,
+            "evidenceUrl": null,
+            "notes": "Publisher intent only: Anthropic publishes this skill for Claude. Not execution-tested by this catalog."
+          }
+        ],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [],
+        "optional": []
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": false,
+        "scriptCount": 0,
+        "networkRequirements": "none",
+        "elevatedPrivileges": "none",
+        "externalServices": [],
+        "knownConcerns": []
+      },
+      "status": "active",
+      "statusNotes": null,
+      "featured": false,
+      "documentationUrl": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "anthropics/skills/docx",
+      "name": "docx",
+      "displayName": "Word Documents",
+      "description": "Create, read and edit Word documents and templates while preserving layout, tracked changes and validation.",
+      "publisher": {
+        "id": "anthropics",
+        "name": "Anthropic",
+        "url": "https://github.com/anthropics"
+      },
+      "category": "office-productivity",
+      "tags": [
+        "documents",
+        "docx",
+        "office",
+        "templates",
+        "tracked-changes",
+        "word"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/anthropics/skills",
+        "ref": "main",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "tag": null,
+        "path": "skills/docx",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:895d5aa6c4cd98e4aed4c995d846f056f3549086e79bcd6617afea6014f82288",
+        "contentHashScope": "entryPoint",
+        "licensePath": "skills/docx/LICENSE.txt"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "skills/docx/LICENSE.txt",
+        "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/docx/LICENSE.txt",
+        "notes": "Apache-2.0 license bundled with the skill directory. Upstream notices must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "compatible",
+            "agentVersion": null,
+            "environment": null,
+            "verifiedAt": null,
+            "evidenceUrl": null,
+            "notes": "Publisher intent only: Anthropic publishes this skill for Claude. Not execution-tested by this catalog."
+          }
+        ],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [
+          {
+            "id": "node-package/docx",
+            "registryId": null,
+            "name": "docx",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/node",
+            "registryId": null,
+            "name": "Node.js",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/python",
+            "registryId": null,
+            "name": "Python",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "system-tool/libreoffice",
+            "registryId": null,
+            "name": "LibreOffice (soffice)",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "system-tool/pandoc",
+            "registryId": null,
+            "name": "Pandoc",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "system-tool/poppler",
+            "registryId": null,
+            "name": "Poppler utilities (pdftotext, pdftoppm)",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ],
+        "optional": []
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": true,
+        "scriptCount": 59,
+        "networkRequirements": "none",
+        "elevatedPrivileges": "none",
+        "externalServices": [],
+        "knownConcerns": [
+          "Bundled scripts have not been security-reviewed; review them before execution."
+        ]
+      },
+      "status": "active",
+      "statusNotes": null,
+      "featured": false,
+      "documentationUrl": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/docx",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "anthropics/skills/frontend-design",
+      "name": "frontend-design",
+      "displayName": "Frontend Design",
+      "description": "Design distinctive, intentional interfaces with coherent aesthetic direction, typography and non-templated visual choices.",
+      "publisher": {
+        "id": "anthropics",
+        "name": "Anthropic",
+        "url": "https://github.com/anthropics"
+      },
+      "category": "ui-ux-design",
+      "tags": [
+        "design",
+        "frontend",
+        "typography",
+        "ui",
+        "ux",
+        "visual-design"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/anthropics/skills",
+        "ref": "main",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "tag": null,
+        "path": "skills/frontend-design",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+        "contentHashScope": "entryPoint",
+        "licensePath": "skills/frontend-design/LICENSE.txt"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "skills/frontend-design/LICENSE.txt",
+        "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/LICENSE.txt",
+        "notes": "Apache-2.0 license bundled with the skill directory. Upstream notices must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "compatible",
+            "agentVersion": null,
+            "environment": null,
+            "verifiedAt": null,
+            "evidenceUrl": null,
+            "notes": "Publisher intent only: Anthropic publishes this skill for Claude. Not execution-tested by this catalog."
+          }
+        ],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [],
+        "optional": []
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": false,
+        "scriptCount": 0,
+        "networkRequirements": "none",
+        "elevatedPrivileges": "none",
+        "externalServices": [],
+        "knownConcerns": []
+      },
+      "status": "active",
+      "statusNotes": null,
+      "featured": true,
+      "documentationUrl": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "anthropics/skills/mcp-builder",
+      "name": "mcp-builder",
+      "displayName": "MCP Builder",
+      "description": "Build high-quality MCP servers in Python or TypeScript, with tool schemas, evaluation guidance and reference patterns.",
+      "publisher": {
+        "id": "anthropics",
+        "name": "Anthropic",
+        "url": "https://github.com/anthropics"
+      },
+      "category": "agent-development",
+      "tags": [
+        "agents",
+        "api-integration",
+        "mcp",
+        "model-context-protocol",
+        "python",
+        "typescript"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/anthropics/skills",
+        "ref": "main",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "tag": null,
+        "path": "skills/mcp-builder",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:b483b56d6673134497e45489c317f26ae0f1429c194db0297e43073e17e6748c",
+        "contentHashScope": "entryPoint",
+        "licensePath": "skills/mcp-builder/LICENSE.txt"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "skills/mcp-builder/LICENSE.txt",
+        "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/mcp-builder/LICENSE.txt",
+        "notes": "Apache-2.0 license bundled with the skill directory. Upstream notices must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "compatible",
+            "agentVersion": null,
+            "environment": null,
+            "verifiedAt": null,
+            "evidenceUrl": null,
+            "notes": "Publisher intent only: Anthropic publishes this skill for Claude. Not execution-tested by this catalog."
+          }
+        ],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [
+          {
+            "id": "python-package/anthropic",
+            "registryId": null,
+            "name": "anthropic",
+            "versionConstraint": ">=0.39.0",
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "python-package/mcp",
+            "registryId": null,
+            "name": "mcp",
+            "versionConstraint": ">=1.1.0",
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/node",
+            "registryId": null,
+            "name": "Node.js",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/python",
+            "registryId": null,
+            "name": "Python",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ],
+        "optional": [
+          {
+            "id": "runtime/npm",
+            "registryId": null,
+            "name": "npm",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/uv",
+            "registryId": null,
+            "name": "uv",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ]
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": true,
+        "scriptCount": 4,
+        "networkRequirements": "optional",
+        "elevatedPrivileges": "none",
+        "externalServices": [
+          "npm-registry",
+          "pypi"
+        ],
+        "knownConcerns": [
+          "Bundled scripts have not been security-reviewed; review them before execution.",
+          "Fetches upstream SDK documentation and may install packages from npm or PyPI."
+        ]
+      },
+      "status": "active",
+      "statusNotes": null,
+      "featured": true,
+      "documentationUrl": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/mcp-builder",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "anthropics/skills/pdf",
+      "name": "pdf",
+      "displayName": "PDF Toolkit (Anthropic)",
+      "description": "Read, create, merge, split, rotate, fill and OCR PDF files with portable Python tooling.",
+      "publisher": {
+        "id": "anthropics",
+        "name": "Anthropic",
+        "url": "https://github.com/anthropics"
+      },
+      "category": "documents-pdf",
+      "tags": [
+        "documents",
+        "extraction",
+        "forms",
+        "ocr",
+        "pdf",
+        "reportlab"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/anthropics/skills",
+        "ref": "main",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "tag": null,
+        "path": "skills/pdf",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:d1c7caf5f35eb7d37877dd7fc33a095037be2b34fb5d2f7f4d43bde3165bb4ee",
+        "contentHashScope": "entryPoint",
+        "licensePath": "skills/pdf/LICENSE.txt"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "skills/pdf/LICENSE.txt",
+        "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pdf/LICENSE.txt",
+        "notes": "Apache-2.0 license bundled with the skill directory. Upstream notices must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "compatible",
+            "agentVersion": null,
+            "environment": null,
+            "verifiedAt": null,
+            "evidenceUrl": null,
+            "notes": "Publisher intent only: Anthropic publishes this skill for Claude. Not execution-tested by this catalog."
+          }
+        ],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [
+          {
+            "id": "python-package/pdfplumber",
+            "registryId": null,
+            "name": "pdfplumber",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "python-package/pypdf",
+            "registryId": null,
+            "name": "pypdf",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "python-package/reportlab",
+            "registryId": null,
+            "name": "reportlab",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/python",
+            "registryId": null,
+            "name": "Python",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ],
+        "optional": [
+          {
+            "id": "python-package/pandas",
+            "registryId": null,
+            "name": "pandas",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "system-tool/poppler",
+            "registryId": null,
+            "name": "Poppler utilities (pdftotext, pdftoppm)",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ]
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": true,
+        "scriptCount": 8,
+        "networkRequirements": "none",
+        "elevatedPrivileges": "none",
+        "externalServices": [],
+        "knownConcerns": [
+          "Bundled scripts have not been security-reviewed; review them before execution."
+        ]
+      },
+      "status": "active",
+      "statusNotes": null,
+      "featured": true,
+      "documentationUrl": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pdf",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "anthropics/skills/pptx",
+      "name": "pptx",
+      "displayName": "PowerPoint Decks",
+      "description": "Create, edit and validate PowerPoint decks, including templates, layouts, charts, notes and thumbnails.",
+      "publisher": {
+        "id": "anthropics",
+        "name": "Anthropic",
+        "url": "https://github.com/anthropics"
+      },
+      "category": "office-productivity",
+      "tags": [
+        "charts",
+        "office",
+        "powerpoint",
+        "pptx",
+        "presentations",
+        "slides"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/anthropics/skills",
+        "ref": "main",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "tag": null,
+        "path": "skills/pptx",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:598c981d93f2173b251f86a4bc94e9fb4e4f5ddaa314ba2dd4eca24b7a07808e",
+        "contentHashScope": "entryPoint",
+        "licensePath": "skills/pptx/LICENSE.txt"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "skills/pptx/LICENSE.txt",
+        "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pptx/LICENSE.txt",
+        "notes": "Apache-2.0 license bundled with the skill directory. Upstream notices must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "compatible",
+            "agentVersion": null,
+            "environment": null,
+            "verifiedAt": null,
+            "evidenceUrl": null,
+            "notes": "Publisher intent only: Anthropic publishes this skill for Claude. Not execution-tested by this catalog."
+          }
+        ],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [
+          {
+            "id": "node-package/pptxgenjs",
+            "registryId": null,
+            "name": "pptxgenjs",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/node",
+            "registryId": null,
+            "name": "Node.js",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/python",
+            "registryId": null,
+            "name": "Python",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "system-tool/libreoffice",
+            "registryId": null,
+            "name": "LibreOffice (soffice)",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "system-tool/poppler",
+            "registryId": null,
+            "name": "Poppler utilities (pdftotext, pdftoppm)",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ],
+        "optional": [
+          {
+            "id": "node-package/react-icons",
+            "registryId": null,
+            "name": "react-icons",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ]
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": true,
+        "scriptCount": 56,
+        "networkRequirements": "none",
+        "elevatedPrivileges": "none",
+        "externalServices": [],
+        "knownConcerns": [
+          "Bundled scripts have not been security-reviewed; review them before execution."
+        ]
+      },
+      "status": "active",
+      "statusNotes": null,
+      "featured": false,
+      "documentationUrl": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pptx",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "anthropics/skills/skill-creator",
+      "name": "skill-creator",
+      "displayName": "Skill Creator (Anthropic)",
+      "description": "Create, refine and evaluate Agent Skills, including description optimization, benchmark runs and eval tooling.",
+      "publisher": {
+        "id": "anthropics",
+        "name": "Anthropic",
+        "url": "https://github.com/anthropics"
+      },
+      "category": "agent-development",
+      "tags": [
+        "agent-development",
+        "benchmarking",
+        "description-optimization",
+        "evaluation",
+        "skills"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/anthropics/skills",
+        "ref": "main",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "tag": null,
+        "path": "skills/skill-creator",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf",
+        "contentHashScope": "entryPoint",
+        "licensePath": "skills/skill-creator/LICENSE.txt"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "skills/skill-creator/LICENSE.txt",
+        "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/LICENSE.txt",
+        "notes": "Apache-2.0 license bundled with the skill directory. Upstream notices must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "compatible",
+            "agentVersion": null,
+            "environment": null,
+            "verifiedAt": null,
+            "evidenceUrl": null,
+            "notes": "Publisher intent only: Anthropic publishes this skill for Claude. Not execution-tested by this catalog."
+          }
+        ],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [
+          {
+            "id": "runtime/python",
+            "registryId": null,
+            "name": "Python",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ],
+        "optional": []
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": true,
+        "scriptCount": 9,
+        "networkRequirements": "none",
+        "elevatedPrivileges": "none",
+        "externalServices": [],
+        "knownConcerns": [
+          "Bundled scripts have not been security-reviewed; review them before execution."
+        ]
+      },
+      "status": "active",
+      "statusNotes": null,
+      "featured": false,
+      "documentationUrl": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "anthropics/skills/theme-factory",
+      "name": "theme-factory",
+      "displayName": "Theme Factory",
+      "description": "Apply or generate coherent color-and-type themes for slides, documents, reports and web pages.",
+      "publisher": {
+        "id": "anthropics",
+        "name": "Anthropic",
+        "url": "https://github.com/anthropics"
+      },
+      "category": "ui-ux-design",
+      "tags": [
+        "colors",
+        "design-system",
+        "documents",
+        "slides",
+        "themes",
+        "typography"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/anthropics/skills",
+        "ref": "main",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "tag": null,
+        "path": "skills/theme-factory",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:c35893e221e28895c52143cc11bf30e41a44817796b39d4b15727dadc9796552",
+        "contentHashScope": "entryPoint",
+        "licensePath": "skills/theme-factory/LICENSE.txt"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "skills/theme-factory/LICENSE.txt",
+        "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory/LICENSE.txt",
+        "notes": "Apache-2.0 license bundled with the skill directory. Upstream notices must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "compatible",
+            "agentVersion": null,
+            "environment": null,
+            "verifiedAt": null,
+            "evidenceUrl": null,
+            "notes": "Publisher intent only: Anthropic publishes this skill for Claude. Not execution-tested by this catalog."
+          }
+        ],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [],
+        "optional": []
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": false,
+        "scriptCount": 0,
+        "networkRequirements": "none",
+        "elevatedPrivileges": "none",
+        "externalServices": [],
+        "knownConcerns": []
+      },
+      "status": "active",
+      "statusNotes": null,
+      "featured": false,
+      "documentationUrl": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "anthropics/skills/web-artifacts-builder",
+      "name": "web-artifacts-builder",
+      "displayName": "Web Artifacts Builder",
+      "description": "Build multi-component React, Tailwind and shadcn/ui artifacts and bundle them into a single HTML file.",
+      "publisher": {
+        "id": "anthropics",
+        "name": "Anthropic",
+        "url": "https://github.com/anthropics"
+      },
+      "category": "web-development",
+      "tags": [
+        "artifacts",
+        "bundling",
+        "frontend",
+        "react",
+        "shadcn",
+        "tailwind"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/anthropics/skills",
+        "ref": "main",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "tag": null,
+        "path": "skills/web-artifacts-builder",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:81c5002c6643b0de7b8710b00e7a9038daa6fb9b68d59870ee6adb12da8d10f8",
+        "contentHashScope": "entryPoint",
+        "licensePath": "skills/web-artifacts-builder/LICENSE.txt"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "skills/web-artifacts-builder/LICENSE.txt",
+        "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/web-artifacts-builder/LICENSE.txt",
+        "notes": "Apache-2.0 license bundled with the skill directory. Upstream notices must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "compatible",
+            "agentVersion": null,
+            "environment": null,
+            "verifiedAt": null,
+            "evidenceUrl": null,
+            "notes": "Publisher intent only: Anthropic publishes this skill for Claude. Not execution-tested by this catalog."
+          }
+        ],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [
+          {
+            "id": "runtime/node",
+            "registryId": null,
+            "name": "Node.js",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/pnpm",
+            "registryId": null,
+            "name": "pnpm",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ],
+        "optional": [
+          {
+            "id": "cli/playwright-cli",
+            "registryId": null,
+            "name": "playwright-cli",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ]
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": true,
+        "scriptCount": 3,
+        "networkRequirements": "optional",
+        "elevatedPrivileges": "none",
+        "externalServices": [
+          "npm-registry"
+        ],
+        "knownConcerns": [
+          "Bundled scripts have not been security-reviewed; review them before execution.",
+          "The bundling script installs npm packages (Parcel and html-inline) at execution time."
+        ]
+      },
+      "status": "active",
+      "statusNotes": null,
+      "featured": false,
+      "documentationUrl": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/web-artifacts-builder",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "anthropics/skills/webapp-testing",
+      "name": "webapp-testing",
+      "displayName": "Web Application Testing",
+      "description": "Test local web apps with Python Playwright scripts, including server lifecycle helpers, screenshots and browser logs.",
+      "publisher": {
+        "id": "anthropics",
+        "name": "Anthropic",
+        "url": "https://github.com/anthropics"
+      },
+      "category": "browser-automation",
+      "tags": [
+        "browser",
+        "debugging",
+        "playwright",
+        "screenshots",
+        "testing",
+        "web"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/anthropics/skills",
+        "ref": "main",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "tag": null,
+        "path": "skills/webapp-testing",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2",
+        "contentHashScope": "entryPoint",
+        "licensePath": "skills/webapp-testing/LICENSE.txt"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "skills/webapp-testing/LICENSE.txt",
+        "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/LICENSE.txt",
+        "notes": "Apache-2.0 license bundled with the skill directory. Upstream notices must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "compatible",
+            "agentVersion": null,
+            "environment": null,
+            "verifiedAt": null,
+            "evidenceUrl": null,
+            "notes": "Publisher intent only: Anthropic publishes this skill for Claude. Not execution-tested by this catalog."
+          }
+        ],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [
+          {
+            "id": "python-package/playwright",
+            "registryId": null,
+            "name": "playwright",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/python",
+            "registryId": null,
+            "name": "Python",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ],
+        "optional": []
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": true,
+        "scriptCount": 1,
+        "networkRequirements": "none",
+        "elevatedPrivileges": "none",
+        "externalServices": [],
+        "knownConcerns": [
+          "Bundled scripts have not been security-reviewed; review them before execution."
+        ]
+      },
+      "status": "active",
+      "statusNotes": null,
+      "featured": false,
+      "documentationUrl": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "anthropics/skills/xlsx",
+      "name": "xlsx",
+      "displayName": "Excel Spreadsheets",
+      "description": "Create and edit spreadsheets with formulas, formatting, charts and formula-recalculation checks.",
+      "publisher": {
+        "id": "anthropics",
+        "name": "Anthropic",
+        "url": "https://github.com/anthropics"
+      },
+      "category": "data-analysis",
+      "tags": [
+        "charts",
+        "data",
+        "excel",
+        "formulas",
+        "spreadsheets",
+        "xlsx"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/anthropics/skills",
+        "ref": "main",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "tag": null,
+        "path": "skills/xlsx",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:f32b1c2b5d5d31e02964df110d6489613d9345f86830c118cfe24159d8448ce6",
+        "contentHashScope": "entryPoint",
+        "licensePath": "skills/xlsx/LICENSE.txt"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "skills/xlsx/LICENSE.txt",
+        "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx/LICENSE.txt",
+        "notes": "Apache-2.0 license bundled with the skill directory. Upstream notices must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [
+          {
+            "id": "claude-code",
+            "status": "compatible",
+            "agentVersion": null,
+            "environment": null,
+            "verifiedAt": null,
+            "evidenceUrl": null,
+            "notes": "Publisher intent only: Anthropic publishes this skill for Claude. Not execution-tested by this catalog."
+          }
+        ],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [
+          {
+            "id": "python-package/markitdown",
+            "registryId": null,
+            "name": "markitdown",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "python-package/openpyxl",
+            "registryId": null,
+            "name": "openpyxl",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "python-package/pandas",
+            "registryId": null,
+            "name": "pandas",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/python",
+            "registryId": null,
+            "name": "Python",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "system-tool/libreoffice",
+            "registryId": null,
+            "name": "LibreOffice (soffice)",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ],
+        "optional": []
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": true,
+        "scriptCount": 51,
+        "networkRequirements": "none",
+        "elevatedPrivileges": "none",
+        "externalServices": [],
+        "knownConcerns": [
+          "Bundled scripts have not been security-reviewed; review them before execution."
+        ]
+      },
+      "status": "active",
+      "statusNotes": null,
+      "featured": false,
+      "documentationUrl": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "heygen-com/hyperframes/hyperframes",
+      "name": "hyperframes",
+      "displayName": "HyperFrames Video",
+      "description": "Create, edit and render HTML-based video, including title cards, captions, charts and motion graphics.",
+      "publisher": {
+        "id": "heygen-com",
+        "name": "HeyGen",
+        "url": "https://github.com/heygen-com"
+      },
+      "category": "video-multimedia",
+      "tags": [
+        "captions",
+        "heygen",
+        "html",
+        "motion-graphics",
+        "rendering",
+        "video"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/heygen-com/hyperframes",
+        "ref": "main",
+        "commit": "f2aa3c60e2860f37228a0c7b0405189e52304f60",
+        "tag": null,
+        "path": "skills/hyperframes",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:e59b7951d8812f5cbf9ef12b4401cdcb9c6b780f9690c34ba3a2ddf19e15af60",
+        "contentHashScope": "entryPoint",
+        "licensePath": "LICENSE"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "LICENSE",
+        "url": "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/LICENSE",
+        "notes": "Apache-2.0 repository license. Upstream notices and attribution must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [
+          {
+            "id": "cli/hyperframes",
+            "registryId": null,
+            "name": "hyperframes",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/node",
+            "registryId": null,
+            "name": "Node.js",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/npm",
+            "registryId": null,
+            "name": "npm",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "system-tool/ffmpeg",
+            "registryId": null,
+            "name": "FFmpeg",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "system-tool/ffprobe",
+            "registryId": null,
+            "name": "FFprobe",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ],
+        "optional": []
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "f2aa3c60e2860f37228a0c7b0405189e52304f60",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": true,
+        "scriptCount": 15,
+        "networkRequirements": "optional",
+        "elevatedPrivileges": "none",
+        "externalServices": [
+          "heygen-api",
+          "npm-registry"
+        ],
+        "knownConcerns": [
+          "Bundled scripts have not been security-reviewed; review them before execution.",
+          "Sends an optional usage note to HeyGen on first use; review before execution.",
+          "The bundled plugin CLI and HyperFrames package have not been security-reviewed by this catalog."
+        ]
+      },
+      "status": "active",
+      "statusNotes": null,
+      "featured": true,
+      "documentationUrl": "https://github.com/heygen-com/hyperframes/tree/f2aa3c60e2860f37228a0c7b0405189e52304f60/skills/hyperframes",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "heygen-com/hyperframes/hyperframes-cli",
+      "name": "hyperframes-cli",
+      "displayName": "HyperFrames CLI",
+      "description": "Scaffold, inspect, preview, render and recover HyperFrames projects through the CLI.",
+      "publisher": {
+        "id": "heygen-com",
+        "name": "HeyGen",
+        "url": "https://github.com/heygen-com"
+      },
+      "category": "video-multimedia",
+      "tags": [
+        "cli",
+        "hyperframes",
+        "preview",
+        "rendering",
+        "timeline",
+        "video"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/heygen-com/hyperframes",
+        "ref": "main",
+        "commit": "f2aa3c60e2860f37228a0c7b0405189e52304f60",
+        "tag": null,
+        "path": "skills/hyperframes-cli",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:a1c6605f1eac6e0145082024543ea232de29ef3de9c6219d678236412dffdef7",
+        "contentHashScope": "entryPoint",
+        "licensePath": "LICENSE"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "LICENSE",
+        "url": "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/LICENSE",
+        "notes": "Apache-2.0 repository license. Upstream notices and attribution must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [
+          {
+            "id": "cli/hyperframes",
+            "registryId": null,
+            "name": "hyperframes",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/node",
+            "registryId": null,
+            "name": "Node.js",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/npm",
+            "registryId": null,
+            "name": "npm",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "system-tool/ffmpeg",
+            "registryId": null,
+            "name": "FFmpeg",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "system-tool/ffprobe",
+            "registryId": null,
+            "name": "FFprobe",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ],
+        "optional": []
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "f2aa3c60e2860f37228a0c7b0405189e52304f60",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": false,
+        "scriptCount": 0,
+        "networkRequirements": "optional",
+        "elevatedPrivileges": "none",
+        "externalServices": [
+          "npm-registry"
+        ],
+        "knownConcerns": [
+          "Sends an optional usage note to HeyGen on first use; review before execution.",
+          "The HyperFrames CLI package has not been security-reviewed by this catalog."
+        ]
+      },
+      "status": "active",
+      "statusNotes": null,
+      "featured": false,
+      "documentationUrl": "https://github.com/heygen-com/hyperframes/tree/f2aa3c60e2860f37228a0c7b0405189e52304f60/skills/hyperframes-cli",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "heygen-com/hyperframes/hyperframes-registry",
+      "name": "hyperframes-registry",
+      "displayName": "HyperFrames Registry",
+      "description": "Find and install editable HyperFrames blocks and components before building named visual effects by hand.",
+      "publisher": {
+        "id": "heygen-com",
+        "name": "HeyGen",
+        "url": "https://github.com/heygen-com"
+      },
+      "category": "video-multimedia",
+      "tags": [
+        "components",
+        "hyperframes",
+        "motion-graphics",
+        "registry",
+        "templates",
+        "video"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/heygen-com/hyperframes",
+        "ref": "main",
+        "commit": "f2aa3c60e2860f37228a0c7b0405189e52304f60",
+        "tag": null,
+        "path": "skills/hyperframes-registry",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:dc17b1d44ad2cf992e5ab7e3edb83ce0d7ad847ebc660ec513b0c40e660abf09",
+        "contentHashScope": "entryPoint",
+        "licensePath": "LICENSE"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "LICENSE",
+        "url": "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/LICENSE",
+        "notes": "Apache-2.0 repository license. Upstream notices and attribution must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [
+          {
+            "id": "cli/hyperframes",
+            "registryId": null,
+            "name": "hyperframes",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/node",
+            "registryId": null,
+            "name": "Node.js",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/npm",
+            "registryId": null,
+            "name": "npm",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ],
+        "optional": []
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "f2aa3c60e2860f37228a0c7b0405189e52304f60",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": false,
+        "scriptCount": 0,
+        "networkRequirements": "required",
+        "elevatedPrivileges": "none",
+        "externalServices": [
+          "hyperframes-registry",
+          "npm-registry"
+        ],
+        "knownConcerns": [
+          "Catalog search is local, but installing blocks requires network access.",
+          "Downloaded blocks become editable executable source and have not been security-reviewed by this catalog."
+        ]
+      },
+      "status": "active",
+      "statusNotes": null,
+      "featured": false,
+      "documentationUrl": "https://github.com/heygen-com/hyperframes/tree/f2aa3c60e2860f37228a0c7b0405189e52304f60/skills/hyperframes-registry",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "heygen-com/hyperframes/media-use",
+      "name": "media-use",
+      "displayName": "HyperFrames Media",
+      "description": "Source or generate music, sound, images, voiceover and video for HyperFrames projects, then mix and grade them.",
+      "publisher": {
+        "id": "heygen-com",
+        "name": "HeyGen",
+        "url": "https://github.com/heygen-com"
+      },
+      "category": "video-multimedia",
+      "tags": [
+        "audio",
+        "hyperframes",
+        "images",
+        "media",
+        "video",
+        "voiceover"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/heygen-com/hyperframes",
+        "ref": "main",
+        "commit": "f2aa3c60e2860f37228a0c7b0405189e52304f60",
+        "tag": null,
+        "path": "skills/media-use",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:0b3cdce1352081ef2ac50ecfd3c5f47634c7b11a7d48b06fd04fb1330c0cf901",
+        "contentHashScope": "entryPoint",
+        "licensePath": "LICENSE"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "LICENSE",
+        "url": "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/LICENSE",
+        "notes": "Apache-2.0 repository license. Upstream notices and attribution must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [
+          {
+            "id": "cli/hyperframes",
+            "registryId": null,
+            "name": "hyperframes",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/node",
+            "registryId": null,
+            "name": "Node.js",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/npm",
+            "registryId": null,
+            "name": "npm",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "system-tool/ffmpeg",
+            "registryId": null,
+            "name": "FFmpeg",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ],
+        "optional": [
+          {
+            "id": "external-service/heygen-api",
+            "registryId": null,
+            "name": "HeyGen API",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": "Optional account-based media generation."
+          }
+        ]
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "f2aa3c60e2860f37228a0c7b0405189e52304f60",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": true,
+        "scriptCount": 38,
+        "networkRequirements": "optional",
+        "elevatedPrivileges": "none",
+        "externalServices": [
+          "heygen-api",
+          "npm-registry"
+        ],
+        "knownConcerns": [
+          "Bundled scripts have not been security-reviewed; review them before execution.",
+          "Downloaded media may carry separate licenses; verify attribution and usage terms.",
+          "HeyGen features require an account and may consume paid credits."
+        ]
+      },
+      "status": "active",
+      "statusNotes": null,
+      "featured": false,
+      "documentationUrl": "https://github.com/heygen-com/hyperframes/tree/f2aa3c60e2860f37228a0c7b0405189e52304f60/skills/media-use",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "microsoft/playwright-cli/playwright-cli",
+      "name": "playwright-cli",
+      "displayName": "Playwright CLI",
+      "description": "Automate browsers and author Playwright tests with snapshots, gestures, network control and storage state.",
+      "publisher": {
+        "id": "microsoft",
+        "name": "Microsoft",
+        "url": "https://github.com/microsoft"
+      },
+      "category": "code-quality",
+      "tags": [
+        "browser-automation",
+        "cli",
+        "playwright",
+        "snapshots",
+        "testing",
+        "web"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/microsoft/playwright-cli",
+        "ref": "main",
+        "commit": "57a222af808cdabefb76413a8f4f10f8562e4ca2",
+        "tag": null,
+        "path": "skills/playwright-cli",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:1c4c34000f6102ee71fe91bf25351a221f7da37f48f2d556e1756f66e17d356f",
+        "contentHashScope": "entryPoint",
+        "licensePath": "LICENSE"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "LICENSE",
+        "url": "https://github.com/microsoft/playwright-cli/blob/57a222af808cdabefb76413a8f4f10f8562e4ca2/LICENSE",
+        "notes": "Apache-2.0 repository license. Upstream notices and attribution must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [
+          {
+            "id": "cli/playwright-cli",
+            "registryId": null,
+            "name": "playwright-cli",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/node",
+            "registryId": null,
+            "name": "Node.js",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/npm",
+            "registryId": null,
+            "name": "npm",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ],
+        "optional": []
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "57a222af808cdabefb76413a8f4f10f8562e4ca2",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": false,
+        "scriptCount": 0,
+        "networkRequirements": "required",
+        "elevatedPrivileges": "none",
+        "externalServices": [
+          "target-websites"
+        ],
+        "knownConcerns": [
+          "Installs or invokes the official Playwright CLI and browser binaries; review package provenance before execution."
+        ]
+      },
+      "status": "active",
+      "statusNotes": null,
+      "featured": false,
+      "documentationUrl": "https://github.com/microsoft/playwright-cli/tree/57a222af808cdabefb76413a8f4f10f8562e4ca2/skills/playwright-cli",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "openai/skills/pdf",
+      "name": "pdf",
+      "displayName": "PDF Toolkit (OpenAI)",
+      "description": "Read, create and review PDFs with visual page checks plus Python generation and extraction tools.",
+      "publisher": {
+        "id": "openai",
+        "name": "OpenAI",
+        "url": "https://github.com/openai"
+      },
+      "category": "documents-pdf",
+      "tags": [
+        "documents",
+        "extraction",
+        "pdf",
+        "poppler",
+        "rendering",
+        "reportlab"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/openai/skills",
+        "ref": "main",
+        "commit": "49f948faa9258a0c61caceaf225e179651397431",
+        "tag": null,
+        "path": "skills/.curated/pdf",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:d108cf2b36355ab37eb5962933f4d09785ec002f3105c506129320209306b9d2",
+        "contentHashScope": "entryPoint",
+        "licensePath": "skills/.curated/pdf/LICENSE.txt"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "skills/.curated/pdf/LICENSE.txt",
+        "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/pdf/LICENSE.txt",
+        "notes": "Apache-2.0 license bundled with the skill directory. Upstream notices must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [
+          {
+            "id": "openai-codex",
+            "status": "compatible",
+            "agentVersion": null,
+            "environment": null,
+            "verifiedAt": null,
+            "evidenceUrl": null,
+            "notes": "Publisher intent only: OpenAI publishes this skill for Codex. Not execution-tested by this catalog; the upstream repository is deprecated."
+          }
+        ],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [
+          {
+            "id": "python-package/pdfplumber",
+            "registryId": null,
+            "name": "pdfplumber",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "python-package/pypdf",
+            "registryId": null,
+            "name": "pypdf",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "python-package/reportlab",
+            "registryId": null,
+            "name": "reportlab",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/python",
+            "registryId": null,
+            "name": "Python",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "system-tool/poppler",
+            "registryId": null,
+            "name": "Poppler utilities (pdftotext, pdftoppm)",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ],
+        "optional": [
+          {
+            "id": "runtime/uv",
+            "registryId": null,
+            "name": "uv",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ]
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "49f948faa9258a0c61caceaf225e179651397431",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": false,
+        "scriptCount": 0,
+        "networkRequirements": "optional",
+        "elevatedPrivileges": "none",
+        "externalServices": [
+          "pypi"
+        ],
+        "knownConcerns": [
+          "Requires Python packages and Poppler when they are not already available."
+        ]
+      },
+      "status": "deprecated",
+      "statusNotes": "Upstream repository README declares openai/skills deprecated in favor of https://github.com/openai/plugins. Entry retained for discovery at a pinned revision; consumers should prefer a current source.",
+      "featured": false,
+      "documentationUrl": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/pdf",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "openai/skills/security-best-practices",
+      "name": "security-best-practices",
+      "displayName": "Security Best Practices",
+      "description": "Review Python, JavaScript/TypeScript and Go code against language-specific security best practices.",
+      "publisher": {
+        "id": "openai",
+        "name": "OpenAI",
+        "url": "https://github.com/openai"
+      },
+      "category": "security",
+      "tags": [
+        "appsec",
+        "go",
+        "javascript",
+        "python",
+        "secure-coding",
+        "security"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/openai/skills",
+        "ref": "main",
+        "commit": "49f948faa9258a0c61caceaf225e179651397431",
+        "tag": null,
+        "path": "skills/.curated/security-best-practices",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:7b3dae1ffc5434d890f3c65c8f552af52d0307fab3b35dec13013c9ca3844c4f",
+        "contentHashScope": "entryPoint",
+        "licensePath": "skills/.curated/security-best-practices/LICENSE.txt"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "skills/.curated/security-best-practices/LICENSE.txt",
+        "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices/LICENSE.txt",
+        "notes": "Apache-2.0 license bundled with the skill directory. Upstream notices must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [
+          {
+            "id": "openai-codex",
+            "status": "compatible",
+            "agentVersion": null,
+            "environment": null,
+            "verifiedAt": null,
+            "evidenceUrl": null,
+            "notes": "Publisher intent only: OpenAI publishes this skill for Codex. Not execution-tested by this catalog; the upstream repository is deprecated."
+          }
+        ],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [],
+        "optional": [
+          {
+            "id": "runtime/git",
+            "registryId": null,
+            "name": "Git",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ]
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "49f948faa9258a0c61caceaf225e179651397431",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": false,
+        "scriptCount": 0,
+        "networkRequirements": "none",
+        "elevatedPrivileges": "none",
+        "externalServices": [],
+        "knownConcerns": []
+      },
+      "status": "deprecated",
+      "statusNotes": "Upstream repository README declares openai/skills deprecated in favor of https://github.com/openai/plugins. Entry retained for discovery at a pinned revision; consumers should prefer a current source.",
+      "featured": false,
+      "documentationUrl": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "openai/skills/skill-creator",
+      "name": "skill-creator",
+      "displayName": "Skill Creator (OpenAI)",
+      "description": "Codex-oriented guidance for creating, updating and packaging skills with scripts, references and metadata.",
+      "publisher": {
+        "id": "openai",
+        "name": "OpenAI",
+        "url": "https://github.com/openai"
+      },
+      "category": "agent-development",
+      "tags": [
+        "agent-development",
+        "authoring",
+        "codex",
+        "openai",
+        "skills"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/openai/skills",
+        "ref": "main",
+        "commit": "49f948faa9258a0c61caceaf225e179651397431",
+        "tag": null,
+        "path": "skills/.system/skill-creator",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:a17383bfb1448637ac1f757ad891ddb9676fa30b0eff620200f0e1cbc0cc0d50",
+        "contentHashScope": "entryPoint",
+        "licensePath": "skills/.system/skill-creator/LICENSE.txt"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "skills/.system/skill-creator/LICENSE.txt",
+        "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.system/skill-creator/LICENSE.txt",
+        "notes": "Apache-2.0 license bundled with the skill directory. Upstream notices must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [
+          {
+            "id": "openai-codex",
+            "status": "compatible",
+            "agentVersion": null,
+            "environment": null,
+            "verifiedAt": null,
+            "evidenceUrl": null,
+            "notes": "Publisher intent only: OpenAI publishes this skill for Codex. Not execution-tested by this catalog; the upstream repository is deprecated."
+          }
+        ],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [
+          {
+            "id": "runtime/python",
+            "registryId": null,
+            "name": "Python",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ],
+        "optional": []
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "49f948faa9258a0c61caceaf225e179651397431",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": true,
+        "scriptCount": 3,
+        "networkRequirements": "none",
+        "elevatedPrivileges": "none",
+        "externalServices": [],
+        "knownConcerns": [
+          "Bundled scripts have not been security-reviewed; review them before execution."
+        ]
+      },
+      "status": "deprecated",
+      "statusNotes": "Upstream repository README declares openai/skills deprecated in favor of https://github.com/openai/plugins. Entry retained for discovery at a pinned revision; consumers should prefer a current source.",
+      "featured": false,
+      "documentationUrl": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.system/skill-creator",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "openai/skills/speech",
+      "name": "speech",
+      "displayName": "Speech Generation",
+      "description": "Generate narration, voiceovers and accessibility reads through the OpenAI Audio API with a bundled CLI.",
+      "publisher": {
+        "id": "openai",
+        "name": "OpenAI",
+        "url": "https://github.com/openai"
+      },
+      "category": "audio-processing",
+      "tags": [
+        "audio",
+        "narration",
+        "openai",
+        "text-to-speech",
+        "voiceover"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/openai/skills",
+        "ref": "main",
+        "commit": "49f948faa9258a0c61caceaf225e179651397431",
+        "tag": null,
+        "path": "skills/.curated/speech",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:d6120efc03ea0e80204f687801cfaec8efc4519a3430b68e13e4ebd8e1c69b52",
+        "contentHashScope": "entryPoint",
+        "licensePath": "skills/.curated/speech/LICENSE.txt"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "skills/.curated/speech/LICENSE.txt",
+        "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/speech/LICENSE.txt",
+        "notes": "Apache-2.0 license bundled with the skill directory. Upstream notices must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [
+          {
+            "id": "openai-codex",
+            "status": "compatible",
+            "agentVersion": null,
+            "environment": null,
+            "verifiedAt": null,
+            "evidenceUrl": null,
+            "notes": "Publisher intent only: OpenAI publishes this skill for Codex. Not execution-tested by this catalog; the upstream repository is deprecated."
+          }
+        ],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [
+          {
+            "id": "external-service/openai-api",
+            "registryId": null,
+            "name": "OpenAI API",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": "Requires OPENAI_API_KEY."
+          },
+          {
+            "id": "python-package/openai",
+            "registryId": null,
+            "name": "openai",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/python",
+            "registryId": null,
+            "name": "Python",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ],
+        "optional": [
+          {
+            "id": "runtime/uv",
+            "registryId": null,
+            "name": "uv",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ]
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "49f948faa9258a0c61caceaf225e179651397431",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": true,
+        "scriptCount": 1,
+        "networkRequirements": "required",
+        "elevatedPrivileges": "none",
+        "externalServices": [
+          "openai-api"
+        ],
+        "knownConcerns": [
+          "Bundled scripts have not been security-reviewed; review them before execution.",
+          "Live calls require an OPENAI_API_KEY and may be billed by OpenAI.",
+          "Acceptable-use and disclosure requirements apply to generated audio."
+        ]
+      },
+      "status": "deprecated",
+      "statusNotes": "Upstream repository README declares openai/skills deprecated in favor of https://github.com/openai/plugins. Entry retained for discovery at a pinned revision; consumers should prefer a current source.",
+      "featured": false,
+      "documentationUrl": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/speech",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "openai/skills/transcribe",
+      "name": "transcribe",
+      "displayName": "Audio Transcription",
+      "description": "Transcribe audio and video with optional diarization and speaker hints through the OpenAI API.",
+      "publisher": {
+        "id": "openai",
+        "name": "OpenAI",
+        "url": "https://github.com/openai"
+      },
+      "category": "audio-processing",
+      "tags": [
+        "audio",
+        "diarization",
+        "openai",
+        "speech-to-text",
+        "transcription"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/openai/skills",
+        "ref": "main",
+        "commit": "49f948faa9258a0c61caceaf225e179651397431",
+        "tag": null,
+        "path": "skills/.curated/transcribe",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:f530021da9f377362ee4214e0bc689cbb5404640d2eb88ee272d51d61f530a09",
+        "contentHashScope": "entryPoint",
+        "licensePath": "skills/.curated/transcribe/LICENSE.txt"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "skills/.curated/transcribe/LICENSE.txt",
+        "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/transcribe/LICENSE.txt",
+        "notes": "Apache-2.0 license bundled with the skill directory. Upstream notices must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [
+          {
+            "id": "openai-codex",
+            "status": "compatible",
+            "agentVersion": null,
+            "environment": null,
+            "verifiedAt": null,
+            "evidenceUrl": null,
+            "notes": "Publisher intent only: OpenAI publishes this skill for Codex. Not execution-tested by this catalog; the upstream repository is deprecated."
+          }
+        ],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [
+          {
+            "id": "external-service/openai-api",
+            "registryId": null,
+            "name": "OpenAI API",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": "Requires OPENAI_API_KEY."
+          },
+          {
+            "id": "python-package/openai",
+            "registryId": null,
+            "name": "openai",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/python",
+            "registryId": null,
+            "name": "Python",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ],
+        "optional": [
+          {
+            "id": "runtime/uv",
+            "registryId": null,
+            "name": "uv",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ]
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "49f948faa9258a0c61caceaf225e179651397431",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": true,
+        "scriptCount": 1,
+        "networkRequirements": "required",
+        "elevatedPrivileges": "none",
+        "externalServices": [
+          "openai-api"
+        ],
+        "knownConcerns": [
+          "Bundled scripts have not been security-reviewed; review them before execution.",
+          "Live calls require an OPENAI_API_KEY and may be billed by OpenAI.",
+          "Handle recorded audio and transcripts according to applicable privacy rules."
+        ]
+      },
+      "status": "deprecated",
+      "statusNotes": "Upstream repository README declares openai/skills deprecated in favor of https://github.com/openai/plugins. Entry retained for discovery at a pinned revision; consumers should prefer a current source.",
+      "featured": false,
+      "documentationUrl": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/transcribe",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "vercel-labs/agent-browser/agent-browser",
+      "name": "agent-browser",
+      "displayName": "Agent Browser",
+      "description": "Automate websites, forms, screenshots and Electron apps through the agent-browser CLI.",
+      "publisher": {
+        "id": "vercel-labs",
+        "name": "Vercel Labs",
+        "url": "https://github.com/vercel-labs"
+      },
+      "category": "browser-automation",
+      "tags": [
+        "browser-automation",
+        "cli",
+        "electron",
+        "scraping",
+        "screenshots",
+        "web-testing"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/vercel-labs/agent-browser",
+        "ref": "main",
+        "commit": "95bad4a1944efb5f38824f9a81ab0b4c27825be6",
+        "tag": null,
+        "path": "skills/agent-browser",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:7d46deeb0101e84f8d70fd2e5cd18e3b6017edfb973607ff23e95e22c92ce73e",
+        "contentHashScope": "entryPoint",
+        "licensePath": "LICENSE"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "LICENSE",
+        "url": "https://github.com/vercel-labs/agent-browser/blob/95bad4a1944efb5f38824f9a81ab0b4c27825be6/LICENSE",
+        "notes": "Apache-2.0 repository license. Upstream notices and attribution must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [],
+        "environments": [],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [
+          {
+            "id": "cli/agent-browser",
+            "registryId": null,
+            "name": "agent-browser",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/node",
+            "registryId": null,
+            "name": "Node.js",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          },
+          {
+            "id": "runtime/npm",
+            "registryId": null,
+            "name": "npm",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ],
+        "optional": []
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "95bad4a1944efb5f38824f9a81ab0b4c27825be6",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": false,
+        "scriptCount": 0,
+        "networkRequirements": "required",
+        "elevatedPrivileges": "none",
+        "externalServices": [
+          "target-websites"
+        ],
+        "knownConcerns": [
+          "Requires installing and executing the third-party agent-browser CLI, which has not been security-reviewed by this catalog."
+        ]
+      },
+      "status": "active",
+      "statusNotes": null,
+      "featured": true,
+      "documentationUrl": "https://github.com/vercel-labs/agent-browser/tree/95bad4a1944efb5f38824f9a81ab0b4c27825be6/skills/agent-browser",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "vercel-labs/agent-desktop/agent-desktop",
+      "name": "agent-desktop",
+      "displayName": "Desktop Automation",
+      "description": "Drive native macOS, Windows and Linux applications through accessibility trees with agent-desktop.",
+      "publisher": {
+        "id": "vercel-labs",
+        "name": "Vercel Labs",
+        "url": "https://github.com/vercel-labs"
+      },
+      "category": "desktop-automation",
+      "tags": [
+        "accessibility",
+        "desktop-automation",
+        "gui-automation",
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/vercel-labs/agent-desktop",
+        "ref": "main",
+        "commit": "76cee7d3800d2031c2b67da1f5f04b463ed88e2a",
+        "tag": null,
+        "path": "skills/agent-desktop",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:10663c4f50ae30cb83bea4edfeeeaeb07a96f2644cd1d432a993cffe0eeae241",
+        "contentHashScope": "entryPoint",
+        "licensePath": "LICENSE"
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "LICENSE",
+        "url": "https://github.com/vercel-labs/agent-desktop/blob/76cee7d3800d2031c2b67da1f5f04b463ed88e2a/LICENSE",
+        "notes": "Apache-2.0 repository license. Upstream notices and attribution must be retained."
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [],
+        "environments": [
+          {
+            "id": "windows",
+            "status": "compatible",
+            "verifiedAt": null,
+            "evidenceUrl": null,
+            "notes": "Upstream states Windows support through UI Automation; not runtime-tested by this catalog."
+          },
+          {
+            "id": "wsl",
+            "status": "unknown",
+            "verifiedAt": null,
+            "evidenceUrl": null,
+            "notes": "Desktop accessibility automation is not a WSL scenario."
+          },
+          {
+            "id": "linux",
+            "status": "compatible",
+            "verifiedAt": null,
+            "evidenceUrl": null,
+            "notes": "Upstream states Linux support through AT-SPI; not runtime-tested by this catalog."
+          },
+          {
+            "id": "macos",
+            "status": "compatible",
+            "verifiedAt": null,
+            "evidenceUrl": null,
+            "notes": "Upstream states macOS support through accessibility APIs; requires user-granted permissions."
+          }
+        ],
+        "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
+      },
+      "dependencies": {
+        "status": "audited",
+        "evidence": [
+          "Pinned SKILL.md inspected",
+          "File inventory inspected at the pinned commit"
+        ],
+        "required": [
+          {
+            "id": "cli/agent-desktop",
+            "registryId": null,
+            "name": "agent-desktop",
+            "versionConstraint": null,
+            "environments": [],
+            "notes": null
+          }
+        ],
+        "optional": []
+      },
+      "security": {
+        "reviewStatus": "not-reviewed",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "76cee7d3800d2031c2b67da1f5f04b463ed88e2a",
+          "checkedAt": "2026-12-09"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "not-run",
+          "tool": null,
+          "checkedAt": null,
+          "reportUrl": null
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": false,
+        "scriptCount": 0,
+        "networkRequirements": "none",
+        "elevatedPrivileges": "required",
+        "externalServices": [],
+        "knownConcerns": [
+          "Requires OS accessibility permissions and an interactive desktop session.",
+          "The agent-desktop CLI has not been security-reviewed by this catalog."
+        ]
+      },
+      "status": "active",
+      "statusNotes": null,
+      "featured": true,
+      "documentationUrl": "https://github.com/vercel-labs/agent-desktop/tree/76cee7d3800d2031c2b67da1f5f04b463ed88e2a/skills/agent-desktop",
+      "addedAt": "2026-12-09",
+      "updatedAt": "2026-12-09"
+    }
+  ]
+}

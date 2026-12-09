@@ -1,0 +1,227 @@
+{
+  "$schema": "./schemas/categories.schema.json",
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-09",
+  "categories": [
+    {
+      "id": "development",
+      "name": "Development",
+      "description": "General software engineering workflows, implementation patterns and project scaffolding.",
+      "icon": "code-2",
+      "order": 1,
+      "aliases": [
+        "coding",
+        "software-development"
+      ]
+    },
+    {
+      "id": "code-quality",
+      "name": "Code Quality",
+      "description": "Testing, review, linting, static analysis and maintainability practices.",
+      "icon": "badge-check",
+      "order": 2,
+      "aliases": [
+        "quality",
+        "testing"
+      ]
+    },
+    {
+      "id": "ui-ux-design",
+      "name": "UI & UX Design",
+      "description": "Interface design, visual direction, typography, themes and user experience guidance.",
+      "icon": "layout-template",
+      "order": 3,
+      "aliases": [
+        "design",
+        "ux"
+      ]
+    },
+    {
+      "id": "web-development",
+      "name": "Web Development",
+      "description": "Frontend and full-stack web application construction, bundling and deployment workflows.",
+      "icon": "globe",
+      "order": 4,
+      "aliases": [
+        "frontend",
+        "fullstack"
+      ]
+    },
+    {
+      "id": "browser-automation",
+      "name": "Browser Automation",
+      "description": "Driving browsers for testing, inspection, scraping and repeatable web workflows.",
+      "icon": "mouse-pointer-click",
+      "order": 5,
+      "aliases": [
+        "browser-testing",
+        "playwright"
+      ]
+    },
+    {
+      "id": "desktop-automation",
+      "name": "Desktop Automation",
+      "description": "Controlling native desktop applications, windows and accessibility surfaces.",
+      "icon": "monitor",
+      "order": 6,
+      "aliases": [
+        "computer-use",
+        "gui-automation"
+      ]
+    },
+    {
+      "id": "documents-pdf",
+      "name": "Documents & PDF",
+      "description": "Reading, creating, converting and validating document formats, with an emphasis on PDF.",
+      "icon": "file-text",
+      "order": 7,
+      "aliases": [
+        "documents",
+        "pdf"
+      ]
+    },
+    {
+      "id": "office-productivity",
+      "name": "Office & Productivity",
+      "description": "Word, presentation, spreadsheet and office-format workflows for everyday knowledge work.",
+      "icon": "briefcase",
+      "order": 8,
+      "aliases": [
+        "office",
+        "productivity"
+      ]
+    },
+    {
+      "id": "data-analysis",
+      "name": "Data Analysis",
+      "description": "Spreadsheet computation, notebooks, tabular cleanup and analytical reporting.",
+      "icon": "table-2",
+      "order": 9,
+      "aliases": [
+        "analytics",
+        "spreadsheets"
+      ]
+    },
+    {
+      "id": "image-processing",
+      "name": "Image Processing",
+      "description": "Generating, editing and composing images, posters, generative art and visual assets.",
+      "icon": "image",
+      "order": 10,
+      "aliases": [
+        "graphics",
+        "images"
+      ]
+    },
+    {
+      "id": "audio-processing",
+      "name": "Audio Processing",
+      "description": "Speech synthesis, transcription, audio cleanup and multimedia sound workflows.",
+      "icon": "audio-lines",
+      "order": 11,
+      "aliases": [
+        "audio",
+        "speech"
+      ]
+    },
+    {
+      "id": "video-multimedia",
+      "name": "Video & Multimedia",
+      "description": "Producing, editing and rendering video, motion graphics and mixed media.",
+      "icon": "clapperboard",
+      "order": 12,
+      "aliases": [
+        "motion-graphics",
+        "video"
+      ]
+    },
+    {
+      "id": "devops",
+      "name": "DevOps",
+      "description": "Build, release, infrastructure and operational automation.",
+      "icon": "infinity",
+      "order": 13,
+      "aliases": [
+        "infrastructure",
+        "operations"
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "description": "Secure coding guidance, threat modeling, reviews and defensive engineering.",
+      "icon": "shield-check",
+      "order": 14,
+      "aliases": [
+        "appsec",
+        "threat-modeling"
+      ]
+    },
+    {
+      "id": "research",
+      "name": "Research",
+      "description": "Discovery, source gathering, synthesis and evidence-oriented investigation.",
+      "icon": "telescope",
+      "order": 15,
+      "aliases": [
+        "investigation",
+        "search"
+      ]
+    },
+    {
+      "id": "ai-ml",
+      "name": "AI & Machine Learning",
+      "description": "Model APIs, SDK usage, evaluation and machine-learning engineering.",
+      "icon": "brain",
+      "order": 16,
+      "aliases": [
+        "ai",
+        "machine-learning"
+      ]
+    },
+    {
+      "id": "databases",
+      "name": "Databases",
+      "description": "Schema design, querying, migrations and data-store operations.",
+      "icon": "database",
+      "order": 17,
+      "aliases": [
+        "data-stores",
+        "sql"
+      ]
+    },
+    {
+      "id": "system-administration",
+      "name": "System Administration",
+      "description": "Operating-system, shell, process and environment administration tasks.",
+      "icon": "terminal",
+      "order": 18,
+      "aliases": [
+        "shell",
+        "sysadmin"
+      ]
+    },
+    {
+      "id": "agent-development",
+      "name": "Agent Development",
+      "description": "Building skills, MCP servers, agent integrations and reusable agent capabilities.",
+      "icon": "bot",
+      "order": 19,
+      "aliases": [
+        "agents",
+        "mcp"
+      ]
+    },
+    {
+      "id": "utilities",
+      "name": "Utilities",
+      "description": "Small, broadly useful tools and cross-cutting helpers.",
+      "icon": "wrench",
+      "order": 20,
+      "aliases": [
+        "helpers",
+        "tools"
+      ]
+    }
+  ]
+}

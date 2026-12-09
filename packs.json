@@ -1,0 +1,108 @@
+{
+  "$schema": "./schemas/packs.schema.json",
+  "schemaVersion": 1,
+  "packsVersion": "0.1.0",
+  "updatedAt": "2026-12-09",
+  "packs": [
+    {
+      "id": "full-stack-developer",
+      "name": "Full-Stack Developer",
+      "description": "A practical web delivery set for designing an interface, building a complex artifact and testing the result in a real browser.",
+      "category": "development",
+      "icon": "layers",
+      "order": 1,
+      "featured": true,
+      "audience": "Developers building and verifying web applications end to end.",
+      "skills": [
+        "anthropics/skills/frontend-design",
+        "anthropics/skills/web-artifacts-builder",
+        "anthropics/skills/webapp-testing",
+        "microsoft/playwright-cli/playwright-cli"
+      ],
+      "notes": "All referenced skills are active and pinned to a revision. Installing a pack remains an explicit consumer action and never installs dependencies automatically."
+    },
+    {
+      "id": "frontend-designer",
+      "name": "Frontend Designer",
+      "description": "A design-focused set covering visual direction, themes, static art and generative exploration.",
+      "category": "ui-ux-design",
+      "icon": "palette",
+      "order": 2,
+      "featured": true,
+      "audience": "Designers and frontend engineers who need a coherent visual starting point.",
+      "skills": [
+        "anthropics/skills/frontend-design",
+        "anthropics/skills/theme-factory",
+        "anthropics/skills/canvas-design",
+        "anthropics/skills/algorithmic-art",
+        "anthropics/skills/web-artifacts-builder"
+      ],
+      "notes": "Canvas and algorithmic outputs are static or generative art rather than production UI. Review generated visual assets before shipping."
+    },
+    {
+      "id": "ai-agent-developer",
+      "name": "AI Agent Developer",
+      "description": "Build MCP servers and author reusable Agent Skills with structured guidance and evaluation workflows.",
+      "category": "agent-development",
+      "icon": "bot",
+      "order": 3,
+      "featured": true,
+      "audience": "Engineers extending agents with tools, servers and reusable capabilities.",
+      "skills": [
+        "anthropics/skills/mcp-builder",
+        "anthropics/skills/skill-creator"
+      ],
+      "notes": "The Claude API reference is not included in this release because its upstream frontmatter exceeds the Agent Skills description limit."
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "description": "Create, read, convert and validate PDF, Word, PowerPoint and spreadsheet deliverables.",
+      "category": "documents-pdf",
+      "icon": "files",
+      "order": 4,
+      "featured": true,
+      "audience": "Knowledge workers and teams producing polished office documents.",
+      "skills": [
+        "anthropics/skills/pdf",
+        "anthropics/skills/docx",
+        "anthropics/skills/pptx",
+        "anthropics/skills/xlsx"
+      ],
+      "notes": "PDF, DOCX, PPTX and XLSX workflows typically require Python, Node.js, LibreOffice and Poppler. Review the dependency lists before use."
+    },
+    {
+      "id": "video-creator",
+      "name": "Video Creator",
+      "description": "Build HTML-driven video projects, install reusable motion blocks and source media for a finished render.",
+      "category": "video-multimedia",
+      "icon": "clapperboard",
+      "order": 5,
+      "featured": true,
+      "audience": "Creators and developers producing explainers, title sequences and social video.",
+      "skills": [
+        "heygen-com/hyperframes/hyperframes",
+        "heygen-com/hyperframes/hyperframes-cli",
+        "heygen-com/hyperframes/hyperframes-registry",
+        "heygen-com/hyperframes/media-use"
+      ],
+      "notes": "FFmpeg and FFprobe are required for rendering. HeyGen account features are optional and may consume paid credits."
+    },
+    {
+      "id": "browser-quality",
+      "name": "Browser Quality",
+      "description": "Compare three independent browser automation approaches for web testing, inspection and exploratory QA.",
+      "category": "browser-automation",
+      "icon": "mouse-pointer-click",
+      "order": 6,
+      "featured": false,
+      "audience": "QA engineers and developers who need reproducible browser checks.",
+      "skills": [
+        "vercel-labs/agent-browser/agent-browser",
+        "microsoft/playwright-cli/playwright-cli",
+        "anthropics/skills/webapp-testing"
+      ],
+      "notes": "These are alternative approaches, not a combined tool stack. Choose one primary browser tool to avoid conflicting browser sessions and installations."
+    }
+  ]
+}
