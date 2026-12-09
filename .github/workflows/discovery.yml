@@ -148,4 +148,3 @@ jobs:
           else
             echo "No discovery report was produced." >> "$GITHUB_STEP_SUMMARY"
           fi
-

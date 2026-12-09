@@ -132,4 +132,3 @@ jobs:
           else
             gh pr edit "$number" --body "$body"
           fi
-
