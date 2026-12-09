@@ -1,0 +1,249 @@
+{
+  "$schema": "./schemas/discovery-sources.schema.json",
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-09",
+  "policy": {
+    "maxSourcesPerRun": 10,
+    "maxSkillsPerSource": 50,
+    "maxCandidatesPerRun": 20,
+    "maxFilesPerSource": 500,
+    "maxFileBytes": 1048576,
+    "maxTotalBytesPerSource": 20971520,
+    "timeoutMs": 20000,
+    "concurrency": 4,
+    "requireImmutableCommit": true,
+    "discoveryBranch": "automation/skill-discovery"
+  },
+  "sources": [
+    {
+      "id": "anthropic-official",
+      "name": "Anthropic Agent Skills",
+      "publisher": {
+        "id": "anthropics",
+        "name": "Anthropic",
+        "url": "https://github.com/anthropics"
+      },
+      "repository": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "allowedPaths": [
+        "skills"
+      ],
+      "excludePaths": [
+        "skills/academy-guide",
+        "skills/brand-guidelines",
+        "skills/claude-api",
+        "skills/discernment-nudge",
+        "skills/doc-coauthoring",
+        "template"
+      ],
+      "catalog": {
+        "publisher": "anthropics",
+        "sourceSlug": "skills"
+      },
+      "license": {
+        "scope": "skill-directory",
+        "path": "LICENSE.txt"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 20
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 10
+    },
+    {
+      "id": "openai-official",
+      "name": "OpenAI Codex Skills",
+      "publisher": {
+        "id": "openai",
+        "name": "OpenAI",
+        "url": "https://github.com/openai"
+      },
+      "repository": "https://github.com/openai/skills",
+      "ref": "main",
+      "allowedPaths": [
+        "skills/.curated",
+        "skills/.system"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "openai",
+        "sourceSlug": "skills"
+      },
+      "license": {
+        "scope": "skill-directory",
+        "path": "LICENSE.txt"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": false,
+        "includeUpdates": true,
+        "maxSkills": 10
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 200,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 10485760,
+        "concurrency": 4
+      },
+      "priority": 20
+    },
+    {
+      "id": "vercel-agent-browser",
+      "name": "Vercel Agent Browser",
+      "publisher": {
+        "id": "vercel-labs",
+        "name": "Vercel Labs",
+        "url": "https://github.com/vercel-labs"
+      },
+      "repository": "https://github.com/vercel-labs/agent-browser",
+      "ref": "main",
+      "allowedPaths": [
+        "skills/agent-browser"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "vercel-labs",
+        "sourceSlug": "agent-browser"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": false,
+        "includeUpdates": true,
+        "maxSkills": 2
+      },
+      "limits": {
+        "timeoutMs": 15000,
+        "maxFiles": 20,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 2097152,
+        "concurrency": 2
+      },
+      "priority": 30
+    },
+    {
+      "id": "vercel-agent-desktop",
+      "name": "Vercel Agent Desktop",
+      "publisher": {
+        "id": "vercel-labs",
+        "name": "Vercel Labs",
+        "url": "https://github.com/vercel-labs"
+      },
+      "repository": "https://github.com/vercel-labs/agent-desktop",
+      "ref": "main",
+      "allowedPaths": [
+        "skills"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "vercel-labs",
+        "sourceSlug": "agent-desktop"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 10
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 100,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 5242880,
+        "concurrency": 4
+      },
+      "priority": 40
+    },
+    {
+      "id": "microsoft-playwright-cli",
+      "name": "Microsoft Playwright CLI",
+      "publisher": {
+        "id": "microsoft",
+        "name": "Microsoft",
+        "url": "https://github.com/microsoft"
+      },
+      "repository": "https://github.com/microsoft/playwright-cli",
+      "ref": "main",
+      "allowedPaths": [
+        "skills/playwright-cli"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "microsoft",
+        "sourceSlug": "playwright-cli"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": false,
+        "includeUpdates": true,
+        "maxSkills": 2
+      },
+      "limits": {
+        "timeoutMs": 15000,
+        "maxFiles": 50,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 2097152,
+        "concurrency": 2
+      },
+      "priority": 50
+    },
+    {
+      "id": "heygen-hyperframes",
+      "name": "HeyGen HyperFrames",
+      "publisher": {
+        "id": "heygen-com",
+        "name": "HeyGen",
+        "url": "https://github.com/heygen-com"
+      },
+      "repository": "https://github.com/heygen-com/hyperframes",
+      "ref": "main",
+      "allowedPaths": [
+        "skills"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "heygen-com",
+        "sourceSlug": "hyperframes"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 12
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 60
+    }
+  ]
+}

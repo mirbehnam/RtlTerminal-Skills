@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "anthropic-official": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "skills": {
+        "skills/algorithmic-art": {
+          "quickHash": "sha256:e60cbf92b39e58cd60c540ecd251fdd2f2c307fe4cc776c07e956676d7b1e753"
+        },
+        "skills/canvas-design": {
+          "quickHash": "sha256:4505e47f2d004498431b18cd6ba4972819ce5d575e5514f2b5f4ec2f92977209"
+        },
+        "skills/docx": {
+          "quickHash": "sha256:9d4419a91526d6bbb9f34cd52f2ac6da58c850f0a6378a61acdbd72bab2d0076"
+        },
+        "skills/frontend-design": {
+          "quickHash": "sha256:93884ff56e6832b53d2a72924715500f8e21f36540f123ff711e5ca11f0fe95a"
+        },
+        "skills/mcp-builder": {
+          "quickHash": "sha256:415822aa36e7b641fa97115369fb2c4007df401d9f063ececbef5d5419887c9e"
+        },
+        "skills/pdf": {
+          "quickHash": "sha256:63dcaeb0cb75338676369c1f6a5d99cf9b39bff85e954800cc5af65883847ff9"
+        },
+        "skills/pptx": {
+          "quickHash": "sha256:4cf6703e9cce7f1f39ca27ebc2fea96a6b3a87f09f29bd8aeddb50eb394a30a5"
+        },
+        "skills/skill-creator": {
+          "quickHash": "sha256:ee641adb7b6f9533b2c6f2543bc52647dc3a7b49f59bb59095b93f4282606f79"
+        },
+        "skills/theme-factory": {
+          "quickHash": "sha256:c3166dad9ec7b0f7d37245a499533deac4cef836b25b392000abe6965d7fead9"
+        },
+        "skills/web-artifacts-builder": {
+          "quickHash": "sha256:8dfe7f9185ed4af39db80b7a8ef89160fde8d1798cf9f7dba66b02b270748b42"
+        },
+        "skills/webapp-testing": {
+          "quickHash": "sha256:b97ad259c7fa8f700097694b1ce6c70fea432407ca9863cd0fc259fb1f45e8bd"
+        },
+        "skills/xlsx": {
+          "quickHash": "sha256:aa573b2af90672e233ecec4184582f70296fc0916f4570c8e8a4f2c29a25a297"
+        },
+        "skills/internal-comms": {
+          "quickHash": "sha256:10da6de0031f957c619422748bd349f61583a9cce203f1f1fb6a3b9ed81d760c",
+          "contentId": "sha256:6d4acf5eb5ccf2d01668d202730f88405fd0b40ba1cb9826fa957a5ba4592b91"
+        },
+        "skills/slack-gif-creator": {
+          "quickHash": "sha256:2ffb04e3bd3f980d3f7777871a5d1bf356b8275590d43826ceb62117a47f21d5",
+          "contentId": "sha256:66ca78911eb674a6fe8beef0018659d8e0e6da2f02acc1366bfadc4795a7d15e"
+        }
+      }
+    },
+    "openai-official": {
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "skills": {
+        "skills/.curated/pdf": {
+          "quickHash": "sha256:12ba3eeac4f5442e5e8894650f7c564be0bf76ceee6a20548cc9d2e4c95e946e"
+        },
+        "skills/.curated/security-best-practices": {
+          "quickHash": "sha256:84fdbfa1cccb83ae68df83ff5f009cfba7539ff433ad843231219a6218a5b487"
+        },
+        "skills/.curated/speech": {
+          "quickHash": "sha256:d4a0b06f5336ddbd458b3db539fc89436674a65dad7e29726d8994e8fd217f2b"
+        },
+        "skills/.curated/transcribe": {
+          "quickHash": "sha256:0a0e15580778641a18d484c8001579bb1ca3ef6bbdd61c293da898ad2c64cabc"
+        },
+        "skills/.system/skill-creator": {
+          "quickHash": "sha256:c4e8cffe7bca9b86c80b51e9b2f0d019297e59ce52461a8cd99612b71972b25a"
+        },
+        "skills/.curated/aspnet-core": {
+          "quickHash": "sha256:001849b0a0544ee32ca0a4398cafcf10b2dbdfdc022cd7f76533e4691d67c0a2"
+        },
+        "skills/.curated/chatgpt-apps": {
+          "quickHash": "sha256:1a837fcaa8d3e6c7ced7d5de102a73cec9ada21cb7564fca2ffb770e6d030840"
+        },
+        "skills/.curated/cli-creator": {
+          "quickHash": "sha256:474db21080daf49101882d972ba4125aa5dc31f75eb580c0aa112c5947ba7c1b"
+        },
+        "skills/.curated/cloudflare-deploy": {
+          "quickHash": "sha256:5dc3a7a2ad67c6ee0b1f5a433527650e27a67d47fc814a58a5f046d63fbca590"
+        },
+        "skills/.curated/define-goal": {
+          "quickHash": "sha256:d9553a0237a2c5d1feedd24d204b5eaad364e4ba9cf5a9be8e484da8ec1c10de"
+        }
+      }
+    },
+    "vercel-agent-browser": {
+      "commit": "95bad4a1944efb5f38824f9a81ab0b4c27825be6",
+      "skills": {
+        "skills/agent-browser": {
+          "quickHash": "sha256:8eb10442acbb98f2f444302cc581f5d2641b119271ba76a8a0ac6aec7c22f068"
+        }
+      }
+    },
+    "vercel-agent-desktop": {
+      "commit": "76cee7d3800d2031c2b67da1f5f04b463ed88e2a",
+      "skills": {
+        "skills/agent-desktop": {
+          "quickHash": "sha256:441399636fb16e99f36adfcb71d0dbc24a136796f22928d0cabc0974bb46f1c2"
+        },
+        "skills/agent-desktop-ffi": {
+          "quickHash": "sha256:8f5d0d33c43f21b2bff2745f479b6a300f859ebc3d8691e7e49716b78a21a812",
+          "contentId": "sha256:dae938e2ae1d2120bad4ec4465f4999d3d72a189dece4279053784fe5466fcb9"
+        },
+        "skills/agent-desktop-linux": {
+          "quickHash": "sha256:79f6fd2ed7c515b384a829df526b39ad6a523c63f64b2442e20e7d4595da8115",
+          "contentId": "sha256:e210ef15b59e397cdd025c911f9ec9febf39fe280ddeab2a040406ab9741cffe"
+        },
+        "skills/agent-desktop-macos": {
+          "quickHash": "sha256:d1095c64782957e9569391345e6dd56340b95227ecd620d7cb45ded447d939ab",
+          "contentId": "sha256:bd9f1a96073dcc94705d4f663f4ffd5de21802d10bc59573d4634eb4bb4fd315"
+        },
+        "skills/agent-desktop-windows": {
+          "quickHash": "sha256:6cab5a73a0f90480eb3ac06075eeca61518a082176aa55279cd42e104ca7ea0c",
+          "contentId": "sha256:18b97966533bfa5976f771fed605e3f0fead596125b997a0f2d2894c65898998"
+        }
+      }
+    },
+    "microsoft-playwright-cli": {
+      "commit": "57a222af808cdabefb76413a8f4f10f8562e4ca2",
+      "skills": {
+        "skills/playwright-cli": {
+          "quickHash": "sha256:b075d707215d115f31631675f88f737925ba90e1d1ad7e04aafb86407705aec1"
+        }
+      }
+    },
+    "heygen-hyperframes": {
+      "commit": "8c3a2924c43177a44e3c64f43105db24b9f66cb1",
+      "skills": {
+        "skills/hyperframes": {
+          "quickHash": "sha256:15f19865a8552f0337023c170557daa53aa4b22a20a1f27e595dcc83d0bb392d"
+        },
+        "skills/hyperframes-cli": {
+          "quickHash": "sha256:d5e2901280c4a696779717fe57f523bbe8c08c9f0a0161be5f131fdd8945b78b"
+        },
+        "skills/hyperframes-registry": {
+          "quickHash": "sha256:44f633fb70d07ebea787f2e367620fb610517e3f6935684e47b5a91ab5a2699f"
+        },
+        "skills/media-use": {
+          "quickHash": "sha256:2dfdb544b8e075d3d0fa25b37f3ceef69b5e6e5b35e22929887fd5fe4e1a0ef8"
+        },
+        "skills/figma": {
+          "quickHash": "sha256:144bb1e1882b383f8d86d54e54f89603d380ec07ba3e182cda04f81932de9e54",
+          "contentId": "sha256:b7ee36df73ff454c2e6522af7d190379c5682d5070dce8cd31aa955c33618fbd"
+        },
+        "skills/remotion-to-hyperframes": {
+          "quickHash": "sha256:9bc4a81720d6d7d1a2d6508ea697de6d20ec90b2250e3521071b02499b8c3607",
+          "contentId": "sha256:4d8403279547ca0dc293e78ab28b8cc7fc9e3014bc392aea60d52dd54e26e0b4"
+        },
+        "skills/reverse-any-video": {
+          "quickHash": "sha256:12ddcccdc951fc7ecf0b3205aea4d4cc05e481b2e11bcbedaf6c4e854e6ded77",
+          "contentId": "sha256:9b099212c837ca9da499146793c96dae7be04d2f8391f0e8828414b39e999338"
+        },
+        "skills/slideshow": {
+          "quickHash": "sha256:623d429a9faa31d0dc74bf5664d3a7b32c1e42624dc2327481ba85efc58166b6",
+          "contentId": "sha256:662943c30a23557fed581684bbcd1e3289f36a7de1f7c12d2ffb23f1f00dd793"
+        },
+        "skills/style-sampling": {
+          "quickHash": "sha256:fca60e7517aec351eb2fe4f2b8fd8f0ab66800bff9e7c74640240aed38f07d89",
+          "contentId": "sha256:61d436ee16c243dfaa086d5135ef4807796d937bc231e7917913b1e9ab4d3b3f"
+        }
+      }
+    }
+  }
+}
