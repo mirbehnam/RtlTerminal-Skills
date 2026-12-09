@@ -37,7 +37,7 @@ jobs:
       - name: Create optional automation token
         id: app-token
         if: ${{ env.DISCOVERY_APP_ID != '' && env.DISCOVERY_APP_PRIVATE_KEY != '' }}
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
         with:
           app-id: ${{ env.DISCOVERY_APP_ID }}
           private-key: ${{ env.DISCOVERY_APP_PRIVATE_KEY }}
@@ -46,13 +46,13 @@ jobs:
           DISCOVERY_APP_PRIVATE_KEY: ${{ secrets.DISCOVERY_APP_PRIVATE_KEY }}
 
       - name: Check out repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           token: ${{ steps.app-token.outputs.token || github.token }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm
@@ -61,7 +61,7 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Restore incremental discovery state
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: discovery/state.json
           key: discovery-state-${{ github.run_id }}
@@ -143,16 +143,29 @@ jobs:
         run: |
           set -euo pipefail
           git fetch origin main
-          if git diff --quiet origin/main HEAD -- discovery/candidates.json discovery/report.md; then
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            git fetch origin "$BRANCH"
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then
+              echo "Unable to query remote branch $BRANCH (git ls-remote exit $status)." >&2
+              exit 1
+            fi
+            echo "No remote $BRANCH branch; no PR to recover."
+            exit 0
+          fi
+
+          remote_ref="origin/$BRANCH"
+          if git diff --quiet origin/main "$remote_ref" -- discovery/candidates.json discovery/report.md; then
             number="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
             if [ -n "$number" ]; then
               gh pr close "$number" --comment "The automation branch no longer contains candidate changes." || true
             fi
-            echo "No candidate diff versus main; no PR created."
+            echo "No candidate diff versus main on the remote branch; no PR created."
             exit 0
           fi
 
-          diff_hash="$(git diff origin/main HEAD -- discovery/candidates.json discovery/report.md | sha256sum | awk '{print $1}')"
+          diff_hash="$(git diff origin/main "$remote_ref" -- discovery/candidates.json discovery/report.md | sha256sum | awk '{print $1}')"
           closed_for_diff="$(gh pr list --head "$BRANCH" --state closed --limit 100 --json number,body \
             --jq ".[] | select(.body != null and (.body | contains(\"<!-- automation-diff-sha256:$diff_hash -->\"))) | .number" | head -n1)"
           if [ -n "$closed_for_diff" ]; then
@@ -160,18 +173,18 @@ jobs:
             exit 0
           fi
 
-          head_sha="$(git rev-parse HEAD)"
+          head_sha="$(git rev-parse "$remote_ref")"
           closed_for_revision="$(gh pr list --head "$BRANCH" --state closed --json number,headRefOid \
             --jq ".[] | select(.headRefOid == \"$head_sha\") | .number" | head -n1)"
           if [ -n "$closed_for_revision" ]; then
-            echo "PR #$closed_for_revision was closed for this exact revision; not recreating it."
+            echo "PR #$closed_for_revision was closed for this exact remote revision; not recreating it."
             exit 0
           fi
 
           body_file="$(mktemp)"
           {
             echo "<!-- automation-diff-sha256:$diff_hash -->"
-            cat discovery/report.md
+            git show "$remote_ref:discovery/report.md"
           } > "$body_file"
           number="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
           if [ -z "$number" ]; then
@@ -187,7 +200,7 @@ jobs:
 
       - name: Upload discovery run report
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: discovery-run
           path: artifacts/discovery-run.json

@@ -45,7 +45,7 @@ jobs:
       - name: Create optional automation token
         id: app-token
         if: ${{ env.PROMOTE_APP_ID != '' && env.PROMOTE_APP_PRIVATE_KEY != '' }}
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
         with:
           app-id: ${{ env.PROMOTE_APP_ID }}
           private-key: ${{ env.PROMOTE_APP_PRIVATE_KEY }}
@@ -54,13 +54,13 @@ jobs:
           PROMOTE_APP_PRIVATE_KEY: ${{ secrets.PROMOTE_APP_PRIVATE_KEY }}
 
       - name: Check out repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           token: ${{ steps.app-token.outputs.token || github.token }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm
@@ -152,16 +152,29 @@ jobs:
         run: |
           set -euo pipefail
           git fetch origin main
-          if git diff --quiet origin/main HEAD -- catalog.json snapshot.json packs.json discovery/candidates.json; then
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            git fetch origin "$BRANCH"
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then
+              echo "Unable to query remote branch $BRANCH (git ls-remote exit $status)." >&2
+              exit 1
+            fi
+            echo "No remote $BRANCH branch; no PR to recover."
+            exit 0
+          fi
+
+          remote_ref="origin/$BRANCH"
+          if git diff --quiet origin/main "$remote_ref" -- catalog.json snapshot.json packs.json discovery/candidates.json; then
             number="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
             if [ -n "$number" ]; then
               gh pr close "$number" --comment "The promotion branch no longer contains catalog changes." || true
             fi
-            echo "No promotion diff versus main; no PR created."
+            echo "No promotion diff versus main on the remote branch; no PR created."
             exit 0
           fi
 
-          diff_hash="$(git diff origin/main HEAD -- catalog.json snapshot.json packs.json discovery/candidates.json | sha256sum | awk '{print $1}')"
+          diff_hash="$(git diff origin/main "$remote_ref" -- catalog.json snapshot.json packs.json discovery/candidates.json | sha256sum | awk '{print $1}')"
           closed_for_diff="$(gh pr list --head "$BRANCH" --state closed --limit 100 --json number,body \
             --jq ".[] | select(.body != null and (.body | contains(\"<!-- automation-diff-sha256:$diff_hash -->\"))) | .number" | head -n1)"
           if [ -n "$closed_for_diff" ]; then
@@ -169,17 +182,18 @@ jobs:
             exit 0
           fi
 
-          head_sha="$(git rev-parse HEAD)"
+          head_sha="$(git rev-parse "$remote_ref")"
           closed_for_revision="$(gh pr list --head "$BRANCH" --state closed --json number,headRefOid \
             --jq ".[] | select(.headRefOid == \"$head_sha\") | .number" | head -n1)"
           if [ -n "$closed_for_revision" ]; then
-            echo "PR #$closed_for_revision was closed for this exact revision; not recreating it."
+            echo "PR #$closed_for_revision was closed for this exact remote revision; not recreating it."
             exit 0
           fi
 
           promoted=false
+          git show "$remote_ref:discovery/candidates.json" > /tmp/remote-candidates.json
           if git show origin/main:discovery/candidates.json > /tmp/main-candidates.json 2>/dev/null; then
-            promoted="$(node -e 'const fs = require("fs"); const id = process.argv[1]; const current = JSON.parse(fs.readFileSync("discovery/candidates.json", "utf8")).candidates.find((entry) => entry.candidateId === id); const main = JSON.parse(fs.readFileSync("/tmp/main-candidates.json", "utf8")).candidates.find((entry) => entry.candidateId === id); console.log(current && current.status === "approved" && (!main || main.status !== "approved") ? "true" : "false");' "$CANDIDATE")"
+            promoted="$(node -e 'const fs = require("fs"); const id = process.argv[1]; const current = JSON.parse(fs.readFileSync("/tmp/remote-candidates.json", "utf8")).candidates.find((entry) => entry.candidateId === id); const main = JSON.parse(fs.readFileSync("/tmp/main-candidates.json", "utf8")).candidates.find((entry) => entry.candidateId === id); console.log(current && current.status === "approved" && (!main || main.status !== "approved") ? "true" : "false");' "$CANDIDATE")"
           fi
 
           marker="<!-- automation-diff-sha256:$diff_hash -->"
