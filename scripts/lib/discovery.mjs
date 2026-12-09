@@ -279,6 +279,7 @@ function skillNeedsCheck({
     candidateRevisionKey(sourceId, sourcePath, resolvedCommit)
   );
   if (stateSkill.status === "missing") return !hasCandidate;
+  if (stateSkill.status === "security-status") return !hasCandidate;
   if (stateSkill.status !== "complete") return true;
   if (stateSkill.commit !== resolvedCommit) return true;
   if (cataloged) {
@@ -524,17 +525,19 @@ export async function runDiscovery({
     const relevantPaths = allSkillPaths.filter((sourcePath) =>
       catalogPaths.has(sourcePath) ? source.discovery.includeUpdates !== false : source.discovery.includeNew !== false
     );
-    const pendingPaths = relevantPaths.filter((sourcePath) =>
-      skillNeedsCheck({
-        sourceId,
-        sourcePath,
-        stateSkill: nextStateSkills[sourcePath],
-        cataloged: existingBySourceKey.get(`${sourceId}:${sourcePath}`),
-        candidateRevisions,
-        resolvedCommit: resolved.commit,
-        configCurrent: sourceState.configFingerprint === configHash
-      })
-    );
+    const pendingPaths = force
+      ? relevantPaths
+      : relevantPaths.filter((sourcePath) =>
+          skillNeedsCheck({
+            sourceId,
+            sourcePath,
+            stateSkill: nextStateSkills[sourcePath],
+            cataloged: existingBySourceKey.get(`${sourceId}:${sourcePath}`),
+            candidateRevisions,
+            resolvedCommit: resolved.commit,
+            configCurrent: sourceState.configFingerprint === configHash
+          })
+        );
     const selectedPaths = [...pendingPaths]
       .sort(
         (a, b) =>
@@ -711,6 +714,97 @@ export async function runDiscovery({
             contentId: snapshot.integrity.contentId,
             lastCheckedRun: runCounter
           };
+          continue;
+        }
+
+        const securityStatusChange =
+          existingKeyMatches &&
+          contentUnchanged &&
+          !licenseChanged &&
+          securityChanged &&
+          existing.status === "active" &&
+          proposedSkill.security?.reviewStatus === "flagged";
+        if (securityStatusChange) {
+          const securitySkill = structuredClone(existing);
+          securitySkill.status = "needs-review";
+          securitySkill.statusNotes =
+            "New automated security findings require maintainer review at the pinned content revision.";
+          securitySkill.security = structuredClone(existing.security || proposedSkill.security);
+          securitySkill.security.reviewStatus = proposedSkill.security.reviewStatus;
+          securitySkill.security.structuralValidation = {
+            ...structuredClone(proposedSkill.security.structuralValidation),
+            commit: existing.source.commit
+          };
+          securitySkill.security.automatedScan = {
+            ...structuredClone(proposedSkill.security.automatedScan),
+            commit: existing.source.commit
+          };
+          securitySkill.security.knownConcerns = [
+            ...new Set([
+              ...(existing.security?.knownConcerns || []),
+              ...(proposedSkill.security.knownConcerns || [])
+            ])
+          ];
+          securitySkill.updatedAt = date;
+          securitySkill.featured = false;
+          candidates.push({
+            candidateId: `metadata-correction:${logicalId}:${resolved.commit}:security-status`,
+            kind: "metadata-correction",
+            status: "pending",
+            logicalId,
+            sourceId,
+            sourcePath,
+            title: `Security review required: ${securitySkill.displayName || securitySkill.id}`,
+            summary: `Automated security assessment changed for the pinned content at ${existing.source.commit.slice(0, 12)}...; downgrade to needs-review for maintainer review.`,
+            publisher: source.publisher,
+            source: {
+              repository: source.repository,
+              ref: source.ref,
+              commit: resolved.commit,
+              path: sourcePath,
+              entryPoint: "SKILL.md"
+            },
+            fromRevision: existing.source.commit,
+            toRevision: resolved.commit,
+            proposedSkill: securitySkill,
+            changes: {
+              filesAdded: [],
+              filesRemoved: [],
+              filesModified: [],
+              licenseChanged: false,
+              dependenciesChanged: false,
+              lifecycleChanged: true
+            },
+            evidence: {
+              reason: "New automated security findings require review without publishing changed content.",
+              securityStatus: true,
+              observedRevision: resolved.commit,
+              lastValidRevision: existing.source.commit,
+              contentId: existing.source.integrity?.contentId ?? null,
+              securitySummary: proposedSkill.security.automatedScan.summary,
+              scanCoverage: proposedSkill.security.automatedScan.coverage ?? null
+            },
+            observation: { runId: runCounter, observedAt: date, observedCommit: resolved.commit },
+            blockers: [],
+            reasons: [
+              "The pinned content is unchanged; only the published status is downgraded to needs-review."
+            ],
+            createdAt: date,
+            updatedAt: date,
+            approvedAt: null,
+            reviewNotes: null
+          });
+          candidateRevisions.add(candidateRevisionKey(sourceId, sourcePath, resolved.commit));
+          nextStateSkills[sourcePath] = {
+            status: "security-status",
+            commit: resolved.commit,
+            quickHash,
+            fingerprint,
+            licenseFingerprint,
+            contentId: snapshot.integrity.contentId,
+            lastCheckedRun: runCounter
+          };
+          sourceCandidates += 1;
           continue;
         }
 

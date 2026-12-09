@@ -137,6 +137,7 @@ function makeExisting(snapshot, commit = "b".repeat(40), { id = "demo/skills/dem
     id,
     name: path.split("/").at(-1),
     publisher: { id: "demo", name: "Demo", url: "https://github.com/demo" },
+    status: "active",
     source: { repository: "https://github.com/demo/skills", path, commit, integrity: snapshot.integrity },
     identity: { sourceId: "github:demo/skills", sourcePath: path },
     license: {
@@ -486,8 +487,59 @@ test("new security findings are reported for unchanged content", async () => {
   });
   assert.equal(result.candidates.length, 1);
   assert.equal(result.candidates[0].kind, "metadata-correction");
-  assert.equal(result.candidates[0].status, "blocked");
-  assert.ok(result.candidates[0].evidence.securityChanged);
+  assert.equal(result.candidates[0].status, "pending");
+  assert.equal(result.candidates[0].evidence.securityStatus, true);
+  assert.equal(result.candidates[0].proposedSkill.status, "needs-review");
+  assert.equal(result.candidates[0].proposedSkill.source.commit, "b".repeat(40));
+  assert.equal(result.candidates[0].proposedSkill.security.automatedScan.commit, "b".repeat(40));
+  assert.equal(result.candidates[0].proposedSkill.security.reviewStatus, "flagged");
+  assert.ok(result.candidates[0].evidence.securitySummary.high >= 1);
+  assert.equal(
+    result.state.sources["demo-official"].skills["skills/demo-a"].status,
+    "security-status"
+  );
+});
+
+test("force rechecks complete skills despite an unchanged state", async () => {
+  const snapshot = makeSnapshot();
+  const existing = makeExisting(snapshot, "a".repeat(40));
+  const provider = makeProvider({ commit: "a".repeat(40), snapshot });
+  let reads = 0;
+  const readSnapshot = provider.readSnapshot;
+  provider.readSnapshot = async (args) => {
+    reads += 1;
+    return readSnapshot(args);
+  };
+
+  const first = await runDiscovery({
+    sourcesDocument: sourcesDocument(),
+    catalog: { skills: [existing] },
+    provider,
+    date: DATE
+  });
+  assert.equal(first.candidates.length, 0);
+  assert.equal(reads, 1);
+
+  const second = await runDiscovery({
+    sourcesDocument: sourcesDocument(),
+    catalog: { skills: [existing] },
+    provider,
+    state: first.state,
+    date: DATE
+  });
+  assert.equal(second.candidates.length, 0);
+  assert.equal(reads, 1);
+
+  const forced = await runDiscovery({
+    sourcesDocument: sourcesDocument(),
+    catalog: { skills: [existing] },
+    provider,
+    state: second.state,
+    date: DATE,
+    force: true
+  });
+  assert.equal(forced.candidates.length, 0);
+  assert.equal(reads, 2);
 });
 
 test("an unchanged security outcome does not create a candidate", async () => {
