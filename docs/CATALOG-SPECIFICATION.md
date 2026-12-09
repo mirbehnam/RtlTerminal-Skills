@@ -546,6 +546,7 @@ Rules:
 - `automatedScan.status: completed` requires `tool`, `checkedAt`, `commit`, `scope` and `summary`.
 - `automatedScan.status: partial` requires the same fields plus `coverage.incomplete: true`, `reviewStatus: flagged` and a known concern.
 - `automatedScan.coverage.complete` MUST equal `!coverage.incomplete`; `coverage.scannedFiles` MUST equal `scannedFiles`; `eligibleFiles` cannot be smaller than `scannedFiles`.
+- `coverage.complete` means every eligible text file was scanned. Binary, unsupported and oversized files are reported separately and are never treated as reviewed or safe.
 - A `completed` scan with `coverage.incomplete: true`, or a `partial` scan with `coverage.incomplete: false`, is invalid.
 - The scanner is bounded static analysis. It does not execute content, prove safety or detect every prompt-injection pattern.
 - High or critical scan findings require `reviewStatus: flagged` and a known concern.

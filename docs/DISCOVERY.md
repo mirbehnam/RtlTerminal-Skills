@@ -254,6 +254,7 @@ Lifecycle states are never changed automatically by a failed network check.
 - No skill script is executed.
 - High-severity static findings block a candidate.
 - Scan coverage records total, eligible, scanned, skipped, binary, unsupported and oversized files, plus truncated findings.
+- `coverage.complete` means every eligible text file was scanned. Binary, unsupported and oversized files are reported separately and are not treated as reviewed.
 - An incomplete scan is marked `partial`, flagged for maintainer review and blocks active promotion.
 - Reaching the findings limit is never reported as a complete scan.
 
