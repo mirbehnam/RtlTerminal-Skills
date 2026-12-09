@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
-import crypto from "node:crypto";
 import { ROOT, readJson } from "./lib/repository.mjs";
-
-const NAME_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+import { readSkillSnapshot, UpstreamError } from "./lib/skill-source.mjs";
+import { extractFrontmatter, validateNameMatchesDirectory } from "./lib/frontmatter.mjs";
+import { verifyLicenseText } from "./lib/license.mjs";
+import { boundedFetch, mapLimit } from "./lib/http.mjs";
 
 function parseArgs(argv) {
-  const options = { json: false, strict: false, output: null, only: null, concurrency: 4 };
+  const options = { json: false, strict: false, output: null, only: null, concurrency: 2, quick: false };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     if (arg === "--json") options.json = true;
@@ -15,6 +16,7 @@ function parseArgs(argv) {
     else if (arg === "--output") options.output = argv[++index];
     else if (arg === "--only") options.only = argv[++index];
     else if (arg === "--concurrency") options.concurrency = Number(argv[++index]);
+    else if (arg === "--quick") options.quick = true;
     else throw new Error(`Unknown argument: ${arg}`);
   }
   if (!Number.isInteger(options.concurrency) || options.concurrency < 1 || options.concurrency > 8) {
@@ -23,158 +25,118 @@ function parseArgs(argv) {
   return options;
 }
 
-function parseFrontmatter(text) {
-  if (!text.startsWith("---")) return { valid: false, error: "Missing YAML frontmatter." };
-  const end = text.indexOf("\n---", 3);
-  if (end === -1) return { valid: false, error: "Unterminated YAML frontmatter." };
-  const frontmatter = text.slice(4, end);
-  const lines = frontmatter.split(/\r?\n/);
-  let name = null;
-  let description = "";
-  let mode = null;
-  for (const line of lines) {
-    const pair = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
-    if (pair) {
-      if (pair[1] === "name") name = pair[2].trim().replace(/^['"]|['"]$/g, "");
-      if (pair[1] === "description") {
-        const value = pair[2].trim();
-        if (["|", "|-", ">", ">-"].includes(value)) {
-          mode = "description";
-          description = "";
-        } else {
-          mode = null;
-          description = value.replace(/^['"]|['"]$/g, "");
-        }
-      } else if (mode === "description") {
-        mode = null;
-      }
-    } else if (mode === "description") {
-      description += `${description ? " " : ""}${line.trim()}`;
-    }
+function statusFor(error) {
+  if (error instanceof UpstreamError) {
+    if (error.code === "rate-limited") return "rate-limited";
+    if (error.status === 404) return "temporarily-unavailable";
+    if (error.code === "missing-entry") return "invalid-format";
   }
-  return { valid: true, name, description: description.trim() };
+  if (error?.name === "TimeoutError") return "temporarily-unavailable";
+  return "unknown";
 }
 
-async function fetchText(url, timeoutMs = 15000, maxBytes = 2 * 1024 * 1024) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const response = await fetch(url, {
-      headers: { "User-Agent": "rtl-terminal-skills-upstream-check/0.1" },
-      redirect: "follow",
-      signal: controller.signal
-    });
-    if (!response.ok) return { response, buffer: null, bytes: 0 };
-    const chunks = [];
-    let bytes = 0;
-    if (response.body) {
-      const reader = response.body.getReader();
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        bytes += value.byteLength;
-        if (bytes > maxBytes) {
-          await reader.cancel();
-          throw new Error(`Response exceeded maxBytes (${maxBytes}).`);
-        }
-        chunks.push(Buffer.from(value));
-      }
-    }
-    return { response, buffer: Buffer.concat(chunks), bytes };
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
-async function checkLicense(url) {
-  if (!url) return { checked: false, ok: null };
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 10000);
-  try {
-    const response = await fetch(url, {
-      method: "HEAD",
-      headers: { "User-Agent": "rtl-terminal-skills-upstream-check/0.1" },
-      redirect: "follow",
-      signal: controller.signal
-    });
-    return { checked: true, ok: response.ok, httpStatus: response.status };
-  } catch (error) {
-    return { checked: true, ok: false, error: error instanceof Error ? error.message : String(error) };
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
-async function checkSkill(skill) {
+async function checkQuick(skill) {
   const source = skill.source;
+  const repoPath = source.repository.replace("https://github.com/", "");
+  const url = `https://raw.githubusercontent.com/${repoPath}/${source.commit}/${source.path}/${source.entryPoint}`;
+  const result = await boundedFetch(url, {
+    allowedHosts: ["raw.githubusercontent.com"],
+    timeoutMs: 15000,
+    maxBytes: 2 * 1024 * 1024
+  });
+  if (!result.ok) {
+    throw new UpstreamError(`HTTP ${result.status}`, { status: result.status });
+  }
+  const text = result.buffer.toString("utf8");
+  const frontmatter = extractFrontmatter(result.buffer);
+  const nameMatches = frontmatter.ok && validateNameMatchesDirectory(frontmatter.name, source.path);
+  return {
+    ok: frontmatter.ok && nameMatches,
+    status: frontmatter.ok && nameMatches ? "healthy" : "invalid-format",
+    httpStatus: result.status,
+    frontmatter: {
+      valid: frontmatter.ok,
+      nameMatches,
+      errors: frontmatter.errors || []
+    },
+    text
+  };
+}
+
+async function checkSkill(skill, options) {
   const base = {
     id: skill.id,
-    name: skill.name,
-    commit: source.commit,
-    path: source.path
+    commit: skill.source.commit,
+    path: skill.source.path
   };
-
-  if (source.provider !== "github" || source.type !== "git") {
-    return { ...base, ok: null, status: "skipped", reason: "Only pinned GitHub git sources are supported." };
-  }
-
-  const repoPath = source.repository.replace("https://github.com/", "");
-  const entryPointUrl = `https://raw.githubusercontent.com/${repoPath}/${source.commit}/${source.path}/${source.entryPoint}`;
   try {
-    const { response, buffer, bytes } = await fetchText(entryPointUrl);
-    if (!response.ok) {
-      return { ...base, ok: false, status: "failed", url: entryPointUrl, httpStatus: response.status };
+    if (skill.source.provider !== "github" || skill.source.type !== "git") {
+      return { ...base, ok: null, status: "unsupported-schema", reason: "Only pinned GitHub git sources are supported." };
     }
-    const text = buffer.toString("utf8");
-    const hash = `sha256:${crypto.createHash("sha256").update(buffer).digest("hex")}`;
-    const frontmatter = parseFrontmatter(text);
-    const expectedDir = source.path.split("/").at(-1);
-    const nameMatches = frontmatter.name === skill.name && frontmatter.name === expectedDir;
-    const descriptionLength = frontmatter.description.length;
-    const frontmatterValid =
-      frontmatter.valid && nameMatches && NAME_PATTERN.test(frontmatter.name || "") &&
-      descriptionLength >= 1 && descriptionLength <= 1024;
-    const hashMatches = hash === source.contentHash;
-    const license = await checkLicense(skill.license?.url);
+
+    if (options.quick) {
+      const quick = await checkQuick(skill);
+      return { ...base, ...quick };
+    }
+
+    const snapshot = await readSkillSnapshot({
+      repository: skill.source.repository,
+      commit: skill.source.commit,
+      path: skill.source.path,
+      entryPoint: skill.source.entryPoint,
+      limits: {
+        concurrency: 4,
+        maxFiles: 2000,
+        maxFileBytes: 2 * 1024 * 1024,
+        maxTotalBytes: 64 * 1024 * 1024,
+        timeoutMs: 20000
+      },
+      licensePath: skill.license.path,
+      licenseScope: skill.license.path?.startsWith(`${skill.source.path}/`) ? "skill-directory" : "repository-root"
+    });
+
+    const frontmatter = extractFrontmatter(snapshot.entryPointText);
+    const nameMatches = frontmatter.ok && validateNameMatchesDirectory(frontmatter.name, skill.source.path);
+    const frontmatterValid = frontmatter.ok && nameMatches;
+    const entryPointMatches = snapshot.integrity.entryPointHash === skill.source.contentHash;
+    const integrityMatches = snapshot.integrity.contentId === skill.source.integrity?.contentId;
+    const license = snapshot.license
+      ? verifyLicenseText({ declaredSpdx: skill.license.spdx, text: snapshot.license.text, path: snapshot.license.path })
+      : { status: "unknown", detectedSpdx: null, declaredSpdx: skill.license.spdx };
+
+    let status = "healthy";
+    if (!frontmatterValid) status = "invalid-format";
+    else if (!entryPointMatches || !integrityMatches) status = "integrity-mismatch";
+    else if (license.status !== "matched") status = "license-changed";
+    const ok = status === "healthy";
+
     return {
       ...base,
-      ok: hashMatches && frontmatterValid && license.ok !== false,
-      status: hashMatches && frontmatterValid && license.ok !== false ? "healthy" : "failed",
-      url: entryPointUrl,
-      httpStatus: response.status,
-      bytes,
-      expectedHash: source.contentHash,
-      actualHash: hash,
-      hashMatches,
-      nameMatches,
-      descriptionLength,
-      frontmatterValid,
+      ok,
+      status,
+      httpStatus: 200,
+      files: snapshot.integrity.fileCount,
+      bytes: snapshot.integrity.totalBytes,
+      expectedContentId: skill.source.integrity?.contentId ?? null,
+      actualContentId: snapshot.integrity.contentId,
+      integrityMatches,
+      entryPointMatches,
+      frontmatter: {
+        valid: frontmatterValid,
+        nameMatches,
+        errors: frontmatter.errors || []
+      },
       license
     };
   } catch (error) {
     return {
       ...base,
       ok: false,
-      status: "failed",
-      url: entryPointUrl,
+      status: statusFor(error),
+      httpStatus: error instanceof UpstreamError ? error.status : null,
       error: error instanceof Error ? error.message : String(error)
     };
   }
-}
-
-async function mapLimit(items, limit, worker) {
-  const results = new Array(items.length);
-  let next = 0;
-  async function run() {
-    while (true) {
-      const index = next;
-      next += 1;
-      if (index >= items.length) return;
-      results[index] = await worker(items[index]);
-    }
-  }
-  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, run));
-  return results;
 }
 
 let options;
@@ -192,11 +154,12 @@ if (selected.length === 0) {
   process.exit(2);
 }
 
-const results = await mapLimit(selected, options.concurrency, checkSkill);
+const results = await mapLimit(selected, options.concurrency, (skill) => checkSkill(skill, options));
 const report = {
   generatedAt: new Date().toISOString(),
+  mode: options.quick ? "quick" : "full",
   checked: results.length,
-  healthy: results.filter((result) => result.ok === true).length,
+  healthy: results.filter((result) => result.status === "healthy").length,
   failed: results.filter((result) => result.ok === false).length,
   skipped: results.filter((result) => result.ok === null).length,
   results
@@ -210,16 +173,16 @@ if (options.json) {
   process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
 } else {
   for (const result of results) {
-    const label = result.ok === true ? "OK" : result.ok === false ? "FAIL" : "SKIP";
-    const reason =
+    const label = result.status === "healthy" ? "OK" : result.ok === null ? "SKIP" : "FAIL";
+    const detail =
       result.error ||
-      (result.hashMatches === false ? "entrypoint hash mismatch" : null) ||
-      (result.frontmatterValid === false ? "frontmatter validation failed" : null) ||
-      (result.license?.ok === false ? "license URL unavailable" : null) ||
-      (result.httpStatus ? `HTTP ${result.httpStatus}` : result.reason || "");
-    console.log(`[${label}] ${result.id}${reason ? ` — ${reason}` : ""}`);
+      (result.status === "integrity-mismatch" ? "content manifest mismatch" : null) ||
+      (result.status === "license-changed" ? `license ${result.license?.status || "mismatch"}` : null) ||
+      (result.status === "invalid-format" ? "frontmatter invalid" : null) ||
+      `HTTP ${result.httpStatus ?? "unknown"}`;
+    console.log(`[${label}] ${result.id} — ${result.status}: ${detail}`);
   }
-  console.log(`\n${report.healthy}/${report.checked} pinned entries verified; ${report.failed} failed; ${report.skipped} skipped.`);
+  console.log(`\n${report.healthy}/${report.checked} verified; ${report.failed} failed; ${report.skipped} skipped.`);
 }
 
 if (options.strict && report.failed > 0) process.exitCode = 1;

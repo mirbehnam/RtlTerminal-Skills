@@ -49,6 +49,7 @@ jobs:
             dist/categories.json \
             dist/sources.json \
             dist/packs.json \
+            dist/snapshot.json \
             dist/manifest.json \
             dist/SHA256SUMS \
             dist/LICENSE \

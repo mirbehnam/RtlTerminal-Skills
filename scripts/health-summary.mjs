@@ -16,13 +16,12 @@ console.log("## Catalog health\n");
 
 if (sourceReport) {
   console.log(
-    `External sources: **${sourceReport.healthy} healthy**, ${sourceReport.failed} failed, ${sourceReport.skipped} skipped.\n`
+    `External sources: **${sourceReport.healthy} healthy**, ${sourceReport.failed} failed, ${sourceReport.skipped} skipped/unsupported.\n`
   );
   console.log("| Source | Status | HTTP | Bytes |");
   console.log("| --- | --- | ---: | ---: |");
   for (const result of sourceReport.results || []) {
-    const status = result.ok === true ? "healthy" : result.ok === false ? "failed" : "skipped";
-    console.log(`| ${result.id} | ${status} | ${result.httpStatus ?? "—"} | ${result.bytes ?? "—"} |`);
+    console.log(`| ${result.id} | ${result.status} | ${result.httpStatus ?? "—"} | ${result.bytes ?? "—"} |`);
   }
   console.log("");
 } else {
@@ -35,16 +34,16 @@ if (upstreamReport) {
   );
   const failures = (upstreamReport.results || []).filter((result) => result.ok === false);
   if (failures.length > 0) {
-    console.log("| Skill | Reason |");
-    console.log("| --- | --- |");
+    console.log("| Skill | Status | Detail |");
+    console.log("| --- | --- | --- |");
     for (const failure of failures) {
-      const reason =
+      const detail =
         failure.error ||
-        (failure.hashMatches === false ? "hash mismatch" : null) ||
-        (failure.frontmatterValid === false ? "frontmatter invalid" : null) ||
-        (failure.license?.ok === false ? "license unavailable" : null) ||
+        (failure.status === "integrity-mismatch" ? "content manifest mismatch" : null) ||
+        (failure.status === "license-changed" ? `license ${failure.license?.status || "mismatch"}` : null) ||
+        (failure.status === "invalid-format" ? "frontmatter invalid" : null) ||
         `HTTP ${failure.httpStatus ?? "unknown"}`;
-      console.log(`| ${failure.id} | ${reason} |`);
+      console.log(`| ${failure.id} | ${failure.status} | ${detail} |`);
     }
     console.log("");
   }
@@ -52,4 +51,4 @@ if (upstreamReport) {
   console.log("Pinned upstream report unavailable.\n");
 }
 
-console.log("> Health is a point-in-time report. Failures do not remove catalog entries automatically.");
+console.log("> Health is a point-in-time report. Failures never remove catalog entries automatically.");

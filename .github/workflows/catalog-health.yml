@@ -16,7 +16,7 @@ jobs:
   health:
     name: Bounded source and upstream checks
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Check out repository
@@ -37,11 +37,9 @@ jobs:
         run: npm run validate
 
       - name: Check external catalog sources
-        continue-on-error: true
         run: npm run check:sources -- --json --output artifacts/source-health.json
 
-      - name: Verify pinned entry points, hashes and licenses
-        continue-on-error: true
+      - name: Verify pinned full content, licenses and entry points
         run: npm run check:upstream -- --json --output artifacts/upstream-health.json
 
       - name: Write job summary
@@ -56,3 +54,7 @@ jobs:
           path: artifacts/
           if-no-files-found: warn
           retention-days: 14
+
+      - name: Enforce health gate
+        if: always()
+        run: node scripts/health-gate.mjs artifacts/source-health.json artifacts/upstream-health.json

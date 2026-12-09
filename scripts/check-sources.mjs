@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { ROOT, readJson } from "./lib/repository.mjs";
+import { boundedFetch, GITHUB_HOSTS } from "./lib/http.mjs";
 
 function parseArgs(argv) {
   const options = { json: false, strict: false, output: null, only: null };
@@ -17,57 +18,47 @@ function parseArgs(argv) {
   return options;
 }
 
-async function fetchBounded(url, timeoutMs, maxBytes) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const response = await fetch(url, {
-      headers: { "User-Agent": "rtl-terminal-skills-source-health/0.1" },
-      redirect: "follow",
-      signal: controller.signal
-    });
-    const chunks = [];
-    let bytes = 0;
-    if (response.body) {
-      const reader = response.body.getReader();
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        bytes += value.byteLength;
-        if (bytes > maxBytes) {
-          await reader.cancel();
-          throw new Error(`Response exceeded maxBytes (${maxBytes}).`);
-        }
-        chunks.push(Buffer.from(value));
-      }
-    }
-    return {
-      response,
-      buffer: Buffer.concat(chunks),
-      bytes
-    };
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
 function validatePayload(source, text) {
   if (source.catalogFormat === "custom-json") {
-    const parsed = JSON.parse(text);
-    if (!Array.isArray(parsed.skills)) return { valid: false, error: "Missing skills[] array." };
-    return { valid: true, reportedTotal: parsed.total ?? parsed.skills.length };
+    let parsed;
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      return { status: "invalid-format", error: "Response is not valid JSON." };
+    }
+    if (!Array.isArray(parsed.skills)) {
+      return { status: "invalid-format", error: "Missing skills[] array." };
+    }
+    return { status: "healthy", reportedTotal: parsed.total ?? parsed.skills.length };
   }
   if (source.catalogFormat === "rtl-terminal-catalog-v1") {
-    const parsed = JSON.parse(text);
-    if (parsed.schemaVersion !== 1) return { valid: false, error: "schemaVersion is not 1." };
-    if (!Array.isArray(parsed.skills)) return { valid: false, error: "Missing skills[] array." };
-    return { valid: true, reportedTotal: parsed.skills.length };
+    let parsed;
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      return { status: "invalid-format", error: "Response is not valid JSON." };
+    }
+    if (parsed.schemaVersion !== 1) {
+      return { status: "unsupported-schema", error: `Unsupported schemaVersion: ${parsed.schemaVersion}` };
+    }
+    if (!Array.isArray(parsed.skills)) {
+      return { status: "invalid-format", error: "Missing skills[] array." };
+    }
+    return { status: "healthy", reportedTotal: parsed.skills.length };
   }
   if (source.catalogFormat === "markdown-awesome-list") {
-    if (text.trim().length === 0) return { valid: false, error: "Empty Markdown document." };
-    return { valid: true, reportedTotal: null };
+    if (text.trim().length === 0) return { status: "invalid-format", error: "Empty Markdown document." };
+    return { status: "healthy", reportedTotal: null };
   }
-  return { valid: false, error: `No health validator for format ${source.catalogFormat}.` };
+  return { status: "unsupported-schema", error: `No health validator for format ${source.catalogFormat}.` };
+}
+
+function statusForHttp(status) {
+  if (status === 403 || status === 429) return "rate-limited";
+  if (status === 404) return "temporarily-unavailable";
+  if (status >= 500) return "temporarily-unavailable";
+  if (status >= 400) return "unknown";
+  return "unknown";
 }
 
 async function checkSource(source) {
@@ -77,49 +68,49 @@ async function checkSource(source) {
       id: source.id,
       url: null,
       ok: null,
-      status: "skipped",
+      status: "unsupported",
       checkedAt,
       reason: "No verified machine-readable catalog URL is published for this source."
     };
   }
 
   try {
-    const { response, buffer, bytes } = await fetchBounded(
-      source.catalogUrl,
-      source.refreshPolicy.timeoutMs,
-      source.refreshPolicy.maxBytes
-    );
-    const text = buffer.toString("utf8");
-    let payload = { valid: false, error: null };
-    if (response.ok) {
-      try {
-        payload = validatePayload(source, text);
-      } catch (error) {
-        payload = { valid: false, error: error instanceof Error ? error.message : String(error) };
-      }
-    }
+    const hostname = new URL(source.catalogUrl).hostname;
+    const result = await boundedFetch(source.catalogUrl, {
+      allowedHosts: [...new Set([hostname, ...GITHUB_HOSTS])],
+      timeoutMs: source.refreshPolicy.timeoutMs,
+      maxBytes: source.refreshPolicy.maxBytes,
+      retries: 1
+    });
+    const text = result.buffer.toString("utf8");
+    const payload = result.ok
+      ? validatePayload(source, text)
+      : { status: statusForHttp(result.status), error: `HTTP ${result.status}` };
+
     return {
       id: source.id,
       url: source.catalogUrl,
-      ok: response.ok && payload.valid,
-      status: response.ok && payload.valid ? "healthy" : "failed",
+      ok: result.ok && payload.status === "healthy",
+      status: result.ok ? payload.status : payload.status,
       checkedAt,
-      httpStatus: response.status,
-      bytes,
-      contentType: response.headers.get("content-type"),
-      etag: response.headers.get("etag"),
-      lastModified: response.headers.get("last-modified"),
-      sha256: `sha256:${crypto.createHash("sha256").update(buffer).digest("hex")}`,
-      formatValid: payload.valid,
+      httpStatus: result.status,
+      bytes: result.bytes,
+      contentType: result.headers.get("content-type"),
+      etag: result.headers.get("etag"),
+      lastModified: result.headers.get("last-modified"),
+      sha256: `sha256:${crypto.createHash("sha256").update(result.buffer).digest("hex")}`,
+      formatValid: payload.status === "healthy",
       reportedTotal: payload.reportedTotal ?? null,
       error: payload.error
     };
   } catch (error) {
+    const name = error?.name;
+    const status = name === "TimeoutError" ? "temporarily-unavailable" : "unknown";
     return {
       id: source.id,
       url: source.catalogUrl,
       ok: false,
-      status: "failed",
+      status,
       checkedAt,
       httpStatus: null,
       error: error instanceof Error ? error.message : String(error)
@@ -147,18 +138,19 @@ for (const source of selected) {
   const result = await checkSource(source);
   results.push(result);
   if (!options.json) {
-    const status = result.ok === true ? "OK" : result.ok === false ? "FAIL" : "SKIP";
-    const detail = result.error ? ` — ${result.error}` : result.httpStatus ? ` — HTTP ${result.httpStatus}` : "";
-    console.log(`[${status}] ${result.id}${detail}`);
+    console.log(`[${result.status.toUpperCase()}] ${result.id}${result.error ? ` — ${result.error}` : ""}`);
   }
 }
 
+const statusCounts = {};
+for (const result of results) statusCounts[result.status] = (statusCounts[result.status] || 0) + 1;
 const report = {
   generatedAt: new Date().toISOString(),
-  networkChecks: results.length,
-  healthy: results.filter((result) => result.ok === true).length,
+  networkChecks: results.filter((result) => result.url).length,
+  healthy: statusCounts.healthy || 0,
   failed: results.filter((result) => result.ok === false).length,
   skipped: results.filter((result) => result.ok === null).length,
+  statusCounts,
   results
 };
 
