@@ -14076,18 +14076,18 @@
             "scannedBytes": 1102915,
             "findings": [
               {
-                "rule": "private-network-target",
-                "severity": "medium",
-                "file": "scripts/literal-media-paths.test.mjs",
-                "line": 236,
-                "message": "Targets localhost, a private network address or a metadata endpoint."
-              },
-              {
                 "rule": "privilege-escalation",
                 "severity": "medium",
                 "file": "scripts/plugin-cli.mjs",
                 "line": 133,
                 "message": "References privilege escalation or elevated execution."
+              },
+              {
+                "rule": "private-network-target",
+                "severity": "medium",
+                "file": "scripts/literal-media-paths.test.mjs",
+                "line": 236,
+                "message": "Targets localhost, a private network address or a metadata endpoint."
               },
               {
                 "rule": "private-network-target",
