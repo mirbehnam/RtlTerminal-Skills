@@ -1,4 +1,4 @@
-# Discovery Report - 2026-12-10
+# Discovery Report - 2026-12-11
 
 Run status: **completed**. Candidate limit: 20. Candidates are review artifacts and are not installable.
 
@@ -8,10 +8,10 @@ Run status: **completed**. Candidate limit: 20. Candidates are review artifacts 
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | anthropic-official | unchanged | c82f95bc9d46 | c82f95bc9d46 | - | - | 0 | - | - |
 | openai-official | unchanged | 49f948faa925 | 49f948faa925 | - | - | 0 | - | - |
-| vercel-agent-browser | checked | fd77245d0d28 | fd77245d0d28 | 1 | 1 | 0 | 0 | 0 |
-| vercel-agent-desktop | checked | 2740d38a7db1 | 2740d38a7db1 | 5 | 5 | 5 | 0 | 0 |
-| microsoft-playwright-cli | checked | 783ef86e2b59 | 783ef86e2b59 | 1 | 1 | 1 | 0 | 0 |
-| heygen-hyperframes | checked | 221e7ce5fe2a | 221e7ce5fe2a | 9 | 9 | 8 | 0 | 0 |
+| vercel-agent-browser | checked | 773f26e7a891 | 773f26e7a891 | 1 | 1 | 0 | 0 | 0 |
+| vercel-agent-desktop | checked | 4a6ac0680c5c | 4a6ac0680c5c | 5 | 5 | 5 | 0 | 0 |
+| microsoft-playwright-cli | checked | 9d4d8e9a9070 | 9d4d8e9a9070 | 1 | 1 | 1 | 0 | 0 |
+| heygen-hyperframes | checked | 18d67e145a3e | 18d67e145a3e | 9 | 9 | 8 | 0 | 0 |
 
 ## Candidates
 
