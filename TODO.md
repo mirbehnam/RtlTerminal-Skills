@@ -6,7 +6,17 @@ This file is the authoritative development state for the **self-maintaining, pro
 **Milestone 1 target:** catalog `0.2.0`, schema `1`, discovery/candidate pipeline, independent revisions, full content integrity, snapshot consistency, automated PRs and honest health reporting.<br>
 **Milestone 2 target:** catalog `0.3.0`, schema `2`, corrected license tracking, retries, revision ordering, candidate security, PR recovery, transactional promotion and stable consumer contract.
 
-**Current status (2026-12-12):** catalog `0.3.1`, schema `2`, 24 published skills, 37 candidate records (14 pending, 23 superseded); PR #5 is open with 16 pending candidates. 95 offline tests pass. The scheduled Discovery cache is isolated in `$RUNNER_TEMP`, batch review/promotion is implemented with a draft `automation/catalog-batch` workflow, and the last verified CI commit is `fe53e9d`. Required owner actions, candidate review/merge and release approval remain.
+**Current status (2026-12-12)** ? The published catalog remains at `0.3.1`. The catalog and both local batch outputs passed all 100 tests and snapshot checks. The corrected batch is pending live upstream verification and PR review.
+
+## Catalog evolution and batch regression (2026-12-12)
+
+- [x] Audit all nine test suites. Keep production schema, semantic, integrity, reference, formatting and snapshot checks. Use isolated temporary repositories for discovery, promotion, lifecycle, security and validation mutations.
+- [x] Run the batch CLI with deterministic upstream responses and full hash, license and scan verification. Validate the output and replay stale pending records against approvals at a later date without changing files.
+- [x] Preserve curated metadata and featured placement during updates. Prevent a stale active proposal from reversing a security downgrade.
+- [x] Reconcile by candidate ID. Preserve approvals, rejections, explicit supersession and review history. Test the Git merge of main into discovery and stop on conflicts outside the queue.
+- [x] Reproduce the [failed run](https://github.com/mirbehnam/RtlTerminal-Skills/actions/runs/48892925281) locally with discovery commit `3949d50`. The original batch promoted 15 entries and skipped one. The corrected batch promoted 16 (11 additions and 5 updates), then zero on replay. Both `0.4.0` outputs contained 35 skills and passed the offline checks and local bundle build. This replay used recorded candidate evidence in isolated copies.
+- [x] Confirm the optional HeyGen service in [media-use SKILL.md, lines 36?40](https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/skills/media-use/SKILL.md#L36-L40). The downloaded entry point matched the candidate SHA-256 `c000156054dfac90cf6f23ca79c30fd50f6392b39675d2a59bc35a9cb76203ad`. Discovery retained the dependency but cleared the service list. The fix carries forward the curated disclosure. Missing service evidence still fails `skill.dependencies.service`.
+- [ ] Verify the corrected branch in GitHub Actions and rerun batch promotion with live upstream checks after integration. Review the draft PR before merging. Release approval remains separate.
 
 ---
 
