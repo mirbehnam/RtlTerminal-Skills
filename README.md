@@ -135,6 +135,7 @@ npm run snapshot:check                         # snapshot is current
 npm run check:sources                          # external catalog formats and health
 npm run check:upstream -- --strict             # full manifests, hashes, frontmatter and license text
 npm run discovery:dry                          # discover candidates without writing
+npm run batch:promote -- --source-candidates discovery/candidates.json --dry-run  # review eligible batch
 npm run verify:skill -- --skill <id> --dir <dir>  # verify a downloaded skill directory
 npm run build:release -- --expect-tag v0.3.1   # deterministic release bundle in dist/
 ```

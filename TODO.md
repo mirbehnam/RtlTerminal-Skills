@@ -6,7 +6,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 **Milestone 1 target:** catalog `0.2.0`, schema `1`, discovery/candidate pipeline, independent revisions, full content integrity, snapshot consistency, automated PRs and honest health reporting.<br>
 **Milestone 2 target:** catalog `0.3.0`, schema `2`, corrected license tracking, retries, revision ordering, candidate security, PR recovery, transactional promotion and stable consumer contract.
 
-**Current status (2026-12-09):** catalog `0.3.1`, schema `2`, 24 published skills, 37 candidate records (14 pending, 23 superseded). 81 offline tests pass; all 24 entries were re-enriched with scan coverage metadata; snapshot/catalog/candidates match the remote raw files; latest GitHub Actions **Validate catalog** and **Validate automation branch** succeeded on `1966943`; full upstream 24/24 and source health 4 healthy + 1 unsupported. Required owner actions, candidate review/promotion and release approval remain.
+**Current status (2026-12-12):** catalog `0.3.1`, schema `2`, 24 published skills, 37 candidate records (14 pending, 23 superseded); PR #5 is open with 16 pending candidates. 95 offline tests pass. The scheduled Discovery cache is isolated in `$RUNNER_TEMP`, batch review/promotion is implemented with a draft `automation/catalog-batch` workflow, and the last verified CI commit is `fe53e9d`. Required owner actions, candidate review/merge and release approval remain.
 
 ---
 
@@ -401,7 +401,64 @@ Baseline reviewed commit: `9ef8419d5fcab8ef893d1bdd30bf8ffe25a9f7b7`. This miles
 - 2026-12-09: Created the final operational-fixes milestone from the reviewed `9ef8419` baseline.
 - 2026-12-09: Fixed force discovery, remote-based PR recovery, security-status downgrades for published skills, and pinned critical Actions.
 - 2026-12-09: Refreshed discovery for a new HeyGen revision; queue is now 37 records (14 pending, 23 superseded).
-- 2026-12-09: Integrated the owner-merged discovery queue update, pushed `1966943`, and verified **Validate catalog** plus **Validate automation branch** success. Owner-dispatched Discovery, Catalog Health and Promote dry-run runs also succeeded.
+- 2026-12-09: Integrated the owner-merged discovery queue update, pushed `fe53e9d`, and verified **Validate catalog** plus **Validate automation branch** success. Owner-dispatched Discovery, Catalog Health and Promote dry-run runs also succeeded.
+
+---
+
+# Milestone 5 — Discovery Automation & Batch Review
+
+Baseline reviewed commit: `135eac8`. This milestone fixes the scheduled Discovery checkout failure and adds a safe batch review path without changing the catalog schema.
+
+## M5.1 Discovery cache isolation
+
+- [x] Move incremental state cache out of the Git working tree
+- [x] Prepare the automation branch before applying cached state
+- [x] Compare cached and repository `runCounter` and prefer the newer state
+- [x] Ignore invalid or missing cache without deleting candidates
+- [x] Save state back to the temp cache path after discovery
+- [x] Preserve incremental processing, force, retry, fairness and candidate history
+- [x] Add cache precedence, fallback and workflow-order regression tests
+
+## M5.2 Batch review and promotion
+
+- [x] Add `batch:promote` with dry-run and write modes
+- [x] Revalidate source identity, revision, integrity, license and security evidence
+- [x] Revalidate upstream content, license hash and fresh scan before promotion
+- [x] Suggest categories for new skills; keep valid existing categories
+- [x] Skip blocked, stale, ambiguous, invalid or low-confidence candidates with reasons
+- [x] Preserve skipped active candidates in the queue
+- [x] Bump catalog version once per batch
+- [x] Write catalog, candidate approvals, superseded history and snapshot transactionally
+- [x] Add batch success, dry-run, limit, rollback and category tests
+
+## M5.3 Scheduled automation
+
+- [x] Add **Batch promotion review** workflow after successful scheduled Discovery
+- [x] Consume the latest discovery branch candidate queue
+- [x] Reuse/update one draft `automation/catalog-batch` PR
+- [x] No commit or PR when nothing changes
+- [x] Content-addressed closed-PR protection and remote-based recovery
+- [x] Keep single-candidate promotion for exceptional manual use
+- [x] Preserve PR #5 candidate history; do not merge it automatically
+- [x] Keep weekly Catalog Health schedule
+
+## M5.4 Operational verification
+
+- [x] Run all offline tests, validation, snapshot and release checks
+- [x] Parse all workflow YAML and shell blocks
+- [x] Run a local batch dry-run against the current candidate queue
+- [x] Confirm batch dry-run selects 15 candidates and skips the heygen media-use evidence mismatch
+- [x] Document the scheduled-run root cause and cache architecture
+- [ ] Live-dispatch the fixed Discovery workflow twice with existing cache and branch (requires repository-owner dispatch)
+- [ ] Live-dispatch Batch promotion review on the fixed revision (requires repository-owner dispatch)
+- [ ] Verify the resulting draft batch PR without merging
+
+## M5 change log
+
+- 2026-12-12: Created the discovery-automation and batch-review milestone from the failed scheduled run `48845799233`.
+- 2026-12-12: Moved the state cache to `$RUNNER_TEMP`, added state precedence/fallback, and added batch review/promotion with a dedicated draft PR workflow.
+- 2026-12-12: Added 95 offline tests including cache isolation, batch promotion/rollback and workflow structure checks.
+- 2026-12-12: Real upstream batch dry-run against PR #5's candidate queue promoted 15 candidates and skipped one `heygen media-use` evidence mismatch; no catalog write was performed.
 
 ---
 

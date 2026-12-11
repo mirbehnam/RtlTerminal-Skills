@@ -154,7 +154,9 @@ It is an optimization and retry ledger, not published catalog data.
 - Cached state is reconciled against the actual candidate queue. If candidates are lost, the affected skills are re-evaluated; a rejected candidate is not recreated.
 - A stale state can be bypassed with `--force`. Force still respects source/skill/candidate limits, but it does not skip completed paths based on prior state; selected paths are re-read from upstream.
 - A security regression on unchanged published content creates a pending `metadata-correction` security-status candidate instead of a blocked content candidate. It preserves the last valid revision and asks the maintainer to downgrade the skill to `needs-review`.
-- The GitHub Actions workflow restores/saves `discovery/state.json` with the Actions cache. Losing the cache only causes a rescan; it never deletes candidates or changes the catalog.
+- The GitHub Actions workflow restores `discovery/state.json` into `$RUNNER_TEMP/rtl-discovery-state/state.json`, never into the Git working tree. The cache is applied only after the automation branch is checked out.
+- Cached and repository-branch state are validated separately. The repository branch wins when its `runCounter` is newer or equal; the cache wins only when it is strictly newer. Invalid cache data is ignored.
+- After discovery, the current `discovery/state.json` is copied back into the temp cache path and saved under a per-run/per-attempt key. Losing or rejecting the cache only causes a rescan; it never deletes candidates or changes the catalog.
 - Dry-run writes no catalog, candidate, state or permanent report file.
 
 ## 6. Promotion
@@ -164,6 +166,12 @@ Publication is a maintainer action.
 ```bash
 # Inspect a proposed entry
 npm run candidate:promote -- --candidate "<candidate-id>" --category <category-id>
+
+# Review all eligible candidates without writing
+npm run batch:promote -- --source-candidates discovery/candidates.json --dry-run
+
+# Apply a reviewed batch
+npm run batch:promote -- --source-candidates discovery/candidates.json --write
 
 # Apply after review
 npm run candidate:promote -- --candidate "<candidate-id>" --category <category-id> --write
@@ -192,6 +200,19 @@ It never merges a PR and never publishes a release.
 
 The maintainer workflow **Promote candidate** wraps the same tool in a draft PR. It defaults to dry-run.
 
+### Batch review and promotion
+
+`npm run batch:promote -- --source-candidates <path> --write` reviews all pending candidates and applies the eligible ones in one transaction:
+
+- candidates must be active, pending, unblocked and free of stale revision/identity/integrity/license/security evidence;
+- new skills need a confident category suggestion; updates keep their valid category;
+- low-confidence categories, validation failures, stale upstream content and blocking findings are skipped with a reason;
+- one catalog version bump is applied for the whole batch (minor when any new skill is added, otherwise patch);
+- catalog, candidate approvals, superseded history and snapshot are written together with rollback;
+- skipped active candidates remain pending so the batch PR never erases the review queue.
+
+The default is a dry run. `--write` is used by the **Batch promotion review** workflow. That workflow always produces a draft PR and never merges it.
+
 ## 7. Automation workflow
 
 `.github/workflows/discovery.yml` runs daily and on manual dispatch.
@@ -210,6 +231,8 @@ The maintainer workflow **Promote candidate** wraps the same tool in a draft PR.
 - A Git fetch/query failure fails the step; it is never treated as an absent branch.
 - The workflow never merges and never force-pushes.
 - Dry-run is the manual default and creates no commit or PR.
+
+`.github/workflows/batch-promote.yml` runs after a **successful scheduled** Discovery run, and on manual dispatch. It consumes the latest `automation/skill-discovery` candidate queue, revalidates upstream content, and writes eligible candidates into a single `automation/catalog-batch` draft PR. If nothing changes, it creates no commit or PR. An existing open batch PR is updated in place; a closed PR for the same diff is not recreated. PR #5 remains the discovery review queue; the batch PR is a separate catalog proposal.
 
 ### GitHub token limitation
 

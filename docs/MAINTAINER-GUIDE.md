@@ -85,6 +85,19 @@ A lifecycle candidate (`broken-source`, `deprecation` or any non-active proposed
 
 If a new automated assessment finds a serious problem in unchanged published content, discovery creates a pending `metadata-correction` security-status candidate. It preserves the published revision, integrity and license, records the flagged findings, and proposes `needs-review`. This candidate is not blocked by the unsafe finding because it does not publish changed content. Promotion removes the skill from packs; for this security downgrade only, a pack that would fall below two skills is removed instead of blocking the safety update. Normal unsafe-content candidates remain blocked and cannot be promoted.
 
+### Batch review
+
+The daily automation runs **Batch promotion review** after a successful scheduled Discovery. It consumes the discovery candidate queue and creates/updates a single draft `automation/catalog-batch` PR:
+
+- eligible active candidates are revalidated against upstream;
+- new skills get a confident category suggestion;
+- stale, blocked, ambiguous or invalid candidates are skipped with a reason and remain pending;
+- catalog version is bumped once per batch;
+- catalog, candidate approvals, superseded history and snapshot are updated together;
+- no auto-merge or release is performed.
+
+Manual review remains required before merging the draft batch PR. The older single-candidate **Promote candidate** workflow is still available for exceptional cases.
+
 ### Test-only bypass
 
 `--skip-upstream-verify` is available only with `RTL_PROMOTION_TEST_MODE=1` and a temporary root outside the repository. It cannot be used against the real repository and is not exposed by the maintainer workflow.

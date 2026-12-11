@@ -1,0 +1,235 @@
+name: Batch promotion review
+
+on:
+  workflow_run:
+    workflows:
+      - Discovery and update detection
+    types:
+      - completed
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Validate and report without writing the batch branch"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: catalog-write
+  cancel-in-progress: false
+
+jobs:
+  batch:
+    name: Promote eligible candidates into one draft catalog PR
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'schedule') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Create optional automation token
+        id: app-token
+        if: ${{ env.PROMOTE_APP_ID != '' && env.PROMOTE_APP_PRIVATE_KEY != '' }}
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        with:
+          app-id: ${{ env.PROMOTE_APP_ID }}
+          private-key: ${{ env.PROMOTE_APP_PRIVATE_KEY }}
+        env:
+          PROMOTE_APP_ID: ${{ secrets.PROMOTE_APP_ID }}
+          PROMOTE_APP_PRIVATE_KEY: ${{ secrets.PROMOTE_APP_PRIVATE_KEY }}
+
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          token: ${{ steps.app-token.outputs.token || github.token }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked development dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Validate main before batch promotion
+        run: npm run check
+
+      - name: Prepare batch branch
+        env:
+          BRANCH: automation/catalog-batch
+        run: |
+          set -euo pipefail
+          git config user.name "mirbehnam"
+          git config user.email "mirbehnam@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            git fetch origin "$BRANCH"
+            git checkout -B "$BRANCH" "origin/$BRANCH"
+            git merge --no-edit origin/main
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then
+              echo "Unable to query remote branch $BRANCH (git ls-remote exit $status)." >&2
+              exit 1
+            fi
+            git checkout -B "$BRANCH" origin/main
+          fi
+
+      - name: Fetch discovery candidate queue
+        id: candidate-source
+        env:
+          DISCOVERY_BRANCH: automation/skill-discovery
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin "$DISCOVERY_BRANCH" >/dev/null 2>&1; then
+            git fetch origin "$DISCOVERY_BRANCH"
+            git show "origin/$DISCOVERY_BRANCH:discovery/candidates.json" > "$RUNNER_TEMP/discovery-candidates.json"
+            echo "available=true" >> "$GITHUB_OUTPUT"
+            echo "candidate_source=origin/$DISCOVERY_BRANCH" >> "$GITHUB_OUTPUT"
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then
+              echo "Unable to query remote branch $DISCOVERY_BRANCH (git ls-remote exit $status)." >&2
+              exit 1
+            fi
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "candidate_source=main" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run batch review and promotion
+        id: batch
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          CANDIDATE_SOURCE: ${{ steps.candidate-source.outputs.available }}
+          SOURCE_BRANCH: ${{ steps.candidate-source.outputs.candidate_source }}
+        run: |
+          set -euo pipefail
+          args=(--date "$(date -u +%F)" --json --output artifacts/batch-run.json --report artifacts/batch-report.md)
+          if [ "$CANDIDATE_SOURCE" = "true" ]; then
+            args+=(--source-candidates "$RUNNER_TEMP/discovery-candidates.json")
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+          else
+            args+=(--write)
+          fi
+          node scripts/batch-promote.mjs "${args[@]}"
+
+      - name: Detect batch changes
+        id: changes
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          elif [ -n "$(git status --porcelain catalog.json snapshot.json discovery/candidates.json)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate batch catalog
+        if: ${{ steps.batch.outcome == 'success' && steps.changes.outputs.changed == 'true' }}
+        run: |
+          npm run check
+          npm run snapshot:check
+
+      - name: Commit and push batch branch
+        if: ${{ steps.batch.outcome == 'success' && steps.changes.outputs.changed == 'true' && inputs.dry_run != true }}
+        run: |
+          set -euo pipefail
+          git add catalog.json snapshot.json discovery/candidates.json
+          if git diff --cached --name-only | grep -vE '^(catalog\.json|snapshot\.json|discovery/candidates\.json)$'; then
+            echo "Batch promotion attempted to stage a path outside the allowlist." >&2
+            exit 1
+          fi
+          git commit -m "chore(catalog): batch review and promotion"
+          git push origin automation/catalog-batch
+
+      - name: Recover or update draft batch PR
+        if: ${{ steps.batch.outcome == 'success' && inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          BRANCH: automation/catalog-batch
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            git fetch origin "$BRANCH"
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then
+              echo "Unable to query remote branch $BRANCH (git ls-remote exit $status)." >&2
+              exit 1
+            fi
+            echo "No remote $BRANCH branch; no PR to recover."
+            exit 0
+          fi
+
+          remote_ref="origin/$BRANCH"
+          if git diff --quiet origin/main "$remote_ref" -- catalog.json snapshot.json discovery/candidates.json; then
+            number="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+            if [ -n "$number" ]; then
+              gh pr close "$number" --comment "The batch branch no longer contains catalog changes." || true
+            fi
+            echo "No batch diff versus main on the remote branch; no PR created."
+            exit 0
+          fi
+
+          diff_hash="$(git diff origin/main "$remote_ref" -- catalog.json snapshot.json discovery/candidates.json | sha256sum | awk '{print $1}')"
+          closed_for_diff="$(gh pr list --head "$BRANCH" --state closed --limit 100 --json number,body \
+            --jq ".[] | select(.body != null and (.body | contains(\"<!-- automation-diff-sha256:$diff_hash -->\"))) | .number" | head -n1)"
+          if [ -n "$closed_for_diff" ]; then
+            echo "PR #$closed_for_diff was closed for this exact batch diff; not recreating it."
+            exit 0
+          fi
+
+          head_sha="$(git rev-parse "$remote_ref")"
+          closed_for_revision="$(gh pr list --head "$BRANCH" --state closed --json number,headRefOid \
+            --jq ".[] | select(.headRefOid == \"$head_sha\") | .number" | head -n1)"
+          if [ -n "$closed_for_revision" ]; then
+            echo "PR #$closed_for_revision was closed for this exact remote revision; not recreating it."
+            exit 0
+          fi
+
+          body_file="$(mktemp)"
+          {
+            echo "<!-- automation-diff-sha256:$diff_hash -->"
+            if [ -f artifacts/batch-report.md ]; then
+              cat artifacts/batch-report.md
+            else
+              echo "Existing batch branch changes were recovered. Review the diff; this PR is not auto-merged."
+            fi
+          } > "$body_file"
+          number="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -z "$number" ]; then
+            gh pr create \
+              --draft \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(catalog): batch review and promotion" \
+              --body-file "$body_file"
+          else
+            gh pr edit "$number" --body-file "$body_file"
+          fi
+
+      - name: Upload batch reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: batch-promotion
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Write job summary
+        if: always()
+        run: |
+          if [ -f artifacts/batch-report.md ]; then
+            cat artifacts/batch-report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Batch promotion report unavailable." >> "$GITHUB_STEP_SUMMARY"
+          fi
