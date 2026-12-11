@@ -4,6 +4,25 @@ All notable changes to this catalog are documented here. The format follows [Kee
 
 Schema changes and catalog changes are versioned independently. See [docs/CATALOG-SPECIFICATION.md](docs/CATALOG-SPECIFICATION.md).
 
+## [Unreleased] — 2026-12-12
+
+### Fixed
+
+- Discovery state cache is stored under `$RUNNER_TEMP`, not the Git working tree, eliminating the scheduled workflow checkout conflict.
+- Cached state is applied only after automation branch preparation; repository branch state wins unless the cache has a strictly newer `runCounter`.
+- Invalid or missing cache/state falls back safely without deleting candidates.
+- Batch promotion never drops skipped active candidates from the review queue.
+
+### Added
+
+- Batch review and promotion (`npm run batch:promote`) with upstream revalidation, category suggestions, single version bump, candidate superseding and transactional catalog/candidate/snapshot writes.
+- `Batch promotion review` workflow that creates or updates one draft `automation/catalog-batch` PR after a successful scheduled Discovery.
+- Static workflow tests for cache isolation, remote-based recovery, batch PR behavior and pinned Actions.
+
+### Tests
+
+- 95 offline tests pass, including cache precedence, cache CLI fallback, batch promotion, batch rollback, category suggestions, workflow structure and Git merge-conflict regressions.
+
 ## [0.3.1] — 2026-12-09
 
 Final bug-fix and operational-verification pass on top of the unreleased `0.3.0` stabilization target. Catalog schema remains **version 2**.
