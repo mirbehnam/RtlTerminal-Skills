@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { isDeepStrictEqual } from "node:util";
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, readJson, canonicalJson, loadDocuments, normalizeDocuments } from "./lib/repository.mjs";
@@ -168,6 +169,12 @@ function baseEligibility(candidate, catalog, categoryIds) {
   } else {
     if (existingIndex === -1) return { ok: false, reason: "Update candidate has no existing catalog entry." };
     const existing = catalog.skills[existingIndex];
+    if (!isDeepStrictEqual(existing.dependencies, skill.dependencies)) {
+      return { ok: false, reason: "Dependency metadata changed and requires maintainer review." };
+    }
+    if (existing.status !== "active" || existing.security.reviewStatus === "flagged") {
+      return { ok: false, reason: "Reactivation requires explicit maintainer review." };
+    }
     if (existing.source.repository !== skill.source.repository || existing.source.path !== skill.source.path) {
       return { ok: false, reason: "Existing catalog entry has a different source identity." };
     }
@@ -181,7 +188,7 @@ function baseEligibility(candidate, catalog, categoryIds) {
     description: skill.description,
     tags: skill.tags,
     categoryIds,
-    existingCategory: skill.category
+    existingCategory: catalog.skills[existingIndex]?.category ?? skill.category
   });
   if (!suggestion.category) {
     return { ok: false, reason: `Category could not be assigned confidently: ${suggestion.reason}` };
@@ -190,20 +197,43 @@ function baseEligibility(candidate, catalog, categoryIds) {
   return { ok: true, skill, existingIndex, suggestion };
 }
 
-function validateCandidateEntry({ candidate, eligibility, catalog, documents, schemas, date }) {
-  const testCatalog = structuredClone(catalog);
+// Both the eligibility check and the write must validate the same merged entry.
+// Revision-specific scan, license, integrity and manual review come from discovery.
+function batchSkill(eligibility, catalog, date) {
   const skill = structuredClone(eligibility.skill);
   skill.category = eligibility.suggestion.category;
   skill.updatedAt = date;
-  skill.featured = false;
-  if (skill.status === "active") skill.statusNotes = null;
-  if (eligibility.existingIndex === -1) {
-    skill.addedAt = skill.addedAt || date;
-    testCatalog.skills.push(skill);
-  } else {
-    skill.addedAt = testCatalog.skills[eligibility.existingIndex].addedAt;
-    testCatalog.skills[eligibility.existingIndex] = skill;
+  const existing = catalog.skills[eligibility.existingIndex];
+  if (!existing) {
+    skill.featured = false;
+    skill.statusNotes = null;
+    skill.addedAt ||= date;
+    return skill;
   }
+  for (const key of ["addedAt", "featured", "displayName", "description", "tags", "publisher",
+    "statusNotes", "version", "replacementUrl", "previousLocations"]) {
+    skill[key] = existing[key];
+  }
+  skill.identity.aliases = existing.identity.aliases;
+  skill.security.publisherVerification = existing.security.publisherVerification;
+  for (const key of ["agents", "environments", "notes"]) {
+    skill.compatibility[key] = existing.compatibility[key];
+  }
+  const security = skill.security;
+  for (const key of ["networkRequirements", "elevatedPrivileges"]) {
+    if (security[key] === "unknown") security[key] = existing.security[key];
+  }
+  for (const key of ["externalServices", "knownConcerns"]) {
+    security[key] = [...new Set([...existing.security[key], ...security[key]])];
+  }
+  return skill;
+}
+
+function validateCandidateEntry({ eligibility, catalog, documents, schemas, date }) {
+  const testCatalog = structuredClone(catalog);
+  const skill = batchSkill(eligibility, catalog, date);
+  if (eligibility.existingIndex === -1) testCatalog.skills.push(skill);
+  else testCatalog.skills[eligibility.existingIndex] = skill;
   testCatalog.skills.sort((a, b) => a.id.localeCompare(b.id, "en"));
   testCatalog.updatedAt = date;
   return validateDocuments(
@@ -429,17 +459,11 @@ const nextCandidatesById = new Map(nextCandidates.candidates.map((candidate) => 
 let hasNew = false;
 
 for (const { candidate, eligibility } of selected.slice(0, options.max)) {
-  const skill = structuredClone(eligibility.skill);
-  skill.category = eligibility.suggestion.category;
-  skill.updatedAt = date;
-  skill.featured = false;
-  if (skill.status === "active") skill.statusNotes = null;
+  const skill = batchSkill(eligibility, catalog, date);
   if (eligibility.existingIndex === -1) {
     hasNew = true;
-    skill.addedAt = skill.addedAt || date;
     nextCatalog.skills.push(skill);
   } else {
-    skill.addedAt = nextCatalog.skills[eligibility.existingIndex].addedAt;
     nextCatalog.skills[eligibility.existingIndex] = skill;
   }
 
@@ -450,7 +474,7 @@ for (const { candidate, eligibility } of selected.slice(0, options.max)) {
   record.reviewNotes = `Batch-promoted on ${date}.`;
   record.reviewHistory = Array.isArray(record.reviewHistory) ? record.reviewHistory : [];
   record.reviewHistory.push({ at: date, reason: "Batch-promoted to catalog." });
-  record.proposedSkill = { ...record.proposedSkill, category: eligibility.suggestion.category };
+  record.proposedSkill = skill;
   nextCandidatesById.set(record.candidateId, record);
 
   for (const supersededId of candidate.supersedes || []) {

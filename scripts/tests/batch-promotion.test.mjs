@@ -5,6 +5,8 @@ import { makeTempRoot, PROMOTION_DATE } from "./fixture.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
+import { runDiscovery } from "../lib/discovery.mjs";
+import { DATE, makeProvider, makeSnapshot, sourcesDocument } from "./fixture-provider.mjs";
 import { buildSnapshot, writeSnapshot } from "../lib/snapshot.mjs";
 import { validateCandidateFile } from "../lib/candidates.mjs";
 import { bumpVersion } from "../lib/semver.mjs";
@@ -18,16 +20,17 @@ function hashFile(file) {
   return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 }
 
-function runBatch(tempRoot, { write = true, extraArgs = [], extraEnv = {} } = {}) {
+function runBatch(tempRoot, { write = true, extraArgs = [], extraEnv = {}, verify = false } = {}) {
   const output = path.join(tempRoot, "batch-output.json");
   const report = path.join(tempRoot, "batch-report.md");
   const args = [
+    ...(verify ? ["--import", new URL("./fixture-upstream.mjs", import.meta.url).href] : []),
     SCRIPT,
     "--root",
     tempRoot,
     "--source-candidates",
     path.join(tempRoot, "discovery", "candidates.json"),
-    "--skip-upstream-verify",
+    ...(verify ? [] : ["--skip-upstream-verify"]),
     "--date",
     PROMOTION_DATE,
     "--json",
@@ -42,7 +45,7 @@ function runBatch(tempRoot, { write = true, extraArgs = [], extraEnv = {} } = {}
   const result = spawnSync(process.execPath, args, {
     cwd: ROOT,
     encoding: "utf8",
-    env: { ...process.env, RTL_PROMOTION_TEST_MODE: "1", ...extraEnv },
+    env: { ...process.env, RTL_PROMOTION_TEST_MODE: verify ? "" : "1", ...extraEnv },
     timeout: 120000
   });
   return { result, output, report };
@@ -155,8 +158,9 @@ test("batch output passes all repository gates and replaying stale discovery is 
   fs.copyFileSync(queuePath, stale);
   const queue = readJson(stale);
   const extraArgs = ["--source-candidates", stale];
-  const first = runBatch(root, { extraArgs });
+  const first = runBatch(root, { extraArgs, verify: true });
   assert.equal(first.result.status, 0, first.result.stderr);
+  assert.deepEqual(readJson(first.output).skipped, []);
   assert.equal(readJson(first.output).promoted.length, queue.candidates.length);
   const { ok, errors, documents } = validateRepository(root);
   assert.equal(ok, true, JSON.stringify(errors));
@@ -175,4 +179,60 @@ test("batch output passes all repository gates and replaying stale discovery is 
   assert.equal(replay.result.status, 0, replay.result.stderr);
   assert.equal(readJson(replay.output).changed, false);
   assert.deepEqual(files.map(hashFile), hashes);
+});
+
+test("discovery and batch retain curated metadata but require external service evidence", async (t) => {
+  const root = makeTempRoot(t);
+  const catalogPath = path.join(root, "catalog.json");
+  const queuePath = path.join(root, "discovery/candidates.json");
+  const catalog = readJson(catalogPath);
+  const skill = catalog.skills[0];
+  skill.featured = true;
+  skill.dependencies.optional = [{
+    ...skill.dependencies.required[0], id: "external-service/demo-api", name: "Demo API"
+  }];
+  skill.security.externalServices = ["demo-api"];
+  skill.security.networkRequirements = "optional";
+  skill.security.knownConcerns = ["Optional service uses paid credits."];
+  const result = await runDiscovery({
+    sourcesDocument: sourcesDocument(),
+    catalog: { skills: [skill] },
+    provider: makeProvider({
+      commit: "b".repeat(40),
+      snapshot: makeSnapshot({ description: "Changed image editing instructions." })
+    }),
+    date: DATE
+  });
+  const [update] = result.candidates;
+  assert.equal(update.proposedSkill.featured, true);
+  assert.deepEqual(update.proposedSkill.security.externalServices, ["demo-api"]);
+  // A stale discovery branch predates the maintainer edits and service fix.
+  update.proposedSkill.featured = false;
+  update.proposedSkill.security.externalServices = [];
+  update.proposedSkill.security.networkRequirements = "unknown";
+  update.proposedSkill.security.knownConcerns = [];
+  skill.displayName = "Curated Demo";
+  skill.category = "development";
+  fs.writeFileSync(catalogPath, canonicalJson(catalog));
+  fs.writeFileSync(queuePath, canonicalJson({ schemaVersion: 2, candidates: [update] }));
+  writeSnapshot(root);
+  const batch = runBatch(root);
+  assert.equal(batch.result.status, 0, batch.result.stderr);
+  assert.deepEqual(readJson(batch.output).skipped, []);
+  const updated = readJson(catalogPath).skills.find((s) => s.id === skill.id);
+  for (const key of ["featured", "category", "displayName", "addedAt"]) {
+    assert.equal(updated[key], skill[key]);
+  }
+  for (const key of ["externalServices", "networkRequirements", "knownConcerns"]) {
+    assert.deepEqual(updated.security[key], skill.security[key]);
+  }
+  assert.equal(updated.security.automatedScan.commit, update.toRevision);
+  assert.equal(updated.source.commit, update.toRevision);
+  assert.deepEqual(validateRepository(root).errors, []);
+  updated.security.externalServices = [];
+  const invalid = readJson(catalogPath);
+  invalid.skills[0] = updated;
+  fs.writeFileSync(catalogPath, canonicalJson(invalid));
+  writeSnapshot(root);
+  assert.ok(validateRepository(root).errors.some((error) => error.code === "skill.dependencies.service"));
 });
