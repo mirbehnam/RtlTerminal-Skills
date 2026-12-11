@@ -59,6 +59,50 @@ test("promotion recovery does not report recovered changes as a new promotion", 
   assert.match(run, /remote-candidates\.json/);
 });
 
+test("discovery cache is outside the worktree and applied after branch preparation", () => {
+  const { document } = loadWorkflow("discovery.yml");
+  const steps = Object.values(document.jobs || {}).flatMap((job) => job.steps || []);
+  const names = steps.map((step) => step.name);
+  const restore = findStep(document, "Restore incremental discovery state");
+  assert.match(restore.uses, /actions\/cache\/restore@[0-9a-f]{40}/);
+  assert.match(restore.with.path, /runner\.temp/);
+  assert.doesNotMatch(restore.with.path, /discovery\/state/);
+  assert.match(restore.with.key, /github\.ref_name/);
+
+  const prepareIndex = names.indexOf("Prepare automation branch");
+  const applyIndex = names.indexOf("Apply cached discovery state");
+  assert.ok(prepareIndex >= 0, "branch preparation step is missing");
+  assert.ok(applyIndex > prepareIndex, "cached state must be applied after branch preparation");
+
+  const save = findStep(document, "Save incremental discovery state");
+  assert.match(save.uses, /actions\/cache\/save@[0-9a-f]{40}/);
+});
+
+test("batch promotion workflow consumes discovery candidates and creates a draft PR only", () => {
+  const { document } = loadWorkflow("batch-promote.yml");
+  const prepare = runText(document, "Prepare batch branch");
+  assert.match(prepare, /git ls-remote --exit-code --heads origin "\$BRANCH"/);
+  assert.match(prepare, /git merge --no-edit origin\/main/);
+
+  const source = runText(document, "Fetch discovery candidate queue");
+  assert.match(source, /origin\/\$DISCOVERY_BRANCH:discovery\/candidates\.json/);
+  assert.match(source, /git ls-remote --exit-code --heads origin "\$DISCOVERY_BRANCH"/);
+
+  const batch = runText(document, "Run batch review and promotion");
+  assert.match(batch, /scripts\/batch-promote\.mjs/);
+  assert.match(batch, /--source-candidates/);
+
+  const commit = runText(document, "Commit and push batch branch");
+  assert.match(commit, /catalog\.json|snapshot\.json|discovery\/candidates\.json/);
+  assert.match(commit, /git diff --cached --name-only/);
+
+  const pr = runText(document, "Recover or update draft batch PR");
+  assert.match(pr, /gh pr create[\s\S]*--draft/);
+  assert.match(pr, /automation-diff-sha256/);
+  assert.match(pr, /git rev-parse "\$remote_ref"/);
+  assert.doesNotMatch(pr, /gh pr merge/);
+});
+
 test("automation validation checks out the exact remote commit", () => {
   const { document } = loadWorkflow("validate-automation.yml");
   const resolve = runText(document, "Resolve branch head");

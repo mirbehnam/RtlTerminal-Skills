@@ -15,7 +15,7 @@
   },
   "scripts": {
     "validate": "node scripts/validate.mjs",
-    "test": "node --test scripts/tests/validation.test.mjs scripts/tests/foundations.test.mjs scripts/tests/discovery.test.mjs scripts/tests/promotion.test.mjs scripts/tests/reporting.test.mjs scripts/tests/workflows.test.mjs scripts/tests/git-conflict.test.mjs",
+    "test": "node --test scripts/tests/validation.test.mjs scripts/tests/foundations.test.mjs scripts/tests/discovery.test.mjs scripts/tests/promotion.test.mjs scripts/tests/batch-promotion.test.mjs scripts/tests/discovery-state-cache.test.mjs scripts/tests/reporting.test.mjs scripts/tests/workflows.test.mjs scripts/tests/git-conflict.test.mjs",
     "check": "npm run validate && npm test",
     "normalize": "node scripts/normalize.mjs",
     "enrich": "node scripts/enrich-catalog.mjs",
@@ -28,6 +28,7 @@
     "discovery:gate": "node scripts/discovery-gate.mjs",
     "discovery:summary": "node scripts/discovery-summary.mjs",
     "candidate:promote": "node scripts/promote-candidate.mjs",
+    "batch:promote": "node scripts/batch-promote.mjs",
     "snapshot:build": "node scripts/build-snapshot.mjs",
     "snapshot:check": "node scripts/build-snapshot.mjs --check",
     "build:release": "node scripts/build-release.mjs"
