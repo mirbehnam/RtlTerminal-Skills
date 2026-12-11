@@ -6,7 +6,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 **Milestone 1 target:** catalog `0.2.0`, schema `1`, discovery/candidate pipeline, independent revisions, full content integrity, snapshot consistency, automated PRs and honest health reporting.<br>
 **Milestone 2 target:** catalog `0.3.0`, schema `2`, corrected license tracking, retries, revision ordering, candidate security, PR recovery, transactional promotion and stable consumer contract.
 
-**Current status (2026-12-12):** catalog `0.3.1`, schema `2`, 24 published skills, 37 candidate records (14 pending, 23 superseded); PR #5 is open with 16 pending candidates. 95 offline tests pass. The scheduled Discovery cache is isolated in `$RUNNER_TEMP`, batch review/promotion is implemented with a draft `automation/catalog-batch` workflow, and the last verified CI commit is `1966943`. Required owner actions, candidate review/merge and release approval remain.
+**Current status (2026-12-12):** catalog `0.3.1`, schema `2`, 24 published skills, 37 candidate records (14 pending, 23 superseded); PR #5 is open with 16 pending candidates. 95 offline tests pass. The scheduled Discovery cache is isolated in `$RUNNER_TEMP`, batch review/promotion is implemented with a draft `automation/catalog-batch` workflow, and the last verified CI commit is `1b2186d`. Required owner actions, candidate review/merge and release approval remain.
 
 ---
 
@@ -401,7 +401,7 @@ Baseline reviewed commit: `9ef8419d5fcab8ef893d1bdd30bf8ffe25a9f7b7`. This miles
 - 2026-12-09: Created the final operational-fixes milestone from the reviewed `9ef8419` baseline.
 - 2026-12-09: Fixed force discovery, remote-based PR recovery, security-status downgrades for published skills, and pinned critical Actions.
 - 2026-12-09: Refreshed discovery for a new HeyGen revision; queue is now 37 records (14 pending, 23 superseded).
-- 2026-12-09: Integrated the owner-merged discovery queue update, pushed `1966943`, and verified **Validate catalog** plus **Validate automation branch** success. Owner-dispatched Discovery, Catalog Health and Promote dry-run runs also succeeded.
+- 2026-12-09: Integrated the owner-merged discovery queue update, pushed `1b2186d`, and verified **Validate catalog** plus **Validate automation branch** success. Owner-dispatched Discovery, Catalog Health and Promote dry-run runs also succeeded.
 
 ---
 
