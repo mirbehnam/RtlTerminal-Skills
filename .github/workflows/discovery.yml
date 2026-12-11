@@ -61,12 +61,13 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Restore incremental discovery state
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        id: state-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
-          path: discovery/state.json
-          key: discovery-state-${{ github.run_id }}
+          path: ${{ runner.temp }}/rtl-discovery-state
+          key: discovery-state-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            discovery-state-
+            discovery-state-${{ github.ref_name }}-
 
       - name: Validate current catalog offline
         run: npm run check
@@ -91,6 +92,13 @@ jobs:
             git checkout -B "$BRANCH" origin/main
           fi
 
+      - name: Apply cached discovery state
+        run: |
+          set -euo pipefail
+          node scripts/apply-cached-discovery-state.mjs \
+            --cached "$RUNNER_TEMP/rtl-discovery-state/state.json" \
+            --target discovery/state.json | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Run configured discovery
         id: discovery
         continue-on-error: true
@@ -113,6 +121,26 @@ jobs:
             args+=(--force)
           fi
           node scripts/discover.mjs "${args[@]}"
+
+      - name: Stage incremental discovery state
+        id: state-stage
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rtl-discovery-state"
+          if [ -f discovery/state.json ]; then
+            cp discovery/state.json "$RUNNER_TEMP/rtl-discovery-state/state.json"
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save incremental discovery state
+        if: always() && steps.state-stage.outputs.available == 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ runner.temp }}/rtl-discovery-state
+          key: discovery-state-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Detect candidate changes
         id: changes
