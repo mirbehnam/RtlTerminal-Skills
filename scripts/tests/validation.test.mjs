@@ -1,4 +1,4 @@
-import test from "node:test";
+import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import {
   ROOT,
@@ -13,9 +13,13 @@ import {
   validateRepository
 } from "../lib/validation.mjs";
 
+import { makeTempRoot } from "./fixture.mjs";
+import { buildSnapshot } from "../lib/snapshot.mjs";
+
 const { documents } = loadDocuments(ROOT);
 const { schemas } = loadSchemas(ROOT);
-const baseline = structuredClone(documents);
+const fixtureRoot = makeTempRoot({ after });
+const baseline = loadDocuments(fixtureRoot).documents;
 
 function codesFor(mutator, options = {}) {
   const copy = structuredClone(baseline);
@@ -24,18 +28,20 @@ function codesFor(mutator, options = {}) {
 }
 
 test("baseline documents pass schema and semantic validation", () => {
-  const issues = validateDocuments(structuredClone(baseline), schemas);
+  const issues = validateDocuments(structuredClone(documents), schemas);
   assert.deepEqual(issues, []);
 });
 
-test("the repository passes end-to-end validation and has the expected size", () => {
+test("the repository passes end-to-end validation with consistent counts and snapshot", () => {
   const result = validateRepository(ROOT);
   assert.equal(result.ok, true, JSON.stringify(result.errors, null, 2));
-  assert.equal(result.stats.skills, 24);
-  assert.equal(result.stats.categories, 20);
-  assert.equal(result.stats.sources, 5);
-  assert.equal(result.stats.packs, 6);
-  assert.equal(result.stats.verifiedAgentCompatibility, 0);
+  for (const key of ["categories", "sources", "packs"]) {
+    assert.equal(result.stats[key], documents[key][key].length);
+  }
+  assert.equal(result.stats.skills, documents.catalog.skills.length);
+  const agents = documents.catalog.skills.flatMap((skill) => skill.compatibility.agents);
+  assert.equal(result.stats.verifiedAgentCompatibility, agents.filter((a) => a.status === "verified").length);
+  assert.deepEqual(documents.snapshot, buildSnapshot(ROOT, { base: documents.snapshot.base }).snapshot);
 });
 
 test("schema validation rejects a missing required catalog field", () => {
@@ -68,7 +74,7 @@ test("packs cannot reference missing skills", () => {
 
 test("packs cannot include deprecated or frontmatter-invalid skills", () => {
   const deprecated = codesFor((docs) => {
-    docs.packs.packs[0].skills[0] = "openai/skills/pdf";
+    docs.catalog.skills.find((s) => s.id === docs.packs.packs[0].skills[0]).status = "deprecated";
   });
   assert.ok(deprecated.includes("pack.skill.deprecated"));
 
@@ -165,9 +171,9 @@ test("future-dated skill updates are rejected", () => {
 
 test("skills in one repository may pin independent commits", () => {
   const codes = codesFor((docs) => {
-    const first = docs.catalog.skills.find((skill) => skill.source.repository === "https://github.com/anthropics/skills");
+    const first = docs.catalog.skills.find((skill) => skill.source.repository === "https://github.com/demo/skills");
     const second = docs.catalog.skills.filter(
-      (skill) => skill.source.repository === "https://github.com/anthropics/skills" && skill.id !== first.id
+      (skill) => skill.source.repository === "https://github.com/demo/skills" && skill.id !== first.id
     )[0];
     const oldCommit = second.source.commit;
     const newCommit = "b".repeat(40);
@@ -237,7 +243,7 @@ test("snapshot version mismatches and stale file pointers are rejected", () => {
 
   const staleCodes = codesFor((docs) => {
     docs.snapshot.files[0].bytes += 1;
-  }, { root: ROOT });
+  }, { root: fixtureRoot });
   assert.ok(staleCodes.includes("snapshot.bytes") || staleCodes.includes("snapshot.hash"));
 });
 

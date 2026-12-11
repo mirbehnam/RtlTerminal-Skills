@@ -1,40 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import os from "node:os";
+import { makeTempRoot, PROMOTION_DATE } from "./fixture.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { ROOT } from "../lib/repository.mjs";
+import { buildSnapshot, writeSnapshot } from "../lib/snapshot.mjs";
+import { validateCandidateFile } from "../lib/candidates.mjs";
+import { bumpVersion } from "../lib/semver.mjs";
+import { ROOT, canonicalJson } from "../lib/repository.mjs";
 import { validateRepository } from "../lib/validation.mjs";
 import { suggestCategory } from "../lib/category-suggest.mjs";
 
 const SCRIPT = path.join(ROOT, "scripts", "batch-promote.mjs");
-const SOURCE_CANDIDATES = path.join(ROOT, "discovery", "candidates.json");
-
-function copyFile(relativePath, tempRoot) {
-  const target = path.join(tempRoot, relativePath);
-  fs.mkdirSync(path.dirname(target), { recursive: true });
-  fs.copyFileSync(path.join(ROOT, relativePath), target);
-}
-
-function makeTempRoot() {
-  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "rtl-batch-"));
-  for (const file of [
-    "catalog.json",
-    "categories.json",
-    "sources.json",
-    "packs.json",
-    "snapshot.json",
-    "discovery-sources.json",
-    "package.json"
-  ]) {
-    copyFile(file, tempRoot);
-  }
-  copyFile("discovery/candidates.json", tempRoot);
-  fs.cpSync(path.join(ROOT, "schemas"), path.join(tempRoot, "schemas"), { recursive: true });
-  return tempRoot;
-}
 
 function hashFile(file) {
   return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
@@ -48,10 +26,10 @@ function runBatch(tempRoot, { write = true, extraArgs = [], extraEnv = {} } = {}
     "--root",
     tempRoot,
     "--source-candidates",
-    SOURCE_CANDIDATES,
+    path.join(tempRoot, "discovery", "candidates.json"),
     "--skip-upstream-verify",
     "--date",
-    "2026-12-11",
+    PROMOTION_DATE,
     "--json",
     "--output",
     output,
@@ -74,8 +52,8 @@ function readJson(file) {
   return JSON.parse(fs.readFileSync(file, "utf8"));
 }
 
-test("batch promotion writes one catalog update and preserves queue history", () => {
-  const tempRoot = makeTempRoot();
+test("batch promotion writes one catalog update and preserves queue history", (t) => {
+  const tempRoot = makeTempRoot(t);
   const beforeCatalog = readJson(path.join(tempRoot, "catalog.json"));
   const beforeCandidates = readJson(path.join(tempRoot, "discovery", "candidates.json"));
   const { result, output } = runBatch(tempRoot);
@@ -104,8 +82,8 @@ test("batch promotion writes one catalog update and preserves queue history", ()
   assert.equal(validation.ok, true, JSON.stringify(validation.errors.slice(0, 5), null, 2));
 });
 
-test("batch promotion dry-run writes no data files", () => {
-  const tempRoot = makeTempRoot();
+test("batch promotion dry-run writes no data files", (t) => {
+  const tempRoot = makeTempRoot(t);
   const before = {
     catalog: hashFile(path.join(tempRoot, "catalog.json")),
     candidates: hashFile(path.join(tempRoot, "discovery", "candidates.json")),
@@ -120,8 +98,8 @@ test("batch promotion dry-run writes no data files", () => {
   assert.equal(hashFile(path.join(tempRoot, "snapshot.json")), before.snapshot);
 });
 
-test("batch promotion limit leaves remaining candidates pending", () => {
-  const tempRoot = makeTempRoot();
+test("batch promotion limit leaves remaining candidates pending", (t) => {
+  const tempRoot = makeTempRoot(t);
   const { result, output } = runBatch(tempRoot, { extraArgs: ["--max", "1"] });
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
   const batch = readJson(output);
@@ -131,8 +109,8 @@ test("batch promotion limit leaves remaining candidates pending", () => {
   assert.ok(candidates.candidates.some((candidate) => candidate.status === "pending"));
 });
 
-test("batch promotion rolls back catalog, candidates and snapshot on failure", () => {
-  const tempRoot = makeTempRoot();
+test("batch promotion rolls back catalog, candidates and snapshot on failure", (t) => {
+  const tempRoot = makeTempRoot(t);
   const before = {
     catalog: hashFile(path.join(tempRoot, "catalog.json")),
     candidates: hashFile(path.join(tempRoot, "discovery", "candidates.json")),
@@ -145,8 +123,8 @@ test("batch promotion rolls back catalog, candidates and snapshot on failure", (
   assert.equal(hashFile(path.join(tempRoot, "snapshot.json")), before.snapshot);
 });
 
-test("category suggestions cover the current review queue", () => {
-  const categories = readJson(path.join(ROOT, "categories.json")).categories;
+test("category suggestions cover representative review cases", (t) => {
+  const categories = readJson(path.join(makeTempRoot(t), "categories.json")).categories;
   const categoryIds = new Set(categories.map((category) => category.id));
   const cases = [
     ["internal-comms", "Internal communications newsletter and FAQ workflows.", ["communication"], "office-productivity"],
@@ -162,4 +140,39 @@ test("category suggestions cover the current review queue", () => {
   }
   const unknown = suggestCategory({ name: "mystery", description: "No known terms.", tags: [], categoryIds });
   assert.equal(unknown.category, null);
+});
+
+test("batch output passes all repository gates and replaying stale discovery is a no-op", (t) => {
+  const root = makeTempRoot(t);
+  const files = ["catalog.json", "discovery/candidates.json", "snapshot.json", "packs.json"]
+    .map((file) => path.join(root, file));
+  const [catalogPath, queuePath, snapshotPath] = files;
+  const catalog = readJson(catalogPath);
+  catalog.catalogVersion = bumpVersion(catalog.catalogVersion, "minor");
+  fs.writeFileSync(catalogPath, canonicalJson(catalog));
+  writeSnapshot(root);
+  const stale = path.join(root, "discovery-branch.json");
+  fs.copyFileSync(queuePath, stale);
+  const queue = readJson(stale);
+  const extraArgs = ["--source-candidates", stale];
+  const first = runBatch(root, { extraArgs });
+  assert.equal(first.result.status, 0, first.result.stderr);
+  assert.equal(readJson(first.output).promoted.length, queue.candidates.length);
+  const { ok, errors, documents } = validateRepository(root);
+  assert.equal(ok, true, JSON.stringify(errors));
+  assert.deepEqual(validateCandidateFile(documents.candidates), []);
+  assert.equal(documents.catalog.catalogVersion, bumpVersion(catalog.catalogVersion, "minor"));
+  assert.equal(documents.catalog.skills.length, catalog.skills.length + queue.candidates.length);
+  assert.equal(fs.readFileSync(snapshotPath, "utf8"), buildSnapshot(root).output);
+  for (const candidate of documents.candidates.candidates) {
+    assert.equal(candidate.status, "approved");
+    assert.equal(candidate.approvedAt, PROMOTION_DATE);
+    const skill = documents.catalog.skills.find((entry) => entry.id === candidate.logicalId);
+    assert.equal(skill.source.integrity.contentId, candidate.proposedSkill.source.integrity.contentId);
+  }
+  const hashes = files.map(hashFile);
+  const replay = runBatch(root, { extraArgs: [...extraArgs, "--date", "2026-12-11"] });
+  assert.equal(replay.result.status, 0, replay.result.stderr);
+  assert.equal(readJson(replay.output).changed, false);
+  assert.deepEqual(files.map(hashFile), hashes);
 });

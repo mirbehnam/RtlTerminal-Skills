@@ -2,133 +2,15 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import crypto from "node:crypto";
-import { ROOT, loadDocuments } from "../lib/repository.mjs";
+import { DATE, treeEntry, sourceConfig, sourcesDocument, makeSnapshot, makeProvider } from "./fixture-provider.mjs";
+import { makeTempRoot, NEW_ID } from "./fixture.mjs";
+import { loadDocuments } from "../lib/repository.mjs";
 import { loadSchemas, validateDocuments } from "../lib/validation.mjs";
 import { runDiscovery } from "../lib/discovery.mjs";
 import { UpstreamError } from "../lib/skill-source.mjs";
-import { fileEntry, treeHash, sha256 } from "../lib/manifest.mjs";
+import { sha256 } from "../lib/manifest.mjs";
 import { detectLicense } from "../lib/license.mjs";
 import { validateCandidateFile } from "../lib/candidates.mjs";
-
-const DATE = "2026-12-09";
-
-function treeEntry(path, content, mode = "100644") {
-  const buffer = Buffer.from(content);
-  const sha = crypto.createHash("sha1").update(`blob ${buffer.length}\0`).update(buffer).digest("hex");
-  return { path, mode, type: "blob", size: buffer.length, sha };
-}
-
-function sourceConfig(overrides = {}) {
-  return {
-    id: "demo-official",
-    name: "Demo Skills",
-    publisher: { id: "demo", name: "Demo", url: "https://github.com/demo" },
-    repository: "https://github.com/demo/skills",
-    ref: "main",
-    allowedPaths: ["skills"],
-    excludePaths: [],
-    catalog: { publisher: "demo", sourceSlug: "skills" },
-    license: { scope: "skill-directory", path: "LICENSE.txt" },
-    discovery: { enabled: true, includeNew: true, includeUpdates: true, maxSkills: 10 },
-    limits: { timeoutMs: 5000, maxFiles: 20, maxFileBytes: 1024 * 1024, maxTotalBytes: 5 * 1024 * 1024, concurrency: 2 },
-    priority: 10,
-    ...overrides
-  };
-}
-
-function sourcesDocument(source = sourceConfig()) {
-  return {
-    schemaVersion: 1,
-    updatedAt: DATE,
-    policy: {
-      maxSourcesPerRun: 5,
-      maxSkillsPerSource: 10,
-      maxCandidatesPerRun: 10,
-      maxFilesPerSource: 50,
-      maxFileBytes: 1024 * 1024,
-      maxTotalBytesPerSource: 5 * 1024 * 1024,
-      timeoutMs: 5000,
-      concurrency: 2,
-      requireImmutableCommit: true,
-      discoveryBranch: "automation/skill-discovery"
-    },
-    sources: [source]
-  };
-}
-
-function makeSnapshot({ name = "demo-a", description = "A demo skill for discovery tests.", script = null, license = "Apache License\nVersion 2.0, January 2004", scanCoverage = null } = {}) {
-  const skillText = `---\nname: ${name}\ndescription: ${description}\n---\n\nUse this skill carefully.\n`;
-  const entries = [
-    fileEntry("SKILL.md", "100644", Buffer.from(skillText)),
-    fileEntry("LICENSE.txt", "100644", Buffer.from(license))
-  ];
-  if (script) entries.push(fileEntry("scripts/run.sh", "100755", Buffer.from(script)));
-  const manifest = entries.sort((a, b) => a.path.localeCompare(b.path));
-  const totalBytes = manifest.reduce((sum, entry) => sum + entry.size, 0);
-  const textFiles = [
-    { path: "SKILL.md", text: skillText },
-    { path: "LICENSE.txt", text: license }
-  ];
-  if (script) textFiles.push({ path: "scripts/run.sh", text: script });
-  return {
-    entries: manifest,
-    integrity: {
-      algorithm: "sha256-tree-v1",
-      scope: "skill-root",
-      entryPointHash: sha256(Buffer.from(skillText)),
-      contentId: treeHash(manifest),
-      fileCount: manifest.length,
-      totalBytes,
-      symlinkCount: 0,
-      submoduleCount: 0,
-      manifest,
-      externalPathReferences: []
-    },
-    entryPointText: skillText,
-    entryPointBytes: Buffer.byteLength(skillText),
-    textFiles,
-    scanCoverage: scanCoverage || {
-      totalFiles: manifest.length,
-      eligibleFiles: textFiles.length,
-      skippedFiles: 0,
-      binaryFiles: 0,
-      unsupportedFiles: 0,
-      oversizedFiles: 0
-    },
-    license: { path: "skills/demo-a/LICENSE.txt", text: license },
-    licenseDetection: detectLicense(license),
-    totalBytes
-  };
-}
-
-function makeProvider({ commit = "a".repeat(40), snapshot = makeSnapshot(), tree } = {}) {
-  const licenseText = snapshot.license.text;
-  const licenseDetection = detectLicense(licenseText);
-  const licenseFingerprint = {
-    path: "skills/demo-a/LICENSE.txt",
-    exists: true,
-    evidenceHash: sha256(licenseText),
-    detectedSpdx: licenseDetection.detectedSpdx,
-    effectiveHash: sha256(
-      JSON.stringify({
-        path: "skills/demo-a/LICENSE.txt",
-        evidenceHash: sha256(licenseText),
-        detectedSpdx: licenseDetection.detectedSpdx
-      })
-    )
-  };
-  return {
-    resolveRef: async () => ({ commit, date: "2026-12-09T00:00:00Z" }),
-    getTree: async () => tree || [
-      treeEntry("skills/demo-a/SKILL.md", snapshot.entryPointText),
-      treeEntry("skills/demo-a/LICENSE.txt", licenseText)
-    ],
-    getLicenseFingerprint: async () => licenseFingerprint,
-    compareRevisions: async () => ({ relation: "newer", ancestor: true, status: "ahead" }),
-    readSnapshot: async () => snapshot
-  };
-}
 
 function makeExisting(snapshot, commit = "b".repeat(40), { id = "demo/skills/demo-a", path = "skills/demo-a", security = null } = {}) {
   const licenseText = snapshot.license.text;
@@ -236,16 +118,17 @@ test("high-severity scan findings block a candidate", async () => {
   assert.ok(result.candidates[0].blockers.length > 0);
 });
 
-test("a reviewed candidate proposedSkill is promotion-ready", () => {
+test("a reviewed candidate proposedSkill is promotion-ready", (t) => {
+  const root = makeTempRoot(t);
   const candidateFile = JSON.parse(
-    fs.readFileSync(path.join(ROOT, "discovery", "candidates.json"), "utf8")
+    fs.readFileSync(path.join(root, "discovery", "candidates.json"), "utf8")
   );
   const candidate = candidateFile.candidates.find(
-    (entry) => entry.logicalId === "anthropics/skills/slack-gif-creator"
+    (entry) => entry.logicalId === NEW_ID
   );
   assert.ok(candidate, "expected the initial discovery candidate to exist");
-  const { documents } = loadDocuments(ROOT);
-  const { schemas } = loadSchemas(ROOT);
+  const { documents } = loadDocuments(root);
+  const { schemas } = loadSchemas(root);
   const skill = structuredClone(candidate.proposedSkill);
   skill.category = "image-processing";
   const catalog = structuredClone(documents.catalog);
