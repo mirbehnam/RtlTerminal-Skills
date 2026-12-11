@@ -8,7 +8,7 @@ import { spawnSync } from "node:child_process";
 import { runDiscovery } from "../lib/discovery.mjs";
 import { DATE, makeProvider, makeSnapshot, sourcesDocument } from "./fixture-provider.mjs";
 import { buildSnapshot, writeSnapshot } from "../lib/snapshot.mjs";
-import { validateCandidateFile } from "../lib/candidates.mjs";
+import { reconcileCandidates, validateCandidateFile } from "../lib/candidates.mjs";
 import { bumpVersion } from "../lib/semver.mjs";
 import { ROOT, canonicalJson } from "../lib/repository.mjs";
 import { validateRepository } from "../lib/validation.mjs";
@@ -121,6 +121,7 @@ test("batch promotion rolls back catalog, candidates and snapshot on failure", (
   };
   const { result } = runBatch(tempRoot, { extraEnv: { RTL_PROMOTION_TEST_FAIL: "after-write" } });
   assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /Simulated .*promotion failure after file writes/);
   assert.equal(hashFile(path.join(tempRoot, "catalog.json")), before.catalog);
   assert.equal(hashFile(path.join(tempRoot, "discovery", "candidates.json")), before.candidates);
   assert.equal(hashFile(path.join(tempRoot, "snapshot.json")), before.snapshot);
@@ -235,4 +236,28 @@ test("discovery and batch retain curated metadata but require external service e
   fs.writeFileSync(catalogPath, canonicalJson(invalid));
   writeSnapshot(root);
   assert.ok(validateRepository(root).errors.some((error) => error.code === "skill.dependencies.service"));
+});
+
+test("queue reconciliation respects supersession, review history and fresh security blockers", (t) => {
+  const root = makeTempRoot(t);
+  const target = readJson(path.join(root, "discovery/candidates.json"));
+  const stale = structuredClone(target);
+  const [first, second] = target.candidates;
+  Object.assign(first, { status: "approved", approvedAt: PROMOTION_DATE, reviewNotes: "Reviewed." });
+  Object.assign(second, { status: "superseded", supersededBy: "replacement" });
+  assert.deepEqual(reconcileCandidates(target, stale, PROMOTION_DATE), target);
+  Object.assign(stale.candidates[0], { status: "blocked", blockers: ["New high finding."] });
+  const blocked = reconcileCandidates(target, stale, PROMOTION_DATE);
+  const [invalidated] = blocked.candidates;
+  assert.equal(invalidated.status, "blocked");
+  assert.equal(invalidated.approvedAt, first.approvedAt);
+  assert.equal(invalidated.reviewNotes, first.reviewNotes);
+  assert.equal(invalidated.invalidatedAt, PROMOTION_DATE);
+  assert.ok(invalidated.reviewHistory.length > 0);
+  Object.assign(stale.candidates[0], { status: "pending", blockers: [] });
+  assert.deepEqual(reconcileCandidates(blocked, stale, PROMOTION_DATE), blocked);
+  stale.candidates[0].observation.runId++;
+  const [refreshed] = reconcileCandidates(blocked, stale, PROMOTION_DATE).candidates;
+  assert.equal(refreshed.status, "pending");
+  assert.deepEqual(refreshed.reviewHistory, invalidated.reviewHistory);
 });

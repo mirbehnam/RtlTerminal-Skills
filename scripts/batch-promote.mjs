@@ -6,9 +6,8 @@ import { ROOT, readJson, canonicalJson, loadDocuments, normalizeDocuments } from
 import { loadSchemas, validateDocuments, validateRepository } from "./lib/validation.mjs";
 import {
   loadCandidateFile,
-  writeCandidateFile,
-  validateCandidateFile,
-  sortCandidates
+  reconcileCandidates,
+  validateCandidateFile
 } from "./lib/candidates.mjs";
 import { writeSnapshot } from "./lib/snapshot.mjs";
 import { readSkillSnapshot } from "./lib/skill-source.mjs";
@@ -96,7 +95,7 @@ function loadSourceCandidateFile(options, rootCandidateFile) {
 function candidateGroups(candidates) {
   const groups = new Map();
   for (const candidate of candidates) {
-    if (candidate.status !== "pending" || candidate.supersededBy) continue;
+    if (candidate.status !== "pending" || candidate.supersededBy || candidate.blockers?.length) continue;
     const group = groups.get(candidate.logicalId) || [];
     group.push(candidate);
     groups.set(candidate.logicalId, group);
@@ -364,48 +363,12 @@ const documents = loadDocuments(root).documents;
 const { schemas } = loadSchemas(root);
 const rootCandidateFile = loadCandidateFile(root);
 const sourceCandidateFile = loadSourceCandidateFile(options, rootCandidateFile);
-const rootCandidatesById = new Map(
-  rootCandidateFile.candidates.map((candidate) => [candidate.candidateId, structuredClone(candidate)])
-);
-const rootCandidateIds = new Set(rootCandidatesById.keys());
-
-for (const candidate of sourceCandidateFile.candidates) {
-  const existing = rootCandidatesById.get(candidate.candidateId);
-  if (!existing) {
-    rootCandidatesById.set(candidate.candidateId, structuredClone(candidate));
-    continue;
-  }
-  if (existing.status === "approved" || existing.status === "rejected") {
-    // Maintainer decisions in the target branch always win.
-    continue;
-  }
-  // The discovery branch is authoritative for pending, blocked and superseded
-  // records because it contains the latest revision history.
-  rootCandidatesById.set(candidate.candidateId, structuredClone(candidate));
-}
-
-for (const candidate of [...rootCandidatesById.values()]) {
-  for (const supersededId of candidate.supersedes || []) {
-    const target = rootCandidatesById.get(supersededId);
-    if (!target || (target.status !== "pending" && target.status !== "blocked")) continue;
-    rootCandidatesById.set(supersededId, {
-      ...target,
-      status: "superseded",
-      supersededBy: candidate.candidateId,
-      updatedAt: date,
-      reviewHistory: [
-        ...(Array.isArray(target.reviewHistory) ? target.reviewHistory : []),
-        { at: date, reason: `Superseded by ${candidate.candidateId}.` }
-      ]
-    });
-  }
-}
-
+const nextCandidates = reconcileCandidates(rootCandidateFile, sourceCandidateFile, date);
 const promoted = [];
 const skipped = [];
 const errors = [];
 const selected = [];
-const groups = candidateGroups([...rootCandidatesById.values()]);
+const groups = candidateGroups(nextCandidates.candidates);
 for (const [logicalId, group] of [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0], "en"))) {
   if (group.length > 1) {
     for (const candidate of group) {
@@ -426,7 +389,6 @@ for (const [logicalId, group] of [...groups.entries()].sort((a, b) => a[0].local
     continue;
   }
   const entryIssues = validateCandidateEntry({
-    candidate,
     eligibility,
     catalog,
     documents,
@@ -454,8 +416,6 @@ for (const [logicalId, group] of [...groups.entries()].sort((a, b) => a[0].local
 }
 
 const nextCatalog = structuredClone(catalog);
-const nextCandidates = structuredClone(rootCandidateFile);
-const nextCandidatesById = new Map(nextCandidates.candidates.map((candidate) => [candidate.candidateId, candidate]));
 let hasNew = false;
 
 for (const { candidate, eligibility } of selected.slice(0, options.max)) {
@@ -467,30 +427,14 @@ for (const { candidate, eligibility } of selected.slice(0, options.max)) {
     nextCatalog.skills[eligibility.existingIndex] = skill;
   }
 
-  const record = nextCandidatesById.get(candidate.candidateId) || structuredClone(candidate);
+  const record = candidate;
   record.status = "approved";
   record.approvedAt = date;
   record.updatedAt = date;
-  record.reviewNotes = `Batch-promoted on ${date}.`;
+  record.reviewNotes ??= `Batch-promoted on ${date}.`;
   record.reviewHistory = Array.isArray(record.reviewHistory) ? record.reviewHistory : [];
   record.reviewHistory.push({ at: date, reason: "Batch-promoted to catalog." });
   record.proposedSkill = skill;
-  nextCandidatesById.set(record.candidateId, record);
-
-  for (const supersededId of candidate.supersedes || []) {
-    const target = nextCandidatesById.get(supersededId);
-    if (!target || (target.status !== "pending" && target.status !== "blocked")) continue;
-    nextCandidatesById.set(supersededId, {
-      ...target,
-      status: "superseded",
-      supersededBy: candidate.candidateId,
-      updatedAt: date,
-      reviewHistory: [
-        ...(Array.isArray(target.reviewHistory) ? target.reviewHistory : []),
-        { at: date, reason: `Superseded by ${candidate.candidateId}.` }
-      ]
-    });
-  }
 
   promoted.push({
     id: skill.id,
@@ -507,24 +451,6 @@ if (selected.length > options.max) {
   }
 }
 
-// Preserve active candidates that were skipped so a batch PR never drops work
-// from the discovery queue. Historical superseded records stay on the discovery
-// branch unless they are already present in the target branch.
-for (const entry of skipped) {
-  const record = rootCandidatesById.get(entry.candidateId);
-  if (!record || (record.status !== "pending" && record.status !== "blocked")) continue;
-  if (nextCandidatesById.has(record.candidateId)) continue;
-  nextCandidatesById.set(record.candidateId, structuredClone(record));
-}
-
-for (const candidate of sourceCandidateFile.candidates) {
-  if (rootCandidateIds.has(candidate.candidateId)) continue;
-  if (candidate.status !== "approved" && candidate.status !== "rejected") continue;
-  if (!nextCandidatesById.has(candidate.candidateId)) {
-    nextCandidatesById.set(candidate.candidateId, structuredClone(candidate));
-  }
-}
-
 const previousVersion = catalog.catalogVersion;
 const nextVersion =
   promoted.length > 0
@@ -536,7 +462,6 @@ if (promoted.length > 0 && (!parseSemver(nextVersion) || compareSemver(nextVersi
 }
 nextCatalog.updatedAt = date;
 nextCatalog.skills.sort((a, b) => a.id.localeCompare(b.id, "en"));
-nextCandidates.candidates = sortCandidates([...nextCandidatesById.values()]);
 
 const normalized = normalizeDocuments({
   ...documents,

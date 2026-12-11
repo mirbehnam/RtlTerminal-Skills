@@ -82,7 +82,9 @@ jobs:
           if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
             git fetch origin "$BRANCH"
             git checkout -B "$BRANCH" "origin/$BRANCH"
-            git merge --no-edit origin/main
+            if ! git merge --no-edit origin/main; then
+              node scripts/resolve-discovery-merge.mjs
+            fi
           else
             status=$?
             if [ "$status" -ne 2 ]; then
@@ -145,7 +147,9 @@ jobs:
       - name: Detect candidate changes
         id: changes
         run: |
-          if [ -n "$(git status --porcelain discovery/candidates.json discovery/report.md)" ]; then
+          if [ -n "$(git status --porcelain discovery/candidates.json discovery/report.md)" ] ||
+             { git show-ref --verify --quiet refs/remotes/origin/automation/skill-discovery &&
+               [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/automation/skill-discovery)" ]; }; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -160,7 +164,10 @@ jobs:
             echo "Automation attempted to stage a path outside the discovery allowlist." >&2
             exit 1
           fi
-          git commit -m "chore(discovery): update candidate review queue"
+          npm run validate
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(discovery): update candidate review queue"
+          fi
           git push origin automation/skill-discovery
 
       - name: Recover or update draft PR

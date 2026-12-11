@@ -5,7 +5,10 @@ import { makeTempRoot, PROMOTION_DATE, NEW_ID, CANDIDATE } from "./fixture.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { ROOT } from "../lib/repository.mjs";
+import { runDiscovery } from "../lib/discovery.mjs";
+import { makeProvider, makeSnapshot, sourcesDocument, DATE } from "./fixture-provider.mjs";
+import { validateRepository } from "../lib/validation.mjs";
+import { ROOT, canonicalJson } from "../lib/repository.mjs";
 
 const SCRIPT = path.join(ROOT, "scripts", "promote-candidate.mjs");
 
@@ -128,7 +131,7 @@ function addLifecycleCandidate(tempRoot) {
   const candidatesPath = path.join(tempRoot, "discovery", "candidates.json");
   const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
   const skill = catalog.skills.find((entry) => entry.id === "demo/skills/demo-a");
-  assert.ok(skill, "expected the pdf catalog entry");
+  assert.ok(skill, "expected the fixture document skill");
   const newRevision = "d".repeat(40);
   const candidate = {
     candidateId: `broken-source:${skill.id}:${skill.source.commit}->${newRevision}`,
@@ -207,6 +210,7 @@ test("candidate promotion rolls back all files after a simulated post-write fail
   };
   const result = runPromotion(tempRoot, { RTL_PROMOTION_TEST_FAIL: "after-write" });
   assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /Simulated .*promotion failure after file writes/);
   assert.equal(hashFile(path.join(tempRoot, "catalog.json")), before.catalog);
   assert.equal(hashFile(path.join(tempRoot, "discovery", "candidates.json")), before.candidates);
   assert.equal(hashFile(path.join(tempRoot, "snapshot.json")), before.snapshot);
@@ -260,6 +264,7 @@ test("a promoted candidate cannot be promoted a second time", (t) => {
 
 test("a lifecycle candidate preserves the last valid revision and updates packs", (t) => {
   const tempRoot = makeTempRoot(t);
+  const before = JSON.parse(fs.readFileSync(path.join(tempRoot, "packs.json"), "utf8"));
   const { candidate, skill } = addLifecycleCandidate(tempRoot);
   const result = runPromotion(tempRoot, {}, candidate.candidateId);
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
@@ -273,7 +278,7 @@ test("a lifecycle candidate preserves the last valid revision and updates packs"
   const packs = JSON.parse(fs.readFileSync(path.join(tempRoot, "packs.json"), "utf8"));
   const documentPack = packs.packs.find((pack) => pack.id === "document-processing");
   assert.ok(!documentPack.skills.includes(skill.id));
-  assert.notEqual(packs.packsVersion, "0.1.0");
+  assert.notEqual(packs.packsVersion, before.packsVersion);
 
   const candidateFile = JSON.parse(
     fs.readFileSync(path.join(tempRoot, "discovery", "candidates.json"), "utf8")
@@ -358,4 +363,37 @@ test("production promotion cannot skip upstream verification", (t) => {
   );
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /only available in explicit test mode/);
+});
+
+test("a stale active update cannot reactivate a skill after a security downgrade", async (t) => {
+  const root = makeTempRoot(t);
+  const { candidate, skill } = addSecurityStatusCandidate(root);
+  const discovery = await runDiscovery({
+    sourcesDocument: sourcesDocument(),
+    catalog: { skills: [skill] },
+    provider: makeProvider({
+      commit: "c".repeat(40),
+      snapshot: makeSnapshot({ description: "Updated image generation instructions." })
+    }),
+    date: DATE
+  });
+  const [update] = discovery.candidates;
+  assert.equal(update.status, "pending");
+  const source = path.join(root, "stale.json");
+  fs.writeFileSync(source, canonicalJson({ schemaVersion: 2, candidates: [update] }));
+  const downgrade = runPromotion(root, {}, candidate.candidateId);
+  assert.equal(downgrade.status, 0, downgrade.stderr);
+  const batch = spawnSync(process.execPath, [
+    path.join(ROOT, "scripts/batch-promote.mjs"), "--root", root, "--source-candidates", source,
+    "--date", PROMOTION_DATE, "--write", "--skip-upstream-verify"
+  ], { encoding: "utf8", env: { ...process.env, RTL_PROMOTION_TEST_MODE: "1" } });
+  assert.equal(batch.status, 0, batch.stderr);
+  assert.match(batch.stdout, /Reactivation requires explicit maintainer review/);
+  const { errors, documents } = validateRepository(root);
+  assert.deepEqual(errors, []);
+  const current = documents.catalog.skills.find((entry) => entry.id === skill.id);
+  assert.equal(current.status, "needs-review");
+  assert.equal(current.security.reviewStatus, "flagged");
+  assert.equal(current.source.commit, skill.source.commit);
+  assert.ok(documents.packs.packs.every((pack) => !pack.skills.includes(skill.id)));
 });
