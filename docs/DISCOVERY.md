@@ -211,7 +211,7 @@ The maintainer workflow **Promote candidate** wraps the same tool in a draft PR.
 - catalog, candidate approvals, superseded history and snapshot are written together with rollback;
 - skipped active candidates remain pending so the batch PR never erases the review queue.
 
-The default is a dry run. `--write` is used by the **Batch promotion review** workflow. That workflow always produces a draft PR and never merges it.
+The default is a dry run. `--write` is used by the **Batch promotion review** workflow. That workflow maintains one draft PR when there is a catalog diff and never merges it.
 
 ## 7. Automation workflow
 

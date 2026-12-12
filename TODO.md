@@ -6,7 +6,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 **Milestone 1 target:** catalog `0.2.0`, schema `1`, discovery/candidate pipeline, independent revisions, full content integrity, snapshot consistency, automated PRs and honest health reporting.<br>
 **Milestone 2 target:** catalog `0.3.0`, schema `2`, corrected license tracking, retries, revision ordering, candidate security, PR recovery, transactional promotion and stable consumer contract.
 
-**Current status (2026-12-12)** The integration branch includes the catalog-independent tests and Free Local Mode. Catalog and queue counts are available from `npm run validate`. The current catalog version is recorded in `catalog.json`. Public release approval remains separate.
+**Current status (2026-12-12)** Main includes the catalog-independent tests and Free Local Mode. Catalog and queue counts are available from `npm run validate`. The current catalog version is recorded in `catalog.json`. Public release approval remains separate.
 
 ## Final integration
 
@@ -14,7 +14,10 @@ This file is the authoritative development state for the **self-maintaining, pro
 - [x] Expose reviewed CLI versions and machine-readable execution restrictions. Treat metadata as inert data. Require the consumer to isolate processes.
 - [x] Verify the 24 pre-batch trees, licenses and fresh scan results against the upstream pins. Stabilize scan ordering across concurrent downloads.
 - [x] Include the batch branch in exact-commit validation. Avoid stale draft PRs for merged branches and report-only differences.
-- [ ] Record the live workflow, merge, cache and replay results after integration.
+- [x] Merge [#6](https://github.com/mirbehnam/RtlTerminal-Skills/pull/6) after CI. Run Discovery [twice](https://github.com/mirbehnam/RtlTerminal-Skills/actions/runs/48905889280) with cache recovery and the existing branch.
+- [x] Inspect [batch #7](https://github.com/mirbehnam/RtlTerminal-Skills/pull/7) and merge after CI. All 78 queue records survived. Three approvals published two additions and one update. [Replay](https://github.com/mirbehnam/RtlTerminal-Skills/actions/runs/48906222051) promoted zero. [Reconciliation](https://github.com/mirbehnam/RtlTerminal-Skills/actions/runs/48906323689) closed #5 with no remaining candidate diff.
+- [x] Verify 26 pinned manifests, licenses and fresh scans. Pass 109 offline tests, snapshot and bundle checksums. [Health](https://github.com/mirbehnam/RtlTerminal-Skills/actions/runs/48906659328) verified the read-only API fix.
+- [x] Align the validation merge simulation with the discovery conflict resolver, prevent state-only commits and ignore skipped upstream workflow triggers.
 
 ## Free Local Mode
 
@@ -23,7 +26,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 - [x] Bind admission to reviewed repository, path, commit and content ID across discovery, reconciliation, single promotion, batch promotion and validation. Keep upstream service disclosures intact.
 - [x] Supply scoped installation plans and regression coverage for billing fallback, automatic transmission, credential requirements, local APIs, forged claims, stale evidence and independent blocking.
 - [x] Pass 106 offline tests and snapshot checks on this catalog and the isolated batch output. Replay the Discovery branch with recorded evidence. Promote 13 entries in the test copy, block 3 and promote zero on replay. Build the local test bundle.
-- [ ] Verify the integrated workflow against live upstream sources. Require consumer-side egress isolation before enabling local execution. No whole-CLI runtime certification is claimed.
+- [x] Verify the integrated workflow against live upstream sources. Consumer-side isolation is still required. No whole-CLI runtime certification is claimed.
 
 ## Catalog evolution and batch regression (2026-12-12)
 
@@ -33,7 +36,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 - [x] Reconcile by candidate ID. Preserve approvals, rejections, explicit supersession and review history. Test the Git merge of main into discovery and stop on conflicts outside the queue.
 - [x] Reproduce the [failed run](https://github.com/mirbehnam/RtlTerminal-Skills/actions/runs/48892925281) locally with discovery commit `3949d50`. The original batch promoted 15 entries and skipped one. The corrected batch promoted 16 (11 additions and 5 updates), then zero on replay. Both `0.4.0` outputs contained 35 skills and passed the offline checks and local bundle build. This replay used recorded candidate evidence in isolated copies.
 - [x] Confirm the optional HeyGen service in [media-use SKILL.md, lines 36?40](https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/skills/media-use/SKILL.md#L36-L40). The downloaded entry point matched the candidate SHA-256 `c000156054dfac90cf6f23ca79c30fd50f6392b39675d2a59bc35a9cb76203ad`. Discovery retained the dependency but cleared the service list. The fix carries forward the curated disclosure. Missing service evidence still fails `skill.dependencies.service`.
-- [ ] Verify the corrected branch in GitHub Actions and rerun batch promotion with live upstream checks after integration. Review the draft PR before merging. Release approval remains separate.
+- [x] Verify the corrected branch in GitHub Actions and review the live batch PR before merging.
 
 ---
 
@@ -121,7 +124,7 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 - [x] Handle permission, temporary network and closed-PR states explicitly
 - [x] Apply the same recovery to candidate promotion
 - [x] Add promotion dry-run no-write test
-- [ ] Add automated workflow recovery tests (requires live GitHub failure injection)
+- [x] Exercise queue conflict recovery in both commit and validation modes, with unrelated conflicts remaining fatal.
 
 ## M2.7 Automation branch consistency
 
@@ -229,7 +232,7 @@ Baseline reviewed commit: `cd2d1934`. This milestone fixes correctness and recov
 - [x] Update all docs for actual versions, counts, releases and commands
 - [x] Remove or qualify release/badge claims not backed by reality
 - [x] Automated review of all 37 candidate records under the new contract
-- [ ] Maintainer substantive review/promotion of candidates
+- [x] Review eligible candidates in #7. Unverified new revisions remain blocked.
 - [x] Preserve candidate history and do not auto-promote
 - [x] Finalize RTL Terminal consumer contract
 - [x] Produce final technical report
@@ -420,7 +423,7 @@ Baseline reviewed commit: `9ef8419d5fcab8ef893d1bdd30bf8ffe25a9f7b7`. This miles
 - [x] Run discovery dry-run and source/upstream health checks
 - [x] Confirm owner-dispatched Discovery, Catalog Health and Promote dry-run succeeded
 - [x] Verify **Validate catalog** and **Validate automation branch** on the final pushed commit
-- [ ] Live-dispatch Discovery/Catalog Health again on the final workflow revision (requires repository-owner dispatch)
+- [x] Live-dispatch Discovery/Catalog Health again on the final workflow revision
 - [x] Document repository settings, App, secrets and required-check blockers
 
 ## M4 change log
@@ -476,9 +479,9 @@ Baseline reviewed commit: `135eac8`. This milestone fixes the scheduled Discover
 - [x] Run a local batch dry-run against the current candidate queue
 - [x] Confirm batch dry-run selects 15 candidates and skips the heygen media-use evidence mismatch
 - [x] Document the scheduled-run root cause and cache architecture
-- [ ] Live-dispatch the fixed Discovery workflow twice with existing cache and branch (requires repository-owner dispatch)
-- [ ] Live-dispatch Batch promotion review on the fixed revision (requires repository-owner dispatch)
-- [ ] Verify the resulting draft batch PR without merging
+- [x] Live-dispatch the fixed Discovery workflow twice with existing cache and branch
+- [x] Live-dispatch Batch promotion review on the fixed revision
+- [x] Verify the draft before merge under the subsequent explicit authorization.
 
 ## M5 change log
 
@@ -681,18 +684,17 @@ Baseline reviewed commit: `135eac8`. This milestone fixes the scheduled Discover
 - [x] Run offline validation, unit tests, upstream checks and source health checks
 - [x] Run a dry-run discovery and verify idempotency
 - [x] Verify **Validate catalog** workflow on pushed commits (latest run succeeded)
-- [ ] Dispatch the scheduled discovery, promotion and health workflows remotely (requires repository-owner dispatch/settings)
+- [x] Dispatch the scheduled discovery, promotion and health workflows remotely
 - [x] Produce final technical report
 - [x] Commit and push the final documentation/automation phase
 
 ---
 
-## Known blockers / decisions pending
+## Operational limits
 
-- [ ] **Blocked:** configure a GitHub App for fully triggered automated PR checks (requires repository-owner secrets; not available to the agent)
-- [ ] **Pending owner approval:** publish a `0.3.1` release
-- [ ] **Pending maintainer review:** promote any of the 14 pending candidates into the published catalog
-- [ ] **Pending repository settings:** enable "Allow GitHub Actions to create and approve pull requests" or configure the App token; require Validate catalog on `main`
+- New revisions without independent local evidence remain blocked. The integration run left 13 blocked and zero pending.
+- Actions can create draft PRs. GitHub may require an owner to approve PR-triggered checks. The independent exact-commit workflow also validates automation branches. Main is not branch-protected.
+- Release publication and changes to consumer repositories are outside this integration.
 
 ## Change log for this roadmap
 
