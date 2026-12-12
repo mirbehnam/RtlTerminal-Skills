@@ -50,6 +50,25 @@ test("hybrid local API and free downloads are independent of optional cloud feat
   assert.equal(localPlan(skill, [review]), null);
 });
 
+test("local plans bind CLI versions to the pin and expose a non-executable policy", async () => {
+  const snapshot = makeSnapshot();
+  const review = hybrid(snapshot);
+  review.dependencies.push("cli/demo");
+  assert.equal((await discover(snapshot, [review])).status, "blocked");
+  const [commit] = Object.keys(review.pins);
+  review.toolVersions = { [commit]: { "cli/demo": "1.2.3" } };
+  const { proposedSkill } = await discover(snapshot, [review]);
+  const plan = localPlan(proposedSkill, [review]);
+  assert.deepEqual(plan.reviewedTools.at(-1), { id: "cli/demo", version: "1.2.3" });
+  assert.equal(plan.reviewedTools[0].version, null);
+  assert.deepEqual(plan.executionRestrictions, {
+    network: "loopback-only", credentials: "none", fallback: "stop",
+    telemetry: false, executeMetadata: false
+  });
+  proposedSkill.localMode.executionRestrictions.executeMetadata = true;
+  assert.equal(localPlan(proposedSkill, [review]), null);
+});
+
 test("discovery fails closed on unknown, paid, account-only and unsafe hybrid paths", async () => {
   const snapshot = makeSnapshot();
   const review = hybrid(snapshot);

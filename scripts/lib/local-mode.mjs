@@ -40,6 +40,7 @@ export function assessLocalMode(skill, reviews = []) {
     r.path === path && commit && contentId && r.pins?.[commit] === contentId);
   const pricing = review?.pricing ?? "unknown";
   const evidence = (list(review?.files) ? review.files : []).map((file) => repository + "/blob/" + commit + "/" + file);
+  const versions = review?.toolVersions?.[commit] ?? {};
   const safe = ["free", "hybrid"].includes(pricing) && review?.localOnly === true &&
     review.paidFallback === false && review.automaticTransmission === false &&
     review.requiresAccount === false && review.requiresApiKey === false &&
@@ -51,6 +52,7 @@ export function assessLocalMode(skill, reviews = []) {
     list(review.excluded) && (pricing !== "hybrid" || review.excluded.length > 0) &&
     list(review.configuration) && review.configuration.length > 0 &&
     list(review.dependencies) && review.dependencies.every((id) =>
+      (!id.startsWith("cli/") || /^\d+\.\d+\.\d+$/.test(versions[id])) &&
       /^(runtime|cli|system-tool|node-package|python-package|local-model|library)\/[A-Za-z0-9@._+/-]+$/.test(id)) &&
     !(skill.dependencies?.required ?? []).some((d) => d.id.startsWith("external-service/"));
   return {
@@ -58,6 +60,11 @@ export function assessLocalMode(skill, reviews = []) {
     freeCapabilities: safe ? review.capabilities : [],
     excludedCloudCapabilities: review?.excluded ?? [],
     localDependencies: safe ? review.dependencies : [],
+    reviewedTools: safe ? review.dependencies.map((id) => ({ id, version: versions[id] ?? null })) : [],
+    executionRestrictions: {
+      network: "loopback-only", credentials: "none", fallback: "stop",
+      telemetry: false, executeMetadata: false
+    },
     configuration: safe ? review.configuration : [],
     paidFallback: review?.paidFallback ?? null,
     automaticTransmission: review?.automaticTransmission ?? null,
@@ -112,6 +119,5 @@ export function localPlan(skill, reviews) {
   if (skill.security?.reviewStatus === "flagged" || scan?.status !== "completed" ||
       scan.commit !== skill.source.commit || scan.coverage?.incomplete || scan.summary?.high ||
       scan.summary?.critical || skill.license?.verificationStatus !== "matched") return null;
-  const { localDependencies, freeCapabilities, configuration, evidence } = skill.localMode;
-  return { id: skill.id, localDependencies, freeCapabilities, configuration, evidence };
+  return { id: skill.id, ...skill.localMode };
 }

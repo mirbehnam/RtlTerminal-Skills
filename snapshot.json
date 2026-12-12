@@ -15,8 +15,8 @@
   "files": [
     {
       "path": "catalog.json",
-      "bytes": 423371,
-      "sha256": "sha256:517f15b20df7d9f0f29ca85b9d67e9156011203d2836904fc3ebb391d0aee5da"
+      "bytes": 434419,
+      "sha256": "sha256:6d6b520f0205b2ed12beab378090ee3015359eda968b405790e9cedc65bb24aa"
     },
     {
       "path": "categories.json",
@@ -35,8 +35,8 @@
     },
     {
       "path": "schemas/catalog.schema.json",
-      "bytes": 32673,
-      "sha256": "sha256:a82508250902eeaefac2a9a919c89ec477fe3444357f3e7962d0e15396657e73"
+      "bytes": 33616,
+      "sha256": "sha256:27bbb7af36fc6b9ea6c77fdee92a865844cf5cabd3bfcbc679e3b6a8bfe12a45"
     },
     {
       "path": "schemas/categories.schema.json",
@@ -69,5 +69,5 @@
       "sha256": "sha256:b4eafba7feb3c3369ab26992ec1c3bc00ce2df551e68d8f66413866d9b173481"
     }
   ],
-  "contentId": "sha256:d8634a36ceadae3242a4c10c217464629afa4aa7e1c91a41d471a14a5bdaa92e"
+  "contentId": "sha256:a2e8d813a76f6aeba2366a6d19e6ba6101cc7ff8be842236a5914e886805bfb0"
 }

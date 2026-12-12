@@ -223,6 +223,19 @@
         "localDependencies": [
           "library/p5"
         ],
+        "reviewedTools": [
+          {
+            "id": "library/p5",
+            "version": null
+          }
+        ],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
           "Use a separate offline host page. Do not load the upstream network viewer."
@@ -1105,6 +1118,14 @@
         ],
         "excludedCloudCapabilities": [],
         "localDependencies": [],
+        "reviewedTools": [],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
         ],
@@ -1853,6 +1874,23 @@
           "runtime/node",
           "node-package/docx"
         ],
+        "reviewedTools": [
+          {
+            "id": "runtime/node",
+            "version": null
+          },
+          {
+            "id": "node-package/docx",
+            "version": null
+          }
+        ],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
         ],
@@ -2057,6 +2095,14 @@
         ],
         "excludedCloudCapabilities": [],
         "localDependencies": [],
+        "reviewedTools": [],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
         ],
@@ -2411,6 +2457,23 @@
           "runtime/python",
           "python-package/mcp"
         ],
+        "reviewedTools": [
+          {
+            "id": "runtime/python",
+            "version": null
+          },
+          {
+            "id": "python-package/mcp",
+            "version": null
+          }
+        ],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
           "Use stdio only. Exclude the Claude evaluation driver."
@@ -2763,6 +2826,23 @@
           "runtime/python",
           "python-package/pypdf"
         ],
+        "reviewedTools": [
+          {
+            "id": "runtime/python",
+            "version": null
+          },
+          {
+            "id": "python-package/pypdf",
+            "version": null
+          }
+        ],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
         ],
@@ -3492,6 +3572,23 @@
           "runtime/node",
           "node-package/pptxgenjs"
         ],
+        "reviewedTools": [
+          {
+            "id": "runtime/node",
+            "version": null
+          },
+          {
+            "id": "node-package/pptxgenjs",
+            "version": null
+          }
+        ],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
         ],
@@ -3869,6 +3966,23 @@
           "runtime/python",
           "python-package/pyyaml"
         ],
+        "reviewedTools": [
+          {
+            "id": "runtime/python",
+            "version": null
+          },
+          {
+            "id": "python-package/pyyaml",
+            "version": null
+          }
+        ],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
           "Run quick_validate.py only. Do not invoke the evaluation or improvement subprocesses."
@@ -4175,6 +4289,14 @@
         ],
         "excludedCloudCapabilities": [],
         "localDependencies": [],
+        "reviewedTools": [],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
         ],
@@ -4441,6 +4563,31 @@
           "node-package/parcel",
           "node-package/html-inline"
         ],
+        "reviewedTools": [
+          {
+            "id": "runtime/node",
+            "version": null
+          },
+          {
+            "id": "runtime/pnpm",
+            "version": null
+          },
+          {
+            "id": "node-package/parcel",
+            "version": null
+          },
+          {
+            "id": "node-package/html-inline",
+            "version": null
+          }
+        ],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
           "Preinstall build packages separately. Use the local build and inline steps only. Do not run network bootstrapping scripts."
@@ -4731,6 +4878,27 @@
           "python-package/playwright",
           "system-tool/chromium"
         ],
+        "reviewedTools": [
+          {
+            "id": "runtime/python",
+            "version": null
+          },
+          {
+            "id": "python-package/playwright",
+            "version": null
+          },
+          {
+            "id": "system-tool/chromium",
+            "version": null
+          }
+        ],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
         ],
@@ -5402,6 +5570,23 @@
           "runtime/python",
           "python-package/openpyxl"
         ],
+        "reviewedTools": [
+          {
+            "id": "runtime/python",
+            "version": null
+          },
+          {
+            "id": "python-package/openpyxl",
+            "version": null
+          }
+        ],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
         ],
@@ -6444,6 +6629,35 @@
           "system-tool/ffprobe",
           "system-tool/chromium"
         ],
+        "reviewedTools": [
+          {
+            "id": "runtime/node",
+            "version": null
+          },
+          {
+            "id": "cli/hyperframes",
+            "version": "0.10.26"
+          },
+          {
+            "id": "system-tool/ffmpeg",
+            "version": null
+          },
+          {
+            "id": "system-tool/ffprobe",
+            "version": null
+          },
+          {
+            "id": "system-tool/chromium",
+            "version": null
+          }
+        ],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
           "Use the installed HyperFrames CLI matching the reviewed commit. Use a fresh home and empty HYPERFRAMES_CONFIG_DIR without credentials, project .env or inherited provider settings.",
@@ -6465,7 +6679,8 @@
             "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/src/media-use/lib/telemetry-opt-out.mjs",
             "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/src/utils/updateCheck.ts",
             "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/skills/hyperframes/scripts/plugin-cli.mjs",
-            "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/src/commands/render.ts"
+            "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/src/commands/render.ts",
+            "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/package.json"
           ],
           "finding": "Use hyperframes render on offline projects with the browser, runtime, fonts and media already present. Reject remote URLs and scripts."
         }
@@ -6830,6 +7045,35 @@
           "system-tool/ffprobe",
           "system-tool/chromium"
         ],
+        "reviewedTools": [
+          {
+            "id": "runtime/node",
+            "version": null
+          },
+          {
+            "id": "cli/hyperframes",
+            "version": "0.10.26"
+          },
+          {
+            "id": "system-tool/ffmpeg",
+            "version": null
+          },
+          {
+            "id": "system-tool/ffprobe",
+            "version": null
+          },
+          {
+            "id": "system-tool/chromium",
+            "version": null
+          }
+        ],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
           "Use the installed HyperFrames CLI matching the reviewed commit. Use a fresh home and empty HYPERFRAMES_CONFIG_DIR without credentials, project .env or inherited provider settings.",
@@ -6851,7 +7095,8 @@
             "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/src/media-use/lib/telemetry-opt-out.mjs",
             "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/src/utils/updateCheck.ts",
             "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/src/commands/lint.ts",
-            "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/src/commands/render.ts"
+            "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/src/commands/render.ts",
+            "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/package.json"
           ],
           "finding": "Use hyperframes lint or hyperframes render only with preinstalled browser and local resources."
         }
@@ -7174,6 +7419,23 @@
           "runtime/node",
           "cli/hyperframes"
         ],
+        "reviewedTools": [
+          {
+            "id": "runtime/node",
+            "version": null
+          },
+          {
+            "id": "cli/hyperframes",
+            "version": "0.10.26"
+          }
+        ],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
           "Use the installed HyperFrames CLI matching the reviewed commit. Use a fresh home and empty HYPERFRAMES_CONFIG_DIR without credentials, project .env or inherited provider settings.",
@@ -7194,7 +7456,8 @@
             "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/src/telemetry/policy.ts",
             "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/src/media-use/lib/telemetry-opt-out.mjs",
             "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/src/utils/updateCheck.ts",
-            "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/src/commands/catalog.ts"
+            "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/src/commands/catalog.ts",
+            "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/package.json"
           ],
           "finding": "Registry documentation distinguishes cached word search from network-only installation."
         }
@@ -8698,6 +8961,31 @@
           "system-tool/ffmpeg",
           "system-tool/ffprobe"
         ],
+        "reviewedTools": [
+          {
+            "id": "runtime/node",
+            "version": null
+          },
+          {
+            "id": "cli/hyperframes",
+            "version": "0.10.26"
+          },
+          {
+            "id": "system-tool/ffmpeg",
+            "version": null
+          },
+          {
+            "id": "system-tool/ffprobe",
+            "version": null
+          }
+        ],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
           "Use the installed HyperFrames CLI matching the reviewed commit. Use a fresh home and empty HYPERFRAMES_CONFIG_DIR without credentials, project .env or inherited provider settings.",
@@ -8724,7 +9012,8 @@
             "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/src/auth/media-environment.ts",
             "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/src/media-use/resolve.mjs",
             "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/src/media-use/lib/registry.mjs",
-            "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/src/media-use/lib/telemetry.mjs"
+            "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/src/media-use/lib/telemetry.mjs",
+            "https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/packages/cli/package.json"
           ],
           "finding": "The resolver passes localOnly to the provider registry. Remote providers are skipped before invocation. An empty login store prevents OAuth refresh before dispatch."
         }
@@ -9024,6 +9313,27 @@
           "runtime/node",
           "system-tool/chromium"
         ],
+        "reviewedTools": [
+          {
+            "id": "cli/playwright-cli",
+            "version": "0.1.25"
+          },
+          {
+            "id": "runtime/node",
+            "version": null
+          },
+          {
+            "id": "system-tool/chromium",
+            "version": null
+          }
+        ],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
           "Set NO_UPDATE_NOTIFIER=1 before launch. Use the installed CLI and a new local browser profile. Disable external targets, stored sessions, extensions and remote debugging endpoints."
@@ -9038,7 +9348,8 @@
           "sources": [
             "https://github.com/microsoft/playwright-cli/blob/57a222af808cdabefb76413a8f4f10f8562e4ca2/skills/playwright-cli/SKILL.md",
             "https://github.com/microsoft/playwright-cli/blob/57a222af808cdabefb76413a8f4f10f8562e4ca2/README.md",
-            "https://github.com/microsoft/playwright-cli/blob/57a222af808cdabefb76413a8f4f10f8562e4ca2/playwright-cli.js"
+            "https://github.com/microsoft/playwright-cli/blob/57a222af808cdabefb76413a8f4f10f8562e4ca2/playwright-cli.js",
+            "https://github.com/microsoft/playwright-cli/blob/57a222af808cdabefb76413a8f4f10f8562e4ca2/package.json"
           ],
           "finding": "Drive a local browser against loopback test pages."
         }
@@ -9313,6 +9624,23 @@
           "runtime/python",
           "python-package/pypdf"
         ],
+        "reviewedTools": [
+          {
+            "id": "runtime/python",
+            "version": null
+          },
+          {
+            "id": "python-package/pypdf",
+            "version": null
+          }
+        ],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
         ],
@@ -9625,6 +9953,14 @@
         ],
         "excludedCloudCapabilities": [],
         "localDependencies": [],
+        "reviewedTools": [],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
         ],
@@ -9887,6 +10223,23 @@
           "runtime/python",
           "python-package/pyyaml"
         ],
+        "reviewedTools": [
+          {
+            "id": "runtime/python",
+            "version": null
+          },
+          {
+            "id": "python-package/pyyaml",
+            "version": null
+          }
+        ],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
         ],
@@ -10256,6 +10609,14 @@
           "OpenAI Audio API"
         ],
         "localDependencies": [],
+        "reviewedTools": [],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [],
         "paidFallback": null,
         "automaticTransmission": null,
@@ -10542,6 +10903,14 @@
           "OpenAI Audio API"
         ],
         "localDependencies": [],
+        "reviewedTools": [],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [],
         "paidFallback": null,
         "automaticTransmission": null,
@@ -10760,6 +11129,23 @@
           "cli/agent-browser",
           "system-tool/chromium"
         ],
+        "reviewedTools": [
+          {
+            "id": "cli/agent-browser",
+            "version": "0.45.0"
+          },
+          {
+            "id": "system-tool/chromium",
+            "version": null
+          }
+        ],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
           "Use a fresh local profile and loopback pages. No remote provider, proxy, saved session or external endpoint."
@@ -10775,7 +11161,8 @@
             "https://github.com/vercel-labs/agent-browser/blob/95bad4a1944efb5f38824f9a81ab0b4c27825be6/skills/agent-browser/SKILL.md",
             "https://github.com/vercel-labs/agent-browser/blob/95bad4a1944efb5f38824f9a81ab0b4c27825be6/cli/src/main.rs",
             "https://github.com/vercel-labs/agent-browser/blob/95bad4a1944efb5f38824f9a81ab0b4c27825be6/bin/agent-browser.js",
-            "https://github.com/vercel-labs/agent-browser/blob/95bad4a1944efb5f38824f9a81ab0b4c27825be6/README.md"
+            "https://github.com/vercel-labs/agent-browser/blob/95bad4a1944efb5f38824f9a81ab0b4c27825be6/README.md",
+            "https://github.com/vercel-labs/agent-browser/blob/95bad4a1944efb5f38824f9a81ab0b4c27825be6/package.json"
           ],
           "finding": "Inspect local pages in a local browser."
         }
@@ -10992,6 +11379,19 @@
         "localDependencies": [
           "cli/agent-desktop"
         ],
+        "reviewedTools": [
+          {
+            "id": "cli/agent-desktop",
+            "version": "1.4.0"
+          }
+        ],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
         "configuration": [
           "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
           "Use the native local adapter on the matching OS with user-granted accessibility permissions. No remote sessions or online apps."
@@ -11006,7 +11406,8 @@
           "sources": [
             "https://github.com/vercel-labs/agent-desktop/blob/76cee7d3800d2031c2b67da1f5f04b463ed88e2a/skills/agent-desktop/SKILL.md",
             "https://github.com/vercel-labs/agent-desktop/blob/76cee7d3800d2031c2b67da1f5f04b463ed88e2a/README.md",
-            "https://github.com/vercel-labs/agent-desktop/blob/76cee7d3800d2031c2b67da1f5f04b463ed88e2a/src/main.rs"
+            "https://github.com/vercel-labs/agent-desktop/blob/76cee7d3800d2031c2b67da1f5f04b463ed88e2a/src/main.rs",
+            "https://github.com/vercel-labs/agent-desktop/blob/76cee7d3800d2031c2b67da1f5f04b463ed88e2a/Cargo.toml"
           ],
           "finding": "Inspect local accessibility state and operate offline desktop applications."
         }

@@ -485,9 +485,18 @@
       "packages/cli/src/media-use/lib/telemetry-opt-out.mjs",
       "packages/cli/src/utils/updateCheck.ts",
       "skills/hyperframes/scripts/plugin-cli.mjs",
-      "packages/cli/src/commands/render.ts"
+      "packages/cli/src/commands/render.ts",
+      "packages/cli/package.json"
     ],
-    "finding": "Use hyperframes render on offline projects with the browser, runtime, fonts and media already present. Reject remote URLs and scripts."
+    "finding": "Use hyperframes render on offline projects with the browser, runtime, fonts and media already present. Reject remote URLs and scripts.",
+    "toolVersions": {
+      "f2aa3c60e2860f37228a0c7b0405189e52304f60": {
+        "cli/hyperframes": "0.10.26"
+      },
+      "18d67e145a3e8f28a039adb074d2030055fda88a": {
+        "cli/hyperframes": "0.10.36"
+      }
+    }
   },
   {
     "id": "heygen-com/hyperframes/hyperframes-cli",
@@ -532,9 +541,18 @@
       "packages/cli/src/media-use/lib/telemetry-opt-out.mjs",
       "packages/cli/src/utils/updateCheck.ts",
       "packages/cli/src/commands/lint.ts",
-      "packages/cli/src/commands/render.ts"
+      "packages/cli/src/commands/render.ts",
+      "packages/cli/package.json"
     ],
-    "finding": "Use hyperframes lint or hyperframes render only with preinstalled browser and local resources."
+    "finding": "Use hyperframes lint or hyperframes render only with preinstalled browser and local resources.",
+    "toolVersions": {
+      "f2aa3c60e2860f37228a0c7b0405189e52304f60": {
+        "cli/hyperframes": "0.10.26"
+      },
+      "18d67e145a3e8f28a039adb074d2030055fda88a": {
+        "cli/hyperframes": "0.10.36"
+      }
+    }
   },
   {
     "id": "heygen-com/hyperframes/hyperframes-registry",
@@ -575,9 +593,15 @@
       "packages/cli/src/telemetry/policy.ts",
       "packages/cli/src/media-use/lib/telemetry-opt-out.mjs",
       "packages/cli/src/utils/updateCheck.ts",
-      "packages/cli/src/commands/catalog.ts"
+      "packages/cli/src/commands/catalog.ts",
+      "packages/cli/package.json"
     ],
-    "finding": "Registry documentation distinguishes cached word search from network-only installation."
+    "finding": "Registry documentation distinguishes cached word search from network-only installation.",
+    "toolVersions": {
+      "f2aa3c60e2860f37228a0c7b0405189e52304f60": {
+        "cli/hyperframes": "0.10.26"
+      }
+    }
   },
   {
     "id": "heygen-com/hyperframes/media-use",
@@ -628,9 +652,18 @@
       "packages/cli/src/auth/media-environment.ts",
       "packages/cli/src/media-use/resolve.mjs",
       "packages/cli/src/media-use/lib/registry.mjs",
-      "packages/cli/src/media-use/lib/telemetry.mjs"
+      "packages/cli/src/media-use/lib/telemetry.mjs",
+      "packages/cli/package.json"
     ],
-    "finding": "The resolver passes localOnly to the provider registry. Remote providers are skipped before invocation. An empty login store prevents OAuth refresh before dispatch."
+    "finding": "The resolver passes localOnly to the provider registry. Remote providers are skipped before invocation. An empty login store prevents OAuth refresh before dispatch.",
+    "toolVersions": {
+      "f2aa3c60e2860f37228a0c7b0405189e52304f60": {
+        "cli/hyperframes": "0.10.26"
+      },
+      "18d67e145a3e8f28a039adb074d2030055fda88a": {
+        "cli/hyperframes": "0.10.36"
+      }
+    }
   },
   {
     "id": "heygen-com/hyperframes/remotion-to-hyperframes",
@@ -673,9 +706,15 @@
       "packages/cli/src/telemetry/policy.ts",
       "packages/cli/src/media-use/lib/telemetry-opt-out.mjs",
       "packages/cli/src/utils/updateCheck.ts",
-      "packages/cli/src/commands/render.ts"
+      "packages/cli/src/commands/render.ts",
+      "packages/cli/package.json"
     ],
-    "finding": "Use pre-rendered local inputs and hyperframes render for comparison. Never execute imported project installers."
+    "finding": "Use pre-rendered local inputs and hyperframes render for comparison. Never execute imported project installers.",
+    "toolVersions": {
+      "18d67e145a3e8f28a039adb074d2030055fda88a": {
+        "cli/hyperframes": "0.10.36"
+      }
+    }
   },
   {
     "id": "heygen-com/hyperframes/reverse-any-video",
@@ -739,9 +778,15 @@
       "packages/cli/src/telemetry/policy.ts",
       "packages/cli/src/media-use/lib/telemetry-opt-out.mjs",
       "packages/cli/src/utils/updateCheck.ts",
-      "packages/cli/src/commands/lint.ts"
+      "packages/cli/src/commands/lint.ts",
+      "packages/cli/package.json"
     ],
-    "finding": "Lint slide markup with hyperframes lint. View in a local browser only. Exclude publishing and sharing."
+    "finding": "Lint slide markup with hyperframes lint. View in a local browser only. Exclude publishing and sharing.",
+    "toolVersions": {
+      "18d67e145a3e8f28a039adb074d2030055fda88a": {
+        "cli/hyperframes": "0.10.36"
+      }
+    }
   },
   {
     "id": "heygen-com/hyperframes/style-sampling",
@@ -797,9 +842,18 @@
     "files": [
       "skills/playwright-cli/SKILL.md",
       "README.md",
-      "playwright-cli.js"
+      "playwright-cli.js",
+      "package.json"
     ],
-    "finding": "Drive a local browser against loopback test pages."
+    "finding": "Drive a local browser against loopback test pages.",
+    "toolVersions": {
+      "57a222af808cdabefb76413a8f4f10f8562e4ca2": {
+        "cli/playwright-cli": "0.1.25"
+      },
+      "9d4d8e9a9070b2cb3438e64477b2f2674f52bce0": {
+        "cli/playwright-cli": "0.1.26"
+      }
+    }
   },
   {
     "id": "openai/skills/pdf",
@@ -967,9 +1021,15 @@
       "skills/agent-browser/SKILL.md",
       "cli/src/main.rs",
       "bin/agent-browser.js",
-      "README.md"
+      "README.md",
+      "package.json"
     ],
-    "finding": "Inspect local pages in a local browser."
+    "finding": "Inspect local pages in a local browser.",
+    "toolVersions": {
+      "95bad4a1944efb5f38824f9a81ab0b4c27825be6": {
+        "cli/agent-browser": "0.45.0"
+      }
+    }
   },
   {
     "id": "vercel-labs/agent-desktop/agent-desktop",
@@ -999,9 +1059,18 @@
     "files": [
       "skills/agent-desktop/SKILL.md",
       "README.md",
-      "src/main.rs"
+      "src/main.rs",
+      "Cargo.toml"
     ],
-    "finding": "Inspect local accessibility state and operate offline desktop applications."
+    "finding": "Inspect local accessibility state and operate offline desktop applications.",
+    "toolVersions": {
+      "76cee7d3800d2031c2b67da1f5f04b463ed88e2a": {
+        "cli/agent-desktop": "1.4.0"
+      },
+      "4a6ac0680c5c8eabf9d14ffa896120493061b778": {
+        "cli/agent-desktop": "1.4.1"
+      }
+    }
   },
   {
     "id": "vercel-labs/agent-desktop/agent-desktop-ffi",
@@ -1030,9 +1099,15 @@
     "files": [
       "skills/agent-desktop-ffi/SKILL.md",
       "README.md",
-      "src/main.rs"
+      "src/main.rs",
+      "Cargo.toml"
     ],
-    "finding": "Inspect local accessibility snapshots through the native C ABI."
+    "finding": "Inspect local accessibility snapshots through the native C ABI.",
+    "toolVersions": {
+      "4a6ac0680c5c8eabf9d14ffa896120493061b778": {
+        "library/agent-desktop-ffi": "1.4.1"
+      }
+    }
   },
   {
     "id": "vercel-labs/agent-desktop/agent-desktop-linux",
@@ -1061,9 +1136,15 @@
     "files": [
       "skills/agent-desktop-linux/SKILL.md",
       "README.md",
-      "src/main.rs"
+      "src/main.rs",
+      "Cargo.toml"
     ],
-    "finding": "Inspect local accessibility state and operate offline desktop applications."
+    "finding": "Inspect local accessibility state and operate offline desktop applications.",
+    "toolVersions": {
+      "4a6ac0680c5c8eabf9d14ffa896120493061b778": {
+        "cli/agent-desktop": "1.4.1"
+      }
+    }
   },
   {
     "id": "vercel-labs/agent-desktop/agent-desktop-macos",
@@ -1092,9 +1173,15 @@
     "files": [
       "skills/agent-desktop-macos/SKILL.md",
       "README.md",
-      "src/main.rs"
+      "src/main.rs",
+      "Cargo.toml"
     ],
-    "finding": "Inspect local accessibility state and operate offline desktop applications."
+    "finding": "Inspect local accessibility state and operate offline desktop applications.",
+    "toolVersions": {
+      "4a6ac0680c5c8eabf9d14ffa896120493061b778": {
+        "cli/agent-desktop": "1.4.1"
+      }
+    }
   },
   {
     "id": "vercel-labs/agent-desktop/agent-desktop-windows",
@@ -1123,8 +1210,14 @@
     "files": [
       "skills/agent-desktop-windows/SKILL.md",
       "README.md",
-      "src/main.rs"
+      "src/main.rs",
+      "Cargo.toml"
     ],
-    "finding": "Inspect local accessibility state and operate offline desktop applications."
+    "finding": "Inspect local accessibility state and operate offline desktop applications.",
+    "toolVersions": {
+      "4a6ac0680c5c8eabf9d14ffa896120493061b778": {
+        "cli/agent-desktop": "1.4.1"
+      }
+    }
   }
 ]
