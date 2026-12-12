@@ -191,7 +191,7 @@ jobs:
           fi
 
           remote_ref="origin/$BRANCH"
-          if git diff --quiet origin/main "$remote_ref" -- discovery/candidates.json discovery/report.md; then
+          if git diff --quiet origin/main "$remote_ref" -- discovery/candidates.json; then
             number="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
             if [ -n "$number" ]; then
               gh pr close "$number" --comment "The automation branch no longer contains candidate changes." || true
