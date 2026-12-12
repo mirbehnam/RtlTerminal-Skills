@@ -1,7 +1,7 @@
 {
   "$schema": "./schemas/discovery-sources.schema.json",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-12",
   "policy": {
     "maxSourcesPerRun": 10,
     "maxSkillsPerSource": 50,
@@ -244,6 +244,1019 @@
         "concurrency": 4
       },
       "priority": 60
+    },
+    {
+      "id": "el4cteo-blender-skills",
+      "name": "EL4CTEO/blender-skills",
+      "publisher": {
+        "id": "el4cteo",
+        "name": "EL4CTEO",
+        "url": "https://github.com/EL4CTEO"
+      },
+      "repository": "https://github.com/EL4CTEO/blender-skills",
+      "ref": "main",
+      "allowedPaths": [
+        "skills/blender-core",
+        "skills/blender-scene-setup",
+        "skills/blender-hardsurface-modeling",
+        "skills/blender-sculpting",
+        "skills/blender-retopology-uv",
+        "skills/blender-pbr-materials",
+        "skills/blender-geometry-nodes",
+        "skills/blender-character-rigging",
+        "skills/blender-animation",
+        "skills/blender-lighting-lookdev",
+        "skills/blender-rendering",
+        "skills/blender-simulation"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "el4cteo",
+        "sourceSlug": "blender-skills"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 12
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 70
+    },
+    {
+      "id": "janestreet-agent-skills",
+      "name": "janestreet/agent_skills",
+      "publisher": {
+        "id": "janestreet",
+        "name": "janestreet",
+        "url": "https://github.com/janestreet"
+      },
+      "repository": "https://github.com/janestreet/agent_skills",
+      "ref": "master",
+      "allowedPaths": [
+        "socratic-tutor"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "janestreet",
+        "sourceSlug": "agent-skills"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 1
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 80
+    },
+    {
+      "id": "hugohe3-ppt-master",
+      "name": "hugohe3/ppt-master",
+      "publisher": {
+        "id": "hugohe3",
+        "name": "hugohe3",
+        "url": "https://github.com/hugohe3"
+      },
+      "repository": "https://github.com/hugohe3/ppt-master",
+      "ref": "main",
+      "allowedPaths": [
+        "skills/ppt-master"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "hugohe3",
+        "sourceSlug": "ppt-master"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 1
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 90
+    },
+    {
+      "id": "erkamyaman-rust-anything",
+      "name": "erkamyaman/rust-anything",
+      "publisher": {
+        "id": "erkamyaman",
+        "name": "erkamyaman",
+        "url": "https://github.com/erkamyaman"
+      },
+      "repository": "https://github.com/erkamyaman/rust-anything",
+      "ref": "main",
+      "allowedPaths": [
+        "skills/rust-anything"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "erkamyaman",
+        "sourceSlug": "rust-anything"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE-MIT"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 1
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 100
+    },
+    {
+      "id": "wshobson-agents",
+      "name": "wshobson/agents",
+      "publisher": {
+        "id": "wshobson",
+        "name": "wshobson",
+        "url": "https://github.com/wshobson"
+      },
+      "repository": "https://github.com/wshobson/agents",
+      "ref": "main",
+      "allowedPaths": [
+        "plugins/python-development/skills/python-performance-optimization"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "wshobson",
+        "sourceSlug": "agents"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 1
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 110
+    },
+    {
+      "id": "jayrha-agent-skills",
+      "name": "JayRHa/agent-skills",
+      "publisher": {
+        "id": "jayrha",
+        "name": "JayRHa",
+        "url": "https://github.com/JayRHa"
+      },
+      "repository": "https://github.com/JayRHa/agent-skills",
+      "ref": "main",
+      "allowedPaths": [
+        "performance-profiler",
+        "ab-test-analyzer",
+        "sql-schema-designer"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "jayrha",
+        "sourceSlug": "agent-skills"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 3
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 120
+    },
+    {
+      "id": "heydamir-unslop",
+      "name": "heydamir/unslop",
+      "publisher": {
+        "id": "heydamir",
+        "name": "heydamir",
+        "url": "https://github.com/heydamir"
+      },
+      "repository": "https://github.com/heydamir/unslop",
+      "ref": "main",
+      "allowedPaths": [
+        "skills/unslop"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "heydamir",
+        "sourceSlug": "unslop"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 1
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 130
+    },
+    {
+      "id": "ibelick-skills",
+      "name": "ibelick/skills",
+      "publisher": {
+        "id": "ibelick",
+        "name": "ibelick",
+        "url": "https://github.com/ibelick"
+      },
+      "repository": "https://github.com/ibelick/skills",
+      "ref": "main",
+      "allowedPaths": [
+        "skills/baseline-ui",
+        "skills/improve-ui",
+        "skills/fixing-accessibility",
+        "skills/fixing-motion-performance",
+        "skills/fixing-metadata",
+        "skills/create-design-md",
+        "skills/component-canvas"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "ibelick",
+        "sourceSlug": "skills"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 7
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 140
+    },
+    {
+      "id": "gamedev-skills-awesome-gamedev-agent-skills",
+      "name": "gamedev-skills/awesome-gamedev-agent-skills",
+      "publisher": {
+        "id": "gamedev-skills",
+        "name": "gamedev-skills",
+        "url": "https://github.com/gamedev-skills"
+      },
+      "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "ref": "main",
+      "allowedPaths": [
+        "skills/godot/godot-gdscript",
+        "skills/godot/godot-nodes-scenes",
+        "skills/godot/godot-2d-movement",
+        "skills/godot/godot-3d-essentials",
+        "skills/godot/godot-physics",
+        "skills/godot/godot-tilemap",
+        "skills/godot/godot-signals-groups",
+        "skills/godot/godot-animation",
+        "skills/godot/godot-shaders",
+        "skills/godot/godot-gdscript-headless-testing",
+        "skills/godot/godot-export",
+        "skills/godot/godot-ui-control",
+        "skills/disciplines/level-design",
+        "skills/disciplines/game-ai",
+        "skills/disciplines/procedural-gen",
+        "skills/disciplines/dialogue-systems",
+        "skills/disciplines/save-systems",
+        "skills/disciplines/game-feel",
+        "skills/disciplines/game-ui-ux",
+        "skills/disciplines/camera-systems",
+        "skills/disciplines/audio-design",
+        "skills/disciplines/performance-optimization",
+        "skills/unity/unity-csharp-scripting",
+        "skills/unity/unity-animation",
+        "skills/unity/unity-build-pipeline",
+        "skills/unity/unity-build-size",
+        "skills/unity/unity-input-system",
+        "skills/unity/unity-navmesh",
+        "skills/unity/unity-physics",
+        "skills/unity/unity-scriptableobjects",
+        "skills/unity/unity-tilemap-2d",
+        "skills/genres/platformer",
+        "skills/genres/rpg",
+        "skills/web-engines/phaser-core",
+        "skills/web-engines/phaser-arcade-physics"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "gamedev-skills",
+        "sourceSlug": "awesome-gamedev-agent-skills"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 35
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 150
+    },
+    {
+      "id": "unity-technologies-skills",
+      "name": "Unity-Technologies/skills",
+      "publisher": {
+        "id": "unity-technologies",
+        "name": "Unity-Technologies",
+        "url": "https://github.com/Unity-Technologies"
+      },
+      "repository": "https://github.com/Unity-Technologies/skills",
+      "ref": "main",
+      "allowedPaths": [
+        "skills/unity-cli",
+        "skills/new-unity-project",
+        "skills/unity-pipeline",
+        "skills/create-2d-physics",
+        "skills/fix-3d-physics-collisions",
+        "skills/create-ui",
+        "skills/light-scene",
+        "skills/shader-graph-create-custom-node",
+        "skills/urp-postprocessing",
+        "skills/sprite-editor",
+        "skills/manage-sprite-atlas",
+        "skills/configure-2d-pixel-perfect",
+        "skills/optimize-audio",
+        "skills/optimize-text-mesh-pro",
+        "skills/project-auditor-fixes",
+        "skills/optimize-web",
+        "skills/localize-unity-project"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "unity-technologies",
+        "sourceSlug": "skills"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE.md"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 17
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 160
+    },
+    {
+      "id": "timelapsetech-mediaskills",
+      "name": "timelapsetech/mediaskills",
+      "publisher": {
+        "id": "timelapsetech",
+        "name": "timelapsetech",
+        "url": "https://github.com/timelapsetech"
+      },
+      "repository": "https://github.com/timelapsetech/mediaskills",
+      "ref": "master",
+      "allowedPaths": [
+        "skills/image",
+        "skills/audio",
+        "skills/speech-captions"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "timelapsetech",
+        "sourceSlug": "mediaskills"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 3
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 170
+    },
+    {
+      "id": "android-skills",
+      "name": "android/skills",
+      "publisher": {
+        "id": "android",
+        "name": "android",
+        "url": "https://github.com/android"
+      },
+      "repository": "https://github.com/android/skills",
+      "ref": "main",
+      "allowedPaths": [
+        "jetpack-compose/adaptive",
+        "jetpack-compose/jetpack-compose-performance",
+        "jetpack-compose/migration/migrate-xml-views-to-jetpack-compose"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "android",
+        "sourceSlug": "skills"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE.txt"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 3
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 180
+    },
+    {
+      "id": "flutter-skills",
+      "name": "flutter/skills",
+      "publisher": {
+        "id": "flutter",
+        "name": "flutter",
+        "url": "https://github.com/flutter"
+      },
+      "repository": "https://github.com/flutter/skills",
+      "ref": "main",
+      "allowedPaths": [
+        "skills/flutter-add-widget-test",
+        "skills/flutter-build-responsive-layout",
+        "skills/flutter-apply-architecture-best-practices",
+        "skills/flutter-setup-localization"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "flutter",
+        "sourceSlug": "skills"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 4
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 190
+    },
+    {
+      "id": "callstackincubator-agent-skills",
+      "name": "callstackincubator/agent-skills",
+      "publisher": {
+        "id": "callstackincubator",
+        "name": "callstackincubator",
+        "url": "https://github.com/callstackincubator"
+      },
+      "repository": "https://github.com/callstackincubator/agent-skills",
+      "ref": "main",
+      "allowedPaths": [
+        "skills/react-native-best-practices"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "callstackincubator",
+        "sourceSlug": "agent-skills"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 1
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 200
+    },
+    {
+      "id": "semgrep-skills",
+      "name": "semgrep/skills",
+      "publisher": {
+        "id": "semgrep",
+        "name": "semgrep",
+        "url": "https://github.com/semgrep"
+      },
+      "repository": "https://github.com/semgrep/skills",
+      "ref": "main",
+      "allowedPaths": [
+        "skills/code-security",
+        "skills/semgrep"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "semgrep",
+        "sourceSlug": "skills"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 2
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 210
+    },
+    {
+      "id": "j4flmao-agent-skills",
+      "name": "j4flmao/agent-skills",
+      "publisher": {
+        "id": "j4flmao",
+        "name": "j4flmao",
+        "url": "https://github.com/j4flmao"
+      },
+      "repository": "https://github.com/j4flmao/agent-skills",
+      "ref": "main",
+      "allowedPaths": [
+        "skills/desktop/wpf",
+        "skills/desktop/qt",
+        "skills/desktop/tauri",
+        "skills/desktop/electron"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "j4flmao",
+        "sourceSlug": "agent-skills"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 4
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 220
+    },
+    {
+      "id": "agmmnn-desktop-feel",
+      "name": "agmmnn/desktop-feel",
+      "publisher": {
+        "id": "agmmnn",
+        "name": "agmmnn",
+        "url": "https://github.com/agmmnn"
+      },
+      "repository": "https://github.com/agmmnn/desktop-feel",
+      "ref": "main",
+      "allowedPaths": [
+        "skills/desktop-keyboard",
+        "skills/native-menus",
+        "skills/window-chrome"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "agmmnn",
+        "sourceSlug": "desktop-feel"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 3
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 230
+    },
+    {
+      "id": "omansour-local-voice-skill",
+      "name": "omansour/local-voice-skill",
+      "publisher": {
+        "id": "omansour",
+        "name": "omansour",
+        "url": "https://github.com/omansour"
+      },
+      "repository": "https://github.com/omansour/local-voice-skill",
+      "ref": "main",
+      "allowedPaths": [
+        "skills/voice-local-mode"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "omansour",
+        "sourceSlug": "local-voice-skill"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 1
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 240
+    },
+    {
+      "allowedPaths": [
+        "skills/quiz-generator",
+        "skills/flashcard-generator",
+        "skills/study-planner"
+      ],
+      "discovery": {
+        "includeUpdates": true,
+        "enabled": true,
+        "maxSkills": 3,
+        "includeNew": true
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "name": "xiongxianfei/skillsmith",
+      "catalog": {
+        "sourceSlug": "skillsmith",
+        "publisher": "xiongxianfei"
+      },
+      "excludePaths": [],
+      "publisher": {
+        "id": "xiongxianfei",
+        "url": "https://github.com/xiongxianfei",
+        "name": "xiongxianfei"
+      },
+      "id": "xiongxianfei-skillsmith",
+      "repository": "https://github.com/xiongxianfei/skillsmith",
+      "ref": "main",
+      "priority": 250,
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      }
+    },
+    {
+      "allowedPaths": [
+        "plugins/qa-security-scanning/skills/gitleaks-scanning",
+        "plugins/qa-security-scanning/skills/language-native-sast"
+      ],
+      "discovery": {
+        "includeUpdates": true,
+        "enabled": true,
+        "maxSkills": 2,
+        "includeNew": true
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "name": "testland/qa",
+      "catalog": {
+        "sourceSlug": "qa",
+        "publisher": "testland"
+      },
+      "excludePaths": [],
+      "publisher": {
+        "id": "testland",
+        "url": "https://github.com/testland",
+        "name": "testland"
+      },
+      "id": "testland-qa",
+      "repository": "https://github.com/testland/qa",
+      "ref": "main",
+      "priority": 260,
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      }
+    },
+    {
+      "allowedPaths": [
+        "skills/security-audit"
+      ],
+      "discovery": {
+        "includeUpdates": true,
+        "enabled": true,
+        "maxSkills": 1,
+        "includeNew": true
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE-MIT"
+      },
+      "name": "netresearch/security-audit-skill",
+      "catalog": {
+        "sourceSlug": "security-audit-skill",
+        "publisher": "netresearch"
+      },
+      "excludePaths": [],
+      "publisher": {
+        "id": "netresearch",
+        "url": "https://github.com/netresearch",
+        "name": "netresearch"
+      },
+      "id": "netresearch-security-audit-skill",
+      "repository": "https://github.com/netresearch/security-audit-skill",
+      "ref": "main",
+      "priority": 270,
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      }
+    },
+    {
+      "allowedPaths": [
+        "skills/native-android-test-visually",
+        "skills/react-native-test-visually"
+      ],
+      "discovery": {
+        "includeUpdates": true,
+        "enabled": true,
+        "maxSkills": 2,
+        "includeNew": true
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "name": "lukas-hinterleitner/visual-app-skills",
+      "catalog": {
+        "sourceSlug": "visual-app-skills",
+        "publisher": "lukas-hinterleitner"
+      },
+      "excludePaths": [],
+      "publisher": {
+        "id": "lukas-hinterleitner",
+        "url": "https://github.com/lukas-hinterleitner",
+        "name": "lukas-hinterleitner"
+      },
+      "id": "lukas-hinterleitner-visual-app-skills",
+      "repository": "https://github.com/lukas-hinterleitner/visual-app-skills",
+      "ref": "main",
+      "priority": 280,
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      }
+    },
+    {
+      "id": "expo-skills",
+      "name": "expo/skills",
+      "publisher": {
+        "id": "expo",
+        "name": "expo",
+        "url": "https://github.com/expo"
+      },
+      "repository": "https://github.com/expo/skills",
+      "ref": "main",
+      "allowedPaths": [
+        "plugins/expo/skills/expo-design-system",
+        "plugins/expo/skills/expo-animation"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "expo",
+        "sourceSlug": "skills"
+      },
+      "license": {
+        "scope": "unknown",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 2
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 290
+    },
+    {
+      "id": "skydoves-compose-performance-skills",
+      "name": "skydoves/compose-performance-skills",
+      "publisher": {
+        "id": "skydoves",
+        "name": "skydoves",
+        "url": "https://github.com/skydoves"
+      },
+      "repository": "https://github.com/skydoves/compose-performance-skills",
+      "ref": "main",
+      "allowedPaths": [
+        "audit/auditing-compose-performance",
+        "lists/optimizing-lazy-layouts"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "skydoves",
+        "sourceSlug": "compose-performance-skills"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 2
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 300
+    },
+    {
+      "id": "microsoft-winui-gallery",
+      "name": "microsoft/WinUI-Gallery",
+      "publisher": {
+        "id": "microsoft",
+        "name": "Microsoft",
+        "url": "https://github.com/microsoft"
+      },
+      "repository": "https://github.com/microsoft/WinUI-Gallery",
+      "ref": "main",
+      "allowedPaths": [
+        ".github/skills/gallery-control-samples"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "microsoft",
+        "sourceSlug": "winui-gallery"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 1
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 310
     }
   ]
 }

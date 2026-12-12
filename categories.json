@@ -1,7 +1,7 @@
 {
   "$schema": "./schemas/categories.schema.json",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-12",
   "categories": [
     {
       "id": "development",
@@ -222,6 +222,46 @@
         "helpers",
         "tools"
       ]
+    },
+    {
+      "id": "3d-animation",
+      "name": "3D & Animation",
+      "description": "Local 3D modeling, animation, materials and rendering.",
+      "icon": "box",
+      "order": 21,
+      "aliases": []
+    },
+    {
+      "id": "learning-education",
+      "name": "Learning & Education",
+      "description": "Interactive instruction and study materials using the current agent.",
+      "icon": "graduation-cap",
+      "order": 22,
+      "aliases": []
+    },
+    {
+      "id": "game-development",
+      "name": "Game Development",
+      "description": "Game design, implementation, testing and builds.",
+      "icon": "gamepad-2",
+      "order": 23,
+      "aliases": []
+    },
+    {
+      "id": "mobile-development",
+      "name": "Mobile Development",
+      "description": "Native and cross-platform development for phones and tablets.",
+      "icon": "smartphone",
+      "order": 24,
+      "aliases": []
+    },
+    {
+      "id": "desktop-development",
+      "name": "Desktop Development",
+      "description": "Local application development and platform integration for desktop systems.",
+      "icon": "monitor",
+      "order": 25,
+      "aliases": []
     }
   ]
 }

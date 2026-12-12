@@ -274,6 +274,10 @@ Packs are thin references to catalog IDs. They do not duplicate skill metadata a
 
 Validation rejects packs that reference missing, deprecated or frontmatter-invalid skills.
 
+The Free Local expansion adds 3D & Animation, Learning & Education, Research & Data, Presentation Studio, Code Optimization, UI Polish, Godot Game Development, Unity Game Development, Image & Graphics Studio, Mobile App Development, Cybersecurity, Desktop Development and Audio & Music Studio. [The pack index](packs.json) lists their active members. [The coverage report](docs/PACK-COVERAGE.md) records the current scope and outstanding candidates.
+
+The [Material artwork](assets/packs/README.md) includes one 24 × 24 SVG per pack. [The consumer contract](docs/INTEGRATION.md#pack-artwork) explains commit-pinned artwork retrieval and fallback. Skill installs can copy verified files before a user installs a runtime such as Blender or Godot. Unity pack skills cover source and configuration review without account activation or Editor execution.
+
 ---
 
 ## External catalog sources

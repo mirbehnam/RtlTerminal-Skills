@@ -6,7 +6,14 @@ This file is the authoritative development state for the **self-maintaining, pro
 **Milestone 1 target:** catalog `0.2.0`, schema `1`, discovery/candidate pipeline, independent revisions, full content integrity, snapshot consistency, automated PRs and honest health reporting.<br>
 **Milestone 2 target:** catalog `0.3.0`, schema `2`, corrected license tracking, retries, revision ordering, candidate security, PR recovery, transactional promotion and stable consumer contract.
 
-**Current status (2026-12-12)** Main includes the catalog-independent tests and Free Local Mode. Catalog and queue counts are available from `npm run validate`. The current catalog version is recorded in `catalog.json`. Public release approval remains separate.
+**Current status (2026-12-12)** The Free Local pack expansion is ready for catalog review. Catalog and queue counts are available from `npm run validate`. Public release approval remains separate.
+
+## Free Local pack expansion
+
+- [x] Add 13 pack definitions and independently reviewed Skill entries. Preserve existing entries, decisions and the legacy Snapshot.
+- [x] Add Material artwork, static SVG validation and bundle checksums. Document skill-files-only installation when prerequisites are missing.
+- [x] Monitor admitted upstream paths through incremental Discovery. Cover source rotation and mixed license selection in tests.
+- [ ] Resolve outstanding capability gaps and unmet admission criteria in the [coverage report](docs/PACK-COVERAGE.md).
 
 ## Final integration
 

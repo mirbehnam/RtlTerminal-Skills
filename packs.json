@@ -1,8 +1,8 @@
 {
   "$schema": "./schemas/packs.schema.json",
   "schemaVersion": 1,
-  "packsVersion": "0.1.0",
-  "updatedAt": "2026-12-09",
+  "packsVersion": "0.2.0",
+  "updatedAt": "2026-12-12",
   "packs": [
     {
       "id": "full-stack-developer",
@@ -103,6 +103,252 @@
         "anthropics/skills/webapp-testing"
       ],
       "notes": "These are alternative approaches, not a combined tool stack. Choose one primary browser tool to avoid conflicting browser sessions and installations."
+    },
+    {
+      "id": "3d-animation",
+      "name": "3D & Animation",
+      "description": "Model, shade, light and render locally with Blender.",
+      "category": "3d-animation",
+      "icon": "box",
+      "order": 7,
+      "featured": false,
+      "audience": "3D artists and animators.",
+      "skills": [
+        "el4cteo/blender-skills/blender-core",
+        "el4cteo/blender-skills/blender-scene-setup",
+        "el4cteo/blender-skills/blender-hardsurface-modeling",
+        "el4cteo/blender-skills/blender-sculpting",
+        "el4cteo/blender-skills/blender-retopology-uv",
+        "el4cteo/blender-skills/blender-pbr-materials",
+        "el4cteo/blender-skills/blender-geometry-nodes",
+        "el4cteo/blender-skills/blender-lighting-lookdev",
+        "el4cteo/blender-skills/blender-rendering"
+      ],
+      "notes": "Install the Skill files even if Blender is missing. To run the workflows, bring a compatible Blender installation and use the local scripts listed in each profile."
+    },
+    {
+      "id": "learning-education",
+      "name": "Learning & Education",
+      "description": "Plan study sessions, tutor interactively and make local quizzes and flashcards.",
+      "category": "learning-education",
+      "icon": "graduation-cap",
+      "order": 8,
+      "featured": false,
+      "audience": "Learners and educators.",
+      "skills": [
+        "janestreet/agent-skills/socratic-tutor",
+        "xiongxianfei/skillsmith/quiz-generator",
+        "xiongxianfei/skillsmith/flashcard-generator",
+        "xiongxianfei/skillsmith/study-planner"
+      ],
+      "notes": null
+    },
+    {
+      "id": "research-data",
+      "name": "Research & Data",
+      "description": "Analyze supplied data and report results using local tools.",
+      "category": "data-analysis",
+      "icon": "chart-column",
+      "order": 9,
+      "featured": false,
+      "audience": "Analysts and researchers.",
+      "skills": [
+        "jayrha/agent-skills/ab-test-analyzer",
+        "anthropics/skills/xlsx"
+      ],
+      "notes": null
+    },
+    {
+      "id": "presentation-studio",
+      "name": "Presentation Studio",
+      "description": "Create presentations and apply visual themes using local files.",
+      "category": "office-productivity",
+      "icon": "presentation",
+      "order": 10,
+      "featured": false,
+      "audience": "Presentation designers and communicators.",
+      "skills": [
+        "anthropics/skills/pptx",
+        "anthropics/skills/theme-factory"
+      ],
+      "notes": null
+    },
+    {
+      "id": "code-optimization",
+      "name": "Code Optimization",
+      "description": "Measure performance and compare safe optimizations.",
+      "category": "code-quality",
+      "icon": "gauge",
+      "order": 11,
+      "featured": false,
+      "audience": "Software engineers maintaining local projects.",
+      "skills": [
+        "wshobson/agents/python-performance-optimization",
+        "jayrha/agent-skills/performance-profiler",
+        "anthropics/skills/webapp-testing"
+      ],
+      "notes": null
+    },
+    {
+      "id": "ui-polish",
+      "name": "UI Polish",
+      "description": "Refine interfaces, accessibility and performance in a local project.",
+      "category": "ui-ux-design",
+      "icon": "sliders",
+      "order": 12,
+      "featured": false,
+      "audience": "Interface designers and frontend developers.",
+      "skills": [
+        "ibelick/skills/baseline-ui",
+        "ibelick/skills/improve-ui",
+        "ibelick/skills/fixing-accessibility",
+        "ibelick/skills/fixing-motion-performance",
+        "ibelick/skills/fixing-metadata",
+        "ibelick/skills/create-design-md",
+        "ibelick/skills/component-canvas"
+      ],
+      "notes": null
+    },
+    {
+      "id": "godot-game-development",
+      "name": "Godot Game Development",
+      "description": "Design, implement and test original games with local Godot or Phaser.",
+      "category": "game-development",
+      "icon": "gamepad-2",
+      "order": 13,
+      "featured": false,
+      "audience": "Godot and Phaser developers.",
+      "skills": [
+        "gamedev-skills/awesome-gamedev-agent-skills/godot-gdscript",
+        "gamedev-skills/awesome-gamedev-agent-skills/godot-nodes-scenes",
+        "gamedev-skills/awesome-gamedev-agent-skills/godot-2d-movement",
+        "gamedev-skills/awesome-gamedev-agent-skills/godot-3d-essentials",
+        "gamedev-skills/awesome-gamedev-agent-skills/godot-physics",
+        "gamedev-skills/awesome-gamedev-agent-skills/godot-tilemap",
+        "gamedev-skills/awesome-gamedev-agent-skills/godot-signals-groups",
+        "gamedev-skills/awesome-gamedev-agent-skills/godot-animation",
+        "gamedev-skills/awesome-gamedev-agent-skills/godot-shaders",
+        "gamedev-skills/awesome-gamedev-agent-skills/godot-gdscript-headless-testing",
+        "gamedev-skills/awesome-gamedev-agent-skills/godot-export",
+        "gamedev-skills/awesome-gamedev-agent-skills/phaser-core",
+        "gamedev-skills/awesome-gamedev-agent-skills/phaser-arcade-physics",
+        "gamedev-skills/awesome-gamedev-agent-skills/level-design",
+        "gamedev-skills/awesome-gamedev-agent-skills/game-ai",
+        "gamedev-skills/awesome-gamedev-agent-skills/procedural-gen",
+        "gamedev-skills/awesome-gamedev-agent-skills/dialogue-systems",
+        "gamedev-skills/awesome-gamedev-agent-skills/rpg",
+        "gamedev-skills/awesome-gamedev-agent-skills/platformer",
+        "gamedev-skills/awesome-gamedev-agent-skills/save-systems",
+        "gamedev-skills/awesome-gamedev-agent-skills/game-feel",
+        "gamedev-skills/awesome-gamedev-agent-skills/game-ui-ux",
+        "gamedev-skills/awesome-gamedev-agent-skills/camera-systems",
+        "gamedev-skills/awesome-gamedev-agent-skills/audio-design",
+        "gamedev-skills/awesome-gamedev-agent-skills/performance-optimization"
+      ],
+      "notes": "Godot, Node.js and Phaser are user-managed. Phaser uses its own local project and browser. Godot export is scoped to a local project pack."
+    },
+    {
+      "id": "unity-game-development",
+      "name": "Unity Game Development",
+      "description": "Review and draft Unity project source, settings and build scripts locally.",
+      "category": "game-development",
+      "icon": "boxes",
+      "order": 14,
+      "featured": false,
+      "audience": "Unity developers doing source-level work.",
+      "skills": [
+        "gamedev-skills/awesome-gamedev-agent-skills/unity-scriptableobjects",
+        "gamedev-skills/awesome-gamedev-agent-skills/unity-animation",
+        "gamedev-skills/awesome-gamedev-agent-skills/unity-input-system",
+        "gamedev-skills/awesome-gamedev-agent-skills/unity-navmesh",
+        "gamedev-skills/awesome-gamedev-agent-skills/unity-tilemap-2d",
+        "gamedev-skills/awesome-gamedev-agent-skills/unity-physics",
+        "gamedev-skills/awesome-gamedev-agent-skills/unity-build-pipeline",
+        "gamedev-skills/awesome-gamedev-agent-skills/unity-build-size"
+      ],
+      "notes": "Instruction-only scope. Editor, Hub, CLI, Pipeline activation and build execution are outside the Free Local profiles."
+    },
+    {
+      "id": "image-graphics-studio",
+      "name": "Image & Graphics Studio",
+      "description": "Resize raster images, compose local graphics and validate GIFs.",
+      "category": "image-processing",
+      "icon": "image",
+      "order": 15,
+      "featured": false,
+      "audience": "Designers working with image files on disk.",
+      "skills": [
+        "timelapsetech/mediaskills/image",
+        "anthropics/skills/canvas-design",
+        "anthropics/skills/slack-gif-creator"
+      ],
+      "notes": null
+    },
+    {
+      "id": "mobile-app-development",
+      "name": "Mobile App Development",
+      "description": "Design Flutter and React Native applications and draft local tests and localization.",
+      "category": "mobile-development",
+      "icon": "smartphone",
+      "order": 16,
+      "featured": false,
+      "audience": "Android and iOS mobile developers.",
+      "skills": [
+        "flutter/skills/flutter-build-responsive-layout",
+        "flutter/skills/flutter-apply-architecture-best-practices",
+        "flutter/skills/flutter-add-widget-test",
+        "flutter/skills/flutter-setup-localization",
+        "expo/skills/expo-animation",
+        "expo/skills/expo-design-system"
+      ],
+      "notes": "Testing needs the platform SDK set up by the user. An iOS Simulator requires macOS and Xcode."
+    },
+    {
+      "id": "cybersecurity",
+      "name": "Cybersecurity",
+      "description": "Review local source with defensive static analysis and redacted secret detection.",
+      "category": "security",
+      "icon": "shield-check",
+      "order": 17,
+      "featured": false,
+      "audience": "Maintainers securing their own code.",
+      "skills": [
+        "testland/qa/gitleaks-scanning",
+        "testland/qa/language-native-sast"
+      ],
+      "notes": null
+    },
+    {
+      "id": "desktop-development",
+      "name": "Desktop Development",
+      "description": "Refine local desktop application shortcuts, menus and window behavior.",
+      "category": "desktop-development",
+      "icon": "monitor",
+      "order": 18,
+      "featured": false,
+      "audience": "Desktop application developers.",
+      "skills": [
+        "agmmnn/desktop-feel/desktop-keyboard",
+        "agmmnn/desktop-feel/native-menus",
+        "agmmnn/desktop-feel/window-chrome",
+        "microsoft/winui-gallery/gallery-control-samples"
+      ],
+      "notes": null
+    },
+    {
+      "id": "audio-music-studio",
+      "name": "Audio & Music Studio",
+      "description": "Normalize local recordings and design sound cues and mixes.",
+      "category": "audio-processing",
+      "icon": "audio-lines",
+      "order": 19,
+      "featured": false,
+      "audience": "Audio editors and sound designers.",
+      "skills": [
+        "timelapsetech/mediaskills/audio",
+        "gamedev-skills/awesome-gamedev-agent-skills/audio-design"
+      ],
+      "notes": null
     }
   ]
 }
