@@ -363,6 +363,8 @@ Rules:
 
 ### Pack artwork
 
+Consumers can also resolve repository popularity for pack and Skill views using the [statistics data contract](REPOSITORY-STATISTICS.md). Load one shared feed and cache it independently of the catalog snapshot.
+
 The existing `icon` token in `packs.json` remains the fallback for pack cards. To use Material artwork, resolve `assets/packs/<pack-id>.svg` from the exact Git commit of the validated catalog. Accept a canonical pack ID and fetch the asset only from the catalog repository. If the file is unavailable, use the built-in icon or the default pack icon.
 
 For offline distribution, the release bundle includes the artwork and Apache-2.0 notices under `assets/packs/`. Verify these files with the bundle manifest and `SHA256SUMS`. The catalog Snapshot file set is unchanged for existing consumers. Render SVG as static artwork and reject scripts, event handlers, external references and embedded content.

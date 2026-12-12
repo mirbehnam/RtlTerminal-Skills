@@ -105,6 +105,27 @@ test("the source budget advances a rotation even while earlier sources remain pa
   assert.equal(next.reports[0].sourceId, laterSource.id);
 });
 
+test("release-only observations detect a changed ZIP at the same commit and tag", async () => {
+  const source = sourceConfig();
+  source.discovery = { ...source.discovery, watchReleaseZip: true, includeNew: false };
+  const input = {
+    sourcesDocument: sourcesDocument(source), catalog: { skills: [] }, date: DATE
+  };
+  const commit = "b".repeat(40);
+  let digest = "a".repeat(64);
+  const provider = {
+    resolveRef: async () => ({ commit }),
+    getTree: async () => assert.fail("A release observation must not inspect install paths"),
+    getReleaseObservation: async () => ({ id: 21, tag: "v1.0", assets: [{ id: 3, digest }] })
+  };
+  const first = await runDiscovery({ ...input, provider });
+  const second = await runDiscovery({ ...input, provider, state: first.state });
+  digest = "b".repeat(64);
+  const third = await runDiscovery({ ...input, provider, state: second.state });
+  assert.deepEqual([first, second, third].map((r) => r.reports[0].releaseChanged), [true, false, true]);
+  assert.deepEqual(third.candidates, []);
+});
+
 test("mixed license scope prefers the skill notice and honors a separately requested root notice", async (t) => {
   const source = sourceConfig();
   source.license = { scope: "unknown", path: "LICENSE.txt" };

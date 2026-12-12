@@ -247,6 +247,10 @@
             "includeUpdates": {
               "type": "boolean"
             },
+            "watchReleaseZip": {
+              "description": "Observe GitHub release ZIP identity for review. This source is never used to generate installable candidates.",
+              "type": "boolean"
+            },
             "maxSkills": {
               "type": "integer",
               "minimum": 1,

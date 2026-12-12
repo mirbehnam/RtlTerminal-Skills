@@ -1257,6 +1257,183 @@
         "concurrency": 4
       },
       "priority": 310
+    },
+    {
+      "id": "nextlevelbuilder-ui-ux-pro-max",
+      "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "publisher": {
+        "id": "nextlevelbuilder",
+        "name": "nextlevelbuilder",
+        "url": "https://github.com/nextlevelbuilder"
+      },
+      "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "ref": "main",
+      "allowedPaths": [
+        ".claude/skills/ui-ux-pro-max",
+        ".claude/skills/banner-design",
+        ".claude/skills/brand",
+        ".claude/skills/design-system",
+        ".claude/skills/design",
+        ".claude/skills/slides",
+        ".claude/skills/ui-styling"
+      ],
+      "excludePaths": [
+        "cli/assets/skills"
+      ],
+      "catalog": {
+        "publisher": "nextlevelbuilder",
+        "sourceSlug": "ui-ux-pro-max-skill"
+      },
+      "license": {
+        "scope": "unknown",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": false,
+        "includeUpdates": true,
+        "maxSkills": 7
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 320
+    },
+    {
+      "id": "jame581-godot-prompter",
+      "name": "jame581/GodotPrompter",
+      "publisher": {
+        "id": "jame581",
+        "name": "jame581",
+        "url": "https://github.com/jame581"
+      },
+      "repository": "https://github.com/jame581/GodotPrompter",
+      "ref": "master",
+      "allowedPaths": [
+        "skills"
+      ],
+      "excludePaths": [
+        ".claude/skills",
+        "scripts/fixtures"
+      ],
+      "catalog": {
+        "publisher": "jame581",
+        "sourceSlug": "godotprompter"
+      },
+      "license": {
+        "scope": "unknown",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 16
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 330
+    },
+    {
+      "id": "ciembor-agent-rules-books",
+      "name": "ciembor/agent-rules-books",
+      "publisher": {
+        "id": "ciembor",
+        "name": "ciembor",
+        "url": "https://github.com/ciembor"
+      },
+      "repository": "https://github.com/ciembor/agent-rules-books",
+      "ref": "main",
+      "allowedPaths": [
+        "clean-code",
+        "clean-architecture",
+        "code-complete",
+        "refactoring",
+        "refactoring-guru",
+        "domain-driven-design",
+        "domain-driven-design-distilled",
+        "implementing-domain-driven-design",
+        "a-philosophy-of-software-design",
+        "designing-data-intensive-applications",
+        "patterns-of-enterprise-application-architecture",
+        "release-it",
+        "the-pragmatic-programmer",
+        "working-effectively-with-legacy-code"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "ciembor",
+        "sourceSlug": "agent-rules-books"
+      },
+      "license": {
+        "scope": "unknown",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": false,
+        "includeUpdates": true,
+        "maxSkills": 14
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 340
+    },
+    {
+      "id": "kangarooking-cangjie-skill",
+      "name": "Cangjie — Knowledge to Skills",
+      "publisher": {
+        "id": "kangarooking",
+        "name": "kangarooking",
+        "url": "https://github.com/kangarooking"
+      },
+      "repository": "https://github.com/kangarooking/cangjie-skill",
+      "ref": "main",
+      "allowedPaths": [
+        "SKILL.md"
+      ],
+      "excludePaths": [
+        "benchmarks",
+        "examples",
+        "fixtures"
+      ],
+      "catalog": {
+        "publisher": "kangarooking",
+        "sourceSlug": "cangjie-skill"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": false,
+        "includeUpdates": true,
+        "watchReleaseZip": true,
+        "maxSkills": 1
+      },
+      "limits": {
+        "timeoutMs": 15000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 1
+      },
+      "priority": 350
     }
   ]
 }

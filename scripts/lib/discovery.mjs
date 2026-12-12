@@ -453,6 +453,22 @@ export async function runDiscovery({
     let tree;
     try {
       resolved = await provider.resolveRef(source);
+      if (source.discovery.watchReleaseZip) {
+        const release = await provider.getReleaseObservation(source, limits);
+        const changed = previousCheckedCommit !== resolved.commit ||
+          JSON.stringify(sourceState.releaseObservation) !== JSON.stringify(release);
+        nextState.sources[source.id] = {
+          ...sourceState, status: "complete", checkedCommit: resolved.commit, observedCommit: resolved.commit,
+          lastCheckedRun: runCounter, attempts: 0, lastError: null, nextRetryRun: null,
+          releaseObservation: release, skills: nextStateSkills
+        };
+        reports.push({
+          sourceId: source.id, status: changed ? "checked" : "unchanged",
+          observedCommit: resolved.commit, checkedCommit: resolved.commit,
+          releaseChanged: changed, releaseObservation: release, candidates: 0
+        });
+        continue;
+      }
       const stateIsCurrent =
         sourceState.checkedCommit === resolved.commit &&
         sourceState.status === "complete" &&

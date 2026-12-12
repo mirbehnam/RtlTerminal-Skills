@@ -37,6 +37,9 @@ jobs:
       - name: Validate schemas, references and security invariants
         run: npm run validate
 
+      - name: Validate repository statistics seed
+        run: npm run stats:validate
+
       - name: Verify snapshot freshness
         run: npm run snapshot:check
 

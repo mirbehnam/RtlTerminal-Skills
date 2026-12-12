@@ -24,6 +24,8 @@ Normative keywords: **MUST**, **MUST NOT**, **SHOULD**, **MAY**.
 
 `discovery-sources.json`, `discovery/candidates.json` and `discovery/state.json` are maintenance inputs, not part of the published consumer snapshot.
 
+The optional [repository statistics feed](REPOSITORY-STATISTICS.md) joins to `source.repository` and has its own schema, checksum and publication schedule. Counts and repository timestamps never change catalog identities or revision dates.
+
 All files:
 
 - MUST be valid UTF-8 without a byte-order mark.

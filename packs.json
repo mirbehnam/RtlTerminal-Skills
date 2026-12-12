@@ -1,7 +1,7 @@
 {
   "$schema": "./schemas/packs.schema.json",
   "schemaVersion": 1,
-  "packsVersion": "0.2.0",
+  "packsVersion": "0.3.0",
   "updatedAt": "2026-12-12",
   "packs": [
     {
@@ -349,6 +349,102 @@
         "gamedev-skills/awesome-gamedev-agent-skills/audio-design"
       ],
       "notes": null
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "name": "UI/UX Pro Max",
+      "description": "Use scoped design intelligence, branding, presentation and styling workflows with local inputs.",
+      "category": "ui-ux-design",
+      "icon": "palette",
+      "order": 20,
+      "featured": false,
+      "audience": "UI and product designers, frontend developers and design system maintainers.",
+      "skills": [
+        "nextlevelbuilder/ui-ux-pro-max-skill/banner-design",
+        "nextlevelbuilder/ui-ux-pro-max-skill/brand",
+        "nextlevelbuilder/ui-ux-pro-max-skill/design",
+        "nextlevelbuilder/ui-ux-pro-max-skill/design-system",
+        "nextlevelbuilder/ui-ux-pro-max-skill/slides",
+        "nextlevelbuilder/ui-ux-pro-max-skill/ui-styling",
+        "nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max"
+      ],
+      "notes": "Python 3 is required for the main Skill’s local text search. Hosted generation and any sibling-only steps are excluded from standalone profiles."
+    },
+    {
+      "id": "software-engineering-books",
+      "name": "Software Engineering Books",
+      "description": "Apply practical engineering rules inspired by software architecture, refactoring and delivery books.",
+      "category": "code-quality",
+      "icon": "book-open",
+      "order": 21,
+      "featured": false,
+      "audience": "Engineers reviewing or changing local code.",
+      "skills": [
+        "ciembor/agent-rules-books/a-philosophy-of-software-design",
+        "ciembor/agent-rules-books/clean-architecture",
+        "ciembor/agent-rules-books/clean-code",
+        "ciembor/agent-rules-books/code-complete",
+        "ciembor/agent-rules-books/designing-data-intensive-applications",
+        "ciembor/agent-rules-books/domain-driven-design",
+        "ciembor/agent-rules-books/domain-driven-design-distilled",
+        "ciembor/agent-rules-books/implementing-domain-driven-design",
+        "ciembor/agent-rules-books/patterns-of-enterprise-application-architecture",
+        "ciembor/agent-rules-books/refactoring",
+        "ciembor/agent-rules-books/refactoring-guru",
+        "ciembor/agent-rules-books/release-it",
+        "ciembor/agent-rules-books/the-pragmatic-programmer",
+        "ciembor/agent-rules-books/working-effectively-with-legacy-code"
+      ],
+      "notes": "Original Nano, Mini and Full files are retained. The rules use the current agent."
+    },
+    {
+      "id": "godot-prompter",
+      "name": "Godot Prompter",
+      "description": "Build and review Godot projects with focused guides for architecture, editor tools, gameplay systems, exports and platform workflows.",
+      "category": "game-development",
+      "icon": "code",
+      "order": 22,
+      "featured": false,
+      "audience": "Godot developers working with local projects and user-managed tools.",
+      "skills": [
+        "jame581/godotprompter/ability-system",
+        "jame581/godotprompter/addon-development",
+        "jame581/godotprompter/ai-navigation",
+        "jame581/godotprompter/assets-pipeline",
+        "jame581/godotprompter/audio-system",
+        "jame581/godotprompter/component-system",
+        "jame581/godotprompter/csharp-godot",
+        "jame581/godotprompter/csharp-signals",
+        "jame581/godotprompter/dependency-injection",
+        "jame581/godotprompter/event-bus",
+        "jame581/godotprompter/export-pipeline",
+        "jame581/godotprompter/gdextension",
+        "jame581/godotprompter/gdscript-advanced",
+        "jame581/godotprompter/gdscript-patterns",
+        "jame581/godotprompter/godot-code-review",
+        "jame581/godotprompter/godot-debugging",
+        "jame581/godotprompter/godot-project-setup",
+        "jame581/godotprompter/godot-testing",
+        "jame581/godotprompter/hud-system",
+        "jame581/godotprompter/input-handling",
+        "jame581/godotprompter/inventory-system",
+        "jame581/godotprompter/localization",
+        "jame581/godotprompter/math-essentials",
+        "jame581/godotprompter/mobile-development",
+        "jame581/godotprompter/multiplayer-basics",
+        "jame581/godotprompter/multiplayer-sync",
+        "jame581/godotprompter/multithreading",
+        "jame581/godotprompter/particles-vfx",
+        "jame581/godotprompter/rendering-pipeline",
+        "jame581/godotprompter/resource-pattern",
+        "jame581/godotprompter/responsive-ui",
+        "jame581/godotprompter/scene-organization",
+        "jame581/godotprompter/state-machine",
+        "jame581/godotprompter/tween-animation",
+        "jame581/godotprompter/web-export",
+        "jame581/godotprompter/xr-development"
+      ],
+      "notes": "Godot and platform SDKs are user-managed. GDScript is part of Godot. C# execution requires Godot .NET and a matching SDK. Review each Skill’s scope before running optional tools."
     }
   ]
 }

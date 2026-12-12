@@ -6,6 +6,12 @@ Schema changes and catalog changes are versioned independently. See [docs/CATALO
 
 ## [Unreleased] — 2026-12-12
 
+### Catalog 0.7.0 and Packs 0.3.0
+
+- Add dedicated UI/UX Pro Max, Software Engineering Books and Godot Prompter packs with seven, fourteen and thirty-six Skills respectively. Keep the existing Godot Game Development pack and its Phaser members together.
+- Track the Cangjie source and release ZIP as review evidence. Compare asset identities and digests independently of the tag.
+- Add a separate GitHub repository statistics feed, schema, integrity checks and daily automation. Counts leave content versions and the catalog snapshot independent.
+
 ### Catalog 0.6.0 and Packs 0.2.0
 
 - Add 13 curated Free Local packs and 70 individually installable Skills covering creative, learning, research, game development, software engineering and media workflows.

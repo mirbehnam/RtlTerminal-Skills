@@ -42,6 +42,10 @@ Enabling a catalog source does not add its contents to this repository. Enabling
 | `excludePaths` | Explicitly ignored directories |
 | `catalog` | Publisher and source slug used to construct catalog IDs |
 | `license` | `skill-directory` requires a notice in the Skill, `repository-root` reads the pinned repository notice, and `unknown` checks the Skill directory before falling back to the repository notice |
+
+UI/UX Pro Max and Software Engineering Books monitor approved directories for updates after their initial import. Godot Prompter discovers new and changed entries within `skills/` while pack membership stays curated. The same source rotation and per-source Skill budget cover large inventories over successive runs.
+
+An observation-only source can opt into `discovery.watchReleaseZip`. Discovery compares the resolved commit, release ID and ZIP asset IDs, sizes and digests, even when the tag or branch commit stays unchanged. Cangjie uses this mode. The report is a review signal and does not create an installable tree or bypass release review.
 | `discovery` | `enabled`, `includeNew`, `includeUpdates`, `maxSkills` |
 | `limits` | Per-source timeout, file, byte and concurrency limits |
 | `priority` | Stable processing order; lower first |

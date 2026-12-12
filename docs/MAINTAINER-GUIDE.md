@@ -1,5 +1,7 @@
 # Maintainer Guide
 
+The [statistics workflow](REPOSITORY-STATISTICS.md#scheduled-publication) is independent of content review and writes to `data/repository-stats`. Check its summary for stale or unavailable entries. The content pipeline retains its normal review and promotion flow. Use the [coverage report](PACK-COVERAGE.md) before changing curated pack membership.
+
 This guide covers routine operation of the self-maintaining catalog. The agent/automation can prepare changes; a maintainer owns publication.
 
 ## 1. Daily / weekly routine

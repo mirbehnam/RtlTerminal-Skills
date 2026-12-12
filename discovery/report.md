@@ -1,18 +1,28 @@
 # Discovery Report - 2026-12-12
 
-Run status: **completed**. Candidate limit: 20. Candidates are review artifacts and are not installable.
+Run status: **completed**. Candidate limit: 24. Candidates are review artifacts and are not installable.
 
 ## Sources
 
 | Source | Status | Observed commit | Checked commit | Skills | Total | Candidates | Blocked | Failed |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| microsoft-winui-gallery | checked | 07ff476140ef | 07ff476140ef | 1 | 1 | 1 | 0 | 0 |
+| jame581-godot-prompter | checked | 27fb5b28aadc | 27fb5b28aadc | 11 | 59 | 11 | 11 | 0 |
 
 ## Candidates
 
 | Candidate | Kind | Status | License | Findings (H/C) |
 | --- | --- | --- | --- | --- |
-| New skill: Gallery Control Samples | new-skill | pending | MIT | 0/0 |
+| New skill: Resource Pattern | new-skill | blocked | MIT | 0/0 |
+| New skill: Responsive UI | new-skill | blocked | MIT | 0/0 |
+| New skill: Save Load | new-skill | blocked | MIT | 0/0 |
+| New skill: Scene Organization | new-skill | blocked | MIT | 0/0 |
+| New skill: Shader Basics | new-skill | blocked | MIT | 0/0 |
+| New skill: State Machine | new-skill | blocked | MIT | 0/0 |
+| New skill: Tween Animation | new-skill | blocked | MIT | 0/0 |
+| New skill: Using Godot Prompter | new-skill | blocked | MIT | 0/0 |
+| New skill: Web Export | new-skill | blocked | MIT | 0/0 |
+| New skill: Web Services | new-skill | blocked | MIT | 0/0 |
+| New skill: Xr Development | new-skill | blocked | MIT | 0/0 |
 
 ## Review
 
