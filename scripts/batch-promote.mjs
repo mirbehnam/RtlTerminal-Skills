@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { isDeepStrictEqual } from "node:util";
+import { assessQueue, LOCAL_BLOCKER, localIssue } from "./lib/local-mode.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, readJson, canonicalJson, loadDocuments, normalizeDocuments } from "./lib/repository.mjs";
@@ -103,11 +104,13 @@ function candidateGroups(candidates) {
   return groups;
 }
 
-function baseEligibility(candidate, catalog, categoryIds) {
+function baseEligibility(candidate, catalog, categoryIds, localReviews) {
   const skill = candidate.proposedSkill;
   if (!skill || skill.status !== "active") {
     return { ok: false, reason: "Proposed skill is not active." };
   }
+  const localError = localIssue(skill, localReviews);
+  if (localError) return { ok: false, reason: localError };
   if (!["new-skill", "update", "license-change", "dependency-change", "metadata-correction"].includes(candidate.kind)) {
     return { ok: false, reason: `Candidate kind is not batch-eligible: ${candidate.kind}.` };
   }
@@ -364,8 +367,11 @@ const { schemas } = loadSchemas(root);
 const rootCandidateFile = loadCandidateFile(root);
 const sourceCandidateFile = loadSourceCandidateFile(options, rootCandidateFile);
 const nextCandidates = reconcileCandidates(rootCandidateFile, sourceCandidateFile, date);
+assessQueue(nextCandidates, documents.localReviews, date, { rejectMismatch: true });
 const promoted = [];
-const skipped = [];
+const skipped = nextCandidates.candidates
+  .filter((entry) => entry.status === "blocked" && entry.blockers.some((reason) => reason.startsWith(LOCAL_BLOCKER)))
+  .map((entry) => ({ candidateId: entry.candidateId, reason: entry.blockers.join(" ") }));
 const errors = [];
 const selected = [];
 const groups = candidateGroups(nextCandidates.candidates);
@@ -379,7 +385,7 @@ for (const [logicalId, group] of [...groups.entries()].sort((a, b) => a[0].local
   const candidate = group[0];
   let eligibility;
   try {
-    eligibility = baseEligibility(candidate, catalog, categoryIds);
+    eligibility = baseEligibility(candidate, catalog, categoryIds, documents.localReviews);
   } catch (error) {
     errors.push(`${candidate.candidateId}: ${error.message}`);
     continue;

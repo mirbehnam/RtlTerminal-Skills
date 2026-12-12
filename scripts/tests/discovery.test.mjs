@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { DATE, treeEntry, sourceConfig, sourcesDocument, makeSnapshot, makeProvider } from "./fixture-provider.mjs";
+import { DATE, demoReview, treeEntry, sourceConfig, sourcesDocument, makeSnapshot, makeProvider } from "./fixture-provider.mjs";
 import { makeTempRoot, NEW_ID } from "./fixture.mjs";
 import { loadDocuments } from "../lib/repository.mjs";
 import { loadSchemas, validateDocuments } from "../lib/validation.mjs";
@@ -49,6 +49,7 @@ function cleanSecurity(commit) {
 
 test("discovery produces a pending candidate for a new valid skill", async () => {
   const result = await runDiscovery({
+    localReviews: [demoReview("demo-a", makeSnapshot())],
     sourcesDocument: sourcesDocument(),
     catalog: { skills: [] },
     provider: makeProvider(),

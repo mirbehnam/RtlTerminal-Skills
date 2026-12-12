@@ -1,3 +1,4 @@
+import { assessLocalMode, localIssue } from "./local-mode.mjs";
 import {
   effectiveLimits,
   isPathAllowed,
@@ -18,7 +19,7 @@ import { compareManifests, sha256 } from "./manifest.mjs";
 import { buildIdentity, sourceIdFromRepository, identityKey } from "./identity.mjs";
 import { candidateIdFor } from "./candidates.mjs";
 
-const ENGINE_VERSION = "3";
+const ENGINE_VERSION = "4";
 const PARSER_VERSION = "2";
 const SCANNER_VERSION = "2";
 const STATE_VERSION = 2;
@@ -70,13 +71,14 @@ function licenseUrl(repository, commit, licensePath) {
   return licensePath ? `${repository}/blob/${commit}/${licensePath}` : null;
 }
 
-function configFingerprint(sourcesDocument) {
+function configFingerprint(sourcesDocument, localReviews) {
   return sha256(
     JSON.stringify({
       engineVersion: ENGINE_VERSION,
       parserVersion: PARSER_VERSION,
       scannerVersion: SCANNER_VERSION,
       scannerRulesHash: SCANNER_RULES_HASH,
+      localReviews,
       policy: sourcesDocument.policy,
       sources: sourcesDocument.sources
     })
@@ -376,6 +378,7 @@ export async function runDiscovery({
   sourcesDocument,
   catalog,
   existingCandidates = [],
+  localReviews = [],
   state = { schemaVersion: STATE_VERSION, sources: {} },
   provider,
   date,
@@ -386,7 +389,7 @@ export async function runDiscovery({
 }) {
   const policy = sourcesDocument.policy;
   const candidateLimit = maxCandidates ?? policy.maxCandidatesPerRun;
-  const configHash = configFingerprint(sourcesDocument);
+  const configHash = configFingerprint(sourcesDocument, localReviews);
   const runCounter = (state.runCounter || 0) + 1;
   const candidates = [];
   const reports = [];
@@ -695,6 +698,7 @@ export async function runDiscovery({
           blockers,
           licenseChanged
         });
+        proposedSkill.localMode = assessLocalMode(proposedSkill, localReviews);
         if (proposedSkill.category === null) {
           reasons.push("Category is not assigned; maintainer must select a valid category before promotion.");
         }
@@ -856,6 +860,8 @@ export async function runDiscovery({
             }
           }
         }
+        const localError = localIssue(proposedSkill, localReviews);
+        if (localError) blockers.push(localError);
         const status = blockers.length > 0 ? "blocked" : "pending";
         candidates.push({
           candidateId,

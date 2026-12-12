@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { makeTempRoot, PROMOTION_DATE } from "./fixture.mjs";
+import { localReviews, makeTempRoot, PROMOTION_DATE } from "./fixture.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
@@ -196,6 +196,7 @@ test("discovery and batch retain curated metadata but require external service e
   skill.security.networkRequirements = "optional";
   skill.security.knownConcerns = ["Optional service uses paid credits."];
   const result = await runDiscovery({
+    localReviews,
     sourcesDocument: sourcesDocument(),
     catalog: { skills: [skill] },
     provider: makeProvider({

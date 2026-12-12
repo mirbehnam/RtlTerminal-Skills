@@ -14,6 +14,7 @@ import {
 } from "../lib/validation.mjs";
 
 import { makeTempRoot } from "./fixture.mjs";
+import { assessLocalMode } from "../lib/local-mode.mjs";
 import { buildSnapshot } from "../lib/snapshot.mjs";
 
 const { documents } = loadDocuments(ROOT);
@@ -184,7 +185,11 @@ test("skills in one repository may pin independent commits", () => {
     second.identity.revisionId = newCommit;
     second.security.structuralValidation.commit = newCommit;
     second.security.automatedScan.commit = newCommit;
+    const review = docs.localReviews.find((entry) => entry.id === second.id);
+    review.pins[newCommit] = second.source.integrity.contentId;
+    second.localMode = assessLocalMode(second, docs.localReviews);
   });
+  assert.deepEqual(codes, []);
   assert.ok(!codes.includes("skill.source.repoCommit"));
   assert.ok(!codes.some((code) => code.includes("repoCommit")));
 });

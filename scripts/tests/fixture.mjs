@@ -4,17 +4,21 @@ import path from "node:path";
 import { ROOT, DATA_FILES, canonicalJson, normalizeDocuments } from "../lib/repository.mjs";
 import { runDiscovery } from "../lib/discovery.mjs";
 import { writeSnapshot } from "../lib/snapshot.mjs";
-import { DATE, makeSnapshot, makeProvider, sourcesDocument } from "./fixture-provider.mjs";
+import { DATE, demoReview, makeSnapshot, makeProvider, sourcesDocument } from "./fixture-provider.mjs";
 
 export const PROMOTION_DATE = "2026-12-10";
 const { catalog, sources, categories, packs, agent, dependency } =
   JSON.parse(fs.readFileSync(new URL("./fixture-data.json", import.meta.url)));
 const discoverySources = sourcesDocument();
 
+export const localReviews = [];
+
 async function discover(name) {
   const snapshot = makeSnapshot({ name, description: "Creates animated GIF images for Slack." });
   snapshot.license.path = `skills/${name}/LICENSE.txt`;
+  localReviews.push(demoReview(name, snapshot));
   const result = await runDiscovery({
+    localReviews,
     sourcesDocument: discoverySources,
     catalog: { skills: [] },
     provider: makeProvider({ name, snapshot }),
@@ -38,7 +42,16 @@ packs.packs[1].skills = [a.id, b.id, c.id];
 const pending = [await discover("demo-gif"), await discover("demo-image")];
 export const { logicalId: NEW_ID, candidateId: CANDIDATE } = pending[0];
 
+for (const [letter, description] of [
+  ["b", "Changed image editing instructions."],
+  ["c", "Updated image generation instructions."]
+]) {
+  const snapshot = makeSnapshot({ description });
+  localReviews[0].pins[letter.repeat(40)] = snapshot.integrity.contentId;
+}
+
 const documents = normalizeDocuments({
+  localReviews,
   catalog, sources, categories, packs, discoverySources,
   candidates: { schemaVersion: 2, candidates: pending }
 });

@@ -121,4 +121,15 @@ function makeProvider({ commit = "a".repeat(40), snapshot = makeSnapshot(), tree
   };
 }
 
+export function demoReview(name, snapshot, commit = "a".repeat(40)) {
+  return {
+    id: "demo/skills/" + name, repository: "https://github.com/demo/skills",
+    path: "skills/" + name, pins: { [commit]: snapshot.integrity.contentId },
+    pricing: "free", localOnly: true, paidFallback: false, automaticTransmission: false,
+    requiresAccount: false, requiresApiKey: false, capabilities: ["Edit local images"],
+    dependencies: [], excluded: [], configuration: ["Use local files only."],
+    files: ["skills/" + name + "/SKILL.md"], finding: "Reviewed the fixture instructions."
+  };
+}
+
 export { DATE, treeEntry, sourceConfig, sourcesDocument, makeSnapshot, makeProvider };

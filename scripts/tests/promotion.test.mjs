@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { makeTempRoot, PROMOTION_DATE, NEW_ID, CANDIDATE } from "./fixture.mjs";
+import { localReviews, makeTempRoot, PROMOTION_DATE, NEW_ID, CANDIDATE } from "./fixture.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
@@ -369,6 +369,7 @@ test("a stale active update cannot reactivate a skill after a security downgrade
   const root = makeTempRoot(t);
   const { candidate, skill } = addSecurityStatusCandidate(root);
   const discovery = await runDiscovery({
+    localReviews,
     sourcesDocument: sourcesDocument(),
     catalog: { skills: [skill] },
     provider: makeProvider({

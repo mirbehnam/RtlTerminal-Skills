@@ -1,3 +1,5 @@
+import { assessQueue } from "./lib/local-mode.mjs";
+import { readJson } from "./lib/repository.mjs";
 import { execFileSync } from "node:child_process";
 import { reconcileCandidates, writeCandidateFile } from "./lib/candidates.mjs";
 import { validateRepository } from "./lib/validation.mjs";
@@ -13,7 +15,9 @@ if (git("diff", "--name-only", "--diff-filter=U") !== file ||
 const main = JSON.parse(git("show", `MERGE_HEAD:${file}`));
 const discovery = JSON.parse(git("show", `HEAD:${file}`));
 const date = new Date().toISOString().slice(0, 10);
-writeCandidateFile(process.cwd(), reconcileCandidates(main, discovery, date));
+const queue = reconcileCandidates(main, discovery, date);
+assessQueue(queue, readJson(process.cwd(), "local-reviews.json").data, date);
+writeCandidateFile(process.cwd(), queue);
 const { ok, errors } = validateRepository(process.cwd());
 if (!ok) throw new Error(JSON.stringify(errors));
 git("add", "--", file);

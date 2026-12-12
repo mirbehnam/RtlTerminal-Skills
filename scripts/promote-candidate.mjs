@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { localIssue } from "./lib/local-mode.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, readJson, canonicalJson, loadDocuments, normalizeDocuments } from "./lib/repository.mjs";
@@ -146,6 +147,8 @@ if (!skill.category || !categoryIds.has(skill.category)) {
 if (!skill.source?.integrity?.contentId) fail("Candidate has no content integrity evidence.");
 const scanEvidence = skill.security?.automatedScan;
 if (skill.status === "active") {
+  const localError = localIssue(skill, readJson(root, "local-reviews.json").data);
+  if (localError) fail(localError);
   if (skill.license?.verificationStatus !== "matched") fail("Candidate license text is not verified as matched.");
   if (!skill.license?.evidenceHash) fail("Candidate has no license evidence hash.");
   if (skill.license?.path !== skill.source?.licensePath) fail("Candidate license path is inconsistent with its source.");
@@ -186,11 +189,20 @@ if (!isNew) {
     fail(`Catalog revision changed since discovery (${existing.source.commit} != ${candidate.fromRevision}); re-run discovery.`);
   }
   skill.addedAt = existing.addedAt;
+  if (skill.status === "active") {
+    skill.featured = existing.featured;
+    for (const key of ["externalServices", "knownConcerns"]) {
+      skill.security[key] = [...new Set([...existing.security[key], ...skill.security[key]])];
+    }
+    for (const key of ["networkRequirements", "elevatedPrivileges"]) {
+      if (skill.security[key] === "unknown") skill.security[key] = existing.security[key];
+    }
+  }
 } else {
   skill.addedAt = skill.addedAt || date;
 }
 skill.updatedAt = date;
-skill.featured = false;
+if (isNew || skill.status !== "active") skill.featured = false;
 if (skill.status === "active") skill.statusNotes = null;
 
 const nextCatalog = structuredClone(catalog);
