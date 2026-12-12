@@ -10,7 +10,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 
 ## Free Local pack expansion
 
-- [x] Add UI/UX Pro Max and Software Engineering Books packs and expand the single Godot pack without removing existing members.
+- [x] Add independent UI/UX Pro Max, Software Engineering Books and Godot Prompter packs. Preserve the existing Godot Game Development membership.
 - [x] Add an independent repository statistics feed with a tested publication path, seed, schema and checksum.
 - [ ] Resolve the Cangjie installation contract. Discovery observes ZIP replacements, and the release remains under review.
 

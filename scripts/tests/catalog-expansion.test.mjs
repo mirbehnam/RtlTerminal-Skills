@@ -3,14 +3,15 @@ import test from "node:test";
 import { ROOT, readJson } from "../lib/repository.mjs";
 import { repositoryKey } from "../lib/repository-stats.mjs";
 
-test("Godot has one pack and keeps Phaser alongside Godot Prompter", () => {
+test("Godot Game Development keeps Phaser and Godot Prompter has a separate pack", () => {
   const { packs } = readJson(ROOT, "packs.json").data;
   const godot = packs.filter(({ id, name }) => /godot/i.test(`${id} ${name}`));
-  assert.deepEqual(godot.map(({ id }) => id), ["godot-game-development"]);
+  assert.deepEqual(godot.map(({ id }) => id), ["godot-game-development", "godot-prompter"]);
   for (const name of ["phaser-core", "phaser-arcade-physics"]) {
     assert.ok(godot[0].skills.some((id) => id.endsWith("/" + name)));
   }
-  assert.ok(godot[0].skills.some((id) => id.startsWith("jame581/godotprompter/")));
+  assert.ok(godot[0].skills.every((id) => !id.startsWith("jame581/godotprompter/")));
+  assert.ok(godot[1].skills.every((id) => id.startsWith("jame581/godotprompter/")));
 });
 
 test("every curated UI and books source path resolves to its own pack member only", () => {

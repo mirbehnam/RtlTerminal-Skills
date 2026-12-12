@@ -8,7 +8,7 @@ Schema changes and catalog changes are versioned independently. See [docs/CATALO
 
 ### Catalog 0.7.0 and Packs 0.3.0
 
-- Add seven UI/UX Pro Max skills, fourteen Software Engineering Books rules and thirty-six complementary Godot Prompter skills. Keep existing Godot and Phaser members together.
+- Add dedicated UI/UX Pro Max, Software Engineering Books and Godot Prompter packs with seven, fourteen and thirty-six Skills respectively. Keep the existing Godot Game Development pack and its Phaser members together.
 - Track the Cangjie source and release ZIP as review evidence. Compare asset identities and digests independently of the tag.
 - Add a separate GitHub repository statistics feed, schema, integrity checks and daily automation. Counts leave content versions and the catalog snapshot independent.
 
