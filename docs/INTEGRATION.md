@@ -360,6 +360,18 @@ Rules:
 - Deprecated skills should not appear in new pack installs.
 - Pack installation is a sequence of explicit skill decisions, not one automatic transaction.
 - A pack never installs agents or dependencies.
+
+### Pack artwork
+
+The existing `icon` token in `packs.json` remains the fallback for pack cards. To use Material artwork, resolve `assets/packs/<pack-id>.svg` from the exact Git commit of the validated catalog. Accept a canonical pack ID and fetch the asset only from the catalog repository. If the file is unavailable, use the built-in icon or the default pack icon.
+
+For offline distribution, the release bundle includes the artwork and Apache-2.0 notices under `assets/packs/`. Verify these files with the bundle manifest and `SHA256SUMS`. The catalog Snapshot file set is unchanged for existing consumers. Render SVG as static artwork and reject scripts, event handlers, external references and embedded content.
+
+### Skill files and runtime readiness
+
+Offer a skill-files-only action even when a runtime prerequisite is missing. For example, copy the verified Blender Skill files and display that running the workflow requires a user-installed Blender. Use the same behavior for Godot and platform SDKs. Keep dependency installation outside the Skill action. A missing runtime affects readiness to run the workflow and does not invalidate the verified files.
+
+Never open, activate or sign into Unity on behalf of a Skill in the Unity pack. Its Free Local profiles cover reading and drafting local project files. Use the declared capability and restrictions to decide what operation can be offered.
 - Show the pack's audience and notes.
 
 ## 13. Dependencies and AI Setup Doctor

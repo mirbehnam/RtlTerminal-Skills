@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROOT, readJson } from "./lib/repository.mjs";
 import { runDiscovery, STATE_VERSION } from "./lib/discovery.mjs";
+import { effectiveLimits } from "./lib/discovery-sources.mjs";
 import { persistDiscovery } from "./lib/discovery-persist.mjs";
 import {
   resolveGitRef,
@@ -70,11 +71,11 @@ if (fs.existsSync(statePath)) {
 const provider = {
   resolveRef: (source) =>
     resolveGitRef(source.repository, source.ref, {
-      timeoutMs: source.limits.timeoutMs
+      timeoutMs: effectiveLimits(source, sourcesDocument.policy).timeoutMs
     }),
   getTree: (source, commit) =>
     getTree(source.repository, commit, {
-      timeoutMs: source.limits.timeoutMs
+      timeoutMs: effectiveLimits(source, sourcesDocument.policy).timeoutMs
     }),
   getLicenseFingerprint: (args) => getLicenseFingerprint(args),
   compareRevisions: (repository, ancestor, descendant, limits) =>
