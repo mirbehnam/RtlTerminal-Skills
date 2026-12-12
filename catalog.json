@@ -1,7 +1,7 @@
 {
   "$schema": "./schemas/catalog.schema.json",
   "schemaVersion": 2,
-  "catalogVersion": "0.4.0",
+  "catalogVersion": "0.5.0",
   "id": "rtl-terminal-skills",
   "name": "RTL Terminal Skills",
   "description": "An open, decentralized catalog of Agent Skills for RTL Terminal and other AI agents.",
@@ -2121,6 +2121,241 @@
       }
     },
     {
+      "id": "anthropics/skills/internal-comms",
+      "name": "internal-comms",
+      "displayName": "Internal Comms",
+      "description": "A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to write some sort of internal communications (status reports, leadership updates, 3P updates, company newsletters, FAQs, incident reports, project updates, etc.).",
+      "publisher": {
+        "id": "anthropics",
+        "name": "Anthropic",
+        "url": "https://github.com/anthropics"
+      },
+      "category": "office-productivity",
+      "tags": [
+        "comms",
+        "internal"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/anthropics/skills",
+        "ref": "main",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "tag": null,
+        "path": "skills/internal-comms",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:067b7587a344a928fc6534ef66b1bcd591fc7c26d207ea7ca3334aeb678d6475",
+        "contentHashScope": "entryPoint",
+        "licensePath": "skills/internal-comms/LICENSE.txt",
+        "integrity": {
+          "algorithm": "sha256-tree-v1",
+          "scope": "skill-root",
+          "entryPointHash": "sha256:067b7587a344a928fc6534ef66b1bcd591fc7c26d207ea7ca3334aeb678d6475",
+          "contentId": "sha256:6d4acf5eb5ccf2d01668d202730f88405fd0b40ba1cb9826fa957a5ba4592b91",
+          "fileCount": 6,
+          "totalBytes": 22393,
+          "symlinkCount": 0,
+          "submoduleCount": 0,
+          "manifest": [
+            {
+              "path": "LICENSE.txt",
+              "type": "file",
+              "mode": "100644",
+              "size": 11345,
+              "sha256": "sha256:bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+              "target": null
+            },
+            {
+              "path": "SKILL.md",
+              "type": "file",
+              "mode": "100644",
+              "size": 1511,
+              "sha256": "sha256:067b7587a344a928fc6534ef66b1bcd591fc7c26d207ea7ca3334aeb678d6475",
+              "target": null
+            },
+            {
+              "path": "examples/3p-updates.md",
+              "type": "file",
+              "mode": "100644",
+              "size": 3274,
+              "sha256": "sha256:087e4363c0f3513728a7e695eeb9ead5c3ecd12a4681b59340691180e65b68fc",
+              "target": null
+            },
+            {
+              "path": "examples/company-newsletter.md",
+              "type": "file",
+              "mode": "100644",
+              "size": 3295,
+              "sha256": "sha256:30f81cfbdb03858a006169c72169024089c7c5d3d32611d337782da4f38c86b5",
+              "target": null
+            },
+            {
+              "path": "examples/faq-answers.md",
+              "type": "file",
+              "mode": "100644",
+              "size": 2366,
+              "sha256": "sha256:5ecd3356cd6666937f2ebefa753253edfdbdca15e368d07baf398bfcced72484",
+              "target": null
+            },
+            {
+              "path": "examples/general-comms.md",
+              "type": "file",
+              "mode": "100644",
+              "size": 602,
+              "sha256": "sha256:4d3a4bb198a77626bcf018e96b2b45a2dbabed172d4ade0fcd70d23ae8a47a47",
+              "target": null
+            }
+          ],
+          "externalPathReferences": []
+        }
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "skills/internal-comms/LICENSE.txt",
+        "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/internal-comms/LICENSE.txt",
+        "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+        "verificationStatus": "matched",
+        "detectedSpdx": "Apache-2.0",
+        "evidenceHash": "sha256:bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+        "verifiedAt": "2026-12-12",
+        "verifiedCommit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [],
+        "environments": [],
+        "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+      },
+      "dependencies": {
+        "status": "unverified",
+        "evidence": [
+          "Discovered from the pinned file inventory; dependency manifests were not interpreted."
+        ],
+        "required": [],
+        "optional": [],
+        "registryMapping": "unmapped"
+      },
+      "security": {
+        "reviewStatus": "metadata-checked",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "checkedAt": "2026-12-12"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "completed",
+          "tool": "rtl-skills-static-scan/2",
+          "checkedAt": "2026-12-12",
+          "reportUrl": null,
+          "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "scope": [
+            "LICENSE.txt",
+            "SKILL.md",
+            "examples/3p-updates.md",
+            "examples/company-newsletter.md",
+            "examples/faq-answers.md",
+            "examples/general-comms.md"
+          ],
+          "scannedFiles": 6,
+          "scannedBytes": 22393,
+          "findings": [],
+          "summary": {
+            "info": 0,
+            "low": 0,
+            "medium": 0,
+            "high": 0,
+            "critical": 0
+          },
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 6,
+            "eligibleFiles": 6,
+            "scannedFiles": 6,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 0,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": false,
+        "scriptCount": 0,
+        "networkRequirements": "unknown",
+        "elevatedPrivileges": "unknown",
+        "externalServices": [],
+        "knownConcerns": []
+      },
+      "status": "active",
+      "statusNotes": null,
+      "replacementUrl": null,
+      "previousLocations": [],
+      "featured": false,
+      "documentationUrl": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/internal-comms",
+      "addedAt": "2026-12-12",
+      "updatedAt": "2026-12-12",
+      "identity": {
+        "logicalId": "anthropics/skills/internal-comms",
+        "catalogEntryId": "anthropics/skills/internal-comms",
+        "sourceId": "github:anthropics/skills",
+        "sourcePath": "skills/internal-comms",
+        "revisionId": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "contentId": "sha256:6d4acf5eb5ccf2d01668d202730f88405fd0b40ba1cb9826fa957a5ba4592b91",
+        "aliases": []
+      },
+      "localMode": {
+        "pricing": "free",
+        "localOnly": true,
+        "freeCapabilities": [
+          "Draft updates and FAQs from user-provided local notes."
+        ],
+        "excludedCloudCapabilities": [],
+        "localDependencies": [],
+        "reviewedTools": [],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
+        "configuration": [
+          "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
+        ],
+        "paidFallback": false,
+        "automaticTransmission": false,
+        "requiresAccount": false,
+        "requiresApiKey": false,
+        "evidence": {
+          "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "contentId": "sha256:6d4acf5eb5ccf2d01668d202730f88405fd0b40ba1cb9826fa957a5ba4592b91",
+          "sources": [
+            "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/internal-comms/SKILL.md"
+          ],
+          "finding": "Draft updates and FAQs from user-provided local notes."
+        }
+      }
+    },
+    {
       "id": "anthropics/skills/mcp-builder",
       "name": "mcp-builder",
       "displayName": "MCP Builder",
@@ -4001,6 +4236,277 @@
             "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/scripts/improve_description.py"
           ],
           "finding": "The validator uses local files and YAML. The evaluation and improvement scripts invoke Claude."
+        }
+      }
+    },
+    {
+      "id": "anthropics/skills/slack-gif-creator",
+      "name": "slack-gif-creator",
+      "displayName": "Slack GIF Creator",
+      "description": "Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like \"make me a GIF of X doing Y for Slack.\"",
+      "publisher": {
+        "id": "anthropics",
+        "name": "Anthropic",
+        "url": "https://github.com/anthropics"
+      },
+      "category": "image-processing",
+      "tags": [
+        "creator",
+        "gif",
+        "slack"
+      ],
+      "source": {
+        "type": "git",
+        "provider": "github",
+        "repository": "https://github.com/anthropics/skills",
+        "ref": "main",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "tag": null,
+        "path": "skills/slack-gif-creator",
+        "entryPoint": "SKILL.md",
+        "contentHash": "sha256:2efca615ce55a3edd8fc05c779068a8085816617991987e446606403cd3abb22",
+        "contentHashScope": "entryPoint",
+        "licensePath": "skills/slack-gif-creator/LICENSE.txt",
+        "integrity": {
+          "algorithm": "sha256-tree-v1",
+          "scope": "skill-root",
+          "entryPointHash": "sha256:2efca615ce55a3edd8fc05c779068a8085816617991987e446606403cd3abb22",
+          "contentId": "sha256:66ca78911eb674a6fe8beef0018659d8e0e6da2f02acc1366bfadc4795a7d15e",
+          "fileCount": 7,
+          "totalBytes": 43697,
+          "symlinkCount": 0,
+          "submoduleCount": 0,
+          "manifest": [
+            {
+              "path": "LICENSE.txt",
+              "type": "file",
+              "mode": "100644",
+              "size": 11345,
+              "sha256": "sha256:bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+              "target": null
+            },
+            {
+              "path": "SKILL.md",
+              "type": "file",
+              "mode": "100644",
+              "size": 7841,
+              "sha256": "sha256:2efca615ce55a3edd8fc05c779068a8085816617991987e446606403cd3abb22",
+              "target": null
+            },
+            {
+              "path": "core/easing.py",
+              "type": "file",
+              "mode": "100755",
+              "size": 6265,
+              "sha256": "sha256:60bc943449802541f0f0881a874faa7ef408aaaf0b758fde756664ada7740452",
+              "target": null
+            },
+            {
+              "path": "core/frame_composer.py",
+              "type": "file",
+              "mode": "100755",
+              "size": 4548,
+              "sha256": "sha256:a127ea8f2a58893ea10a5c7b5cab4e2010af6515adc538676eb0cc14f5a03985",
+              "target": null
+            },
+            {
+              "path": "core/gif_builder.py",
+              "type": "file",
+              "mode": "100755",
+              "size": 9847,
+              "sha256": "sha256:b6f50d738c491ee0438a2e86e897f71cdab9792494ba4605f140befb0bddbf89",
+              "target": null
+            },
+            {
+              "path": "core/validators.py",
+              "type": "file",
+              "mode": "100755",
+              "size": 3785,
+              "sha256": "sha256:56bd19e3aae05f8387d78ec8185d6098b3dc909d1fa041211753da37212528a3",
+              "target": null
+            },
+            {
+              "path": "requirements.txt",
+              "type": "file",
+              "mode": "100644",
+              "size": 66,
+              "sha256": "sha256:edc7108a0c6b56183566c71ee96830f6dc791e3b41952112d9cb56b33a6bd757",
+              "target": null
+            }
+          ],
+          "externalPathReferences": []
+        }
+      },
+      "version": null,
+      "license": {
+        "spdx": "Apache-2.0",
+        "status": "declared",
+        "path": "skills/slack-gif-creator/LICENSE.txt",
+        "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/slack-gif-creator/LICENSE.txt",
+        "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+        "verificationStatus": "matched",
+        "detectedSpdx": "Apache-2.0",
+        "evidenceHash": "sha256:bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+        "verifiedAt": "2026-12-12",
+        "verifiedCommit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+      },
+      "compatibility": {
+        "standard": "agent-skills",
+        "specificationUrl": "https://agentskills.io/specification",
+        "frontmatterValid": true,
+        "agents": [],
+        "environments": [],
+        "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+      },
+      "dependencies": {
+        "status": "unverified",
+        "evidence": [
+          "Discovered from the pinned file inventory; dependency manifests were not interpreted."
+        ],
+        "required": [],
+        "optional": [],
+        "registryMapping": "unmapped"
+      },
+      "security": {
+        "reviewStatus": "metadata-checked",
+        "publisherVerification": {
+          "status": "not-verified",
+          "evidenceUrl": null,
+          "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+        },
+        "structuralValidation": {
+          "status": "passed",
+          "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "checkedAt": "2026-12-12"
+        },
+        "manualReview": {
+          "status": "not-reviewed",
+          "reviewer": null,
+          "reviewedAt": null,
+          "scope": null
+        },
+        "automatedScan": {
+          "status": "completed",
+          "tool": "rtl-skills-static-scan/2",
+          "checkedAt": "2026-12-12",
+          "reportUrl": null,
+          "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "scope": [
+            "LICENSE.txt",
+            "SKILL.md",
+            "core/easing.py",
+            "core/frame_composer.py",
+            "core/gif_builder.py",
+            "core/validators.py",
+            "requirements.txt"
+          ],
+          "scannedFiles": 7,
+          "scannedBytes": 43697,
+          "findings": [],
+          "summary": {
+            "info": 0,
+            "low": 0,
+            "medium": 0,
+            "high": 0,
+            "critical": 0
+          },
+          "rulesVersion": "1",
+          "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+          "coverage": {
+            "totalFiles": 7,
+            "eligibleFiles": 7,
+            "scannedFiles": 7,
+            "skippedFiles": 0,
+            "binaryFiles": 0,
+            "unsupportedFiles": 0,
+            "oversizedFiles": 0,
+            "findingsTruncated": false,
+            "incomplete": false,
+            "complete": true
+          }
+        },
+        "reviewedCommit": null,
+        "reviewedAt": null,
+        "containsScripts": true,
+        "scriptCount": 4,
+        "networkRequirements": "unknown",
+        "elevatedPrivileges": "unknown",
+        "externalServices": [],
+        "knownConcerns": [
+          "Bundled scripts have not been manually security-reviewed."
+        ]
+      },
+      "status": "active",
+      "statusNotes": null,
+      "replacementUrl": null,
+      "previousLocations": [],
+      "featured": false,
+      "documentationUrl": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/slack-gif-creator",
+      "addedAt": "2026-12-12",
+      "updatedAt": "2026-12-12",
+      "identity": {
+        "logicalId": "anthropics/skills/slack-gif-creator",
+        "catalogEntryId": "anthropics/skills/slack-gif-creator",
+        "sourceId": "github:anthropics/skills",
+        "sourcePath": "skills/slack-gif-creator",
+        "revisionId": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "contentId": "sha256:66ca78911eb674a6fe8beef0018659d8e0e6da2f02acc1366bfadc4795a7d15e",
+        "aliases": []
+      },
+      "localMode": {
+        "pricing": "free",
+        "localOnly": true,
+        "freeCapabilities": [
+          "Compose and validate GIFs on disk without uploading to Slack."
+        ],
+        "excludedCloudCapabilities": [],
+        "localDependencies": [
+          "runtime/python",
+          "python-package/pillow",
+          "python-package/imageio",
+          "python-package/numpy"
+        ],
+        "reviewedTools": [
+          {
+            "id": "runtime/python",
+            "version": null
+          },
+          {
+            "id": "python-package/pillow",
+            "version": null
+          },
+          {
+            "id": "python-package/imageio",
+            "version": null
+          },
+          {
+            "id": "python-package/numpy",
+            "version": null
+          }
+        ],
+        "executionRestrictions": {
+          "network": "loopback-only",
+          "credentials": "none",
+          "fallback": "stop",
+          "telemetry": false,
+          "executeMetadata": false
+        },
+        "configuration": [
+          "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
+        ],
+        "paidFallback": false,
+        "automaticTransmission": false,
+        "requiresAccount": false,
+        "requiresApiKey": false,
+        "evidence": {
+          "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+          "contentId": "sha256:66ca78911eb674a6fe8beef0018659d8e0e6da2f02acc1366bfadc4795a7d15e",
+          "sources": [
+            "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/slack-gif-creator/SKILL.md",
+            "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/slack-gif-creator/core/gif_builder.py",
+            "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/slack-gif-creator/core/validators.py"
+          ],
+          "finding": "Compose and validate GIFs on disk without uploading to Slack."
         }
       }
     },
@@ -9043,20 +9549,20 @@
         "provider": "github",
         "repository": "https://github.com/microsoft/playwright-cli",
         "ref": "main",
-        "commit": "57a222af808cdabefb76413a8f4f10f8562e4ca2",
+        "commit": "9d4d8e9a9070b2cb3438e64477b2f2674f52bce0",
         "tag": null,
         "path": "skills/playwright-cli",
         "entryPoint": "SKILL.md",
-        "contentHash": "sha256:1c4c34000f6102ee71fe91bf25351a221f7da37f48f2d556e1756f66e17d356f",
+        "contentHash": "sha256:5496dc89594cae778ee7b06d96a7ad494419e1d6a7cbead885737da4840f683b",
         "contentHashScope": "entryPoint",
         "licensePath": "LICENSE",
         "integrity": {
           "algorithm": "sha256-tree-v1",
           "scope": "skill-root",
-          "entryPointHash": "sha256:1c4c34000f6102ee71fe91bf25351a221f7da37f48f2d556e1756f66e17d356f",
-          "contentId": "sha256:3418a8f2b1a89484f770010e4895ddc174fa58e19c91de1cd8023768d63b1420",
+          "entryPointHash": "sha256:5496dc89594cae778ee7b06d96a7ad494419e1d6a7cbead885737da4840f683b",
+          "contentId": "sha256:778a57459a21256ff0b588a6c1bcc45f74840742d87eddaed0835aa2c1111d46",
           "fileCount": 11,
-          "totalBytes": 71541,
+          "totalBytes": 75940,
           "symlinkCount": 0,
           "submoduleCount": 0,
           "manifest": [
@@ -9064,8 +9570,8 @@
               "path": "SKILL.md",
               "type": "file",
               "mode": "100644",
-              "size": 16122,
-              "sha256": "sha256:1c4c34000f6102ee71fe91bf25351a221f7da37f48f2d556e1756f66e17d356f",
+              "size": 17726,
+              "sha256": "sha256:5496dc89594cae778ee7b06d96a7ad494419e1d6a7cbead885737da4840f683b",
               "target": null
             },
             {
@@ -9096,8 +9602,8 @@
               "path": "references/request-mocking.md",
               "type": "file",
               "mode": "100644",
-              "size": 2182,
-              "sha256": "sha256:54e801c9663fc2b6d68ceb058cb1c360724c2499f42acc7852a68e83e5b5f37c",
+              "size": 3208,
+              "sha256": "sha256:659d700e0bdf3aab40ae6cdfc2fc79448e442d60314594b68ebc2e80deb3a16c",
               "target": null
             },
             {
@@ -9112,8 +9618,8 @@
               "path": "references/session-management.md",
               "type": "file",
               "mode": "100644",
-              "size": 7698,
-              "sha256": "sha256:2f4d953136cbfb998136095c064c38f4223ea049d6e13610e17db078dde8971c",
+              "size": 9262,
+              "sha256": "sha256:227cb426f0f8aa4421917140dcb7631a621b15181584a38cf5b11ababf895b9e",
               "target": null
             },
             {
@@ -9144,8 +9650,8 @@
               "path": "references/video-recording.md",
               "type": "file",
               "mode": "100644",
-              "size": 9388,
-              "sha256": "sha256:1c800b897824cb54394c34265d8ebffdbb530adfc8d612c5d798b667a1799f48",
+              "size": 9593,
+              "sha256": "sha256:3d20658567df37fdb35139a8a855e3d5595247aa5888daadd8635a1f56fcf5cd",
               "target": null
             }
           ],
@@ -9160,13 +9666,13 @@
         "spdx": "Apache-2.0",
         "status": "declared",
         "path": "LICENSE",
-        "url": "https://github.com/microsoft/playwright-cli/blob/57a222af808cdabefb76413a8f4f10f8562e4ca2/LICENSE",
-        "notes": "Apache-2.0 repository license. Upstream notices and attribution must be retained.",
+        "url": "https://github.com/microsoft/playwright-cli/blob/9d4d8e9a9070b2cb3438e64477b2f2674f52bce0/LICENSE",
+        "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
         "verificationStatus": "matched",
         "detectedSpdx": "Apache-2.0",
         "evidenceHash": "sha256:9a7110fc2d2f964038e5dc49128f908f29f47a574c961cba16085914e879cbda",
-        "verifiedAt": "2026-12-09",
-        "verifiedCommit": "57a222af808cdabefb76413a8f4f10f8562e4ca2"
+        "verifiedAt": "2026-12-12",
+        "verifiedCommit": "9d4d8e9a9070b2cb3438e64477b2f2674f52bce0"
       },
       "compatibility": {
         "standard": "agent-skills",
@@ -9220,8 +9726,8 @@
         },
         "structuralValidation": {
           "status": "passed",
-          "commit": "57a222af808cdabefb76413a8f4f10f8562e4ca2",
-          "checkedAt": "2026-12-09"
+          "commit": "9d4d8e9a9070b2cb3438e64477b2f2674f52bce0",
+          "checkedAt": "2026-12-12"
         },
         "manualReview": {
           "status": "not-reviewed",
@@ -9232,9 +9738,9 @@
         "automatedScan": {
           "status": "completed",
           "tool": "rtl-skills-static-scan/2",
-          "checkedAt": "2026-12-09",
+          "checkedAt": "2026-12-12",
           "reportUrl": null,
-          "commit": "57a222af808cdabefb76413a8f4f10f8562e4ca2",
+          "commit": "9d4d8e9a9070b2cb3438e64477b2f2674f52bce0",
           "scope": [
             "SKILL.md",
             "references/element-attributes.md",
@@ -9249,7 +9755,7 @@
             "references/video-recording.md"
           ],
           "scannedFiles": 11,
-          "scannedBytes": 71541,
+          "scannedBytes": 75940,
           "findings": [],
           "summary": {
             "info": 0,
@@ -9289,7 +9795,7 @@
       "status": "active",
       "statusNotes": null,
       "featured": false,
-      "documentationUrl": "https://github.com/microsoft/playwright-cli/tree/57a222af808cdabefb76413a8f4f10f8562e4ca2/skills/playwright-cli",
+      "documentationUrl": "https://github.com/microsoft/playwright-cli/tree/9d4d8e9a9070b2cb3438e64477b2f2674f52bce0/skills/playwright-cli",
       "addedAt": "2026-12-09",
       "updatedAt": "2026-12-12",
       "identity": {
@@ -9297,8 +9803,8 @@
         "catalogEntryId": "microsoft/playwright-cli/playwright-cli",
         "sourceId": "github:microsoft/playwright-cli",
         "sourcePath": "skills/playwright-cli",
-        "revisionId": "57a222af808cdabefb76413a8f4f10f8562e4ca2",
-        "contentId": "sha256:3418a8f2b1a89484f770010e4895ddc174fa58e19c91de1cd8023768d63b1420",
+        "revisionId": "9d4d8e9a9070b2cb3438e64477b2f2674f52bce0",
+        "contentId": "sha256:778a57459a21256ff0b588a6c1bcc45f74840742d87eddaed0835aa2c1111d46",
         "aliases": []
       },
       "localMode": {
@@ -9316,7 +9822,7 @@
         "reviewedTools": [
           {
             "id": "cli/playwright-cli",
-            "version": "0.1.25"
+            "version": "0.1.26"
           },
           {
             "id": "runtime/node",
@@ -9343,13 +9849,13 @@
         "requiresAccount": false,
         "requiresApiKey": false,
         "evidence": {
-          "commit": "57a222af808cdabefb76413a8f4f10f8562e4ca2",
-          "contentId": "sha256:3418a8f2b1a89484f770010e4895ddc174fa58e19c91de1cd8023768d63b1420",
+          "commit": "9d4d8e9a9070b2cb3438e64477b2f2674f52bce0",
+          "contentId": "sha256:778a57459a21256ff0b588a6c1bcc45f74840742d87eddaed0835aa2c1111d46",
           "sources": [
-            "https://github.com/microsoft/playwright-cli/blob/57a222af808cdabefb76413a8f4f10f8562e4ca2/skills/playwright-cli/SKILL.md",
-            "https://github.com/microsoft/playwright-cli/blob/57a222af808cdabefb76413a8f4f10f8562e4ca2/README.md",
-            "https://github.com/microsoft/playwright-cli/blob/57a222af808cdabefb76413a8f4f10f8562e4ca2/playwright-cli.js",
-            "https://github.com/microsoft/playwright-cli/blob/57a222af808cdabefb76413a8f4f10f8562e4ca2/package.json"
+            "https://github.com/microsoft/playwright-cli/blob/9d4d8e9a9070b2cb3438e64477b2f2674f52bce0/skills/playwright-cli/SKILL.md",
+            "https://github.com/microsoft/playwright-cli/blob/9d4d8e9a9070b2cb3438e64477b2f2674f52bce0/README.md",
+            "https://github.com/microsoft/playwright-cli/blob/9d4d8e9a9070b2cb3438e64477b2f2674f52bce0/playwright-cli.js",
+            "https://github.com/microsoft/playwright-cli/blob/9d4d8e9a9070b2cb3438e64477b2f2674f52bce0/package.json"
           ],
           "finding": "Drive a local browser against loopback test pages."
         }

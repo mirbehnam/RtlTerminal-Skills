@@ -1,9 +1,9 @@
 {
   "$schema": "./schemas/snapshot.schema.json",
   "schemaVersion": 2,
-  "snapshotVersion": "0.4.0",
+  "snapshotVersion": "0.5.0",
   "catalogId": "rtl-terminal-skills",
-  "catalogVersion": "0.4.0",
+  "catalogVersion": "0.5.0",
   "catalogUpdatedAt": "2026-12-12",
   "base": {
     "kind": "branch",
@@ -15,8 +15,8 @@
   "files": [
     {
       "path": "catalog.json",
-      "bytes": 434419,
-      "sha256": "sha256:6d6b520f0205b2ed12beab378090ee3015359eda968b405790e9cedc65bb24aa"
+      "bytes": 453590,
+      "sha256": "sha256:1e2df68bed3029ac7e01b7d3922361ee8ee60d4b7c164402f18266b1c3b64770"
     },
     {
       "path": "categories.json",
@@ -69,5 +69,5 @@
       "sha256": "sha256:b4eafba7feb3c3369ab26992ec1c3bc00ce2df551e68d8f66413866d9b173481"
     }
   ],
-  "contentId": "sha256:a2e8d813a76f6aeba2366a6d19e6ba6101cc7ff8be842236a5914e886805bfb0"
+  "contentId": "sha256:ccaa2e1328dd396ae88a66a7f3ecfa0420d5c4a4fa892f1a6f94bd4cbc8634c1"
 }

@@ -5,7 +5,7 @@
     {
       "candidateId": "new-skill:anthropics/skills/internal-comms:c82f95bc9d46711013adb11f692bcd915f559ce0",
       "kind": "new-skill",
-      "status": "pending",
+      "status": "approved",
       "logicalId": "anthropics/skills/internal-comms",
       "sourceId": "github:anthropics/skills",
       "sourcePath": "skills/internal-comms",
@@ -35,10 +35,10 @@
           "name": "Anthropic",
           "url": "https://github.com/anthropics"
         },
-        "category": null,
+        "category": "office-productivity",
         "tags": [
-          "internal",
-          "comms"
+          "comms",
+          "internal"
         ],
         "source": {
           "type": "git",
@@ -329,9 +329,14 @@
       ],
       "createdAt": "2026-12-09",
       "updatedAt": "2026-12-12",
-      "approvedAt": null,
-      "reviewNotes": null,
-      "reviewHistory": [],
+      "approvedAt": "2026-12-12",
+      "reviewNotes": "Batch-promoted on 2026-12-12.",
+      "reviewHistory": [
+        {
+          "at": "2026-12-12",
+          "reason": "Batch-promoted to catalog."
+        }
+      ],
       "supersededBy": null,
       "invalidatedAt": null,
       "invalidatedReason": null
@@ -339,7 +344,7 @@
     {
       "candidateId": "new-skill:anthropics/skills/slack-gif-creator:c82f95bc9d46711013adb11f692bcd915f559ce0",
       "kind": "new-skill",
-      "status": "pending",
+      "status": "approved",
       "logicalId": "anthropics/skills/slack-gif-creator",
       "sourceId": "github:anthropics/skills",
       "sourcePath": "skills/slack-gif-creator",
@@ -369,11 +374,11 @@
           "name": "Anthropic",
           "url": "https://github.com/anthropics"
         },
-        "category": null,
+        "category": "image-processing",
         "tags": [
-          "slack",
+          "creator",
           "gif",
-          "creator"
+          "slack"
         ],
         "source": {
           "type": "git",
@@ -699,9 +704,14 @@
       ],
       "createdAt": "2026-12-09",
       "updatedAt": "2026-12-12",
-      "approvedAt": null,
-      "reviewNotes": null,
-      "reviewHistory": [],
+      "approvedAt": "2026-12-12",
+      "reviewNotes": "Batch-promoted on 2026-12-12.",
+      "reviewHistory": [
+        {
+          "at": "2026-12-12",
+          "reason": "Batch-promoted to catalog."
+        }
+      ],
       "supersededBy": null,
       "invalidatedAt": null,
       "invalidatedReason": null
@@ -37034,7 +37044,7 @@
     {
       "candidateId": "update:microsoft/playwright-cli/playwright-cli:57a222af808cdabefb76413a8f4f10f8562e4ca2->9d4d8e9a9070b2cb3438e64477b2f2674f52bce0",
       "kind": "update",
-      "status": "pending",
+      "status": "approved",
       "logicalId": "microsoft/playwright-cli/playwright-cli",
       "sourceId": "github:microsoft/playwright-cli",
       "sourcePath": "skills/playwright-cli",
@@ -37209,7 +37219,7 @@
           "frontmatterValid": true,
           "agents": [],
           "environments": [],
-          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+          "notes": "Compatibility metadata only. No agent or runtime execution was performed by this catalog."
         },
         "dependencies": {
           "status": "audited",
@@ -37251,7 +37261,7 @@
           "publisherVerification": {
             "status": "not-verified",
             "evidenceUrl": null,
-            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+            "notes": "The source is the publisher's official GitHub organization, but publisher identity was not independently verified by this catalog."
           },
           "structuralValidation": {
             "status": "passed",
@@ -37323,8 +37333,6 @@
         },
         "status": "active",
         "statusNotes": null,
-        "replacementUrl": null,
-        "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/microsoft/playwright-cli/tree/9d4d8e9a9070b2cb3438e64477b2f2674f52bce0/skills/playwright-cli",
         "addedAt": "2026-12-09",
@@ -37466,9 +37474,14 @@
       "reasons": [],
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-12",
-      "approvedAt": null,
-      "reviewNotes": null,
-      "reviewHistory": [],
+      "approvedAt": "2026-12-12",
+      "reviewNotes": "Batch-promoted on 2026-12-12.",
+      "reviewHistory": [
+        {
+          "at": "2026-12-12",
+          "reason": "Batch-promoted to catalog."
+        }
+      ],
       "supersededBy": null,
       "invalidatedAt": null,
       "invalidatedReason": null
