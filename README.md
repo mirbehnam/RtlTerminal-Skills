@@ -44,12 +44,12 @@ The catalog is designed to remain useful without RTL Terminal and without a serv
 
 ## Catalog at a glance
 
-| Item | Current release |
+| Item | This checkout |
 | --- | --- |
-| Catalog version | `0.3.1` |
+| Catalog version | `0.4.0` |
 | Schema version | `2` (v1 reference preserved) |
 | Published skills | **24** (19 active, 5 deprecated upstream) |
-| Candidate records | **37** (14 pending, 23 superseded; not installable) |
+| Candidate records | **65** (13 pending, 3 blocked, 49 superseded) |
 | Publishers | Anthropic, OpenAI, Vercel Labs, Microsoft, HeyGen |
 | Categories | **20** |
 | Skill packs | **6** |
@@ -63,7 +63,15 @@ The catalog is designed to remain useful without RTL Terminal and without a serv
 | Manually security-reviewed | **0** |
 | Agent compatibility marked `verified` | **0** — no execution tests were claimed |
 
-> **Status:** self-maintaining catalog release. All 24 full skill manifests, entry-point hashes and license texts were verified on **2026-12-09**. Discovery is configured for six publisher repositories and the review queue currently contains 14 pending candidates and 23 superseded historical records. No skill script was executed, no dependency was installed, and no agent runtime compatibility was certified.
+### Free Local Mode
+
+Use the [local admission policy](docs/FREE-LOCAL-MODE.md) before installation. This checkout includes 12 active free profiles and 7 active hybrid profiles. The full upstream dependency inventory includes optional cloud features. Only install the packages listed in the scoped local plan.
+
+```sh
+npm run --silent local:plan -- heygen-com/hyperframes/media-use
+```
+
+The command prints the verified operation, configuration, local dependencies and pinned evidence. Enforce the listed isolation settings before execution. If isolation is unavailable, stop. The catalog itself cannot control an external CLI or prevent charges outside the approved profile.
 
 > **Trust boundary:** `metadata-checked` plus a completed automated scan is **not** a manual security review. See [SECURITY.md](SECURITY.md) and [UPSTREAM-AUDIT.md](docs/UPSTREAM-AUDIT.md).
 
@@ -137,7 +145,7 @@ npm run check:upstream -- --strict             # full manifests, hashes, frontma
 npm run discovery:dry                          # discover candidates without writing
 npm run batch:promote -- --source-candidates discovery/candidates.json --dry-run  # review eligible batch
 npm run verify:skill -- --skill <id> --dir <dir>  # verify a downloaded skill directory
-npm run build:release -- --expect-tag v0.3.1   # deterministic release bundle in dist/
+npm run build:release -- --expect-tag v0.4.0   # deterministic release bundle in dist/
 ```
 
 ---

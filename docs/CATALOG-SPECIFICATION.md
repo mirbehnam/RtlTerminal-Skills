@@ -935,3 +935,14 @@ These versions are independent:
 | `snapshotVersion` | One distribution snapshot |
 
 Do not force the catalog version to equal the tooling package version. Do not force all skills from one repository onto one commit. Do not treat a content hash as proof of publisher authenticity.
+
+## Free Local Mode extension (catalog 0.4.0)
+
+The additive `localMode` object is optional for historical schema v2 readers of older documents. Strict readers must load the schema from the same verified snapshot as the catalog. Repository checks require the current profile on every entry and proposal. A consumer must treat a missing profile as unavailable.
+
+- `pricing` is one of `free`, `hybrid`, `paid` and `unknown`. Only the first two can qualify.
+- `localOnly` identifies an independently reviewed local subset. Its operation allowlist, excluded services, installation list and required settings are `freeCapabilities`, `excludedCloudCapabilities`, `localDependencies` and `configuration`.
+- `paidFallback`, `automaticTransmission`, `requiresAccount` and `requiresApiKey` must all be explicitly false for that subset.
+- `evidence` links the commit, tree content ID, source references and review finding. Review records live in the maintainer checkout outside the release. A candidate cannot supply a trusted review.
+
+Preserve the complete upstream dependency and security disclosures. See the [installation contract and evidence](FREE-LOCAL-MODE.md).

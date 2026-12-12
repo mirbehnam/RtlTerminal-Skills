@@ -6,7 +6,16 @@ This file is the authoritative development state for the **self-maintaining, pro
 **Milestone 1 target:** catalog `0.2.0`, schema `1`, discovery/candidate pipeline, independent revisions, full content integrity, snapshot consistency, automated PRs and honest health reporting.<br>
 **Milestone 2 target:** catalog `0.3.0`, schema `2`, corrected license tracking, retries, revision ordering, candidate security, PR recovery, transactional promotion and stable consumer contract.
 
-**Current status (2026-12-12)** ? The published catalog remains at `0.3.1`. The catalog and both local batch outputs passed all 100 tests and snapshot checks. The corrected batch is pending live upstream verification and PR review.
+**Current status (2026-12-12)** The Free Local Mode branch prepares catalog `0.4.0` with additive schema v2 metadata. No release or merge has been performed.
+
+## Free Local Mode
+
+- [x] Review all 24 entries and reconcile 65 records including the Discovery queue at `3949d50`. Keep 12 free and 7 hybrid profiles active, preserve 5 deprecations, leave 13 pending, block 3 and retain 49 superseded records as unverified history.
+- [x] Verify 97 pinned source references and compare referenced skill bytes with the recorded manifest digests. Check the inspected HyperFrames provider dispatch function in both revisions with isolated doubles. Record the [scope, credential isolation and limitations](docs/FREE-LOCAL-MODE.md).
+- [x] Bind admission to reviewed repository, path, commit and content ID across discovery, reconciliation, single promotion, batch promotion and validation. Keep upstream service disclosures intact.
+- [x] Supply scoped installation plans and regression coverage for billing fallback, automatic transmission, credential requirements, local APIs, forged claims, stale evidence and independent blocking.
+- [x] Pass 106 offline tests and snapshot checks on this catalog and the isolated batch output. Replay the Discovery branch with recorded evidence. Promote 13 entries in the test copy, block 3 and promote zero on replay. Build the local test bundle.
+- [ ] Verify the integrated workflow against live upstream sources. Require consumer-side egress isolation before enabling local execution. No whole-CLI runtime certification is claimed.
 
 ## Catalog evolution and batch regression (2026-12-12)
 
