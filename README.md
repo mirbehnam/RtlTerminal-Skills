@@ -44,26 +44,17 @@ The catalog is designed to remain useful without RTL Terminal and without a serv
 
 ## Catalog at a glance
 
-| Item | Current release |
-| --- | --- |
-| Catalog version | `0.3.1` |
-| Schema version | `2` (v1 reference preserved) |
-| Published skills | **24** (19 active, 5 deprecated upstream) |
-| Candidate records | **37** (14 pending, 23 superseded; not installable) |
-| Publishers | Anthropic, OpenAI, Vercel Labs, Microsoft, HeyGen |
-| Categories | **20** |
-| Skill packs | **6** |
-| Catalog sources | **5** (1 native, 4 external; only native is enabled) |
-| Discovery sources | **6** configured publisher repositories |
-| Featured skills | **6** |
-| Skills with bundled scripts | **13** |
-| Full content manifests | **24** |
-| License text verified | **24 / 24 Apache-2.0 matches** |
-| Automated static scans | **24 completed** (0 high/critical findings; coverage metadata recorded) |
-| Manually security-reviewed | **0** |
-| Agent compatibility marked `verified` | **0** — no execution tests were claimed |
+Run `npm run validate` for current skill, pack, source and queue counts. Read `catalogVersion` in [catalog.json](catalog.json) and use only the matching [snapshot](snapshot.json) and schemas. Consumers pinned to the older strict v2 format can use the [immutable 0.3.1 snapshot](compat/0.3.1/snapshot.json) following the [compatibility instructions](docs/SNAPSHOT.md#legacy-031-readers).
 
-> **Status:** self-maintaining catalog release. All 24 full skill manifests, entry-point hashes and license texts were verified on **2026-12-09**. Discovery is configured for six publisher repositories and the review queue currently contains 14 pending candidates and 23 superseded historical records. No skill script was executed, no dependency was installed, and no agent runtime compatibility was certified.
+### Free Local Mode
+
+Use the [local admission policy](docs/FREE-LOCAL-MODE.md) before installation. Free and hybrid entries expose only their independently reviewed local subset. The full upstream dependency inventory includes optional cloud features. Only install the packages listed in the scoped local plan.
+
+```sh
+npm run --silent local:plan -- heygen-com/hyperframes/media-use
+```
+
+The command prints the verified operation, configuration, local dependencies and pinned evidence. Enforce the listed isolation settings before execution. If isolation is unavailable, stop. The catalog itself cannot control an external CLI or prevent charges outside the approved profile.
 
 > **Trust boundary:** `metadata-checked` plus a completed automated scan is **not** a manual security review. See [SECURITY.md](SECURITY.md) and [UPSTREAM-AUDIT.md](docs/UPSTREAM-AUDIT.md).
 
@@ -137,7 +128,7 @@ npm run check:upstream -- --strict             # full manifests, hashes, frontma
 npm run discovery:dry                          # discover candidates without writing
 npm run batch:promote -- --source-candidates discovery/candidates.json --dry-run  # review eligible batch
 npm run verify:skill -- --skill <id> --dir <dir>  # verify a downloaded skill directory
-npm run build:release -- --expect-tag v0.3.1   # deterministic release bundle in dist/
+npm run build:release                           # deterministic release bundle in dist/
 ```
 
 ---
@@ -330,7 +321,7 @@ This release records:
 - license text detection and mismatch status;
 - known concerns, including unreviewed scripts.
 
-All 24 entries currently have matched Apache-2.0 license text and zero high/critical automated findings. That is **not** a manual security review.
+License and scan evidence applies only to the pinned content. Check each entry before use.
 
 What it does not claim:
 
@@ -461,7 +452,7 @@ npm run check:upstream -- --strict
 ## Licensing
 
 - This repository's code and original catalog metadata are licensed under the **MIT License**; see [LICENSE](LICENSE).
-- Every cataloged skill retains its **upstream license**. In this release, all 24 entries are Apache-2.0 at the skill or repository level, with commit-pinned license evidence.
+- Every cataloged skill retains its **upstream license**. See the individual pinned license evidence.
 - External catalogs retain their own licenses. The Agentic Awesome Skills catalog additionally distinguishes MIT code from CC BY 4.0 written content and imported skill licenses.
 - The project license does **not** replace any third-party license.
 

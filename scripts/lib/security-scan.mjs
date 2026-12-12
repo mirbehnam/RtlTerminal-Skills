@@ -140,7 +140,7 @@ export function scanTextFile(path, text) {
 }
 
 export function scanSkill({ entryPointText, textFiles = [], coverage = {} }) {
-  const files = [{ path: "SKILL.md", text: entryPointText }, ...textFiles.filter((file) => file.path !== "SKILL.md")];
+  const files = [{ path: "SKILL.md", text: entryPointText }, ...textFiles.filter((file) => file.path !== "SKILL.md").sort((a, b) => a.path.localeCompare(b.path, "en"))];
   const findings = [];
   let scannedBytes = 0;
   let processedFiles = 0;

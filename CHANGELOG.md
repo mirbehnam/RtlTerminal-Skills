@@ -6,6 +6,12 @@ Schema changes and catalog changes are versioned independently. See [docs/CATALO
 
 ## [Unreleased] — 2026-12-12
 
+### Free Local Mode and automation
+
+- Catalog 0.4.0 extends schema v2 with scoped free capabilities, cloud exclusions, pinned tool versions, execution restrictions and evidence. The 0.3.1 compatibility snapshot retains the original file hashes.
+- Discovery and both promotion paths require independent local evidence. Preserve optional cloud disclosures, curated metadata, review history and security downgrades.
+- Isolate mutation tests in temporary repositories. Validate actual publication data, repeated batch runs, conflict reconciliation and exact automation branch commits.
+
 ### Fixed
 
 - Discovery state cache is stored under `$RUNNER_TEMP`, not the Git working tree, eliminating the scheduled workflow checkout conflict.

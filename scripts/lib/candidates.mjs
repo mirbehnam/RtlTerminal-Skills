@@ -192,3 +192,50 @@ export function writeReport(root, report) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "report.md"), `${report.trim()}\n`, "utf8");
 }
+
+// Merge a discovery branch into the target queue by identity, never by JSON
+// position or SHA order. A stale pending copy cannot undo a review or a block.
+export function reconcileCandidates(target, discovery, date) {
+  for (const document of [target, discovery]) {
+    const errors = validateCandidateFile(document);
+    if (errors.length) throw new Error(errors.join("\n"));
+  }
+  const records = new Map(target.candidates.map((entry) => [entry.candidateId, entry]));
+  for (const incoming of discovery.candidates) {
+    const prior = records.get(incoming.candidateId);
+    if (!prior) {
+      records.set(incoming.candidateId, incoming);
+      continue;
+    }
+    if (["logicalId", "sourceId", "sourcePath", "toRevision", "kind"].some((key) => prior[key] !== incoming[key])) {
+      throw new Error(`Candidate identity conflict: ${incoming.candidateId}`);
+    }
+    if (prior.status === "rejected" || prior.status === "superseded") continue;
+    if (prior.status === "approved") {
+      if (incoming.status === "blocked") {
+        const invalidated = upsertCandidates([prior], [incoming], date);
+        records.set(incoming.candidateId, invalidated.candidates[0]);
+      }
+      continue;
+    }
+    if (prior.status === "blocked" && ["pending", "approved"].includes(incoming.status)) {
+      const refreshed = incoming.status === "pending" && !incoming.blockers?.length &&
+        incoming.observation?.observedCommit === prior.toRevision &&
+        incoming.observation?.runId > prior.observation?.runId;
+      if (!refreshed) continue;
+    }
+    const merged = structuredClone(incoming);
+    merged.createdAt = prior.createdAt;
+    merged.reviewNotes = prior.reviewNotes ?? incoming.reviewNotes;
+    for (const key of ["approvedAt", "invalidatedAt", "invalidatedReason"]) {
+      if (prior[key] && !merged[key]) merged[key] = prior[key];
+    }
+    const history = [...(prior.reviewHistory ?? []), ...(incoming.reviewHistory ?? [])];
+    if (history.length) {
+      merged.reviewHistory = [...new Map(history.map((item) => [JSON.stringify(item), item])).values()];
+    }
+    records.set(incoming.candidateId, merged);
+  }
+  // Apply explicit supersession links only after both queues are present.
+  return { ...target, ...upsertCandidates([...records.values()], [], date) };
+}

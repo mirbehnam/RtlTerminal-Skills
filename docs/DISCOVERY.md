@@ -321,3 +321,9 @@ npm run check:sources -- --strict
 ```
 
 `npm run discovery:dry` is safe by default: it writes nothing.
+
+## Local admission
+
+The target checkout supplies `local-reviews.json`. An unknown commit or changed tree requires independent review. An optional API alone cannot establish eligibility. The engine includes the review ledger in its cache fingerprint and reassesses the merged queue, including unchanged observations. A blocked proposal remains outside active publication. Lifecycle and security downgrades can still proceed.
+
+After an evidence review, run `npm run local:review -- --write` and inspect the queue diff before committing it with the ledger. This operation grants no approval. See [Free Local Mode](FREE-LOCAL-MODE.md) for the required evidence and fail-closed behavior.

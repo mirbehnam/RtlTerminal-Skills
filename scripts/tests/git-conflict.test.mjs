@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { ROOT, canonicalJson } from "../lib/repository.mjs";
+import { makeTempRoot, PROMOTION_DATE } from "./fixture.mjs";
 import { spawnSync } from "node:child_process";
 
 function git(cwd, ...args) {
@@ -53,4 +55,43 @@ test("branch preparation detects a merge conflict with main", () => {
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
+});
+
+test("discovery merges batch decisions by id while preserving its own queue", (t) => {
+  const root = makeTempRoot(t);
+  const file = path.join(root, "discovery/candidates.json");
+  const queue = JSON.parse(fs.readFileSync(file, "utf8"));
+  const [approved, rejected] = queue.candidates;
+  git(root, "init", "-b", "main");
+  git(root, "config", "user.name", "queue-test");
+  git(root, "config", "user.email", "queue@example.invalid");
+  git(root, "config", "core.autocrlf", "false");
+  function commit(document, message) {
+    fs.writeFileSync(file, canonicalJson(document));
+    git(root, "add", ".");
+    git(root, "commit", "-m", message);
+  }
+  commit(queue, "pending");
+  git(root, "checkout", "-b", "automation/skill-discovery");
+  const branch = structuredClone(queue);
+  branch.candidates[0].summary = "Refreshed pending proposal";
+  branch.candidates[1].summary = "Refreshed second proposal";
+  const extra = structuredClone(branch.candidates[1]);
+  extra.candidateId += "-older";
+  extra.status = "blocked";
+  extra.blockers = ["Manual review required."];
+  branch.candidates.push(extra);
+  commit(branch, "discovery refresh");
+  git(root, "checkout", "main");
+  Object.assign(approved, { status: "approved", approvedAt: PROMOTION_DATE, reviewNotes: "Keep approval" });
+  Object.assign(rejected, { status: "rejected", reviewNotes: "Do not publish" });
+  commit(queue, "batch decisions");
+  git(root, "update-ref", "refs/remotes/origin/main", "HEAD");
+  git(root, "checkout", "automation/skill-discovery");
+  assert.throws(() => git(root, "merge", "--no-edit", "origin/main"));
+  const result = spawnSync(process.execPath, [path.join(ROOT, "scripts/resolve-discovery-merge.mjs")],
+    { cwd: root, encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(git(root, "status", "--porcelain"), "");
+  assert.deepEqual(JSON.parse(fs.readFileSync(file, "utf8")).candidates, [approved, rejected, extra]);
 });

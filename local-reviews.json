@@ -1,0 +1,1223 @@
+[
+  {
+    "id": "anthropics/skills/algorithmic-art",
+    "repository": "https://github.com/anthropics/skills",
+    "path": "skills/algorithmic-art",
+    "pins": {
+      "c82f95bc9d46711013adb11f692bcd915f559ce0": "sha256:1ef1ffb94b165e4c7715bb8c850839f6a724df7a1e17e6c08a49c85498b21c66"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Write seeded p5.js sketches with local libraries and fonts."
+    ],
+    "excluded": [],
+    "dependencies": [
+      "library/p5"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+      "Use a separate offline host page. Do not load the upstream network viewer."
+    ],
+    "files": [
+      "skills/algorithmic-art/SKILL.md",
+      "skills/algorithmic-art/templates/generator_template.js",
+      "skills/algorithmic-art/templates/viewer.html"
+    ],
+    "finding": "Generator logic is local. The supplied viewer imports CDN scripts and Google Fonts."
+  },
+  {
+    "id": "anthropics/skills/canvas-design",
+    "repository": "https://github.com/anthropics/skills",
+    "path": "skills/canvas-design",
+    "pins": {
+      "c82f95bc9d46711013adb11f692bcd915f559ce0": "sha256:61b9c3270f9ddaa23a59578f8067958a71d8aa7a7f4f5306397622ebfe15195b"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Design static posters from the supplied local font collection."
+    ],
+    "excluded": [],
+    "dependencies": [],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
+    ],
+    "files": [
+      "skills/canvas-design/SKILL.md"
+    ],
+    "finding": "Design static posters from the supplied local font collection."
+  },
+  {
+    "id": "anthropics/skills/docx",
+    "repository": "https://github.com/anthropics/skills",
+    "path": "skills/docx",
+    "pins": {
+      "c82f95bc9d46711013adb11f692bcd915f559ce0": "sha256:14588ec37a6de154704e04668fc4ee1bdf66e30d7c67a003ba4d8a1dd4034df8"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Generate and edit DOCX files locally with docx-js."
+    ],
+    "excluded": [],
+    "dependencies": [
+      "runtime/node",
+      "node-package/docx"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
+    ],
+    "files": [
+      "skills/docx/SKILL.md"
+    ],
+    "finding": "Generate and edit DOCX files locally with docx-js."
+  },
+  {
+    "id": "anthropics/skills/frontend-design",
+    "repository": "https://github.com/anthropics/skills",
+    "path": "skills/frontend-design",
+    "pins": {
+      "c82f95bc9d46711013adb11f692bcd915f559ce0": "sha256:a7e1c461cd479ba2cd05d89c295621887f028e52f78115ae89e229264ec688f5"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Author standalone HTML and CSS using local assets and system fonts."
+    ],
+    "excluded": [],
+    "dependencies": [],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
+    ],
+    "files": [
+      "skills/frontend-design/SKILL.md"
+    ],
+    "finding": "Author standalone HTML and CSS using local assets and system fonts."
+  },
+  {
+    "id": "anthropics/skills/internal-comms",
+    "repository": "https://github.com/anthropics/skills",
+    "path": "skills/internal-comms",
+    "pins": {
+      "c82f95bc9d46711013adb11f692bcd915f559ce0": "sha256:6d4acf5eb5ccf2d01668d202730f88405fd0b40ba1cb9826fa957a5ba4592b91"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Draft updates and FAQs from user-provided local notes."
+    ],
+    "excluded": [],
+    "dependencies": [],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
+    ],
+    "files": [
+      "skills/internal-comms/SKILL.md"
+    ],
+    "finding": "Draft updates and FAQs from user-provided local notes."
+  },
+  {
+    "id": "anthropics/skills/mcp-builder",
+    "repository": "https://github.com/anthropics/skills",
+    "path": "skills/mcp-builder",
+    "pins": {
+      "c82f95bc9d46711013adb11f692bcd915f559ce0": "sha256:7bcbe728d2235f3c2fddceb35dc4e3b2d4373dd23776c550494ef206cdb64242"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Build and test a local MCP server over standard input/output."
+    ],
+    "excluded": [
+      "Anthropic model evaluation",
+      "Remote authenticated servers"
+    ],
+    "dependencies": [
+      "runtime/python",
+      "python-package/mcp"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+      "Use stdio only. Exclude the Claude evaluation driver."
+    ],
+    "files": [
+      "skills/mcp-builder/SKILL.md",
+      "skills/mcp-builder/scripts/connections.py",
+      "skills/mcp-builder/scripts/evaluation.py"
+    ],
+    "finding": "The stdio transport is independent of the model-backed evaluation script."
+  },
+  {
+    "id": "anthropics/skills/pdf",
+    "repository": "https://github.com/anthropics/skills",
+    "path": "skills/pdf",
+    "pins": {
+      "c82f95bc9d46711013adb11f692bcd915f559ce0": "sha256:04a71ac07c2d3586fe484e2ce119c02662b88ec3f899b1e547c95b6072cddef2"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Read and merge local PDF files with pypdf."
+    ],
+    "excluded": [],
+    "dependencies": [
+      "runtime/python",
+      "python-package/pypdf"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
+    ],
+    "files": [
+      "skills/pdf/SKILL.md"
+    ],
+    "finding": "Read and merge local PDF files with pypdf."
+  },
+  {
+    "id": "anthropics/skills/pptx",
+    "repository": "https://github.com/anthropics/skills",
+    "path": "skills/pptx",
+    "pins": {
+      "c82f95bc9d46711013adb11f692bcd915f559ce0": "sha256:7e2c81f30c990ec34bb0726b585bfb7e91345c6e15e63d281e25f5a51a3f79fb"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Create presentations with PptxGenJS and local images."
+    ],
+    "excluded": [],
+    "dependencies": [
+      "runtime/node",
+      "node-package/pptxgenjs"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
+    ],
+    "files": [
+      "skills/pptx/SKILL.md"
+    ],
+    "finding": "Create presentations with PptxGenJS and local images."
+  },
+  {
+    "id": "anthropics/skills/skill-creator",
+    "repository": "https://github.com/anthropics/skills",
+    "path": "skills/skill-creator",
+    "pins": {
+      "c82f95bc9d46711013adb11f692bcd915f559ce0": "sha256:46cb6ddea7571282f7c81ffb6d0d68279fad01855b462d91a21dba7fa232f369"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Validate a local skill directory with quick_validate.py."
+    ],
+    "excluded": [
+      "Claude Code evaluation and prompt improvement"
+    ],
+    "dependencies": [
+      "runtime/python",
+      "python-package/pyyaml"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+      "Run quick_validate.py only. Do not invoke the evaluation or improvement subprocesses."
+    ],
+    "files": [
+      "skills/skill-creator/SKILL.md",
+      "skills/skill-creator/scripts/quick_validate.py",
+      "skills/skill-creator/scripts/run_eval.py",
+      "skills/skill-creator/scripts/improve_description.py"
+    ],
+    "finding": "The validator uses local files and YAML. The evaluation and improvement scripts invoke Claude."
+  },
+  {
+    "id": "anthropics/skills/slack-gif-creator",
+    "repository": "https://github.com/anthropics/skills",
+    "path": "skills/slack-gif-creator",
+    "pins": {
+      "c82f95bc9d46711013adb11f692bcd915f559ce0": "sha256:66ca78911eb674a6fe8beef0018659d8e0e6da2f02acc1366bfadc4795a7d15e"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Compose and validate GIFs on disk without uploading to Slack."
+    ],
+    "excluded": [],
+    "dependencies": [
+      "runtime/python",
+      "python-package/pillow",
+      "python-package/imageio",
+      "python-package/numpy"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
+    ],
+    "files": [
+      "skills/slack-gif-creator/SKILL.md",
+      "skills/slack-gif-creator/core/gif_builder.py",
+      "skills/slack-gif-creator/core/validators.py"
+    ],
+    "finding": "Compose and validate GIFs on disk without uploading to Slack."
+  },
+  {
+    "id": "anthropics/skills/theme-factory",
+    "repository": "https://github.com/anthropics/skills",
+    "path": "skills/theme-factory",
+    "pins": {
+      "c82f95bc9d46711013adb11f692bcd915f559ce0": "sha256:a9e265212cb133391236c570a53844dd86f85e6cbaa6f5f4c699f62e4ca325d7"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Apply bundled palettes and typography to local documents."
+    ],
+    "excluded": [],
+    "dependencies": [],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
+    ],
+    "files": [
+      "skills/theme-factory/SKILL.md"
+    ],
+    "finding": "Apply bundled palettes and typography to local documents."
+  },
+  {
+    "id": "anthropics/skills/web-artifacts-builder",
+    "repository": "https://github.com/anthropics/skills",
+    "path": "skills/web-artifacts-builder",
+    "pins": {
+      "c82f95bc9d46711013adb11f692bcd915f559ce0": "sha256:beff62e0cbfd845dcbd5aae2357eb50ede372ef9053356f5fc02a829c1c9aa2f"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Bundle local web assets using preinstalled Parcel and html-inline."
+    ],
+    "excluded": [],
+    "dependencies": [
+      "runtime/node",
+      "runtime/pnpm",
+      "node-package/parcel",
+      "node-package/html-inline"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+      "Preinstall build packages separately. Use the local build and inline steps only. Do not run network bootstrapping scripts."
+    ],
+    "files": [
+      "skills/web-artifacts-builder/SKILL.md",
+      "skills/web-artifacts-builder/scripts/bundle-artifact.sh",
+      "skills/web-artifacts-builder/scripts/init-artifact.sh"
+    ],
+    "finding": "Bundle local web assets using preinstalled Parcel and html-inline."
+  },
+  {
+    "id": "anthropics/skills/webapp-testing",
+    "repository": "https://github.com/anthropics/skills",
+    "path": "skills/webapp-testing",
+    "pins": {
+      "c82f95bc9d46711013adb11f692bcd915f559ce0": "sha256:fb8482fe96017d744ea663871e3d73b4652482be3c0a71fa66f8c99b1c1290ef"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Test loopback pages with a preinstalled Playwright browser."
+    ],
+    "excluded": [],
+    "dependencies": [
+      "runtime/python",
+      "python-package/playwright",
+      "system-tool/chromium"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
+    ],
+    "files": [
+      "skills/webapp-testing/SKILL.md",
+      "skills/webapp-testing/examples/element_discovery.py"
+    ],
+    "finding": "Test loopback pages with a preinstalled Playwright browser."
+  },
+  {
+    "id": "anthropics/skills/xlsx",
+    "repository": "https://github.com/anthropics/skills",
+    "path": "skills/xlsx",
+    "pins": {
+      "c82f95bc9d46711013adb11f692bcd915f559ce0": "sha256:782526c2032b2953445842a4837a38c418150cabf78c1911998e5851dcc0ea7c"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Read and edit local workbook files with openpyxl."
+    ],
+    "excluded": [],
+    "dependencies": [
+      "runtime/python",
+      "python-package/openpyxl"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
+    ],
+    "files": [
+      "skills/xlsx/SKILL.md"
+    ],
+    "finding": "Read and edit local workbook files with openpyxl."
+  },
+  {
+    "id": "heygen-com/hyperframes/figma",
+    "repository": "https://github.com/heygen-com/hyperframes",
+    "path": "skills/figma",
+    "pins": {
+      "18d67e145a3e8f28a039adb074d2030055fda88a": "sha256:b7ee36df73ff454c2e6522af7d190379c5682d5070dce8cd31aa955c33618fbd"
+    },
+    "pricing": "hybrid",
+    "localOnly": false,
+    "paidFallback": null,
+    "automaticTransmission": null,
+    "requiresAccount": true,
+    "requiresApiKey": true,
+    "capabilities": [],
+    "excluded": [
+      "Figma REST tokens and connector access"
+    ],
+    "dependencies": [],
+    "configuration": [],
+    "files": [
+      "skills/figma/SKILL.md"
+    ],
+    "finding": "The documented import requires a Figma token. A local render after import does not make the import independent."
+  },
+  {
+    "id": "heygen-com/hyperframes/hyperframes",
+    "repository": "https://github.com/heygen-com/hyperframes",
+    "path": "skills/hyperframes",
+    "pins": {
+      "f2aa3c60e2860f37228a0c7b0405189e52304f60": "sha256:0b035799a4d6e50a55816bb667ce1cf71300437d78bd9cd9df30f413f0093f3b",
+      "18d67e145a3e8f28a039adb074d2030055fda88a": "sha256:53d475345c1faa0585975e0f6caf765ab9d2915a1b991c74efa1fa506a597331"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Author HTML timelines and render local assets to MP4."
+    ],
+    "excluded": [
+      "HeyGen account services and credit-funded generation",
+      "Cloud rendering, uploads and sharing",
+      "Usage reporting and background updates"
+    ],
+    "dependencies": [
+      "runtime/node",
+      "cli/hyperframes",
+      "system-tool/ffmpeg",
+      "system-tool/ffprobe",
+      "system-tool/chromium"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+      "Use the installed HyperFrames CLI matching the reviewed commit. Use a fresh home and empty HYPERFRAMES_CONFIG_DIR without credentials, project .env or inherited provider settings.",
+      "Set HYPERFRAMES_NO_TELEMETRY=1, DO_NOT_TRACK=1, HYPERFRAMES_NO_UPDATE_CHECK=1 and HYPERFRAMES_NO_OPTIONAL_INSTALL=1 before launch. Decline usage notes. Never invoke events, feedback, plugin bootstrap or floating npx.",
+      "Use hyperframes render on offline projects with the browser, runtime, fonts and media already present. Reject remote URLs and scripts."
+    ],
+    "files": [
+      "skills/hyperframes/SKILL.md",
+      "docs/packages/cli.mdx",
+      "packages/cli/src/cli.ts",
+      "packages/cli/src/telemetry/policy.ts",
+      "packages/cli/src/media-use/lib/telemetry-opt-out.mjs",
+      "packages/cli/src/utils/updateCheck.ts",
+      "skills/hyperframes/scripts/plugin-cli.mjs",
+      "packages/cli/src/commands/render.ts",
+      "packages/cli/package.json"
+    ],
+    "finding": "Use hyperframes render on offline projects with the browser, runtime, fonts and media already present. Reject remote URLs and scripts.",
+    "toolVersions": {
+      "f2aa3c60e2860f37228a0c7b0405189e52304f60": {
+        "cli/hyperframes": "0.10.26"
+      },
+      "18d67e145a3e8f28a039adb074d2030055fda88a": {
+        "cli/hyperframes": "0.10.36"
+      }
+    }
+  },
+  {
+    "id": "heygen-com/hyperframes/hyperframes-cli",
+    "repository": "https://github.com/heygen-com/hyperframes",
+    "path": "skills/hyperframes-cli",
+    "pins": {
+      "f2aa3c60e2860f37228a0c7b0405189e52304f60": "sha256:30b1ab9c2630ddf12381143c2d6d79ad175bbe02dba4701fd7299efc435f635a",
+      "18d67e145a3e8f28a039adb074d2030055fda88a": "sha256:f4bbac69a9b38bdd412ad3f5f44923a30d9691e700ebb2fd164a3ef251b3cfe1"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Lint local HyperFrames projects and render local MP4 files."
+    ],
+    "excluded": [
+      "HeyGen account services and credit-funded generation",
+      "Cloud rendering, uploads and sharing",
+      "Usage reporting and background updates"
+    ],
+    "dependencies": [
+      "runtime/node",
+      "cli/hyperframes",
+      "system-tool/ffmpeg",
+      "system-tool/ffprobe",
+      "system-tool/chromium"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+      "Use the installed HyperFrames CLI matching the reviewed commit. Use a fresh home and empty HYPERFRAMES_CONFIG_DIR without credentials, project .env or inherited provider settings.",
+      "Set HYPERFRAMES_NO_TELEMETRY=1, DO_NOT_TRACK=1, HYPERFRAMES_NO_UPDATE_CHECK=1 and HYPERFRAMES_NO_OPTIONAL_INSTALL=1 before launch. Decline usage notes. Never invoke events, feedback, plugin bootstrap or floating npx.",
+      "Use hyperframes lint or hyperframes render only with preinstalled browser and local resources."
+    ],
+    "files": [
+      "skills/hyperframes-cli/SKILL.md",
+      "docs/packages/cli.mdx",
+      "packages/cli/src/cli.ts",
+      "packages/cli/src/telemetry/policy.ts",
+      "packages/cli/src/media-use/lib/telemetry-opt-out.mjs",
+      "packages/cli/src/utils/updateCheck.ts",
+      "packages/cli/src/commands/lint.ts",
+      "packages/cli/src/commands/render.ts",
+      "packages/cli/package.json"
+    ],
+    "finding": "Use hyperframes lint or hyperframes render only with preinstalled browser and local resources.",
+    "toolVersions": {
+      "f2aa3c60e2860f37228a0c7b0405189e52304f60": {
+        "cli/hyperframes": "0.10.26"
+      },
+      "18d67e145a3e8f28a039adb074d2030055fda88a": {
+        "cli/hyperframes": "0.10.36"
+      }
+    }
+  },
+  {
+    "id": "heygen-com/hyperframes/hyperframes-registry",
+    "repository": "https://github.com/heygen-com/hyperframes",
+    "path": "skills/hyperframes-registry",
+    "pins": {
+      "f2aa3c60e2860f37228a0c7b0405189e52304f60": "sha256:aef1442877ab48eed2eace1c5040c544561fb85cb5a6f99b5dcded504ea69813"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Search a previously downloaded registry manifest by keyword."
+    ],
+    "excluded": [
+      "HeyGen account services and credit-funded generation",
+      "Cloud rendering, uploads and sharing",
+      "Usage reporting and background updates",
+      "Remote component installation and search-gap submission"
+    ],
+    "dependencies": [
+      "runtime/node",
+      "cli/hyperframes"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+      "Use the installed HyperFrames CLI matching the reviewed commit. Use a fresh home and empty HYPERFRAMES_CONFIG_DIR without credentials, project .env or inherited provider settings.",
+      "Set HYPERFRAMES_NO_TELEMETRY=1, DO_NOT_TRACK=1, HYPERFRAMES_NO_UPDATE_CHECK=1 and HYPERFRAMES_NO_OPTIONAL_INSTALL=1 before launch. Decline usage notes. Never invoke events, feedback, plugin bootstrap or floating npx.",
+      "Use hyperframes catalog --query <words> --json with the local manifest cache only. Stop on cache miss. Exclude add, feedback and online refresh."
+    ],
+    "files": [
+      "skills/hyperframes-registry/SKILL.md",
+      "docs/packages/cli.mdx",
+      "packages/cli/src/cli.ts",
+      "packages/cli/src/telemetry/policy.ts",
+      "packages/cli/src/media-use/lib/telemetry-opt-out.mjs",
+      "packages/cli/src/utils/updateCheck.ts",
+      "packages/cli/src/commands/catalog.ts",
+      "packages/cli/package.json"
+    ],
+    "finding": "Registry documentation distinguishes cached word search from network-only installation.",
+    "toolVersions": {
+      "f2aa3c60e2860f37228a0c7b0405189e52304f60": {
+        "cli/hyperframes": "0.10.26"
+      }
+    }
+  },
+  {
+    "id": "heygen-com/hyperframes/media-use",
+    "repository": "https://github.com/heygen-com/hyperframes",
+    "path": "skills/media-use",
+    "pins": {
+      "f2aa3c60e2860f37228a0c7b0405189e52304f60": "sha256:4b814c93cd4f92d8c71ce868d06102cf4c011c2c810e6e04694173280f90a380",
+      "18d67e145a3e8f28a039adb074d2030055fda88a": "sha256:d068e78d8a59946018597245b09286db393b3848649d69d54c481a346e7c9270"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Find bundled sound effects and reuse cached audio."
+    ],
+    "excluded": [
+      "HeyGen account services and credit-funded generation",
+      "Cloud rendering, uploads and sharing",
+      "Usage reporting and background updates",
+      "HeyGen API, paid TTS, avatar and video generation",
+      "Codex image generation, Openverse and hosted search"
+    ],
+    "dependencies": [
+      "runtime/node",
+      "cli/hyperframes",
+      "system-tool/ffmpeg",
+      "system-tool/ffprobe"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+      "Use the installed HyperFrames CLI matching the reviewed commit. Use a fresh home and empty HYPERFRAMES_CONFIG_DIR without credentials, project .env or inherited provider settings.",
+      "Set HYPERFRAMES_NO_TELEMETRY=1, DO_NOT_TRACK=1, HYPERFRAMES_NO_UPDATE_CHECK=1 and HYPERFRAMES_NO_OPTIONAL_INSTALL=1 before launch. Decline usage notes. Never invoke events, feedback, plugin bootstrap or floating npx.",
+      "Use hyperframes media-use resolve --type sfx --intent <words> --local-only only. Reject URLs, overrides and all other verbs. A miss ends the operation."
+    ],
+    "files": [
+      "skills/media-use/SKILL.md",
+      "docs/packages/cli.mdx",
+      "packages/cli/src/cli.ts",
+      "packages/cli/src/telemetry/policy.ts",
+      "packages/cli/src/media-use/lib/telemetry-opt-out.mjs",
+      "packages/cli/src/utils/updateCheck.ts",
+      "skills/media-use/scripts/resolve.mjs",
+      "skills/media-use/references/setup-providers.md",
+      "packages/cli/src/commands/media-use.ts",
+      "packages/cli/src/auth/media-environment.ts",
+      "packages/cli/src/media-use/resolve.mjs",
+      "packages/cli/src/media-use/lib/registry.mjs",
+      "packages/cli/src/media-use/lib/telemetry.mjs",
+      "packages/cli/package.json"
+    ],
+    "finding": "The resolver passes localOnly to the provider registry. Remote providers are skipped before invocation. An empty login store prevents OAuth refresh before dispatch.",
+    "toolVersions": {
+      "f2aa3c60e2860f37228a0c7b0405189e52304f60": {
+        "cli/hyperframes": "0.10.26"
+      },
+      "18d67e145a3e8f28a039adb074d2030055fda88a": {
+        "cli/hyperframes": "0.10.36"
+      }
+    }
+  },
+  {
+    "id": "heygen-com/hyperframes/remotion-to-hyperframes",
+    "repository": "https://github.com/heygen-com/hyperframes",
+    "path": "skills/remotion-to-hyperframes",
+    "pins": {
+      "18d67e145a3e8f28a039adb074d2030055fda88a": "sha256:4d8403279547ca0dc293e78ab28b8cc7fc9e3014bc392aea60d52dd54e26e0b4"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Recreate locally supplied frames as editable HTML compositions."
+    ],
+    "excluded": [
+      "HeyGen account services and credit-funded generation",
+      "Cloud rendering, uploads and sharing",
+      "Usage reporting and background updates"
+    ],
+    "dependencies": [
+      "runtime/node",
+      "cli/hyperframes",
+      "system-tool/ffmpeg",
+      "system-tool/ffprobe",
+      "system-tool/chromium"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+      "Use the installed HyperFrames CLI matching the reviewed commit. Use a fresh home and empty HYPERFRAMES_CONFIG_DIR without credentials, project .env or inherited provider settings.",
+      "Set HYPERFRAMES_NO_TELEMETRY=1, DO_NOT_TRACK=1, HYPERFRAMES_NO_UPDATE_CHECK=1 and HYPERFRAMES_NO_OPTIONAL_INSTALL=1 before launch. Decline usage notes. Never invoke events, feedback, plugin bootstrap or floating npx.",
+      "Use pre-rendered local inputs and hyperframes render for comparison. Never execute imported project installers."
+    ],
+    "files": [
+      "skills/remotion-to-hyperframes/SKILL.md",
+      "docs/packages/cli.mdx",
+      "packages/cli/src/cli.ts",
+      "packages/cli/src/telemetry/policy.ts",
+      "packages/cli/src/media-use/lib/telemetry-opt-out.mjs",
+      "packages/cli/src/utils/updateCheck.ts",
+      "packages/cli/src/commands/render.ts",
+      "packages/cli/package.json"
+    ],
+    "finding": "Use pre-rendered local inputs and hyperframes render for comparison. Never execute imported project installers.",
+    "toolVersions": {
+      "18d67e145a3e8f28a039adb074d2030055fda88a": {
+        "cli/hyperframes": "0.10.36"
+      }
+    }
+  },
+  {
+    "id": "heygen-com/hyperframes/reverse-any-video",
+    "repository": "https://github.com/heygen-com/hyperframes",
+    "path": "skills/reverse-any-video",
+    "pins": {
+      "18d67e145a3e8f28a039adb074d2030055fda88a": "sha256:20c51efdd2b790580d585fec870f10b5d8dc241d839c0d05bb2484f795d3f0db"
+    },
+    "pricing": "paid",
+    "localOnly": false,
+    "paidFallback": null,
+    "automaticTransmission": null,
+    "requiresAccount": true,
+    "requiresApiKey": null,
+    "capabilities": [],
+    "excluded": [
+      "HyperFrames Pro plan check and hosted workflow"
+    ],
+    "dependencies": [],
+    "configuration": [],
+    "files": [
+      "skills/reverse-any-video/SKILL.md"
+    ],
+    "finding": "The upstream workflow requires a server-side Pro entitlement check."
+  },
+  {
+    "id": "heygen-com/hyperframes/slideshow",
+    "repository": "https://github.com/heygen-com/hyperframes",
+    "path": "skills/slideshow",
+    "pins": {
+      "18d67e145a3e8f28a039adb074d2030055fda88a": "sha256:662943c30a23557fed581684bbcd1e3289f36a7de1f7c12d2ffb23f1f00dd793"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Author offline HTML slides with local assets."
+    ],
+    "excluded": [
+      "HeyGen account services and credit-funded generation",
+      "Cloud rendering, uploads and sharing",
+      "Usage reporting and background updates"
+    ],
+    "dependencies": [
+      "runtime/node",
+      "cli/hyperframes"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+      "Use the installed HyperFrames CLI matching the reviewed commit. Use a fresh home and empty HYPERFRAMES_CONFIG_DIR without credentials, project .env or inherited provider settings.",
+      "Set HYPERFRAMES_NO_TELEMETRY=1, DO_NOT_TRACK=1, HYPERFRAMES_NO_UPDATE_CHECK=1 and HYPERFRAMES_NO_OPTIONAL_INSTALL=1 before launch. Decline usage notes. Never invoke events, feedback, plugin bootstrap or floating npx.",
+      "Lint slide markup with hyperframes lint. View in a local browser only. Exclude publishing and sharing."
+    ],
+    "files": [
+      "skills/slideshow/SKILL.md",
+      "docs/packages/cli.mdx",
+      "packages/cli/src/cli.ts",
+      "packages/cli/src/telemetry/policy.ts",
+      "packages/cli/src/media-use/lib/telemetry-opt-out.mjs",
+      "packages/cli/src/utils/updateCheck.ts",
+      "packages/cli/src/commands/lint.ts",
+      "packages/cli/package.json"
+    ],
+    "finding": "Lint slide markup with hyperframes lint. View in a local browser only. Exclude publishing and sharing.",
+    "toolVersions": {
+      "18d67e145a3e8f28a039adb074d2030055fda88a": {
+        "cli/hyperframes": "0.10.36"
+      }
+    }
+  },
+  {
+    "id": "heygen-com/hyperframes/style-sampling",
+    "repository": "https://github.com/heygen-com/hyperframes",
+    "path": "skills/style-sampling",
+    "pins": {
+      "18d67e145a3e8f28a039adb074d2030055fda88a": "sha256:c67f909db3131caeb4cdfea7c295522202c07731a76f74ada9599a59fc9b8600"
+    },
+    "pricing": "paid",
+    "localOnly": false,
+    "paidFallback": null,
+    "automaticTransmission": null,
+    "requiresAccount": true,
+    "requiresApiKey": null,
+    "capabilities": [],
+    "excluded": [
+      "HyperFrames Pro plan check and hosted workflow"
+    ],
+    "dependencies": [],
+    "configuration": [],
+    "files": [
+      "skills/style-sampling/SKILL.md"
+    ],
+    "finding": "The upstream workflow requires a server-side Pro entitlement check."
+  },
+  {
+    "id": "microsoft/playwright-cli/playwright-cli",
+    "repository": "https://github.com/microsoft/playwright-cli",
+    "path": "skills/playwright-cli",
+    "pins": {
+      "57a222af808cdabefb76413a8f4f10f8562e4ca2": "sha256:3418a8f2b1a89484f770010e4895ddc174fa58e19c91de1cd8023768d63b1420",
+      "9d4d8e9a9070b2cb3438e64477b2f2674f52bce0": "sha256:778a57459a21256ff0b588a6c1bcc45f74840742d87eddaed0835aa2c1111d46"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Drive a local browser against loopback test pages."
+    ],
+    "excluded": [],
+    "dependencies": [
+      "cli/playwright-cli",
+      "runtime/node",
+      "system-tool/chromium"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+      "Set NO_UPDATE_NOTIFIER=1 before launch. Use the installed CLI and a new local browser profile. Disable external targets, stored sessions, extensions and remote debugging endpoints."
+    ],
+    "files": [
+      "skills/playwright-cli/SKILL.md",
+      "README.md",
+      "playwright-cli.js",
+      "package.json"
+    ],
+    "finding": "Drive a local browser against loopback test pages.",
+    "toolVersions": {
+      "57a222af808cdabefb76413a8f4f10f8562e4ca2": {
+        "cli/playwright-cli": "0.1.25"
+      },
+      "9d4d8e9a9070b2cb3438e64477b2f2674f52bce0": {
+        "cli/playwright-cli": "0.1.26"
+      }
+    }
+  },
+  {
+    "id": "openai/skills/pdf",
+    "repository": "https://github.com/openai/skills",
+    "path": "skills/.curated/pdf",
+    "pins": {
+      "49f948faa9258a0c61caceaf225e179651397431": "sha256:c979f80d097e49c6f9239ef1277b385e7edfab9baf98630cba29781e1e3be154"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Process local documents with pypdf."
+    ],
+    "excluded": [],
+    "dependencies": [
+      "runtime/python",
+      "python-package/pypdf"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
+    ],
+    "files": [
+      "skills/.curated/pdf/SKILL.md"
+    ],
+    "finding": "Process local documents with pypdf."
+  },
+  {
+    "id": "openai/skills/security-best-practices",
+    "repository": "https://github.com/openai/skills",
+    "path": "skills/.curated/security-best-practices",
+    "pins": {
+      "49f948faa9258a0c61caceaf225e179651397431": "sha256:65b883e445a8a48b825967bf94bf7cefbb977a5361c3fec06ef46594ff0b84eb"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Review local code against bundled security references."
+    ],
+    "excluded": [],
+    "dependencies": [],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
+    ],
+    "files": [
+      "skills/.curated/security-best-practices/SKILL.md"
+    ],
+    "finding": "Review local code against bundled security references."
+  },
+  {
+    "id": "openai/skills/skill-creator",
+    "repository": "https://github.com/openai/skills",
+    "path": "skills/.system/skill-creator",
+    "pins": {
+      "49f948faa9258a0c61caceaf225e179651397431": "sha256:270d4a346e4276dc12a0193f5dc528716430aa4edcea1059e1fc091a32cd265d"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Validate local skill files with the bundled YAML validator."
+    ],
+    "excluded": [],
+    "dependencies": [
+      "runtime/python",
+      "python-package/pyyaml"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
+    ],
+    "files": [
+      "skills/.system/skill-creator/SKILL.md",
+      "skills/.system/skill-creator/scripts/quick_validate.py"
+    ],
+    "finding": "Validate local skill files with the bundled YAML validator."
+  },
+  {
+    "id": "openai/skills/speech",
+    "repository": "https://github.com/openai/skills",
+    "path": "skills/.curated/speech",
+    "pins": {
+      "49f948faa9258a0c61caceaf225e179651397431": "sha256:404e2a4f1962b0b364abfbbd6eb3926e823af4f9d11ad83f65fcfd4c8eccada7"
+    },
+    "pricing": "paid",
+    "localOnly": false,
+    "paidFallback": null,
+    "automaticTransmission": null,
+    "requiresAccount": true,
+    "requiresApiKey": true,
+    "capabilities": [],
+    "excluded": [
+      "OpenAI Audio API"
+    ],
+    "dependencies": [],
+    "configuration": [],
+    "files": [
+      "skills/.curated/speech/SKILL.md",
+      "skills/.curated/speech/scripts/text_to_speech.py"
+    ],
+    "finding": "Live audio processing requires a provider credential and a billable API call."
+  },
+  {
+    "id": "openai/skills/transcribe",
+    "repository": "https://github.com/openai/skills",
+    "path": "skills/.curated/transcribe",
+    "pins": {
+      "49f948faa9258a0c61caceaf225e179651397431": "sha256:1ea5599d19aabb06546e494dede2e0f54a0848049aea9f5cef8804e91e667443"
+    },
+    "pricing": "paid",
+    "localOnly": false,
+    "paidFallback": null,
+    "automaticTransmission": null,
+    "requiresAccount": true,
+    "requiresApiKey": true,
+    "capabilities": [],
+    "excluded": [
+      "OpenAI Audio API"
+    ],
+    "dependencies": [],
+    "configuration": [],
+    "files": [
+      "skills/.curated/transcribe/SKILL.md",
+      "skills/.curated/transcribe/scripts/transcribe_diarize.py"
+    ],
+    "finding": "Live audio processing requires a provider credential and a billable API call."
+  },
+  {
+    "id": "vercel-labs/agent-browser/agent-browser",
+    "repository": "https://github.com/vercel-labs/agent-browser",
+    "path": "skills/agent-browser",
+    "pins": {
+      "95bad4a1944efb5f38824f9a81ab0b4c27825be6": "sha256:662baeaac00c0457aa94f8ec07f9469b250bbc243655b76c683cb4e10383847a"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Inspect local pages in a local browser."
+    ],
+    "excluded": [
+      "Cloud browser providers, Vercel Sandbox and AWS Bedrock AgentCore"
+    ],
+    "dependencies": [
+      "cli/agent-browser",
+      "system-tool/chromium"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+      "Use a fresh local profile and loopback pages. No remote provider, proxy, saved session or external endpoint."
+    ],
+    "files": [
+      "skills/agent-browser/SKILL.md",
+      "cli/src/main.rs",
+      "bin/agent-browser.js",
+      "README.md",
+      "package.json"
+    ],
+    "finding": "Inspect local pages in a local browser.",
+    "toolVersions": {
+      "95bad4a1944efb5f38824f9a81ab0b4c27825be6": {
+        "cli/agent-browser": "0.45.0"
+      }
+    }
+  },
+  {
+    "id": "vercel-labs/agent-desktop/agent-desktop",
+    "repository": "https://github.com/vercel-labs/agent-desktop",
+    "path": "skills/agent-desktop",
+    "pins": {
+      "76cee7d3800d2031c2b67da1f5f04b463ed88e2a": "sha256:c867a47a69f00855f526bca0a9bf844940b7b0ebdac9daeb3e6d6561b62c2cda",
+      "4a6ac0680c5c8eabf9d14ffa896120493061b778": "sha256:c80a5396b519575d25631504075df13ffa25d892c6822a0a75d7c6b751445f88"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Inspect local accessibility state and operate offline desktop applications."
+    ],
+    "excluded": [],
+    "dependencies": [
+      "cli/agent-desktop"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+      "Use the native local adapter on the matching OS with user-granted accessibility permissions. No remote sessions or online apps."
+    ],
+    "files": [
+      "skills/agent-desktop/SKILL.md",
+      "README.md",
+      "src/main.rs",
+      "Cargo.toml"
+    ],
+    "finding": "Inspect local accessibility state and operate offline desktop applications.",
+    "toolVersions": {
+      "76cee7d3800d2031c2b67da1f5f04b463ed88e2a": {
+        "cli/agent-desktop": "1.4.0"
+      },
+      "4a6ac0680c5c8eabf9d14ffa896120493061b778": {
+        "cli/agent-desktop": "1.4.1"
+      }
+    }
+  },
+  {
+    "id": "vercel-labs/agent-desktop/agent-desktop-ffi",
+    "repository": "https://github.com/vercel-labs/agent-desktop",
+    "path": "skills/agent-desktop-ffi",
+    "pins": {
+      "4a6ac0680c5c8eabf9d14ffa896120493061b778": "sha256:dae938e2ae1d2120bad4ec4465f4999d3d72a189dece4279053784fe5466fcb9"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Inspect local accessibility snapshots through the native C ABI."
+    ],
+    "excluded": [],
+    "dependencies": [
+      "library/agent-desktop-ffi"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+      "Use the native local adapter on the matching OS with user-granted accessibility permissions. No remote sessions or online apps."
+    ],
+    "files": [
+      "skills/agent-desktop-ffi/SKILL.md",
+      "README.md",
+      "src/main.rs",
+      "Cargo.toml"
+    ],
+    "finding": "Inspect local accessibility snapshots through the native C ABI.",
+    "toolVersions": {
+      "4a6ac0680c5c8eabf9d14ffa896120493061b778": {
+        "library/agent-desktop-ffi": "1.4.1"
+      }
+    }
+  },
+  {
+    "id": "vercel-labs/agent-desktop/agent-desktop-linux",
+    "repository": "https://github.com/vercel-labs/agent-desktop",
+    "path": "skills/agent-desktop-linux",
+    "pins": {
+      "4a6ac0680c5c8eabf9d14ffa896120493061b778": "sha256:ab42f4df84925449fd7118c7d9ee3f501d0e95c203e1d90dcde6ad443e9b29b5"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Inspect local accessibility state and operate offline desktop applications."
+    ],
+    "excluded": [],
+    "dependencies": [
+      "cli/agent-desktop"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+      "Use the native local adapter on the matching OS with user-granted accessibility permissions. No remote sessions or online apps."
+    ],
+    "files": [
+      "skills/agent-desktop-linux/SKILL.md",
+      "README.md",
+      "src/main.rs",
+      "Cargo.toml"
+    ],
+    "finding": "Inspect local accessibility state and operate offline desktop applications.",
+    "toolVersions": {
+      "4a6ac0680c5c8eabf9d14ffa896120493061b778": {
+        "cli/agent-desktop": "1.4.1"
+      }
+    }
+  },
+  {
+    "id": "vercel-labs/agent-desktop/agent-desktop-macos",
+    "repository": "https://github.com/vercel-labs/agent-desktop",
+    "path": "skills/agent-desktop-macos",
+    "pins": {
+      "4a6ac0680c5c8eabf9d14ffa896120493061b778": "sha256:f911742bcbeb992870820993a4bf0e9a8d0029456d75d7367f888761f2759587"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Inspect local accessibility state and operate offline desktop applications."
+    ],
+    "excluded": [],
+    "dependencies": [
+      "cli/agent-desktop"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+      "Use the native local adapter on the matching OS with user-granted accessibility permissions. No remote sessions or online apps."
+    ],
+    "files": [
+      "skills/agent-desktop-macos/SKILL.md",
+      "README.md",
+      "src/main.rs",
+      "Cargo.toml"
+    ],
+    "finding": "Inspect local accessibility state and operate offline desktop applications.",
+    "toolVersions": {
+      "4a6ac0680c5c8eabf9d14ffa896120493061b778": {
+        "cli/agent-desktop": "1.4.1"
+      }
+    }
+  },
+  {
+    "id": "vercel-labs/agent-desktop/agent-desktop-windows",
+    "repository": "https://github.com/vercel-labs/agent-desktop",
+    "path": "skills/agent-desktop-windows",
+    "pins": {
+      "4a6ac0680c5c8eabf9d14ffa896120493061b778": "sha256:7c2b1d2c9438bbac579fb0ddd84ca16e448ae4d3f337241d21a5f66518af5503"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Inspect local accessibility state and operate offline desktop applications."
+    ],
+    "excluded": [],
+    "dependencies": [
+      "cli/agent-desktop"
+    ],
+    "configuration": [
+      "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+      "Use the native local adapter on the matching OS with user-granted accessibility permissions. No remote sessions or online apps."
+    ],
+    "files": [
+      "skills/agent-desktop-windows/SKILL.md",
+      "README.md",
+      "src/main.rs",
+      "Cargo.toml"
+    ],
+    "finding": "Inspect local accessibility state and operate offline desktop applications.",
+    "toolVersions": {
+      "4a6ac0680c5c8eabf9d14ffa896120493061b778": {
+        "cli/agent-desktop": "1.4.1"
+      }
+    }
+  }
+]

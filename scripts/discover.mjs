@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { assessQueue } from "./lib/local-mode.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, readJson } from "./lib/repository.mjs";
@@ -81,7 +82,9 @@ const provider = {
   readSnapshot: (args) => readSkillSnapshot(args)
 };
 
+const localReviews = readJson(ROOT, "local-reviews.json").data;
 const result = await runDiscovery({
+  localReviews,
   sourcesDocument,
   catalog,
   existingCandidates: candidateFile.candidates,
@@ -98,6 +101,7 @@ const merged = {
   ...(candidateFile.$schema ? { $schema: candidateFile.$schema } : {}),
   ...upsertCandidates(candidateFile.candidates, result.candidates, date)
 };
+assessQueue(merged, localReviews, date);
 const candidateErrors = validateCandidateFile(merged);
 if (candidateErrors.length > 0) {
   console.error("Candidate validation failed:");

@@ -5,6 +5,7 @@ on:
     workflows:
       - Discovery and update detection
       - Promote candidate
+      - Batch promotion review
     types:
       - completed
   workflow_dispatch:
@@ -26,6 +27,7 @@ jobs:
         branch:
           - automation/skill-discovery
           - automation/candidate-promotion
+          - automation/catalog-batch
 
     steps:
       - name: Resolve branch head
