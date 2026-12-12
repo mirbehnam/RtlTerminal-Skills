@@ -3335,5 +3335,1701 @@
     "automaticTransmission": false,
     "requiresApiKey": false,
     "requiresAccount": false
+  },
+  {
+    "id": "nextlevelbuilder/ui-ux-pro-max-skill/banner-design",
+    "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": ".claude/skills/banner-design",
+    "pins": {
+      "d638695a5f42a9ccf347025b6703872183d86f1d": "sha256:5f210c8b4b70386aae39d97580817dfd90286c8173e6a40842268f09ba01d0d1"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Draft locally sourced banner layouts and art direction"
+    ],
+    "excluded": [
+      "External image generation, browser research and hosted capture"
+    ],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Use the packaged banner references and locally supplied images or CSS shapes."
+    ],
+    "dependencies": [],
+    "files": [
+      ".claude/skills/banner-design/SKILL.md",
+      ".claude/skills/banner-design/references/banner-sizes-and-styles.md"
+    ],
+    "finding": "The scoped workflow uses directly reviewed Skill files and can work independently. Upstream optional and sibling-dependent paths are outside the profile.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "nextlevelbuilder/ui-ux-pro-max-skill/brand",
+    "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": ".claude/skills/brand",
+    "pins": {
+      "d638695a5f42a9ccf347025b6703872183d86f1d": "sha256:942e1228226108be3d8495111a8b78130265947bea0a9fa8a3eb423f74f368a7"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Draft and review brand guidelines and design tokens in the workspace"
+    ],
+    "excluded": [
+      "Sibling-only and browser-dependent brand automation"
+    ],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Use existing brand inputs and local references. Do not invoke scripts from a sibling directory or overwrite source files."
+    ],
+    "dependencies": [],
+    "files": [
+      ".claude/skills/brand/SKILL.md"
+    ],
+    "finding": "The scoped workflow uses directly reviewed Skill files and can work independently. Upstream optional and sibling-dependent paths are outside the profile.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "nextlevelbuilder/ui-ux-pro-max-skill/design-system",
+    "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": ".claude/skills/design-system",
+    "pins": {
+      "d638695a5f42a9ccf347025b6703872183d86f1d": "sha256:7e9af4f841208b4bcd6f6350b2dc5773bb1c45400ecb248456591f962494ff5b"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Draft and review CSS tokens, color, typography and spacing from local assets"
+    ],
+    "excluded": [
+      "CDN chart rendering and sibling-only automation"
+    ],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Use packaged references and local CSS. Skip remote fonts and scripts, and reuse local installed libraries only."
+    ],
+    "dependencies": [],
+    "files": [
+      ".claude/skills/design-system/SKILL.md"
+    ],
+    "finding": "The scoped workflow uses directly reviewed Skill files and can work independently. Upstream optional and sibling-dependent paths are outside the profile.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "nextlevelbuilder/ui-ux-pro-max-skill/design",
+    "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": ".claude/skills/design",
+    "pins": {
+      "d638695a5f42a9ccf347025b6703872183d86f1d": "sha256:e25adb5ebc1d5f3d6a552e45a9c99af5459bb9631f5f0763efdc3a7e3efeb6da"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Plan brand identities, banner layouts and visual composition from local input"
+    ],
+    "excluded": [
+      "Gemini, UberLLM and MuAPI image generation"
+    ],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Use the built-in reference material for design planning. Do not run image-generation or external routing commands."
+    ],
+    "dependencies": [],
+    "files": [
+      ".claude/skills/design/SKILL.md",
+      ".claude/skills/design/references/design-routing.md"
+    ],
+    "finding": "The scoped workflow uses directly reviewed Skill files and can work independently. Upstream optional and sibling-dependent paths are outside the profile.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "nextlevelbuilder/ui-ux-pro-max-skill/slides",
+    "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": ".claude/skills/slides",
+    "pins": {
+      "d638695a5f42a9ccf347025b6703872183d86f1d": "sha256:bd1b0696c9eac6bd21dbe5eeb13297df277a112e90f1970a36a5f16438e38a90"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Draft static HTML slides using local CSS, vector shapes and supplied figures"
+    ],
+    "excluded": [
+      "CDN Chart.js and hosted assets"
+    ],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Use local files and native HTML or SVG for charts. Omit CDN scripts, hosted fonts and online previews."
+    ],
+    "dependencies": [],
+    "files": [
+      ".claude/skills/slides/SKILL.md",
+      ".claude/skills/slides/references/create.md",
+      ".claude/skills/slides/references/html-template.md"
+    ],
+    "finding": "The scoped workflow uses directly reviewed Skill files and can work independently. Upstream optional and sibling-dependent paths are outside the profile.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "nextlevelbuilder/ui-ux-pro-max-skill/ui-styling",
+    "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": ".claude/skills/ui-styling",
+    "pins": {
+      "d638695a5f42a9ccf347025b6703872183d86f1d": "sha256:74159faedf7b998991aa3254884529a7808b768e55953e6896d898b7196b9773"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Review and draft styles for a local project with existing UI dependencies"
+    ],
+    "excluded": [
+      "Hosted component lookup, registry installation and v0"
+    ],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Use the source already present in the workspace. Skip online registry tools, remote lookups and sibling scripts."
+    ],
+    "dependencies": [],
+    "files": [
+      ".claude/skills/ui-styling/SKILL.md"
+    ],
+    "finding": "The scoped workflow uses directly reviewed Skill files and can work independently. Upstream optional and sibling-dependent paths are outside the profile.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max",
+    "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": ".claude/skills/ui-ux-pro-max",
+    "pins": {
+      "d638695a5f42a9ccf347025b6703872183d86f1d": "sha256:2e3606e0e4d2cb7c36dfdd586244a26f6097b08ceee579a063443f635c019b61"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Search the bundled design guidance with Python and produce text recommendations"
+    ],
+    "excluded": [
+      "Online font loading and hosted preview assets"
+    ],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Run only the standalone text search. Skip HTML preview, hosted fonts and rendering external assets. The project-specific CLI is unnecessary."
+    ],
+    "dependencies": [
+      "runtime/python"
+    ],
+    "files": [
+      ".claude/skills/ui-ux-pro-max/SKILL.md",
+      ".claude/skills/ui-ux-pro-max/scripts/search.py",
+      ".claude/skills/ui-ux-pro-max/scripts/core.py"
+    ],
+    "finding": "The scoped workflow uses directly reviewed Skill files and can work independently. Upstream optional and sibling-dependent paths are outside the profile.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "ciembor/agent-rules-books/a-philosophy-of-software-design",
+    "repository": "https://github.com/ciembor/agent-rules-books",
+    "path": "a-philosophy-of-software-design",
+    "pins": {
+      "893a88a6fce3a80c565bf39ac65021b43a8b2990": "sha256:6a23d8ed98601b3bb3474cb68b641e070a0e1ae7fed185b8fea7a5638f2a2590"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Apply the bundled engineering rules to local code and design decisions"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Use the existing agent and the upstream rule selection instructions. Use only bundled material and user-provided project files. Node.js and the Skills CLI are not required at runtime."
+    ],
+    "dependencies": [],
+    "files": [
+      "a-philosophy-of-software-design/SKILL.md",
+      "a-philosophy-of-software-design/a-philosophy-of-software-design.md",
+      "a-philosophy-of-software-design/a-philosophy-of-software-design.mini.md",
+      "a-philosophy-of-software-design/a-philosophy-of-software-design.nano.md"
+    ],
+    "finding": "The upstream repository describes these as independently written engineering instructions inspired by books. The full, Mini and Nano rule files are intact. The original Mini default and deeper Full fallback are preserved.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "ciembor/agent-rules-books/clean-architecture",
+    "repository": "https://github.com/ciembor/agent-rules-books",
+    "path": "clean-architecture",
+    "pins": {
+      "893a88a6fce3a80c565bf39ac65021b43a8b2990": "sha256:07fd03f05151645f7fdfef0919a698f07a1da751f826c859bb7a4d20bb9346a9"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Apply the bundled engineering rules to local code and design decisions"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Use the existing agent and the upstream rule selection instructions. Use only bundled material and user-provided project files. Node.js and the Skills CLI are not required at runtime."
+    ],
+    "dependencies": [],
+    "files": [
+      "clean-architecture/SKILL.md",
+      "clean-architecture/clean-architecture.md",
+      "clean-architecture/clean-architecture.mini.md",
+      "clean-architecture/clean-architecture.nano.md"
+    ],
+    "finding": "The upstream repository describes these as independently written engineering instructions inspired by books. The full, Mini and Nano rule files are intact. The original Mini default and deeper Full fallback are preserved.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "ciembor/agent-rules-books/clean-code",
+    "repository": "https://github.com/ciembor/agent-rules-books",
+    "path": "clean-code",
+    "pins": {
+      "893a88a6fce3a80c565bf39ac65021b43a8b2990": "sha256:e5dae58d31c9814e76f9df027a73ac05c7dffb4b9a55ddd0feef2ffb56d18c36"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Apply the bundled engineering rules to local code and design decisions"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Use the existing agent and the upstream rule selection instructions. Use only bundled material and user-provided project files. Node.js and the Skills CLI are not required at runtime."
+    ],
+    "dependencies": [],
+    "files": [
+      "clean-code/SKILL.md",
+      "clean-code/clean-code.md",
+      "clean-code/clean-code.mini.md",
+      "clean-code/clean-code.nano.md"
+    ],
+    "finding": "The upstream repository describes these as independently written engineering instructions inspired by books. The full, Mini and Nano rule files are intact. The original Mini default and deeper Full fallback are preserved.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "ciembor/agent-rules-books/code-complete",
+    "repository": "https://github.com/ciembor/agent-rules-books",
+    "path": "code-complete",
+    "pins": {
+      "893a88a6fce3a80c565bf39ac65021b43a8b2990": "sha256:95addcb363974ce0d70f68ea077889cb205fcb6bf752bbde0ce19ac949745a0d"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Apply the bundled engineering rules to local code and design decisions"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Use the existing agent and the upstream rule selection instructions. Use only bundled material and user-provided project files. Node.js and the Skills CLI are not required at runtime."
+    ],
+    "dependencies": [],
+    "files": [
+      "code-complete/SKILL.md",
+      "code-complete/code-complete.md",
+      "code-complete/code-complete.mini.md",
+      "code-complete/code-complete.nano.md"
+    ],
+    "finding": "The upstream repository describes these as independently written engineering instructions inspired by books. The full, Mini and Nano rule files are intact. The original Mini default and deeper Full fallback are preserved.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "ciembor/agent-rules-books/designing-data-intensive-applications",
+    "repository": "https://github.com/ciembor/agent-rules-books",
+    "path": "designing-data-intensive-applications",
+    "pins": {
+      "893a88a6fce3a80c565bf39ac65021b43a8b2990": "sha256:cd7f2842385a8369be96eab249c496f046738646379b2b390a19c3eda053a1e5"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Apply the bundled engineering rules to local code and design decisions"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Use the existing agent and the upstream rule selection instructions. Use only bundled material and user-provided project files. Node.js and the Skills CLI are not required at runtime."
+    ],
+    "dependencies": [],
+    "files": [
+      "designing-data-intensive-applications/SKILL.md",
+      "designing-data-intensive-applications/designing-data-intensive-applications.md",
+      "designing-data-intensive-applications/designing-data-intensive-applications.mini.md",
+      "designing-data-intensive-applications/designing-data-intensive-applications.nano.md"
+    ],
+    "finding": "The upstream repository describes these as independently written engineering instructions inspired by books. The full, Mini and Nano rule files are intact. The original Mini default and deeper Full fallback are preserved.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "ciembor/agent-rules-books/domain-driven-design-distilled",
+    "repository": "https://github.com/ciembor/agent-rules-books",
+    "path": "domain-driven-design-distilled",
+    "pins": {
+      "893a88a6fce3a80c565bf39ac65021b43a8b2990": "sha256:92c6543e2501489126fa496b06a747622783e0ef1f703a86581eb6913c443337"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Apply the bundled engineering rules to local code and design decisions"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Use the existing agent and the upstream rule selection instructions. Use only bundled material and user-provided project files. Node.js and the Skills CLI are not required at runtime."
+    ],
+    "dependencies": [],
+    "files": [
+      "domain-driven-design-distilled/SKILL.md",
+      "domain-driven-design-distilled/domain-driven-design-distilled.md",
+      "domain-driven-design-distilled/domain-driven-design-distilled.mini.md",
+      "domain-driven-design-distilled/domain-driven-design-distilled.nano.md"
+    ],
+    "finding": "The upstream repository describes these as independently written engineering instructions inspired by books. The full, Mini and Nano rule files are intact. The original Mini default and deeper Full fallback are preserved.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "ciembor/agent-rules-books/domain-driven-design",
+    "repository": "https://github.com/ciembor/agent-rules-books",
+    "path": "domain-driven-design",
+    "pins": {
+      "893a88a6fce3a80c565bf39ac65021b43a8b2990": "sha256:765db39b5a44d589f1ce1dc50459a56dd3adfa96b2bca20258b7404a1bdd6f59"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Apply the bundled engineering rules to local code and design decisions"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Use the existing agent and the upstream rule selection instructions. Use only bundled material and user-provided project files. Node.js and the Skills CLI are not required at runtime."
+    ],
+    "dependencies": [],
+    "files": [
+      "domain-driven-design/SKILL.md",
+      "domain-driven-design/domain-driven-design.md",
+      "domain-driven-design/domain-driven-design.mini.md",
+      "domain-driven-design/domain-driven-design.nano.md"
+    ],
+    "finding": "The upstream repository describes these as independently written engineering instructions inspired by books. The full, Mini and Nano rule files are intact. The original Mini default and deeper Full fallback are preserved.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "ciembor/agent-rules-books/implementing-domain-driven-design",
+    "repository": "https://github.com/ciembor/agent-rules-books",
+    "path": "implementing-domain-driven-design",
+    "pins": {
+      "893a88a6fce3a80c565bf39ac65021b43a8b2990": "sha256:bcbf2cafe34210b6bc76ff812e0c01b9ed76cf935eb06c414b12b837e6191a15"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Apply the bundled engineering rules to local code and design decisions"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Use the existing agent and the upstream rule selection instructions. Use only bundled material and user-provided project files. Node.js and the Skills CLI are not required at runtime."
+    ],
+    "dependencies": [],
+    "files": [
+      "implementing-domain-driven-design/SKILL.md",
+      "implementing-domain-driven-design/implementing-domain-driven-design.md",
+      "implementing-domain-driven-design/implementing-domain-driven-design.mini.md",
+      "implementing-domain-driven-design/implementing-domain-driven-design.nano.md"
+    ],
+    "finding": "The upstream repository describes these as independently written engineering instructions inspired by books. The full, Mini and Nano rule files are intact. The original Mini default and deeper Full fallback are preserved.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "ciembor/agent-rules-books/patterns-of-enterprise-application-architecture",
+    "repository": "https://github.com/ciembor/agent-rules-books",
+    "path": "patterns-of-enterprise-application-architecture",
+    "pins": {
+      "893a88a6fce3a80c565bf39ac65021b43a8b2990": "sha256:51f5aefc6b77c6c8cce0a1108d81bb939b1168675229a67d40be0e45f84e62b2"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Apply the bundled engineering rules to local code and design decisions"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Use the existing agent and the upstream rule selection instructions. Use only bundled material and user-provided project files. Node.js and the Skills CLI are not required at runtime."
+    ],
+    "dependencies": [],
+    "files": [
+      "patterns-of-enterprise-application-architecture/SKILL.md",
+      "patterns-of-enterprise-application-architecture/patterns-of-enterprise-application-architecture.md",
+      "patterns-of-enterprise-application-architecture/patterns-of-enterprise-application-architecture.mini.md",
+      "patterns-of-enterprise-application-architecture/patterns-of-enterprise-application-architecture.nano.md"
+    ],
+    "finding": "The upstream repository describes these as independently written engineering instructions inspired by books. The full, Mini and Nano rule files are intact. The original Mini default and deeper Full fallback are preserved.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "ciembor/agent-rules-books/refactoring-guru",
+    "repository": "https://github.com/ciembor/agent-rules-books",
+    "path": "refactoring-guru",
+    "pins": {
+      "893a88a6fce3a80c565bf39ac65021b43a8b2990": "sha256:cb828ab283ba0625a000e645e2c86d254f2f500d389b5804d44d323eb9853269"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Apply the bundled engineering rules to local code and design decisions"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Use the existing agent and the upstream rule selection instructions. Use only bundled material and user-provided project files. Node.js and the Skills CLI are not required at runtime."
+    ],
+    "dependencies": [],
+    "files": [
+      "refactoring-guru/SKILL.md",
+      "refactoring-guru/refactoring-guru.md",
+      "refactoring-guru/refactoring-guru.mini.md",
+      "refactoring-guru/refactoring-guru.nano.md"
+    ],
+    "finding": "The upstream repository describes these as independently written engineering instructions inspired by books. The full, Mini and Nano rule files are intact. The original Mini default and deeper Full fallback are preserved.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "ciembor/agent-rules-books/refactoring",
+    "repository": "https://github.com/ciembor/agent-rules-books",
+    "path": "refactoring",
+    "pins": {
+      "893a88a6fce3a80c565bf39ac65021b43a8b2990": "sha256:a027c686d487a90026a56a194fda71dea0ce9bc9c8b36962035b2be1088f3918"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Apply the bundled engineering rules to local code and design decisions"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Use the existing agent and the upstream rule selection instructions. Use only bundled material and user-provided project files. Node.js and the Skills CLI are not required at runtime."
+    ],
+    "dependencies": [],
+    "files": [
+      "refactoring/SKILL.md",
+      "refactoring/refactoring.md",
+      "refactoring/refactoring.mini.md",
+      "refactoring/refactoring.nano.md"
+    ],
+    "finding": "The upstream repository describes these as independently written engineering instructions inspired by books. The full, Mini and Nano rule files are intact. The original Mini default and deeper Full fallback are preserved.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "ciembor/agent-rules-books/release-it",
+    "repository": "https://github.com/ciembor/agent-rules-books",
+    "path": "release-it",
+    "pins": {
+      "893a88a6fce3a80c565bf39ac65021b43a8b2990": "sha256:da82afdac178705d94b1be602bb43b24fcd629ba4a75c53987e5e93f2b5b9c41"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Apply the bundled engineering rules to local code and design decisions"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Use the existing agent and the upstream rule selection instructions. Use only bundled material and user-provided project files. Node.js and the Skills CLI are not required at runtime."
+    ],
+    "dependencies": [],
+    "files": [
+      "release-it/SKILL.md",
+      "release-it/release-it.md",
+      "release-it/release-it.mini.md",
+      "release-it/release-it.nano.md"
+    ],
+    "finding": "The upstream repository describes these as independently written engineering instructions inspired by books. The full, Mini and Nano rule files are intact. The original Mini default and deeper Full fallback are preserved.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "ciembor/agent-rules-books/the-pragmatic-programmer",
+    "repository": "https://github.com/ciembor/agent-rules-books",
+    "path": "the-pragmatic-programmer",
+    "pins": {
+      "893a88a6fce3a80c565bf39ac65021b43a8b2990": "sha256:582b3b1416c0d8d42e1c4a3f1c2c6913c9a4d0c902a671f3c9aa7ef6e56214b5"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Apply the bundled engineering rules to local code and design decisions"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Use the existing agent and the upstream rule selection instructions. Use only bundled material and user-provided project files. Node.js and the Skills CLI are not required at runtime."
+    ],
+    "dependencies": [],
+    "files": [
+      "the-pragmatic-programmer/SKILL.md",
+      "the-pragmatic-programmer/the-pragmatic-programmer.md",
+      "the-pragmatic-programmer/the-pragmatic-programmer.mini.md",
+      "the-pragmatic-programmer/the-pragmatic-programmer.nano.md"
+    ],
+    "finding": "The upstream repository describes these as independently written engineering instructions inspired by books. The full, Mini and Nano rule files are intact. The original Mini default and deeper Full fallback are preserved.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "ciembor/agent-rules-books/working-effectively-with-legacy-code",
+    "repository": "https://github.com/ciembor/agent-rules-books",
+    "path": "working-effectively-with-legacy-code",
+    "pins": {
+      "893a88a6fce3a80c565bf39ac65021b43a8b2990": "sha256:75eb9b097dbba96dbaf6439efec8a6377a16aca4832acfe0bca604264aa3363c"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Apply the bundled engineering rules to local code and design decisions"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Use the existing agent and the upstream rule selection instructions. Use only bundled material and user-provided project files. Node.js and the Skills CLI are not required at runtime."
+    ],
+    "dependencies": [],
+    "files": [
+      "working-effectively-with-legacy-code/SKILL.md",
+      "working-effectively-with-legacy-code/working-effectively-with-legacy-code.md",
+      "working-effectively-with-legacy-code/working-effectively-with-legacy-code.mini.md",
+      "working-effectively-with-legacy-code/working-effectively-with-legacy-code.nano.md"
+    ],
+    "finding": "The upstream repository describes these as independently written engineering instructions inspired by books. The full, Mini and Nano rule files are intact. The original Mini default and deeper Full fallback are preserved.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/ability-system",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/ability-system",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:3e602846b4841ec42205cd8cdd37ed9d4b29f886951e31c5e518fdc3c5f04874"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Draft modular ability data, costs and cooldowns"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/ability-system/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/addon-development",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/addon-development",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:eaba48825d4a68f15d717c61a0ea799d05ad98d2aa68407ba783cb40fb3cc3a4"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Draft a local EditorPlugin structure and tool scripts"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/addon-development/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/ai-navigation",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/ai-navigation",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:5b9e1963348f38c64787a75c144af69641e934ad4a80f11ec640b0fb2df49c98"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Plan local NavigationAgent and mesh setup"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/ai-navigation/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/assets-pipeline",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/assets-pipeline",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:ad023db7f04f5dd19e6e22c710490bb47dc73090c9a8ad6ab2a0e36ea5d1cf74"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Review import options and asset layout for supplied files"
+    ],
+    "excluded": [
+      "External assets and automatic tool downloads"
+    ],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot.",
+      "Use supplied formats and files. Optional Blender import requires an existing Blender installation."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/assets-pipeline/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/audio-system",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/audio-system",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:703684c83d0fe01ea7de91346fa8944e0015f90cfd03e8119d4e051ff182ae29"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Draft local audio buses and sound playback logic"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/audio-system/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/component-system",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/component-system",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:5850bb5bb58d221d4258ca78a09cc7bf62a53218caf21a22aafc838fd6ec0605"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Draft composition-based gameplay components"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/component-system/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/csharp-godot",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/csharp-godot",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:0bb3a1df80627e3c6b5569c5275adf2a3d577052db36fe54f441f5f62484a727"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Draft and review Godot C# bindings and local project configuration"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot.",
+      "Execution requires a user-installed Godot .NET edition and matching .NET SDK. Check the upstream version table for the project target."
+    ],
+    "dependencies": [
+      "system-tool/godot",
+      "system-tool/dotnet-sdk"
+    ],
+    "files": [
+      "skills/csharp-godot/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/csharp-signals",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/csharp-signals",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:a38f1895ec48b061d79edd944b6443b68f8266e23ebecd11fffb3dafc0890dc9"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Draft strongly typed C# signal declarations and handlers"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot.",
+      "Execution requires a user-installed Godot .NET edition and matching .NET SDK. Check the upstream version table for the project target."
+    ],
+    "dependencies": [
+      "system-tool/godot",
+      "system-tool/dotnet-sdk"
+    ],
+    "files": [
+      "skills/csharp-signals/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/dependency-injection",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/dependency-injection",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:6d6b971b74a2ad82a9ce1fd1a1a30c4e24031d100adb4dc2320aa99df7b4537d"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Design dependency injection boundaries for Godot scenes and services"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/dependency-injection/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/event-bus",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/event-bus",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:e4315779ef0aa5a1f3b9b0fd1c6b0027af7ed3ac8577e62f3484492570a40a95"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Draft a local event bus with typed signals"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/event-bus/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/export-pipeline",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/export-pipeline",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:4b90c9e6a06d6aa356bade150d119bd355d9547d064302c6ae1e282f3a035892"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Review local desktop export presets and template requirements"
+    ],
+    "excluded": [
+      "Store releases and signing services"
+    ],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot.",
+      "Use supplied preset files. A real desktop export requires matching templates that the user manages."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/export-pipeline/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/gdextension",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/gdextension",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:dd637df9e230d12b2d46ec2481b00b9e7a24dd38a53ac909d515373818b4f90a"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Draft extension layout and registration code for a local toolchain"
+    ],
+    "excluded": [
+      "Hosted builds"
+    ],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot.",
+      "Draft-only operation. Compiling later requires a matching Godot C++ binding checkout, compiler and SCons."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/gdextension/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/gdscript-advanced",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/gdscript-advanced",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:c115d0844f478134d83407438afd5f5ac8447b6b34e32c886eb76fc0919ca49e"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Review advanced GDScript patterns and version constraints"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/gdscript-advanced/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/gdscript-patterns",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/gdscript-patterns",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:af43f8b8421905aca22466b5b78350e253d9fad90f9fc8b928be730b58c557e1"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Choose GDScript data and architecture patterns"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/gdscript-patterns/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/godot-code-review",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/godot-code-review",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:d1ea036cd1e4a7d5ae3998aff44847fd04279a223fde87c628ede6ecad9ed767"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Review locally supplied Godot code and project structure"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/godot-code-review/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/godot-debugging",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/godot-debugging",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:9a4fc902d6df58916e6a895208845b852add6991397595a6b25112c7a76bdb20"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Interpret local debugger output and draft corrections"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/godot-debugging/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/godot-project-setup",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/godot-project-setup",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:33b0110c3cb6cf1398d659b9b085fa9e9ab375289a5ae85b2ab48765d7878a01"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Plan project folders, settings and scene entrypoints"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/godot-project-setup/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/godot-testing",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/godot-testing",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:be3babc9dec77d30f156300e9151b4d8c8c9e35b9c1700f8d6be6b2616e7c50f"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Draft test cases for a local project using an existing GUT or gdUnit4 setup"
+    ],
+    "excluded": [
+      "Hosted CI and automatic add-on installation"
+    ],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot.",
+      "GUT or gdUnit4 is optional for already-configured local tests. Add-on versions and runtime behavior need separate verification."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/godot-testing/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/hud-system",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/hud-system",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:0ad18354a62c3e158656d845e3d4a3626834f44a026aa5dfe3b1cb62921e5b84"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Draft local HUD layout and state bindings"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/hud-system/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/input-handling",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/input-handling",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:0674eababe3ab880b98e00cd56092639fae1dbd2d3b2f601b3ebc0bcd1ab2e69"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Design input actions, rebinding and controller behavior"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/input-handling/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/inventory-system",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/inventory-system",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:b8a596d62699cd133bd8c89bc23b19ef3ddf2c664bec39d16dcb5ff13ea06c80"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Draft local inventory resources and slot logic"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/inventory-system/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/localization",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/localization",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:5691ff56c6b6a89e9626882c47c2d782b04cd2528aba93d2864d90676b340668"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Plan local translation resources and locale handling"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/localization/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/math-essentials",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/math-essentials",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:65bed78d47653264cc9c64d5a2f1a5aafbce4afd9cd0648c9bc5b1db57647200"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Apply Godot vector and transform patterns in local code"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/math-essentials/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/mobile-development",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/mobile-development",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:7242154a0156637babfe91818b311b84afa2a0fc21b43efc113fb21ccf95af48"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Review local Android and iOS settings and permissions"
+    ],
+    "excluded": [
+      "App stores, signing accounts, ads and in-app purchases"
+    ],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot.",
+      "Android SDK and matching templates or Xcode and platform SDKs are optional outside source review. No store or device export was verified."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/mobile-development/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/multiplayer-basics",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/multiplayer-basics",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:081dfd35e94ff663c61860700e9c3faa8b0986e9613c57b2a1efec043135f54c"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Draft Godot multiplayer configuration and design localhost tests"
+    ],
+    "excluded": [
+      "Hosted services and public servers"
+    ],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot.",
+      "Any test uses loopback only with user-supplied test data."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/multiplayer-basics/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/multiplayer-sync",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/multiplayer-sync",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:ca4708e1ef9e4601688144a3342cd2d44258f8dfc7744bdb6c66adc3152cad37"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Review replication authority and draft loopback-only sync tests"
+    ],
+    "excluded": [
+      "Hosted services and public servers"
+    ],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot.",
+      "Any test uses loopback only with user-supplied test data."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/multiplayer-sync/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/multithreading",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/multithreading",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:f03ac6611953c557ca50ef99f72b84172cb9f0eaac0e6ab716a6c0b0ff7c82ae"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Draft thread-safe local task and synchronization structures"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/multithreading/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/particles-vfx",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/particles-vfx",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:81e48398e04cc38c916d03eae7737b4d0127422bd16c165ecda3b805b7e09ca4"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Draft local particle systems and effect configuration"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/particles-vfx/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/rendering-pipeline",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/rendering-pipeline",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:9d5dd1ec93fef1e08a580b15e37706c757d59d975c2b1254398c95d00c0416ff"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Select local render settings and diagnose rendering tradeoffs"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/rendering-pipeline/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/resource-pattern",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/resource-pattern",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:c9e7cdad58c550cf1df71815ecd5ebf282285a4f863cca3deac719786c9dcc13"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Review custom local resource design and serialization"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/resource-pattern/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/responsive-ui",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/responsive-ui",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:afee9a7d638bc1c5ca8ecefc5135634d7c94a1776d3d23814d65ae9bd6be5fc9"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Draft adaptive local UI sizing and anchors"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/responsive-ui/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/scene-organization",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/scene-organization",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:12c08a24265244b83068d6592e4a80ec17cb88a6e31a417724acea219639e9c0"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Plan local scene organization and ownership boundaries"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/scene-organization/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/state-machine",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/state-machine",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:ab2e80cdef163391d99c1eb0245cacedcd582bce15a283437f6ac9b9da07e241"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Draft state transitions for local gameplay"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/state-machine/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/tween-animation",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/tween-animation",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:0a366ff70e0181fdc896ef000f2f3f7eeb4f7e5c62d103fd3e97bfc239037060"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Draft code-driven tweens for local objects and controls"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/tween-animation/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/web-export",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/web-export",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:a800a2e92db8edbae3ea2af532be112436903a39a7aa6ff7f36af1c8d3c9ede7"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Plan a local Godot Web export and loopback preview"
+    ],
+    "excluded": [
+      "Hosted deployments and external asset servers"
+    ],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot.",
+      "Use existing export templates and a loopback preview. Templates are optional for a configuration review."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/web-export/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jame581/godotprompter/xr-development",
+    "repository": "https://github.com/jame581/GodotPrompter",
+    "path": "skills/xr-development",
+    "pins": {
+      "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee": "sha256:056b0b2e52a36f1a9632d022a63ff9eca92bd10830f8976ca4ba37be50b50119"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Plan an OpenXR scene using built-in APIs and local test settings"
+    ],
+    "excluded": [
+      "Store services and vendor-dependent deployment"
+    ],
+    "configuration": [
+      "Use only a user-selected workspace and supplied files. Use the existing agent. Disable network access and stop if a listed local prerequisite is unavailable.",
+      "Review the Godot version notes in the Skill and match the project version. Install Skill files independently of Godot. GDScript is part of Godot.",
+      "Focus on built-in OpenXR source and settings. Hardware, runtime and vendor add-ons were not tested."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/xr-development/SKILL.md"
+    ],
+    "finding": "The pinned standalone references cover the stated local workflow. Evidence is source review. No engine-wide compatibility or add-on runtime verification is claimed.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
   }
 ]

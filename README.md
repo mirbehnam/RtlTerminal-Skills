@@ -278,6 +278,10 @@ The Free Local expansion adds 3D & Animation, Learning & Education, Research & D
 
 The [Material artwork](assets/packs/README.md) includes one 24 × 24 SVG per pack. [The consumer contract](docs/INTEGRATION.md#pack-artwork) explains commit-pinned artwork retrieval and fallback. Skill installs can copy verified files before a user installs a runtime such as Blender or Godot. Unity pack skills cover source and configuration review without account activation or Editor execution.
 
+UI/UX Pro Max and Software Engineering Books have separate packs. Godot Prompter coverage is curated into the existing Godot Game Development pack. The [coverage report](docs/PACK-COVERAGE.md) records dependencies and the Cangjie release under review.
+
+[Repository statistics](docs/REPOSITORY-STATISTICS.md) give consumers shared GitHub star and fork counts through a separate daily feed.
+
 ---
 
 ## External catalog sources

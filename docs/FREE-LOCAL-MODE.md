@@ -1,5 +1,7 @@
 # Free Local Mode
 
+UI/UX Pro Max profiles scope operations to packaged references, supplied assets and the local Python text search. Hosted fonts, generation providers and sibling-only automation are excluded where applicable. Software Engineering Books uses the existing agent and packaged instructions. Godot Prompter profiles disclose user-managed engines and SDKs, with separate bounds for optional add-ons, exports and networking. See [pack coverage](PACK-COVERAGE.md).
+
 This catalog describes a restricted workflow for a specific upstream revision. It distributes no modified skill, runtime or network sandbox. A consumer that cannot enforce the profile must decline the operation. An existing subscription, trial balance or saved login does not make an operation free.
 
 ## Consumer contract

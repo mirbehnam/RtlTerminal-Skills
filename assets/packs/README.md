@@ -25,3 +25,5 @@ The SVGs retain the visible upstream paths. Invisible paths and redundant wrappe
 | desktop-development | src/hardware/desktop_windows/materialicons/24px.svg |
 | audio-music-studio | src/av/equalizer/materialicons/24px.svg |
 | code-optimization | src/action/trending_up/materialicons/24px.svg |
+| ui-ux-pro-max | src/image/color_lens/materialicons/24px.svg |
+| software-engineering-books | src/action/book/materialicons/24px.svg |

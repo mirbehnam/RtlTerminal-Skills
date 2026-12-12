@@ -22,6 +22,15 @@ for (const source of report.reports || []) {
     `| ${source.sourceId} | ${source.status} | ${source.observedCommit?.slice(0, 12) || "—"} | ${source.checkedCommit?.slice(0, 12) || "—"} | ${source.skills ?? "—"}/${source.totalSkills ?? "—"} | ${source.candidates ?? "—"} | ${source.failedSkills ?? 0} | ${source.deferredSkills ?? 0} |`
   );
 }
+const observations = (report.reports || []).filter((source) => source.releaseObservation);
+if (observations.length) {
+  console.log("\n### Release ZIPs awaiting independent review\n");
+  for (const source of observations) {
+    for (const asset of source.releaseObservation.assets) {
+      console.log(`- ${source.sourceId} ${source.releaseObservation.tag} · ${asset.name} · ${asset.digest} · ${source.releaseChanged ? "changed" : "unchanged"}`);
+    }
+  }
+}
 if (report.candidates?.length) {
   console.log("\n### Candidates\n");
   for (const candidate of report.candidates) {

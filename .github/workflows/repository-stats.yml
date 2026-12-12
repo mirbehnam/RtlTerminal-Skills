@@ -1,0 +1,64 @@
+name: Repository statistics
+
+on:
+  schedule:
+    - cron: '47 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-repository-statistics
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Load last published bundle
+        id: previous
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref=refs/heads/data/repository-stats
+          parent=$(git ls-remote --heads origin "$ref" | cut -f1)
+          if [[ -n "$parent" ]]; then
+            git fetch --no-tags origin "$ref"
+            parent=$(git rev-parse FETCH_HEAD)
+            for file in repository-stats.json repository-stats.sha256 schemas/repository-stats.schema.json; do
+              mkdir -p "$RUNNER_TEMP/stats-old/$(dirname "$file")"
+              git show "$parent:$file" > "$RUNNER_TEMP/stats-old/$file"
+            done
+          fi
+          echo "parent=$parent" >> "$GITHUB_OUTPUT"
+      - name: Fetch and verify repository statistics
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          STATS_PARENT: ${{ steps.previous.outputs.parent }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--refresh "$RUNNER_TEMP/stats-new")
+          if [[ -n "$STATS_PARENT" ]]; then args+=("$RUNNER_TEMP/stats-old"); fi
+          node scripts/repository-stats.mjs "${args[@]}"
+          node scripts/repository-stats.mjs --verify "$RUNNER_TEMP/stats-new"
+      - name: Publish only statistics files
+        env:
+          STATS_PARENT: ${{ steps.previous.outputs.parent }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        shell: bash
+        run: bash scripts/publish-repository-stats.sh "$RUNNER_TEMP/stats-new" "$STATS_PARENT" | tee -a "$GITHUB_STEP_SUMMARY"

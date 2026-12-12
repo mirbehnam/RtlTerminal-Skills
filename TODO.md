@@ -10,6 +10,10 @@ This file is the authoritative development state for the **self-maintaining, pro
 
 ## Free Local pack expansion
 
+- [x] Add UI/UX Pro Max and Software Engineering Books packs and expand the single Godot pack without removing existing members.
+- [x] Add an independent repository statistics feed with a tested publication path, seed, schema and checksum.
+- [ ] Resolve the Cangjie installation contract. Discovery observes ZIP replacements, and the release remains under review.
+
 - [x] Add 13 pack definitions and independently reviewed Skill entries. Preserve existing entries, decisions and the legacy Snapshot.
 - [x] Add Material artwork, static SVG validation and bundle checksums. Document skill-files-only installation when prerequisites are missing.
 - [x] Monitor admitted upstream paths through incremental Discovery. Cover source rotation and mixed license selection in tests.
