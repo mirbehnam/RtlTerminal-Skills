@@ -41,7 +41,7 @@ Enabling a catalog source does not add its contents to this repository. Enabling
 | `allowedPaths` | Directories that may contain skills |
 | `excludePaths` | Explicitly ignored directories |
 | `catalog` | Publisher and source slug used to construct catalog IDs |
-| `license` | `skill-directory`, `repository-root` or `unknown`, plus a hint path |
+| `license` | `skill-directory` requires a notice in the Skill, `repository-root` reads the pinned repository notice, and `unknown` checks the Skill directory before falling back to the repository notice |
 | `discovery` | `enabled`, `includeNew`, `includeUpdates`, `maxSkills` |
 | `limits` | Per-source timeout, file, byte and concurrency limits |
 | `priority` | Stable processing order; lower first |

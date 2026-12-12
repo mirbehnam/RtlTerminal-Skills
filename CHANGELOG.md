@@ -6,6 +6,12 @@ Schema changes and catalog changes are versioned independently. See [docs/CATALO
 
 ## [Unreleased] — 2026-12-12
 
+### Catalog 0.6.0 and Packs 0.2.0
+
+- Add 13 curated Free Local packs and 70 individually installable Skills covering creative, learning, research, game development, software engineering and media workflows.
+- Add static Material artwork for all packs, bundle checksums and a commit-pinned retrieval contract. Document skill-files-only installation with user-managed runtimes and SDKs.
+- Rotate bounded Discovery by oldest eligible source. Prefer a skill-local notice for mixed-license sources and verify the exact requested license path during promotion.
+
 ### Catalog 0.5.0
 
 - Batch #7 adds internal-comms and slack-gif-creator and updates Playwright CLI to 0.1.26. The catalog contains 26 entries, of which 21 are active.

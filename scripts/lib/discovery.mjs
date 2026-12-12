@@ -233,12 +233,14 @@ function compareFileSets(existing, snapshot) {
 }
 
 function sourceLicensePath(source, sourcePath, tree) {
-  if (source.license?.scope === "skill-directory") {
+  const scope = source.license?.scope;
+  if (scope === "skill-directory" || scope === "unknown") {
     const candidates = tree
-      .filter((entry) => entry.path.startsWith(`${sourcePath}/`))
+      .filter((entry) => entry.type === "blob" && entry.mode !== "120000" && entry.path.startsWith(`${sourcePath}/`))
       .map((entry) => entry.path.slice(sourcePath.length + 1))
       .filter((relative) => /^(LICENSE|LICENCE|COPYING)(\..*)?$/i.test(relative));
-    return candidates.length > 0 ? `${sourcePath}/${candidates[0]}` : null;
+    if (candidates.length > 0) return `${sourcePath}/${candidates[0]}`;
+    if (scope === "skill-directory") return null;
   }
   if (source.license?.path) {
     const direct = tree.find((entry) => entry.path === source.license.path);
@@ -422,8 +424,10 @@ export async function runDiscovery({
       const stateA = nextState.sources[a.id];
       const stateB = nextState.sources[b.id];
       return (
-        sourceRank(stateA, runCounter) - sourceRank(stateB, runCounter) ||
+        Number(Boolean(stateA?.nextRetryRun > runCounter)) -
+          Number(Boolean(stateB?.nextRetryRun > runCounter)) ||
         (stateA?.lastCheckedRun ?? 0) - (stateB?.lastCheckedRun ?? 0) ||
+        sourceRank(stateA, runCounter) - sourceRank(stateB, runCounter) ||
         (a.priority ?? 100) - (b.priority ?? 100) ||
         a.id.localeCompare(b.id, "en")
       );
@@ -632,7 +636,7 @@ export async function runDiscovery({
           entryPoint: "SKILL.md",
           limits,
           licensePath: licenseFingerprint.path,
-          licenseScope: source.license?.scope === "skill-directory" ? "skill-directory" : "repository-root"
+          licenseScope: licenseFingerprint.path?.startsWith(`${sourcePath}/`) ? "skill-directory" : "repository-root"
         });
         const frontmatter = extractFrontmatter(snapshot.entryPointText);
         const name = frontmatter.ok ? frontmatter.name : sourcePath.split("/").at(-1);

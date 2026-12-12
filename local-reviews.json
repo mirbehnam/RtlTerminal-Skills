@@ -1219,5 +1219,2121 @@
         "cli/agent-desktop": "1.4.1"
       }
     }
+  },
+  {
+    "id": "agmmnn/desktop-feel/desktop-keyboard",
+    "repository": "https://github.com/agmmnn/desktop-feel",
+    "path": "skills/desktop-keyboard",
+    "pins": {
+      "e70bff15684fc131da5a54b77de14da0dcd92388": "sha256:cdc9ff7c46a928b5c7fb118c15240d126d17a292db5e4689fd373e4c528df26c"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Improve shortcuts and keyboard navigation in a desktop project"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source and the user’s existing Qt, .NET, Rust or JavaScript toolchain where applicable. Review code before running any platform-specific build."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/desktop-keyboard/SKILL.md"
+    ],
+    "finding": "The guidance works on the source of an existing local desktop project with no hosted design or update service.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "agmmnn/desktop-feel/native-menus",
+    "repository": "https://github.com/agmmnn/desktop-feel",
+    "path": "skills/native-menus",
+    "pins": {
+      "e70bff15684fc131da5a54b77de14da0dcd92388": "sha256:45ba676d1eb3cb6802759bf7639fca257ffd136a887b31da52418e520e280303"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Design menus using the existing desktop framework"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source and the user’s existing Qt, .NET, Rust or JavaScript toolchain where applicable. Review code before running any platform-specific build."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/native-menus/SKILL.md"
+    ],
+    "finding": "The guidance works on the source of an existing local desktop project with no hosted design or update service.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "agmmnn/desktop-feel/window-chrome",
+    "repository": "https://github.com/agmmnn/desktop-feel",
+    "path": "skills/window-chrome",
+    "pins": {
+      "e70bff15684fc131da5a54b77de14da0dcd92388": "sha256:88effed31b9a4f7c23b9762205c435710e40022ec4530795f62459871cc701c9"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Review window behavior and appearance for Electron or Tauri"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source and the user’s existing Qt, .NET, Rust or JavaScript toolchain where applicable. Review code before running any platform-specific build."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/window-chrome/SKILL.md"
+    ],
+    "finding": "The guidance works on the source of an existing local desktop project with no hosted design or update service.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "el4cteo/blender-skills/blender-core",
+    "repository": "https://github.com/EL4CTEO/blender-skills",
+    "path": "skills/blender-core",
+    "pins": {
+      "ab56338e2c785a959d99fbaf31424e3dbae301fd": "sha256:07de5eb9cc9604d62aea8946353f979371763d3180fc5163b0b7803d0ae95c7a"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Inspect scene settings, Blender version and objects in a local scene"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use a manually installed Blender. Reviewed version 5.2.3 LTS. Skill file installation does not download the application.",
+      "Invoke only env_report.py from this installed Skill with Blender background Python and auto-execution disabled. Use the same-directory helper and skip the upstream examples that require a shared launcher, MCP or sibling folders."
+    ],
+    "dependencies": [
+      "system-tool/blender"
+    ],
+    "files": [
+      "skills/blender-core/SKILL.md",
+      "skills/blender-core/scripts/env_report.py",
+      "skills/blender-core/scripts/_bpyx.py"
+    ],
+    "finding": "The bundled env_report.py was run with Blender 5.2.3 LTS in a factory-default background session using a local fixture. The script runs directly from this Skill directory.",
+    "toolVersions": {
+      "ab56338e2c785a959d99fbaf31424e3dbae301fd": {
+        "system-tool/blender": "5.2.3"
+      }
+    },
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "el4cteo/blender-skills/blender-geometry-nodes",
+    "repository": "https://github.com/EL4CTEO/blender-skills",
+    "path": "skills/blender-geometry-nodes",
+    "pins": {
+      "ab56338e2c785a959d99fbaf31424e3dbae301fd": "sha256:bad1669102c7a059ef4ade8b8b1f7e441e4d650f86711ea4b7c092e43f408384"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Inspect Geometry Nodes sockets and author local node graphs"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use a manually installed Blender. Reviewed version 5.2.3 LTS. Skill file installation does not download the application.",
+      "Invoke only gn_builder.py from this installed Skill with Blender background Python and auto-execution disabled. Use the same-directory helper and skip the upstream examples that require a shared launcher, MCP or sibling folders."
+    ],
+    "dependencies": [
+      "system-tool/blender"
+    ],
+    "files": [
+      "skills/blender-geometry-nodes/SKILL.md",
+      "skills/blender-geometry-nodes/scripts/gn_builder.py",
+      "skills/blender-geometry-nodes/scripts/_bpyx.py"
+    ],
+    "finding": "The bundled gn_builder.py was run with Blender 5.2.3 LTS in a factory-default background session using a local fixture. The script runs directly from this Skill directory.",
+    "toolVersions": {
+      "ab56338e2c785a959d99fbaf31424e3dbae301fd": {
+        "system-tool/blender": "5.2.3"
+      }
+    },
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "el4cteo/blender-skills/blender-hardsurface-modeling",
+    "repository": "https://github.com/EL4CTEO/blender-skills",
+    "path": "skills/blender-hardsurface-modeling",
+    "pins": {
+      "ab56338e2c785a959d99fbaf31424e3dbae301fd": "sha256:1811d65d0b77fedb6bdfad135ccbbec9942fab89783363c55c3a01c34cbe3733"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Apply an adjustable hard-surface modifier stack to a local mesh"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use a manually installed Blender. Reviewed version 5.2.3 LTS. Skill file installation does not download the application.",
+      "Invoke only apply_stack.py from this installed Skill with Blender background Python and auto-execution disabled. Use the same-directory helper and skip the upstream examples that require a shared launcher, MCP or sibling folders."
+    ],
+    "dependencies": [
+      "system-tool/blender"
+    ],
+    "files": [
+      "skills/blender-hardsurface-modeling/SKILL.md",
+      "skills/blender-hardsurface-modeling/scripts/apply_stack.py",
+      "skills/blender-hardsurface-modeling/scripts/_bpyx.py"
+    ],
+    "finding": "The bundled apply_stack.py was run with Blender 5.2.3 LTS in a factory-default background session using a local fixture. The script runs directly from this Skill directory.",
+    "toolVersions": {
+      "ab56338e2c785a959d99fbaf31424e3dbae301fd": {
+        "system-tool/blender": "5.2.3"
+      }
+    },
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "el4cteo/blender-skills/blender-lighting-lookdev",
+    "repository": "https://github.com/EL4CTEO/blender-skills",
+    "path": "skills/blender-lighting-lookdev",
+    "pins": {
+      "ab56338e2c785a959d99fbaf31424e3dbae301fd": "sha256:14a72a7f6b74d0778bb6f7e7781776b2b7610e4da509f046f07e90b9f92a9392"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Set up a procedural studio lighting rig and turntable camera"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use a manually installed Blender. Reviewed version 5.2.3 LTS. Skill file installation does not download the application.",
+      "Invoke only turntable.py from this installed Skill with Blender background Python and auto-execution disabled. Use the same-directory helper and skip the upstream examples that require a shared launcher, MCP or sibling folders."
+    ],
+    "dependencies": [
+      "system-tool/blender"
+    ],
+    "files": [
+      "skills/blender-lighting-lookdev/SKILL.md",
+      "skills/blender-lighting-lookdev/scripts/turntable.py",
+      "skills/blender-lighting-lookdev/scripts/_bpyx.py"
+    ],
+    "finding": "The bundled turntable.py was run with Blender 5.2.3 LTS in a factory-default background session using a local fixture. The script runs directly from this Skill directory.",
+    "toolVersions": {
+      "ab56338e2c785a959d99fbaf31424e3dbae301fd": {
+        "system-tool/blender": "5.2.3"
+      }
+    },
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "el4cteo/blender-skills/blender-pbr-materials",
+    "repository": "https://github.com/EL4CTEO/blender-skills",
+    "path": "skills/blender-pbr-materials",
+    "pins": {
+      "ab56338e2c785a959d99fbaf31424e3dbae301fd": "sha256:d0bb27079fc499b046addc2df6fa57a26baaec885cf0bf3ddc6ee2c248aa04db"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Build and assign PBR materials from presets or local textures"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use a manually installed Blender. Reviewed version 5.2.3 LTS. Skill file installation does not download the application.",
+      "Invoke only build_pbr_material.py from this installed Skill with Blender background Python and auto-execution disabled. Use the same-directory helper and skip the upstream examples that require a shared launcher, MCP or sibling folders."
+    ],
+    "dependencies": [
+      "system-tool/blender"
+    ],
+    "files": [
+      "skills/blender-pbr-materials/SKILL.md",
+      "skills/blender-pbr-materials/scripts/build_pbr_material.py",
+      "skills/blender-pbr-materials/scripts/_bpyx.py"
+    ],
+    "finding": "The bundled build_pbr_material.py was run with Blender 5.2.3 LTS in a factory-default background session using a local fixture. The script runs directly from this Skill directory.",
+    "toolVersions": {
+      "ab56338e2c785a959d99fbaf31424e3dbae301fd": {
+        "system-tool/blender": "5.2.3"
+      }
+    },
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "el4cteo/blender-skills/blender-rendering",
+    "repository": "https://github.com/EL4CTEO/blender-skills",
+    "path": "skills/blender-rendering",
+    "pins": {
+      "ab56338e2c785a959d99fbaf31424e3dbae301fd": "sha256:8d5123e64bc417bdd2c5c58a1c7fcdefaedeaafcc5fa914ad6ebd680f8942914"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Render local frames with Blender Cycles"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use a manually installed Blender. Reviewed version 5.2.3 LTS. Skill file installation does not download the application.",
+      "Invoke only render_batch.py from this installed Skill with Blender background Python and auto-execution disabled. Use the same-directory helper and skip the upstream examples that require a shared launcher, MCP or sibling folders."
+    ],
+    "dependencies": [
+      "system-tool/blender"
+    ],
+    "files": [
+      "skills/blender-rendering/SKILL.md",
+      "skills/blender-rendering/scripts/render_batch.py",
+      "skills/blender-rendering/scripts/_bpyx.py"
+    ],
+    "finding": "The bundled render_batch.py was run with Blender 5.2.3 LTS in a factory-default background session using a local fixture. The script runs directly from this Skill directory.",
+    "toolVersions": {
+      "ab56338e2c785a959d99fbaf31424e3dbae301fd": {
+        "system-tool/blender": "5.2.3"
+      }
+    },
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "el4cteo/blender-skills/blender-retopology-uv",
+    "repository": "https://github.com/EL4CTEO/blender-skills",
+    "path": "skills/blender-retopology-uv",
+    "pins": {
+      "ab56338e2c785a959d99fbaf31424e3dbae301fd": "sha256:f6c57ae188eddf0a18f9fd0a03dd1966628685eee564735ecbf604bd0781fdcb"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Unwrap and pack a local mesh UV layout"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use a manually installed Blender. Reviewed version 5.2.3 LTS. Skill file installation does not download the application.",
+      "Invoke only uv_pack.py from this installed Skill with Blender background Python and auto-execution disabled. Use the same-directory helper and skip the upstream examples that require a shared launcher, MCP or sibling folders."
+    ],
+    "dependencies": [
+      "system-tool/blender"
+    ],
+    "files": [
+      "skills/blender-retopology-uv/SKILL.md",
+      "skills/blender-retopology-uv/scripts/uv_pack.py",
+      "skills/blender-retopology-uv/scripts/_bpyx.py"
+    ],
+    "finding": "The bundled uv_pack.py was run with Blender 5.2.3 LTS in a factory-default background session using a local fixture. The script runs directly from this Skill directory.",
+    "toolVersions": {
+      "ab56338e2c785a959d99fbaf31424e3dbae301fd": {
+        "system-tool/blender": "5.2.3"
+      }
+    },
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "el4cteo/blender-skills/blender-scene-setup",
+    "repository": "https://github.com/EL4CTEO/blender-skills",
+    "path": "skills/blender-scene-setup",
+    "pins": {
+      "ab56338e2c785a959d99fbaf31424e3dbae301fd": "sha256:d0fb75344a853ec38429c6cd28f2ed04113c303bd6fd1c421225ad4bffb2b267"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Audit object transforms, units and missing resources in a local scene"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use a manually installed Blender. Reviewed version 5.2.3 LTS. Skill file installation does not download the application.",
+      "Invoke only scene_audit.py from this installed Skill with Blender background Python and auto-execution disabled. Use the same-directory helper and skip the upstream examples that require a shared launcher, MCP or sibling folders."
+    ],
+    "dependencies": [
+      "system-tool/blender"
+    ],
+    "files": [
+      "skills/blender-scene-setup/SKILL.md",
+      "skills/blender-scene-setup/scripts/scene_audit.py",
+      "skills/blender-scene-setup/scripts/_bpyx.py"
+    ],
+    "finding": "The bundled scene_audit.py was run with Blender 5.2.3 LTS in a factory-default background session using a local fixture. The script runs directly from this Skill directory.",
+    "toolVersions": {
+      "ab56338e2c785a959d99fbaf31424e3dbae301fd": {
+        "system-tool/blender": "5.2.3"
+      }
+    },
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "el4cteo/blender-skills/blender-sculpting",
+    "repository": "https://github.com/EL4CTEO/blender-skills",
+    "path": "skills/blender-sculpting",
+    "pins": {
+      "ab56338e2c785a959d99fbaf31424e3dbae301fd": "sha256:9f06965b43191db9d212c5dac19bf3923106bfd7cba4429f2cbce7eb18e80372"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Smooth local geometry with sculpt modifiers"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use a manually installed Blender. Reviewed version 5.2.3 LTS. Skill file installation does not download the application.",
+      "Invoke only sculpt_ops.py from this installed Skill with Blender background Python and auto-execution disabled. Use the same-directory helper and skip the upstream examples that require a shared launcher, MCP or sibling folders."
+    ],
+    "dependencies": [
+      "system-tool/blender"
+    ],
+    "files": [
+      "skills/blender-sculpting/SKILL.md",
+      "skills/blender-sculpting/scripts/sculpt_ops.py",
+      "skills/blender-sculpting/scripts/_bpyx.py"
+    ],
+    "finding": "The bundled sculpt_ops.py was run with Blender 5.2.3 LTS in a factory-default background session using a local fixture. The script runs directly from this Skill directory.",
+    "toolVersions": {
+      "ab56338e2c785a959d99fbaf31424e3dbae301fd": {
+        "system-tool/blender": "5.2.3"
+      }
+    },
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "expo/skills/expo-animation",
+    "repository": "https://github.com/expo/skills",
+    "path": "plugins/expo/skills/expo-animation",
+    "pins": {
+      "6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f": "sha256:c11a9d16fb152ad0da998d1689095fd8babb4bc1bb3b64f68de3b428ca85b478"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Draft React Native transitions and gesture animations for an existing Expo app"
+    ],
+    "excluded": [
+      "Expo cloud builds and hosted developer services"
+    ],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use existing local project files and its preinstalled Reanimated and gesture dependencies. Do not fetch packages or run EAS."
+    ],
+    "dependencies": [],
+    "files": [
+      "plugins/expo/skills/expo-animation/SKILL.md"
+    ],
+    "finding": "The scoped source-authoring workflow uses local input and does not require EAS, authentication or a cloud build.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "expo/skills/expo-design-system",
+    "repository": "https://github.com/expo/skills",
+    "path": "plugins/expo/skills/expo-design-system",
+    "pins": {
+      "6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f": "sha256:97cfd00b4be942a6268bce9c5faebe89749009cc1d94968d74a51ed0b87fe87b"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Audit and draft theme tokens for an existing Expo app"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Keep the existing local UI stack. Use supplied fonts and assets and keep previews local."
+    ],
+    "dependencies": [],
+    "files": [
+      "plugins/expo/skills/expo-design-system/SKILL.md",
+      "plugins/expo/skills/expo-design-system/references/audit.md"
+    ],
+    "finding": "The scoped design-token workflow uses existing project files and packaged audit guidance.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "flutter/skills/flutter-add-widget-test",
+    "repository": "https://github.com/flutter/skills",
+    "path": "skills/flutter-add-widget-test",
+    "pins": {
+      "ff6d472ee66dbed566c4500edee460c94fde0a02": "sha256:d8a2534b4f440270dd73e6c7da869d456d3ed4c2ce2bf8066fce4d62f162ae01"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Draft local Flutter widget tests"
+    ],
+    "excluded": [
+      "Xcode Cloud and app-store signing or submission"
+    ],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Work with local project files. Use preinstalled SDKs and cached dependencies for checks. For iOS simulator checks use macOS and Xcode set up by the user."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/flutter-add-widget-test/SKILL.md"
+    ],
+    "finding": "The scoped guidance works on local project files and can be used with an existing Flutter toolchain. Source review and drafting can proceed without the toolchain.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "flutter/skills/flutter-apply-architecture-best-practices",
+    "repository": "https://github.com/flutter/skills",
+    "path": "skills/flutter-apply-architecture-best-practices",
+    "pins": {
+      "ff6d472ee66dbed566c4500edee460c94fde0a02": "sha256:4cadb255b2cec27fb47c3cbd74ee4fa226f6addc66e4057c0a0cbc1cd2fc1eba"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Review architecture of a Flutter project"
+    ],
+    "excluded": [
+      "Xcode Cloud and app-store signing or submission"
+    ],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Work with local project files. Use preinstalled SDKs and cached dependencies for checks. For iOS simulator checks use macOS and Xcode set up by the user."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/flutter-apply-architecture-best-practices/SKILL.md"
+    ],
+    "finding": "The scoped guidance works on local project files and can be used with an existing Flutter toolchain. Source review and drafting can proceed without the toolchain.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "flutter/skills/flutter-build-responsive-layout",
+    "repository": "https://github.com/flutter/skills",
+    "path": "skills/flutter-build-responsive-layout",
+    "pins": {
+      "ff6d472ee66dbed566c4500edee460c94fde0a02": "sha256:a8141b312d4bb18273f3b829cefaf3a2bb736039613a6bf217fd671385f6b60e"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Draft adaptive Flutter layouts for Android and iOS"
+    ],
+    "excluded": [
+      "Xcode Cloud and app-store signing or submission"
+    ],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Work with local project files. Use preinstalled SDKs and cached dependencies for checks. For iOS simulator checks use macOS and Xcode set up by the user."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/flutter-build-responsive-layout/SKILL.md"
+    ],
+    "finding": "The scoped guidance works on local project files and can be used with an existing Flutter toolchain. Source review and drafting can proceed without the toolchain.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "flutter/skills/flutter-setup-localization",
+    "repository": "https://github.com/flutter/skills",
+    "path": "skills/flutter-setup-localization",
+    "pins": {
+      "ff6d472ee66dbed566c4500edee460c94fde0a02": "sha256:8b164eebb46a64d47ab35d528d1b0ceeb2f93d8d1a9793e64a4da1361bfac0d4"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Draft translations and review local Flutter localization configuration"
+    ],
+    "excluded": [
+      "Xcode Cloud and app-store signing or submission"
+    ],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Work with local project files. Use preinstalled SDKs and cached dependencies for checks. For iOS simulator checks use macOS and Xcode set up by the user."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/flutter-setup-localization/SKILL.md"
+    ],
+    "finding": "The scoped guidance works on local project files and can be used with an existing Flutter toolchain. Source review and drafting can proceed without the toolchain.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/audio-design",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/disciplines/audio-design",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:2d767e02bb9018838545e347acc48bbabdf26648f94a5a59b1431daae06f048c"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Design local game sound cues, gain staging and mixing"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source or a design brief and any already configured engine. Avoid platform services, external asset tools and cloud save."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/disciplines/audio-design/SKILL.md"
+    ],
+    "finding": "The reviewed design guidance can be applied to an original game using local project data and the current agent.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/camera-systems",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/disciplines/camera-systems",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:9cb4c34b7b93e16dcab9a7e602f6a5d36bd12c099d4d483b0992bd5401a6f017"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Design and review local camera motion and framing"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source or a design brief and any already configured engine. Avoid platform services, external asset tools and cloud save."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/disciplines/camera-systems/SKILL.md"
+    ],
+    "finding": "The reviewed design guidance can be applied to an original game using local project data and the current agent.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/dialogue-systems",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/disciplines/dialogue-systems",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:6cbce6109450c1c667b282669c8b47add0249a701922a11f2289cd140b621030"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Design dialogue states and branching conversation data"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source or a design brief and any already configured engine. Avoid platform services, external asset tools and cloud save."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/disciplines/dialogue-systems/SKILL.md"
+    ],
+    "finding": "The reviewed design guidance can be applied to an original game using local project data and the current agent.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/game-ai",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/disciplines/game-ai",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:c8c8ae1b4d86419b2d87b9e358c3ddbac3d148f2ec1e4e69497ec11d4468b2a5"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Design offline NPC logic and game state transitions"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source or a design brief and any already configured engine. Avoid platform services, external asset tools and cloud save."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/disciplines/game-ai/SKILL.md"
+    ],
+    "finding": "The reviewed design guidance can be applied to an original game using local project data and the current agent.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/game-feel",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/disciplines/game-feel",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:68cc66ebf8e9b7c1c730749fe750b3a8e46c6662e76ebce0fbf9c620c7d3e907"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Plan feedback, timing and controls for an original game"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source or a design brief and any already configured engine. Avoid platform services, external asset tools and cloud save."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/disciplines/game-feel/SKILL.md"
+    ],
+    "finding": "The reviewed design guidance can be applied to an original game using local project data and the current agent.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/game-ui-ux",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/disciplines/game-ui-ux",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:cfc23105fd3123676abb37d18866e16739b985a052da4d83e549a8bc42da7795"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Design in-game menus and HUD behavior"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source or a design brief and any already configured engine. Avoid platform services, external asset tools and cloud save."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/disciplines/game-ui-ux/SKILL.md"
+    ],
+    "finding": "The reviewed design guidance can be applied to an original game using local project data and the current agent.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/godot-2d-movement",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/godot/godot-2d-movement",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:2c2f587a9217f564a64f1f53bc12e1cfa20dd87a1cb08df6c9cb046c4b65e506"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Implement CharacterBody2D movement"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use manually installed Godot 4.7.2, its local project folder, and user-supplied assets."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/godot/godot-2d-movement/SKILL.md"
+    ],
+    "finding": "Reviewed Godot 4.7 instructions provide a workflow in a local project with a user-managed engine. Use only the scoped workflow and the files present in this Skill.",
+    "toolVersions": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": {
+        "system-tool/godot": "4.7.2"
+      }
+    },
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/godot-3d-essentials",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/godot/godot-3d-essentials",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:196f5a062d45b86593dd0e6e8754e5c3a88837e981e171d8d1dea35546db1adc"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Structure and inspect a local 3D scene"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use manually installed Godot 4.7.2, its local project folder, and user-supplied assets."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/godot/godot-3d-essentials/SKILL.md"
+    ],
+    "finding": "Reviewed Godot 4.7 instructions provide a workflow in a local project with a user-managed engine. Use only the scoped workflow and the files present in this Skill.",
+    "toolVersions": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": {
+        "system-tool/godot": "4.7.2"
+      }
+    },
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/godot-animation",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/godot/godot-animation",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:3bbde0da4bcfe1e03e5744b9abc766864afe80349d696522ee98810659c2acd4"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Set up animations with the local AnimationPlayer"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use manually installed Godot 4.7.2, its local project folder, and user-supplied assets."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/godot/godot-animation/SKILL.md"
+    ],
+    "finding": "Reviewed Godot 4.7 instructions provide a workflow in a local project with a user-managed engine. Use only the scoped workflow and the files present in this Skill.",
+    "toolVersions": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": {
+        "system-tool/godot": "4.7.2"
+      }
+    },
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/godot-export",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/godot/godot-export",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:45d3dc86bec8621e5d21fc480be9101dc49681dd518e7789f7c829e448859b51"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Create a local Godot project pack using an existing export preset"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use manually installed Godot 4.7.2, its local project folder, and user-supplied assets.",
+      "Use an existing desktop preset and export a local project pack. Store, signing, distribution and CI workflows are outside this scope."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/godot/godot-export/SKILL.md"
+    ],
+    "finding": "Reviewed Godot 4.7 instructions provide a workflow in a local project with a user-managed engine. Use only the scoped workflow and the files present in this Skill.",
+    "toolVersions": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": {
+        "system-tool/godot": "4.7.2"
+      }
+    },
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/godot-gdscript",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/godot/godot-gdscript",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:170a3b697ad1caef39e26314d1c515fcee97f48c8ec0e7cbec6059ebcc7e9099"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Review and author typed GDScript"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use manually installed Godot 4.7.2, its local project folder, and user-supplied assets."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/godot/godot-gdscript/SKILL.md"
+    ],
+    "finding": "Reviewed Godot 4.7 instructions provide a workflow in a local project with a user-managed engine. Use only the scoped workflow and the files present in this Skill.",
+    "toolVersions": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": {
+        "system-tool/godot": "4.7.2"
+      }
+    },
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/godot-gdscript-headless-testing",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/godot/godot-gdscript-headless-testing",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:2a9df95e4276a54549d1014931a0c05ec4652e25093827cadd959b95207ce5ca"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Check a local Godot project in headless mode"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use manually installed Godot 4.7.2, its local project folder, and user-supplied assets."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/godot/godot-gdscript-headless-testing/SKILL.md"
+    ],
+    "finding": "Reviewed Godot 4.7 instructions provide a workflow in a local project with a user-managed engine. Use only the scoped workflow and the files present in this Skill.",
+    "toolVersions": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": {
+        "system-tool/godot": "4.7.2"
+      }
+    },
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/godot-nodes-scenes",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/godot/godot-nodes-scenes",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:1308def26eb8f825fcd0b4bbd8304eebc6e564e20e9b6948f49b8368fec1ce1e"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Build and review local scenes and node trees"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use manually installed Godot 4.7.2, its local project folder, and user-supplied assets."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/godot/godot-nodes-scenes/SKILL.md"
+    ],
+    "finding": "Reviewed Godot 4.7 instructions provide a workflow in a local project with a user-managed engine. Use only the scoped workflow and the files present in this Skill.",
+    "toolVersions": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": {
+        "system-tool/godot": "4.7.2"
+      }
+    },
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/godot-physics",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/godot/godot-physics",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:9799699354d75cfbd29d70df09d6fe96c698c5c25257d2c29efe1e87238d80d7"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Configure collision shapes and physics layers"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use manually installed Godot 4.7.2, its local project folder, and user-supplied assets."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/godot/godot-physics/SKILL.md"
+    ],
+    "finding": "Reviewed Godot 4.7 instructions provide a workflow in a local project with a user-managed engine. Use only the scoped workflow and the files present in this Skill.",
+    "toolVersions": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": {
+        "system-tool/godot": "4.7.2"
+      }
+    },
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/godot-shaders",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/godot/godot-shaders",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:06af3a7221c911305b2df8a7e63d0130967b8c94baea2b4609faa0e19457b4cd"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Write and review local Godot shaders"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use manually installed Godot 4.7.2, its local project folder, and user-supplied assets."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/godot/godot-shaders/SKILL.md"
+    ],
+    "finding": "Reviewed Godot 4.7 instructions provide a workflow in a local project with a user-managed engine. Use only the scoped workflow and the files present in this Skill.",
+    "toolVersions": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": {
+        "system-tool/godot": "4.7.2"
+      }
+    },
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/godot-signals-groups",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/godot/godot-signals-groups",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:0911f49f52ef69a7d93707d942d05fb024783d6f1df8b28c74843400e4a1c007"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Connect signals and organize nodes into groups"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use manually installed Godot 4.7.2, its local project folder, and user-supplied assets."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/godot/godot-signals-groups/SKILL.md"
+    ],
+    "finding": "Reviewed Godot 4.7 instructions provide a workflow in a local project with a user-managed engine. Use only the scoped workflow and the files present in this Skill.",
+    "toolVersions": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": {
+        "system-tool/godot": "4.7.2"
+      }
+    },
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/godot-tilemap",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/godot/godot-tilemap",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:cac2de5685ef2bd0e0f24277685957d0f069c4424c7193bd45b7e75515551385"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Build a local TileMapLayer scene with supplied tiles"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use manually installed Godot 4.7.2, its local project folder, and user-supplied assets."
+    ],
+    "dependencies": [
+      "system-tool/godot"
+    ],
+    "files": [
+      "skills/godot/godot-tilemap/SKILL.md"
+    ],
+    "finding": "Reviewed Godot 4.7 instructions provide a workflow in a local project with a user-managed engine. Use only the scoped workflow and the files present in this Skill.",
+    "toolVersions": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": {
+        "system-tool/godot": "4.7.2"
+      }
+    },
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/level-design",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/disciplines/level-design",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:80d3d14a1ad38aad649b4d2f9197e71602a2ec19e41cfb898e72c61ab9c3a133"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Design a level layout and progression using a local project brief"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source or a design brief and any already configured engine. Avoid platform services, external asset tools and cloud save."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/disciplines/level-design/SKILL.md"
+    ],
+    "finding": "The reviewed design guidance can be applied to an original game using local project data and the current agent.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/performance-optimization",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/disciplines/performance-optimization",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:fdb276387eb042e076d69f8e325ef627ba721f94995f22c47e38e07746d12342"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Identify local game performance bottlenecks and plan measurements"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source or a design brief and any already configured engine. Avoid platform services, external asset tools and cloud save."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/disciplines/performance-optimization/SKILL.md"
+    ],
+    "finding": "The reviewed design guidance can be applied to an original game using local project data and the current agent.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/phaser-arcade-physics",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/web-engines/phaser-arcade-physics",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:203c1ea68e4e4a6bec75e7701f88ce6712cfed778757739f068c4c185642a124"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Configure Arcade Physics in an existing local Phaser project"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use an existing Phaser project with a locally pinned package. Use local browser assets and a loopback server without a CDN."
+    ],
+    "dependencies": [
+      "runtime/node",
+      "node-package/phaser"
+    ],
+    "files": [
+      "skills/web-engines/phaser-arcade-physics/SKILL.md"
+    ],
+    "finding": "The scoped Phaser examples work within an existing local project without a hosted game service.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/phaser-core",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/web-engines/phaser-core",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:f7b6e7521873e53503e12fad94dd0c13f868c439a61e5db1a87adb5eb5dc1ae7"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Author basic Phaser scenes and game state in an existing local project"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use an existing Phaser project with a locally pinned package. Use local browser assets and a loopback server without a CDN."
+    ],
+    "dependencies": [
+      "runtime/node",
+      "node-package/phaser"
+    ],
+    "files": [
+      "skills/web-engines/phaser-core/SKILL.md"
+    ],
+    "finding": "The scoped Phaser examples work within an existing local project without a hosted game service.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/platformer",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/genres/platformer",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:a376a9f81031c0cc9e4bc0a0e0d72479def448b7a9a164a0d03088c617b675b1"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Design platforming systems and movement challenges"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source or a design brief and any already configured engine. Avoid platform services, external asset tools and cloud save."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/genres/platformer/SKILL.md"
+    ],
+    "finding": "The reviewed design guidance can be applied to an original game using local project data and the current agent.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/procedural-gen",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/disciplines/procedural-gen",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:5b3a26261639a6bb6d1a1fd01962e3fd6f7532242abb6db5dd71dff6b9ab5288"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Design seeded procedural generation for a local project"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source or a design brief and any already configured engine. Avoid platform services, external asset tools and cloud save."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/disciplines/procedural-gen/SKILL.md"
+    ],
+    "finding": "The reviewed design guidance can be applied to an original game using local project data and the current agent.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/rpg",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/genres/rpg",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:a6b2cf6576b098b564460d7ea58a1a1e95257e134ebe55c84d2b0c96969ed65a"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Design local role-playing game mechanics and progression"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source or a design brief and any already configured engine. Avoid platform services, external asset tools and cloud save."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/genres/rpg/SKILL.md"
+    ],
+    "finding": "The reviewed design guidance can be applied to an original game using local project data and the current agent.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/save-systems",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/disciplines/save-systems",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:a8e8689cde5a0f2d412166d5a13c8b4789b6e74bbee8215b3cb9c171771b1671"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Design and review local save-file structure and migration"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source or a design brief and any already configured engine. Avoid platform services, external asset tools and cloud save."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/disciplines/save-systems/SKILL.md"
+    ],
+    "finding": "The reviewed design guidance can be applied to an original game using local project data and the current agent.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/unity-animation",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/unity/unity-animation",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:288ca222e3744b1cc4d5d9ed20e712796f37a0f597ee0046c6e4fa0c72c4df89"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Review animation controller structure and draft local C# integration"
+    ],
+    "excluded": [
+      "Unity account and Editor activation",
+      "Unity Cloud and live Editor/Pipeline execution"
+    ],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Review user-supplied C# and plain-text project settings. Do not invoke the Editor, Hub, Unity CLI or Pipeline, acquire packages, authenticate or build."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/unity/unity-animation/SKILL.md"
+    ],
+    "finding": "The Free Local review covers reading and drafting only. The instructions can be used without opening or activating the Unity Editor.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/unity-build-pipeline",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/unity/unity-build-pipeline",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:1f88090370ca5a22ae630425235100d4d1663fa0441d5c1739485e945a232d76"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Review Build Profile configuration and draft C# build scripts"
+    ],
+    "excluded": [
+      "Unity account and Editor activation",
+      "Unity Cloud and live Editor/Pipeline execution"
+    ],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Review user-supplied C# and plain-text project settings. Do not invoke the Editor, Hub, Unity CLI or Pipeline, acquire packages, authenticate or build."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/unity/unity-build-pipeline/SKILL.md"
+    ],
+    "finding": "The Free Local review covers reading and drafting only. The instructions can be used without opening or activating the Unity Editor.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/unity-build-size",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/unity/unity-build-size",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:af3bb66576a0e4659c1ca919042590163ecd7d08a5120876ea4d529433a9b71d"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Review local build size settings or existing report files"
+    ],
+    "excluded": [
+      "Unity account and Editor activation",
+      "Unity Cloud and live Editor/Pipeline execution"
+    ],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Review user-supplied C# and plain-text project settings. Do not invoke the Editor, Hub, Unity CLI or Pipeline, acquire packages, authenticate or build."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/unity/unity-build-size/SKILL.md"
+    ],
+    "finding": "The Free Local review covers reading and drafting only. The instructions can be used without opening or activating the Unity Editor.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/unity-input-system",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/unity/unity-input-system",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:396291a3c002567b359bd64bc7b449d7b3d5819617188551d9216397b90620e4"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Draft input binding and input-handling source for review"
+    ],
+    "excluded": [
+      "Unity account and Editor activation",
+      "Unity Cloud and live Editor/Pipeline execution"
+    ],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Review user-supplied C# and plain-text project settings. Do not invoke the Editor, Hub, Unity CLI or Pipeline, acquire packages, authenticate or build."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/unity/unity-input-system/SKILL.md"
+    ],
+    "finding": "The Free Local review covers reading and drafting only. The instructions can be used without opening or activating the Unity Editor.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/unity-navmesh",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/unity/unity-navmesh",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:9e8e4f6cd2904c0c29b8865a90db3eaafde4f30693152fee2dc5155de1b54dbd"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Review navigation configuration and draft path-following source"
+    ],
+    "excluded": [
+      "Unity account and Editor activation",
+      "Unity Cloud and live Editor/Pipeline execution"
+    ],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Review user-supplied C# and plain-text project settings. Do not invoke the Editor, Hub, Unity CLI or Pipeline, acquire packages, authenticate or build."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/unity/unity-navmesh/SKILL.md"
+    ],
+    "finding": "The Free Local review covers reading and drafting only. The instructions can be used without opening or activating the Unity Editor.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/unity-physics",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/unity/unity-physics",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:13a3a286d8ada7f916073fd6fc7b1fe1ab1d01e6f32ec4b5579351214d9391ad"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Draft source and settings for 2D and 3D physics"
+    ],
+    "excluded": [
+      "Unity account and Editor activation",
+      "Unity Cloud and live Editor/Pipeline execution"
+    ],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Review user-supplied C# and plain-text project settings. Do not invoke the Editor, Hub, Unity CLI or Pipeline, acquire packages, authenticate or build."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/unity/unity-physics/SKILL.md"
+    ],
+    "finding": "The Free Local review covers reading and drafting only. The instructions can be used without opening or activating the Unity Editor.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/unity-scriptableobjects",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/unity/unity-scriptableobjects",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:2330a9f71ffa1774759bdbdc1914a65420f3c38061d9f87a3ef9974433a12c5b"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Draft ScriptableObject data layouts and C# source for review"
+    ],
+    "excluded": [
+      "Unity account and Editor activation",
+      "Unity Cloud and live Editor/Pipeline execution"
+    ],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Review user-supplied C# and plain-text project settings. Do not invoke the Editor, Hub, Unity CLI or Pipeline, acquire packages, authenticate or build."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/unity/unity-scriptableobjects/SKILL.md"
+    ],
+    "finding": "The Free Local review covers reading and drafting only. The instructions can be used without opening or activating the Unity Editor.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills/unity-tilemap-2d",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/unity/unity-tilemap-2d",
+    "pins": {
+      "38c4a0267b7fc7e454a53186992ba30d209f04ac": "sha256:89819b05f37bb99b71f55118cfb640da9ed3e599d75b65dd21693fc767709598"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Draft tile data layouts and tilemap source for review"
+    ],
+    "excluded": [
+      "Unity account and Editor activation",
+      "Unity Cloud and live Editor/Pipeline execution"
+    ],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Review user-supplied C# and plain-text project settings. Do not invoke the Editor, Hub, Unity CLI or Pipeline, acquire packages, authenticate or build."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/unity/unity-tilemap-2d/SKILL.md"
+    ],
+    "finding": "The Free Local review covers reading and drafting only. The instructions can be used without opening or activating the Unity Editor.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "ibelick/skills/baseline-ui",
+    "repository": "https://github.com/ibelick/skills",
+    "path": "skills/baseline-ui",
+    "pins": {
+      "9cbc21ecaadc099e4ba6478b051b615cbe9d066a": "sha256:52ccc739afae776a23fb212bb6f40b72cb8af73fc915516b9f1e0aabf98f8d3d"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Review spacing, interaction and style in an existing UI"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source and the project’s existing tooling. Keep generated content, component previews and assets local."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/baseline-ui/SKILL.md"
+    ],
+    "finding": "The reviewed Markdown supports an existing local project without purchasing services or generating images externally.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "ibelick/skills/component-canvas",
+    "repository": "https://github.com/ibelick/skills",
+    "path": "skills/component-canvas",
+    "pins": {
+      "9cbc21ecaadc099e4ba6478b051b615cbe9d066a": "sha256:e21a4180ca0f0d6904a22d81ed2e150ec164f1ff38092dbc710934cd9a6b46a2"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Create a private preview using the project’s existing components and framework"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source and the project’s existing tooling. Keep generated content, component previews and assets local."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/component-canvas/SKILL.md"
+    ],
+    "finding": "The reviewed Markdown supports an existing local project without purchasing services or generating images externally.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "ibelick/skills/create-design-md",
+    "repository": "https://github.com/ibelick/skills",
+    "path": "skills/create-design-md",
+    "pins": {
+      "9cbc21ecaadc099e4ba6478b051b615cbe9d066a": "sha256:23f7d5b70fc56cb230cc18883f007e94a3f2e6ca5e027adf987b97472a45e4df"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Document an existing design system from project files"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source and the project’s existing tooling. Keep generated content, component previews and assets local."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/create-design-md/SKILL.md"
+    ],
+    "finding": "The reviewed Markdown supports an existing local project without purchasing services or generating images externally.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "ibelick/skills/fixing-accessibility",
+    "repository": "https://github.com/ibelick/skills",
+    "path": "skills/fixing-accessibility",
+    "pins": {
+      "9cbc21ecaadc099e4ba6478b051b615cbe9d066a": "sha256:e2af95b8b09284ed7db987951df64e07161d06d22e1a90360c8050a5a92da778"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Find and fix accessibility issues in local source"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source and the project’s existing tooling. Keep generated content, component previews and assets local."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/fixing-accessibility/SKILL.md"
+    ],
+    "finding": "The reviewed Markdown supports an existing local project without purchasing services or generating images externally.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "ibelick/skills/fixing-metadata",
+    "repository": "https://github.com/ibelick/skills",
+    "path": "skills/fixing-metadata",
+    "pins": {
+      "9cbc21ecaadc099e4ba6478b051b615cbe9d066a": "sha256:3ad327237d89ea8b7611cf71395fccf66c65d417c222c50da57ce3d1f485b2ac"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Review and improve static page metadata in local source"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source and the project’s existing tooling. Keep generated content, component previews and assets local."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/fixing-metadata/SKILL.md"
+    ],
+    "finding": "The reviewed Markdown supports an existing local project without purchasing services or generating images externally.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "ibelick/skills/fixing-motion-performance",
+    "repository": "https://github.com/ibelick/skills",
+    "path": "skills/fixing-motion-performance",
+    "pins": {
+      "9cbc21ecaadc099e4ba6478b051b615cbe9d066a": "sha256:50d59c5d9716be69e4d82828ffca5637f10426465d969fd1a6d7f21e900373a4"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Review CSS and animation performance in local source"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source and the project’s existing tooling. Keep generated content, component previews and assets local."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/fixing-motion-performance/SKILL.md"
+    ],
+    "finding": "The reviewed Markdown supports an existing local project without purchasing services or generating images externally.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "ibelick/skills/improve-ui",
+    "repository": "https://github.com/ibelick/skills",
+    "path": "skills/improve-ui",
+    "pins": {
+      "9cbc21ecaadc099e4ba6478b051b615cbe9d066a": "sha256:c586dc2b151ca9eb9bb65348c282e4e0e30de39ee30fb0722eed66a3c00a2911"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Review an existing interface and prioritize design changes"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use local source and the project’s existing tooling. Keep generated content, component previews and assets local."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/improve-ui/SKILL.md"
+    ],
+    "finding": "The reviewed Markdown supports an existing local project without purchasing services or generating images externally.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "janestreet/agent-skills/socratic-tutor",
+    "repository": "https://github.com/janestreet/agent_skills",
+    "path": "socratic-tutor",
+    "pins": {
+      "45a7e47ad18b692e0df94df5619bc38b482f3d51": "sha256:78a3641270922048594838bd98d8a23fcbed2bfa27f37965b426eb77447e8355"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Run interactive diagnostics, Socratic questions and spaced practice"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable."
+    ],
+    "dependencies": [],
+    "files": [
+      "socratic-tutor/SKILL.md"
+    ],
+    "finding": "The standalone instructions use the current agent conversation and need no helper files or external service.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jayrha/agent-skills/ab-test-analyzer",
+    "repository": "https://github.com/JayRHa/agent-skills",
+    "path": "ab-test-analyzer",
+    "pins": {
+      "f9a456bf34c297bd23fb234f410ec9b239ebed14": "sha256:69b8710aa17c4573c6667e964fa6eb9df2b94d4427318eb79e7c094ccb35db80"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Analyze supplied A/B test counts and plan sample size with local Python"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable."
+    ],
+    "dependencies": [
+      "runtime/python"
+    ],
+    "files": [
+      "ab-test-analyzer/SKILL.md",
+      "ab-test-analyzer/scripts/abtest.py"
+    ],
+    "finding": "The bundled standard-library Python script exposes local statistical operations and reads its inputs from the command line.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "jayrha/agent-skills/performance-profiler",
+    "repository": "https://github.com/JayRHa/agent-skills",
+    "path": "performance-profiler",
+    "pins": {
+      "f9a456bf34c297bd23fb234f410ec9b239ebed14": "sha256:c88e9c652ddca3d5b99ac6332b8538d5f32d236a48de96662888ade8db8d0427"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Plan local profiling and compare before-and-after timings for a selected workload"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use the project’s existing local profiler and test runner if available. Do not fetch a profiler during the workflow."
+    ],
+    "dependencies": [],
+    "files": [
+      "performance-profiler/SKILL.md"
+    ],
+    "finding": "The reviewed instructions support source-level analysis and reproducible measurements in the user project.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "microsoft/winui-gallery/gallery-control-samples",
+    "repository": "https://github.com/microsoft/WinUI-Gallery",
+    "path": ".github/skills/gallery-control-samples",
+    "pins": {
+      "07ff476140efb9ed8de5e4778160b34d8bbf358f": "sha256:abbbb7aa1ce40cb80ae2d82ac22a7d91ad1d333832d53d78856923f904986414"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Draft WinUI control examples, XAML bindings and accessible option panels"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use a local WinUI Gallery checkout. Compile only with a user-configured Windows SDK; source drafting does not require it."
+    ],
+    "dependencies": [],
+    "files": [
+      ".github/skills/gallery-control-samples/SKILL.md"
+    ],
+    "finding": "The standalone instructions use local WinUI Gallery source and can draft samples without any hosted Microsoft service.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "testland/qa/gitleaks-scanning",
+    "repository": "https://github.com/testland/qa",
+    "path": "plugins/qa-security-scanning/skills/gitleaks-scanning",
+    "pins": {
+      "900f609d285a5c62e43a1dd19a9e64b24a463732": "sha256:7960298418054606c5a910d5e3ba0c0bca0d42c2dbbebff5add037d2c21b1c89"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "capabilities": [
+      "Scan the current project for accidentally committed secrets with redacted local results"
+    ],
+    "excluded": [
+      "Hosted CI checks and external credential verification"
+    ],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Scan only a user-selected local repository with an existing Gitleaks version 8.19 or later. Require redaction and do not write raw secrets, change history or upload reports."
+    ],
+    "dependencies": [
+      "system-tool/gitleaks"
+    ],
+    "files": [
+      "plugins/qa-security-scanning/skills/gitleaks-scanning/SKILL.md"
+    ],
+    "finding": "The local Gitleaks file and history modes can run with egress disabled and no remote validation.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "testland/qa/language-native-sast",
+    "repository": "https://github.com/testland/qa",
+    "path": "plugins/qa-security-scanning/skills/language-native-sast",
+    "pins": {
+      "900f609d285a5c62e43a1dd19a9e64b24a463732": "sha256:1aa2f88ec30a5a237adc9f2bf3538c32ca69e5901bb02c1d25aae9d206328756"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Review Python source and triage local Bandit findings"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use a preinstalled Bandit environment and only the user-selected Python workspace. Keep results local and review fixes before applying them."
+    ],
+    "dependencies": [
+      "runtime/python",
+      "python-package/bandit"
+    ],
+    "files": [
+      "plugins/qa-security-scanning/skills/language-native-sast/SKILL.md",
+      "plugins/qa-security-scanning/skills/language-native-sast/references/bandit.md"
+    ],
+    "finding": "The Bandit reference describes defensive local static analysis with preinstalled tools and local output.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "timelapsetech/mediaskills/audio",
+    "repository": "https://github.com/timelapsetech/mediaskills",
+    "path": "skills/audio",
+    "pins": {
+      "e7b62ca5dff71dfb4a4cf9bb9523367b76cf1ebd": "sha256:b4da2af67eb506d97f43215532993d88591a21ee9e12e14d29a0ed8991c07efa"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Normalize local PCM audio with FFmpeg loudnorm"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use Python 3.11+ directly with the bundled dependency-free normalize.py and an existing FFmpeg. Use a single local PCM WAV and a new local output with no URLs or playlist files."
+    ],
+    "dependencies": [
+      "system-tool/ffmpeg",
+      "runtime/python"
+    ],
+    "files": [
+      "skills/audio/SKILL.md",
+      "skills/audio/scripts/normalize.py",
+      "skills/audio/scripts/_mediaskills_common.py"
+    ],
+    "finding": "The bundled normalize script invokes a local FFmpeg process on a user-supplied file and writes to a local output.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "timelapsetech/mediaskills/image",
+    "repository": "https://github.com/timelapsetech/mediaskills",
+    "path": "skills/image",
+    "pins": {
+      "e7b62ca5dff71dfb4a4cf9bb9523367b76cf1ebd": "sha256:ad00a0c94d2680267f174d0c1787e1ecb47b32361aadd87e1aae7902b19e650d"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Resize a supplied local PNG using ImageMagick"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use trusted ImageMagick and user-supplied local PNGs only. Run the magick executable directly on Windows with the local resize operation. Do not invoke Windows convert.exe.",
+      "The bundled Python helper may be used on systems where convert is the trusted ImageMagick executable and Python 3.11+ is already available. Write a new PNG and keep network access disabled."
+    ],
+    "dependencies": [
+      "system-tool/imagemagick"
+    ],
+    "files": [
+      "skills/image/SKILL.md",
+      "skills/image/scripts/resize.py",
+      "skills/image/scripts/_mediaskills_common.py"
+    ],
+    "finding": "A local 40x20 PNG was resized and verified at 20x10 using the ImageMagick v7 executable. The upstream Python helper uses the ImageMagick convert executable; avoid that helper when it resolves to the Windows disk utility.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "wshobson/agents/python-performance-optimization",
+    "repository": "https://github.com/wshobson/agents",
+    "path": "plugins/python-development/skills/python-performance-optimization",
+    "pins": {
+      "36715e2bc3094d584612ec4cf91d290bfb526ac8": "sha256:b0357e89002d2067c0d95a96ff55592e171657e766d4968bfaab7fcb892bedd4"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Measure a local Python workload using cProfile and repeat benchmarks after changes"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable.",
+      "Use standard-library profiling and repeat the same workload and regression tests before and after the edit."
+    ],
+    "dependencies": [
+      "runtime/python"
+    ],
+    "files": [
+      "plugins/python-development/skills/python-performance-optimization/SKILL.md"
+    ],
+    "finding": "The standalone guidance includes standard-library cProfile and timing. The scoped workflow needs only Python and a user-provided workload.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "xiongxianfei/skillsmith/flashcard-generator",
+    "repository": "https://github.com/xiongxianfei/skillsmith",
+    "path": "skills/flashcard-generator",
+    "pins": {
+      "d5ef55cd3ff065d7cae38853f2de9f97357f0ea2": "sha256:31c4a2bb92db7a945abba78c24bd6772022e1b8598d391a13a1f843c20cc0e44"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Draft cards from supplied material for local study or Anki import"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/flashcard-generator/SKILL.md"
+    ],
+    "finding": "The reviewed prompt and packaged references turn user-provided material into local text or data using the existing agent. Run the task in the conversation without browsing or exporting to a service.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "xiongxianfei/skillsmith/quiz-generator",
+    "repository": "https://github.com/xiongxianfei/skillsmith",
+    "path": "skills/quiz-generator",
+    "pins": {
+      "d5ef55cd3ff065d7cae38853f2de9f97357f0ea2": "sha256:a1fbf40247c8766559e228c9e019ca2908870b35446bfbddbb9285af1c0920b4"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Generate a quiz and answer key from supplied local material"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/quiz-generator/SKILL.md"
+    ],
+    "finding": "The reviewed prompt and packaged references turn user-provided material into local text or data using the existing agent. Run the task in the conversation without browsing or exporting to a service.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
+  },
+  {
+    "id": "xiongxianfei/skillsmith/study-planner",
+    "repository": "https://github.com/xiongxianfei/skillsmith",
+    "path": "skills/study-planner",
+    "pins": {
+      "d5ef55cd3ff065d7cae38853f2de9f97357f0ea2": "sha256:09dc69743f953562240c7bc4e27cc4fdc7ed10943134435106dbbaeb8f0174e7"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "capabilities": [
+      "Build a study schedule and review plan from supplied goals and available time"
+    ],
+    "excluded": [],
+    "configuration": [
+      "Use only workspace files and user-supplied inputs. Keep network access disabled and stop if a required local prerequisite is unavailable."
+    ],
+    "dependencies": [],
+    "files": [
+      "skills/study-planner/SKILL.md"
+    ],
+    "finding": "The reviewed prompt and packaged references turn user-provided material into local text or data using the existing agent. Run the task in the conversation without browsing or exporting to a service.",
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresApiKey": false,
+    "requiresAccount": false
   }
 ]

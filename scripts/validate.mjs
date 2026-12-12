@@ -1,11 +1,21 @@
 #!/usr/bin/env node
 import { validateRepository } from "./lib/validation.mjs";
+import { ROOT } from "./lib/repository.mjs";
+import { packIconFiles } from "./lib/pack-icons.mjs";
 
 const args = new Set(process.argv.slice(2));
 const asJson = args.has("--json");
 const quiet = args.has("--quiet");
 
 const result = validateRepository();
+if (result.ok) {
+  try {
+    packIconFiles(ROOT, result.documents.packs.packs);
+  } catch (error) {
+    result.ok = false;
+    result.errors.push({ code: "pack.icons", file: "assets/packs", message: error.message });
+  }
+}
 
 if (asJson) {
   process.stdout.write(

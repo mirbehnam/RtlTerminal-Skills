@@ -300,7 +300,9 @@ export async function readSkillSnapshot({
   const uniqueLicensePaths = [...new Set(candidatePaths)];
   for (const candidate of uniqueLicensePaths) {
     const inside = candidate.startsWith(prefix) ? candidate.slice(prefix.length) : candidate;
-    const local = sortedEntries.find((entry) => entry.path === inside && entry.type === "file");
+    const local = licenseScope === "repository-root"
+      ? null
+      : sortedEntries.find((entry) => entry.path === inside && entry.type === "file");
     const textFile = textFiles.find((file) => file.path === inside);
     if (local && textFile) {
       license = { path: candidate.startsWith(prefix) ? candidate : `${prefix}${inside}`, text: textFile.text };

@@ -7,7 +7,7 @@ import { makeTempRoot, NEW_ID } from "./fixture.mjs";
 import { loadDocuments } from "../lib/repository.mjs";
 import { loadSchemas, validateDocuments } from "../lib/validation.mjs";
 import { runDiscovery } from "../lib/discovery.mjs";
-import { UpstreamError } from "../lib/skill-source.mjs";
+import { readSkillSnapshot, UpstreamError } from "../lib/skill-source.mjs";
 import { sha256 } from "../lib/manifest.mjs";
 import { detectLicense } from "../lib/license.mjs";
 import { validateCandidateFile } from "../lib/candidates.mjs";
@@ -82,6 +82,63 @@ test("discovery is idempotent for an unchanged source state", async () => {
   });
   assert.equal(second.candidates.length, 0);
   assert.equal(second.reports[0].status, "unchanged");
+});
+
+test("the source budget advances a rotation even while earlier sources remain partial", async () => {
+  const firstSource = sourceConfig();
+  const laterSource = {
+    ...sourceConfig(), id: "later-source", repository: "https://github.com/demo/other-skills", priority: 20
+  };
+  const config = sourcesDocument(firstSource);
+  config.sources.push(laterSource);
+  const provider = makeProvider();
+  const calls = [];
+  const first = await runDiscovery({ sourcesDocument: config, catalog: { skills: [] }, provider, date: DATE });
+  config.policy.maxSourcesPerRun = 1;
+  first.state.sources[firstSource.id].status = "partial";
+  first.state.sources[laterSource.id].lastCheckedRun = 0;
+  const next = await runDiscovery({
+    sourcesDocument: config, catalog: { skills: [] }, date: DATE, state: first.state,
+    provider: { ...provider, resolveRef: (source) => { calls.push(source.id); return provider.resolveRef(source); } }
+  });
+  assert.deepEqual(calls, [laterSource.id]);
+  assert.equal(next.reports[0].sourceId, laterSource.id);
+});
+
+test("mixed license scope prefers the skill notice and honors a separately requested root notice", async (t) => {
+  const source = sourceConfig();
+  source.license = { scope: "unknown", path: "LICENSE.txt" };
+  const commit = "d".repeat(40);
+  const snapshot = makeSnapshot();
+  const files = new Map([
+    ["LICENSE.txt", snapshot.license.text + "\nRepository notice"],
+    ["skills/demo-a/LICENSE.txt", snapshot.license.text + "\nSkill notice"],
+    ["skills/demo-a/SKILL.md", snapshot.entryPointText]
+  ]);
+  const tree = [...files].map(([file, text]) => treeEntry(file, text));
+  t.mock.method(globalThis, "fetch", async (url) => {
+    if (url.hostname === "api.github.com") return Response.json({ tree, truncated: false });
+    const file = url.pathname.split(`/${commit}/`)[1];
+    assert.ok(files.has(file), `Unexpected fixture path: ${file}`);
+    return new Response(files.get(file));
+  });
+  const args = { repository: source.repository, commit, path: "skills/demo-a", licensePath: "LICENSE.txt" };
+  const result = await runDiscovery({
+    sourcesDocument: sourcesDocument(source), catalog: { skills: [] }, date: DATE,
+    provider: {
+      resolveRef: async () => ({ commit }),
+      getTree: async () => tree,
+      getLicenseFingerprint: async ({ path }) => ({
+        path, exists: true, detectedSpdx: "Apache-2.0",
+        evidenceHash: sha256(files.get(path)), effectiveHash: sha256(path)
+      }),
+      readSnapshot: readSkillSnapshot
+    }
+  });
+  assert.equal(result.candidates[0].proposedSkill.license.path, "skills/demo-a/LICENSE.txt");
+  const rootLicense = await readSkillSnapshot({ ...args, licenseScope: "repository-root" });
+  assert.equal(rootLicense.license.path, "LICENSE.txt");
+  assert.equal(rootLicense.license.text, files.get("LICENSE.txt"));
 });
 
 test("discovery skips content-identical changes after a new commit", async () => {

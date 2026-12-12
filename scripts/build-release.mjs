@@ -5,6 +5,7 @@ import crypto from "node:crypto";
 import { ROOT, readJson, canonicalJson } from "./lib/repository.mjs";
 import { validateRepository } from "./lib/validation.mjs";
 import { buildSnapshot } from "./lib/snapshot.mjs";
+import { packIconFiles } from "./lib/pack-icons.mjs";
 
 function parseArgs(argv) {
   const options = { expectTag: null, baseCommit: null };
@@ -34,6 +35,7 @@ if (!validation.ok) {
 }
 
 const { catalog, packs, snapshot } = validation.documents;
+const iconFiles = packIconFiles(ROOT, packs.packs);
 if (options.expectTag) {
   const tagVersion = options.expectTag.replace(/^v/, "");
   if (tagVersion !== catalog.catalogVersion) {
@@ -60,7 +62,8 @@ const files = [
   "schemas/discovery-sources.schema.json",
   "schemas/candidates.schema.json",
   "README.md",
-  "LICENSE"
+  "LICENSE",
+  ...iconFiles
 ];
 
 for (const relativePath of files.sort()) {
