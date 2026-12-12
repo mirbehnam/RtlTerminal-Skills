@@ -1,10 +1,10 @@
 {
   "$schema": "./schemas/snapshot.schema.json",
   "schemaVersion": 2,
-  "snapshotVersion": "0.3.1",
+  "snapshotVersion": "0.4.0",
   "catalogId": "rtl-terminal-skills",
-  "catalogVersion": "0.3.1",
-  "catalogUpdatedAt": "2026-12-09",
+  "catalogVersion": "0.4.0",
+  "catalogUpdatedAt": "2026-12-12",
   "base": {
     "kind": "branch",
     "repository": "https://github.com/mirbehnam/RtlTerminal-Skills",
@@ -15,8 +15,8 @@
   "files": [
     {
       "path": "catalog.json",
-      "bytes": 384749,
-      "sha256": "sha256:bd1d9dc9e4460c345aa75afb679feb2970526dd8951aad6344093a208b05ad94"
+      "bytes": 434419,
+      "sha256": "sha256:6d6b520f0205b2ed12beab378090ee3015359eda968b405790e9cedc65bb24aa"
     },
     {
       "path": "categories.json",
@@ -35,8 +35,8 @@
     },
     {
       "path": "schemas/catalog.schema.json",
-      "bytes": 29942,
-      "sha256": "sha256:e4dbc72606ccc8947b0325bc65d1d2d04b3e391f872b8ab254c2253f2fcaf3d7"
+      "bytes": 33616,
+      "sha256": "sha256:27bbb7af36fc6b9ea6c77fdee92a865844cf5cabd3bfcbc679e3b6a8bfe12a45"
     },
     {
       "path": "schemas/categories.schema.json",
@@ -69,5 +69,5 @@
       "sha256": "sha256:b4eafba7feb3c3369ab26992ec1c3bc00ce2df551e68d8f66413866d9b173481"
     }
   ],
-  "contentId": "sha256:df3f992a38bd39455de19d1152349e51d3ba5f84978d3f8eadb7aad031edfe05"
+  "contentId": "sha256:a2e8d813a76f6aeba2366a6d19e6ba6101cc7ff8be842236a5914e886805bfb0"
 }

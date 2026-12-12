@@ -1,0 +1,341 @@
+{
+  "catalog": {
+    "$schema": "./schemas/catalog.schema.json",
+    "schemaVersion": 2,
+    "catalogVersion": "2.7.9",
+    "id": "rtl-terminal-skills",
+    "name": "RTL Terminal Skills",
+    "description": "An open, decentralized catalog of Agent Skills for RTL Terminal and other AI agents.",
+    "maintainer": {
+      "name": "mirbehnam",
+      "url": "https://github.com/mirbehnam"
+    },
+    "homepage": "https://github.com/mirbehnam/RtlTerminal-Skills",
+    "repository": "https://github.com/mirbehnam/RtlTerminal-Skills",
+    "license": "MIT",
+    "updatedAt": "2026-12-09",
+    "skills": []
+  },
+  "sources": {
+    "$schema": "./schemas/sources.schema.json",
+    "schemaVersion": 2,
+    "updatedAt": "2026-12-09",
+    "sources": [
+      {
+        "id": "rtl-terminal-skills",
+        "name": "RTL Terminal Skills",
+        "description": "The canonical static catalog maintained by this repository. It is the only source enabled by default.",
+        "publisher": {
+          "name": "mirbehnam",
+          "url": "https://github.com/mirbehnam"
+        },
+        "repository": "https://github.com/mirbehnam/RtlTerminal-Skills",
+        "catalogUrl": "https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/main/catalog.json",
+        "catalogFormat": "rtl-terminal-catalog-v2",
+        "providerType": "native",
+        "documentationUrl": "https://github.com/mirbehnam/RtlTerminal-Skills/blob/main/docs/CATALOG-SPECIFICATION.md",
+        "license": {
+          "spdx": "MIT",
+          "status": "declared",
+          "url": "https://github.com/mirbehnam/RtlTerminal-Skills/blob/main/LICENSE",
+          "notes": "The MIT license covers this repository's code and original catalog metadata. External skills retain their own upstream licenses."
+        },
+        "defaultEnabled": true,
+        "schemaCompatibility": {
+          "status": "native",
+          "schemaVersion": "2",
+          "notes": "Native schema documented in schemas/catalog.schema.json."
+        },
+        "refreshPolicy": {
+          "mode": "daily",
+          "maxAgeHours": 24,
+          "timeoutMs": 15000,
+          "maxBytes": 5242880
+        },
+        "usableAs": "native",
+        "capabilities": {
+          "hasSkillContent": true,
+          "hasPinnedRevisions": true,
+          "hasLicenseMetadata": true,
+          "hasDependencyMetadata": true,
+          "canResolveInstall": true
+        },
+        "priority": 10,
+        "status": "active",
+        "reportedCatalogVersion": "0.3.0",
+        "verification": {
+          "status": "self",
+          "checkedAt": "2026-12-09",
+          "httpStatus": 200,
+          "commit": null,
+          "notes": "Self-referential source. The raw catalog URL returned HTTP 200 on 2026-12-09. The publication commit changes on every catalog update and is therefore not stored here."
+        },
+        "securityConstraints": {
+          "catalogMetadataOnly": true,
+          "mayExecuteCode": false,
+          "mayEnableOtherSources": false,
+          "enablingIsNotTrust": true
+        },
+        "notes": "Static file intended for raw.githubusercontent.com and GitHub Releases. No API key or backend is required."
+      },
+      {
+        "id": "agent-skill-exchange",
+        "name": "Agent Skill Exchange",
+        "description": "A curated community index distributed as a single JSON file and organized into categories and industry collections.",
+        "publisher": {
+          "name": "Agent Skill Exchange",
+          "url": "https://github.com/agentskillexchange"
+        },
+        "repository": "https://github.com/agentskillexchange/skills",
+        "catalogUrl": "https://raw.githubusercontent.com/agentskillexchange/skills/main/skills.json",
+        "catalogFormat": "custom-json",
+        "providerType": "json-adapter",
+        "documentationUrl": "https://github.com/agentskillexchange/skills",
+        "license": {
+          "spdx": "MIT",
+          "status": "declared",
+          "url": "https://github.com/agentskillexchange/skills/blob/c0f9589c3620bef5ab81ece1ff900b7eeb5fd36a/LICENSE",
+          "notes": "The repository is MIT-licensed. Listed skills may not be bundled in the repository and retain their own upstream licenses."
+        },
+        "defaultEnabled": false,
+        "schemaCompatibility": {
+          "status": "adapter-required",
+          "schemaVersion": "2.0",
+          "notes": "Catalog shape is {version,total,generated,skills[]} with fields such as slug, source_url and verification. Normalization is required."
+        },
+        "refreshPolicy": {
+          "mode": "daily",
+          "maxAgeHours": 24,
+          "timeoutMs": 15000,
+          "maxBytes": 5242880
+        },
+        "usableAs": "reference-only",
+        "capabilities": {
+          "hasSkillContent": false,
+          "hasPinnedRevisions": false,
+          "hasLicenseMetadata": false,
+          "hasDependencyMetadata": false,
+          "canResolveInstall": false
+        },
+        "priority": 30,
+        "status": "active",
+        "reportedCatalogVersion": "2.0",
+        "verification": {
+          "status": "verified",
+          "checkedAt": "2026-12-09",
+          "httpStatus": 200,
+          "commit": "c0f9589c3620bef5ab81ece1ff900b7eeb5fd36a",
+          "notes": "Raw catalog returned HTTP 200 on 2026-12-09. Catalog size was about 2.32 MB."
+        },
+        "securityConstraints": {
+          "catalogMetadataOnly": true,
+          "mayExecuteCode": false,
+          "mayEnableOtherSources": false,
+          "enablingIsNotTrust": true
+        },
+        "notes": "Many entries describe external projects through source_url rather than bundling skill content. Resolution must use the declared upstream source."
+      },
+      {
+        "id": "voltagent-awesome-agent-skills",
+        "name": "VoltAgent Awesome Agent Skills",
+        "description": "A hand-curated awesome list of official and community Agent Skills, distributed as a Markdown document.",
+        "publisher": {
+          "name": "VoltAgent",
+          "url": "https://github.com/VoltAgent"
+        },
+        "repository": "https://github.com/VoltAgent/awesome-agent-skills",
+        "catalogUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-agent-skills/main/README.md",
+        "catalogFormat": "markdown-awesome-list",
+        "providerType": "markdown-adapter",
+        "documentationUrl": "https://github.com/VoltAgent/awesome-agent-skills",
+        "license": {
+          "spdx": "MIT",
+          "status": "declared",
+          "url": "https://github.com/VoltAgent/awesome-agent-skills/blob/6a3d3a40155deeb34eaa7787d2f960e67171fbc3/LICENSE",
+          "notes": "The list is MIT-licensed. Each linked skill retains its own upstream license."
+        },
+        "defaultEnabled": false,
+        "schemaCompatibility": {
+          "status": "unknown",
+          "schemaVersion": null,
+          "notes": "Markdown list only. A Markdown adapter must parse headings and links; no per-skill metadata or pinned revisions are provided by the source."
+        },
+        "refreshPolicy": {
+          "mode": "weekly",
+          "maxAgeHours": 168,
+          "timeoutMs": 15000,
+          "maxBytes": 2097152
+        },
+        "usableAs": "reference-only",
+        "capabilities": {
+          "hasSkillContent": false,
+          "hasPinnedRevisions": false,
+          "hasLicenseMetadata": false,
+          "hasDependencyMetadata": false,
+          "canResolveInstall": false
+        },
+        "priority": 50,
+        "status": "active",
+        "reportedCatalogVersion": null,
+        "verification": {
+          "status": "verified",
+          "checkedAt": "2026-12-09",
+          "httpStatus": 200,
+          "commit": "6a3d3a40155deeb34eaa7787d2f960e67171fbc3",
+          "notes": "README returned HTTP 200 on 2026-12-09 and was about 253 KB."
+        },
+        "securityConstraints": {
+          "catalogMetadataOnly": true,
+          "mayExecuteCode": false,
+          "mayEnableOtherSources": false,
+          "enablingIsNotTrust": true
+        },
+        "notes": "Discovery-only Markdown list. Linked repositories must be resolved and evaluated independently; absence of metadata is not evidence of safety."
+      }
+    ]
+  },
+  "categories": {
+    "$schema": "./schemas/categories.schema.json",
+    "schemaVersion": 1,
+    "updatedAt": "2026-12-09",
+    "categories": [
+      {
+        "id": "development",
+        "name": "Development",
+        "description": "General software engineering workflows, implementation patterns and project scaffolding.",
+        "icon": "code-2",
+        "order": 1,
+        "aliases": [
+          "coding",
+          "software-development"
+        ]
+      },
+      {
+        "id": "ui-ux-design",
+        "name": "UI & UX Design",
+        "description": "Interface design, visual direction, typography, themes and user experience guidance.",
+        "icon": "layout-template",
+        "order": 3,
+        "aliases": [
+          "design",
+          "ux"
+        ]
+      },
+      {
+        "id": "desktop-automation",
+        "name": "Desktop Automation",
+        "description": "Controlling native desktop applications, windows and accessibility surfaces.",
+        "icon": "monitor",
+        "order": 6,
+        "aliases": [
+          "computer-use",
+          "gui-automation"
+        ]
+      },
+      {
+        "id": "documents-pdf",
+        "name": "Documents & PDF",
+        "description": "Reading, creating, converting and validating document formats, with an emphasis on PDF.",
+        "icon": "file-text",
+        "order": 7,
+        "aliases": [
+          "documents",
+          "pdf"
+        ]
+      },
+      {
+        "id": "office-productivity",
+        "name": "Office & Productivity",
+        "description": "Word, presentation, spreadsheet and office-format workflows for everyday knowledge work.",
+        "icon": "briefcase",
+        "order": 8,
+        "aliases": [
+          "office",
+          "productivity"
+        ]
+      },
+      {
+        "id": "image-processing",
+        "name": "Image Processing",
+        "description": "Generating, editing and composing images, posters, generative art and visual assets.",
+        "icon": "image",
+        "order": 10,
+        "aliases": [
+          "graphics",
+          "images"
+        ]
+      },
+      {
+        "id": "video-multimedia",
+        "name": "Video & Multimedia",
+        "description": "Producing, editing and rendering video, motion graphics and mixed media.",
+        "icon": "clapperboard",
+        "order": 12,
+        "aliases": [
+          "motion-graphics",
+          "video"
+        ]
+      },
+      {
+        "id": "agent-development",
+        "name": "Agent Development",
+        "description": "Building skills, MCP servers, agent integrations and reusable agent capabilities.",
+        "icon": "bot",
+        "order": 19,
+        "aliases": [
+          "agents",
+          "mcp"
+        ]
+      }
+    ]
+  },
+  "packs": {
+    "$schema": "./schemas/packs.schema.json",
+    "schemaVersion": 1,
+    "packsVersion": "0.1.0",
+    "updatedAt": "2026-12-09",
+    "packs": [
+      {
+        "id": "ai-agent-developer",
+        "name": "AI Agent Developer",
+        "description": "Build MCP servers and author reusable Agent Skills with structured guidance and evaluation workflows.",
+        "category": "agent-development",
+        "icon": "bot",
+        "order": 3,
+        "featured": true,
+        "audience": "Engineers extending agents with tools, servers and reusable capabilities.",
+        "skills": [],
+        "notes": "The Claude API reference is not included in this release because its upstream frontmatter exceeds the Agent Skills description limit."
+      },
+      {
+        "id": "document-processing",
+        "name": "Document Processing",
+        "description": "Create, read, convert and validate PDF, Word, PowerPoint and spreadsheet deliverables.",
+        "category": "documents-pdf",
+        "icon": "files",
+        "order": 4,
+        "featured": true,
+        "audience": "Knowledge workers and teams producing polished office documents.",
+        "skills": [],
+        "notes": "PDF, DOCX, PPTX and XLSX workflows typically require Python, Node.js, LibreOffice and Poppler. Review the dependency lists before use."
+      }
+    ]
+  },
+  "agent": {
+    "id": "claude-code",
+    "status": "compatible",
+    "agentVersion": null,
+    "environment": null,
+    "verifiedAt": null,
+    "evidenceUrl": null,
+    "notes": null
+  },
+  "dependency": {
+    "id": "node-package/docx",
+    "registryId": null,
+    "name": "docx",
+    "versionConstraint": null,
+    "environments": [],
+    "notes": null
+  }
+}

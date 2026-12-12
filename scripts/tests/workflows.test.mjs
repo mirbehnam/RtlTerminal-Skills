@@ -105,6 +105,8 @@ test("batch promotion workflow consumes discovery candidates and creates a draft
 
 test("automation validation checks out the exact remote commit", () => {
   const { document } = loadWorkflow("validate-automation.yml");
+  assert.ok(document.on.workflow_run.workflows.includes("Batch promotion review"));
+  assert.ok(document.jobs.validate.strategy.matrix.branch.includes("automation/catalog-batch"));
   const resolve = runText(document, "Resolve branch head");
   assert.match(resolve, /git ls-remote --heads/);
   assert.match(resolve, /set -euo pipefail/);

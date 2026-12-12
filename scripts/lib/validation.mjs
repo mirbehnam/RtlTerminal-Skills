@@ -1,3 +1,4 @@
+import { localIssue, reviewErrors } from "./local-mode.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
@@ -132,6 +133,8 @@ function validateCatalogDocument(catalog, documents, packageVersion) {
   let featuredCount = 0;
   for (const skill of catalog.skills || []) {
     const pointer = `/skills/${skill.id}`;
+    const localError = localIssue(skill, documents.localReviews, skill.status === "active");
+    if (localError) issues.push(issue("skill.localMode", file, localError, pointer));
     if (skillIds.has(skill.id)) {
       issues.push(issue("skill.id.duplicate", file, `Duplicate skill id: ${skill.id}`, pointer));
     }
@@ -1004,6 +1007,12 @@ function validateCandidatesDocument(candidateFile, documents) {
   const catalogSkills = new Map((documents.catalog?.skills || []).map((skill) => [skill.id, skill]));
   for (const candidate of candidateFile.candidates || []) {
     const pointer = `/candidates/${candidate.candidateId}`;
+    const proposed = candidate.proposedSkill;
+    if (proposed) {
+      const pending = candidate.status === "pending" && proposed.status === "active";
+      const error = localIssue(proposed, documents.localReviews, pending);
+      if (error) issues.push(issue("candidate.localMode", file, error, pointer));
+    }
     if (candidate.sourceId !== sourceIdFromRepository(candidate.source?.repository)) {
       issues.push(issue("candidate.sourceId", file, "candidate.sourceId does not match the source repository.", pointer));
     }
@@ -1171,6 +1180,9 @@ function validateFormatting(root, documents) {
 
 export function validateDocuments(documents, schemas, options = {}) {
   const issues = [...validateSchemaDocuments(schemas, documents)];
+  for (const message of reviewErrors(documents.localReviews)) {
+    issues.push(issue("local.review", DATA_FILES.localReviews, message));
+  }
   const catalog = documents.catalog;
   if (catalog) issues.push(...validateCatalogDocument(catalog, documents, options.packageVersion));
   if (documents.categories) issues.push(...validateCategoriesDocument(documents.categories, documents));

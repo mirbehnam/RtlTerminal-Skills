@@ -6,6 +6,7 @@ export const ROOT = path.resolve(fileURLToPath(new URL("../..", import.meta.url)
 
 export const DATA_FILES = {
   catalog: "catalog.json",
+  localReviews: "local-reviews.json",
   categories: "categories.json",
   sources: "sources.json",
   packs: "packs.json",

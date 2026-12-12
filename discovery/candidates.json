@@ -226,6 +226,38 @@
           "revisionId": "c82f95bc9d46711013adb11f692bcd915f559ce0",
           "contentId": "sha256:6d4acf5eb5ccf2d01668d202730f88405fd0b40ba1cb9826fa957a5ba4592b91",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "free",
+          "localOnly": true,
+          "freeCapabilities": [
+            "Draft updates and FAQs from user-provided local notes."
+          ],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [
+            "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
+          ],
+          "paidFallback": false,
+          "automaticTransmission": false,
+          "requiresAccount": false,
+          "requiresApiKey": false,
+          "evidence": {
+            "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+            "contentId": "sha256:6d4acf5eb5ccf2d01668d202730f88405fd0b40ba1cb9826fa957a5ba4592b91",
+            "sources": [
+              "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/internal-comms/SKILL.md"
+            ],
+            "finding": "Draft updates and FAQs from user-provided local notes."
+          }
         }
       },
       "changes": {
@@ -540,6 +572,62 @@
           "revisionId": "c82f95bc9d46711013adb11f692bcd915f559ce0",
           "contentId": "sha256:66ca78911eb674a6fe8beef0018659d8e0e6da2f02acc1366bfadc4795a7d15e",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "free",
+          "localOnly": true,
+          "freeCapabilities": [
+            "Compose and validate GIFs on disk without uploading to Slack."
+          ],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [
+            "runtime/python",
+            "python-package/pillow",
+            "python-package/imageio",
+            "python-package/numpy"
+          ],
+          "reviewedTools": [
+            {
+              "id": "runtime/python",
+              "version": null
+            },
+            {
+              "id": "python-package/pillow",
+              "version": null
+            },
+            {
+              "id": "python-package/imageio",
+              "version": null
+            },
+            {
+              "id": "python-package/numpy",
+              "version": null
+            }
+          ],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [
+            "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure."
+          ],
+          "paidFallback": false,
+          "automaticTransmission": false,
+          "requiresAccount": false,
+          "requiresApiKey": false,
+          "evidence": {
+            "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+            "contentId": "sha256:66ca78911eb674a6fe8beef0018659d8e0e6da2f02acc1366bfadc4795a7d15e",
+            "sources": [
+              "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/slack-gif-creator/SKILL.md",
+              "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/slack-gif-creator/core/gif_builder.py",
+              "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/slack-gif-creator/core/validators.py"
+            ],
+            "finding": "Compose and validate GIFs on disk without uploading to Slack."
+          }
         }
       },
       "changes": {
@@ -829,6 +917,32 @@
           "revisionId": "01015863d3798c5f01d295dfacb0c91375573785",
           "contentId": "sha256:b7ee36df73ff454c2e6522af7d190379c5682d5070dce8cd31aa955c33618fbd",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "01015863d3798c5f01d295dfacb0c91375573785",
+            "contentId": "sha256:b7ee36df73ff454c2e6522af7d190379c5682d5070dce8cd31aa955c33618fbd",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -1112,6 +1226,32 @@
           "revisionId": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
           "contentId": "sha256:b7ee36df73ff454c2e6522af7d190379c5682d5070dce8cd31aa955c33618fbd",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+            "contentId": "sha256:b7ee36df73ff454c2e6522af7d190379c5682d5070dce8cd31aa955c33618fbd",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -1186,7 +1326,7 @@
     {
       "candidateId": "new-skill:heygen-com/hyperframes/figma:18d67e145a3e8f28a039adb074d2030055fda88a",
       "kind": "new-skill",
-      "status": "pending",
+      "status": "blocked",
       "logicalId": "heygen-com/hyperframes/figma",
       "sourceId": "github:heygen-com/hyperframes",
       "sourcePath": "skills/figma",
@@ -1394,6 +1534,36 @@
           "revisionId": "18d67e145a3e8f28a039adb074d2030055fda88a",
           "contentId": "sha256:b7ee36df73ff454c2e6522af7d190379c5682d5070dce8cd31aa955c33618fbd",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "hybrid",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [
+            "Figma REST tokens and connector access"
+          ],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": true,
+          "requiresApiKey": true,
+          "evidence": {
+            "commit": "18d67e145a3e8f28a039adb074d2030055fda88a",
+            "contentId": "sha256:b7ee36df73ff454c2e6522af7d190379c5682d5070dce8cd31aa955c33618fbd",
+            "sources": [
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/skills/figma/SKILL.md"
+            ],
+            "finding": "The documented import requires a Figma token. A local render after import does not make the import independent."
+          }
         }
       },
       "changes": {
@@ -1461,12 +1631,14 @@
       "supersedes": [
         "new-skill:heygen-com/hyperframes/figma:221e7ce5fe2a79fe3d23cfb86aac122c4f796a07"
       ],
-      "blockers": [],
+      "blockers": [
+        "Free Local Mode: The documented import requires a Figma token. A local render after import does not make the import independent."
+      ],
       "reasons": [
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-11",
+      "updatedAt": "2026-12-12",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -1685,6 +1857,32 @@
           "revisionId": "221e7ce5fe2a79fe3d23cfb86aac122c4f796a07",
           "contentId": "sha256:b7ee36df73ff454c2e6522af7d190379c5682d5070dce8cd31aa955c33618fbd",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "221e7ce5fe2a79fe3d23cfb86aac122c4f796a07",
+            "contentId": "sha256:b7ee36df73ff454c2e6522af7d190379c5682d5070dce8cd31aa955c33618fbd",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -1981,6 +2179,32 @@
           "revisionId": "66c4118583958f660fcbf54098413536b321afd7",
           "contentId": "sha256:b7ee36df73ff454c2e6522af7d190379c5682d5070dce8cd31aa955c33618fbd",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "66c4118583958f660fcbf54098413536b321afd7",
+            "contentId": "sha256:b7ee36df73ff454c2e6522af7d190379c5682d5070dce8cd31aa955c33618fbd",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -2264,6 +2488,32 @@
           "revisionId": "8c3a2924c43177a44e3c64f43105db24b9f66cb1",
           "contentId": "sha256:b7ee36df73ff454c2e6522af7d190379c5682d5070dce8cd31aa955c33618fbd",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "8c3a2924c43177a44e3c64f43105db24b9f66cb1",
+            "contentId": "sha256:b7ee36df73ff454c2e6522af7d190379c5682d5070dce8cd31aa955c33618fbd",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -3181,6 +3431,32 @@
           "revisionId": "01015863d3798c5f01d295dfacb0c91375573785",
           "contentId": "sha256:4d8403279547ca0dc293e78ab28b8cc7fc9e3014bc392aea60d52dd54e26e0b4",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "01015863d3798c5f01d295dfacb0c91375573785",
+            "contentId": "sha256:4d8403279547ca0dc293e78ab28b8cc7fc9e3014bc392aea60d52dd54e26e0b4",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -4117,6 +4393,32 @@
           "revisionId": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
           "contentId": "sha256:4d8403279547ca0dc293e78ab28b8cc7fc9e3014bc392aea60d52dd54e26e0b4",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+            "contentId": "sha256:4d8403279547ca0dc293e78ab28b8cc7fc9e3014bc392aea60d52dd54e26e0b4",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -5052,6 +5354,79 @@
           "revisionId": "18d67e145a3e8f28a039adb074d2030055fda88a",
           "contentId": "sha256:4d8403279547ca0dc293e78ab28b8cc7fc9e3014bc392aea60d52dd54e26e0b4",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "hybrid",
+          "localOnly": true,
+          "freeCapabilities": [
+            "Recreate locally supplied frames as editable HTML compositions."
+          ],
+          "excludedCloudCapabilities": [
+            "HeyGen account services and credit-funded generation",
+            "Cloud rendering, uploads and sharing",
+            "Usage reporting and background updates"
+          ],
+          "localDependencies": [
+            "runtime/node",
+            "cli/hyperframes",
+            "system-tool/ffmpeg",
+            "system-tool/ffprobe",
+            "system-tool/chromium"
+          ],
+          "reviewedTools": [
+            {
+              "id": "runtime/node",
+              "version": null
+            },
+            {
+              "id": "cli/hyperframes",
+              "version": "0.10.36"
+            },
+            {
+              "id": "system-tool/ffmpeg",
+              "version": null
+            },
+            {
+              "id": "system-tool/ffprobe",
+              "version": null
+            },
+            {
+              "id": "system-tool/chromium",
+              "version": null
+            }
+          ],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [
+            "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+            "Use the installed HyperFrames CLI matching the reviewed commit. Use a fresh home and empty HYPERFRAMES_CONFIG_DIR without credentials, project .env or inherited provider settings.",
+            "Set HYPERFRAMES_NO_TELEMETRY=1, DO_NOT_TRACK=1, HYPERFRAMES_NO_UPDATE_CHECK=1 and HYPERFRAMES_NO_OPTIONAL_INSTALL=1 before launch. Decline usage notes. Never invoke events, feedback, plugin bootstrap or floating npx.",
+            "Use pre-rendered local inputs and hyperframes render for comparison. Never execute imported project installers."
+          ],
+          "paidFallback": false,
+          "automaticTransmission": false,
+          "requiresAccount": false,
+          "requiresApiKey": false,
+          "evidence": {
+            "commit": "18d67e145a3e8f28a039adb074d2030055fda88a",
+            "contentId": "sha256:4d8403279547ca0dc293e78ab28b8cc7fc9e3014bc392aea60d52dd54e26e0b4",
+            "sources": [
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/skills/remotion-to-hyperframes/SKILL.md",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/docs/packages/cli.mdx",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/cli.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/telemetry/policy.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/media-use/lib/telemetry-opt-out.mjs",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/utils/updateCheck.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/commands/render.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/package.json"
+            ],
+            "finding": "Use pre-rendered local inputs and hyperframes render for comparison. Never execute imported project installers."
+          }
         }
       },
       "changes": {
@@ -5996,6 +6371,32 @@
           "revisionId": "221e7ce5fe2a79fe3d23cfb86aac122c4f796a07",
           "contentId": "sha256:4d8403279547ca0dc293e78ab28b8cc7fc9e3014bc392aea60d52dd54e26e0b4",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "221e7ce5fe2a79fe3d23cfb86aac122c4f796a07",
+            "contentId": "sha256:4d8403279547ca0dc293e78ab28b8cc7fc9e3014bc392aea60d52dd54e26e0b4",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -6945,6 +7346,32 @@
           "revisionId": "66c4118583958f660fcbf54098413536b321afd7",
           "contentId": "sha256:4d8403279547ca0dc293e78ab28b8cc7fc9e3014bc392aea60d52dd54e26e0b4",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "66c4118583958f660fcbf54098413536b321afd7",
+            "contentId": "sha256:4d8403279547ca0dc293e78ab28b8cc7fc9e3014bc392aea60d52dd54e26e0b4",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -7881,6 +8308,32 @@
           "revisionId": "8c3a2924c43177a44e3c64f43105db24b9f66cb1",
           "contentId": "sha256:4d8403279547ca0dc293e78ab28b8cc7fc9e3014bc392aea60d52dd54e26e0b4",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "8c3a2924c43177a44e3c64f43105db24b9f66cb1",
+            "contentId": "sha256:4d8403279547ca0dc293e78ab28b8cc7fc9e3014bc392aea60d52dd54e26e0b4",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -8153,6 +8606,32 @@
           "revisionId": "01015863d3798c5f01d295dfacb0c91375573785",
           "contentId": "sha256:9b099212c837ca9da499146793c96dae7be04d2f8391f0e8828414b39e999338",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "01015863d3798c5f01d295dfacb0c91375573785",
+            "contentId": "sha256:9b099212c837ca9da499146793c96dae7be04d2f8391f0e8828414b39e999338",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -8444,6 +8923,32 @@
           "revisionId": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
           "contentId": "sha256:9b099212c837ca9da499146793c96dae7be04d2f8391f0e8828414b39e999338",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+            "contentId": "sha256:9b099212c837ca9da499146793c96dae7be04d2f8391f0e8828414b39e999338",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -8518,7 +9023,7 @@
     {
       "candidateId": "new-skill:heygen-com/hyperframes/reverse-any-video:18d67e145a3e8f28a039adb074d2030055fda88a",
       "kind": "new-skill",
-      "status": "pending",
+      "status": "blocked",
       "logicalId": "heygen-com/hyperframes/reverse-any-video",
       "sourceId": "github:heygen-com/hyperframes",
       "sourcePath": "skills/reverse-any-video",
@@ -8734,6 +9239,36 @@
           "revisionId": "18d67e145a3e8f28a039adb074d2030055fda88a",
           "contentId": "sha256:20c51efdd2b790580d585fec870f10b5d8dc241d839c0d05bb2484f795d3f0db",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "paid",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [
+            "HyperFrames Pro plan check and hosted workflow"
+          ],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": true,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "18d67e145a3e8f28a039adb074d2030055fda88a",
+            "contentId": "sha256:20c51efdd2b790580d585fec870f10b5d8dc241d839c0d05bb2484f795d3f0db",
+            "sources": [
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/skills/reverse-any-video/SKILL.md"
+            ],
+            "finding": "The upstream workflow requires a server-side Pro entitlement check."
+          }
         }
       },
       "changes": {
@@ -8801,12 +9336,14 @@
       "supersedes": [
         "new-skill:heygen-com/hyperframes/reverse-any-video:221e7ce5fe2a79fe3d23cfb86aac122c4f796a07"
       ],
-      "blockers": [],
+      "blockers": [
+        "Free Local Mode: The upstream workflow requires a server-side Pro entitlement check."
+      ],
       "reasons": [
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-11",
+      "updatedAt": "2026-12-12",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -9033,6 +9570,32 @@
           "revisionId": "221e7ce5fe2a79fe3d23cfb86aac122c4f796a07",
           "contentId": "sha256:20c51efdd2b790580d585fec870f10b5d8dc241d839c0d05bb2484f795d3f0db",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "221e7ce5fe2a79fe3d23cfb86aac122c4f796a07",
+            "contentId": "sha256:20c51efdd2b790580d585fec870f10b5d8dc241d839c0d05bb2484f795d3f0db",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -9337,6 +9900,32 @@
           "revisionId": "66c4118583958f660fcbf54098413536b321afd7",
           "contentId": "sha256:9b099212c837ca9da499146793c96dae7be04d2f8391f0e8828414b39e999338",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "66c4118583958f660fcbf54098413536b321afd7",
+            "contentId": "sha256:9b099212c837ca9da499146793c96dae7be04d2f8391f0e8828414b39e999338",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -9628,6 +10217,32 @@
           "revisionId": "8c3a2924c43177a44e3c64f43105db24b9f66cb1",
           "contentId": "sha256:9b099212c837ca9da499146793c96dae7be04d2f8391f0e8828414b39e999338",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "8c3a2924c43177a44e3c64f43105db24b9f66cb1",
+            "contentId": "sha256:9b099212c837ca9da499146793c96dae7be04d2f8391f0e8828414b39e999338",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -9871,6 +10486,32 @@
           "revisionId": "01015863d3798c5f01d295dfacb0c91375573785",
           "contentId": "sha256:662943c30a23557fed581684bbcd1e3289f36a7de1f7c12d2ffb23f1f00dd793",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "01015863d3798c5f01d295dfacb0c91375573785",
+            "contentId": "sha256:662943c30a23557fed581684bbcd1e3289f36a7de1f7c12d2ffb23f1f00dd793",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -10133,6 +10774,32 @@
           "revisionId": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
           "contentId": "sha256:662943c30a23557fed581684bbcd1e3289f36a7de1f7c12d2ffb23f1f00dd793",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+            "contentId": "sha256:662943c30a23557fed581684bbcd1e3289f36a7de1f7c12d2ffb23f1f00dd793",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -10394,6 +11061,64 @@
           "revisionId": "18d67e145a3e8f28a039adb074d2030055fda88a",
           "contentId": "sha256:662943c30a23557fed581684bbcd1e3289f36a7de1f7c12d2ffb23f1f00dd793",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "hybrid",
+          "localOnly": true,
+          "freeCapabilities": [
+            "Author offline HTML slides with local assets."
+          ],
+          "excludedCloudCapabilities": [
+            "HeyGen account services and credit-funded generation",
+            "Cloud rendering, uploads and sharing",
+            "Usage reporting and background updates"
+          ],
+          "localDependencies": [
+            "runtime/node",
+            "cli/hyperframes"
+          ],
+          "reviewedTools": [
+            {
+              "id": "runtime/node",
+              "version": null
+            },
+            {
+              "id": "cli/hyperframes",
+              "version": "0.10.36"
+            }
+          ],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [
+            "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+            "Use the installed HyperFrames CLI matching the reviewed commit. Use a fresh home and empty HYPERFRAMES_CONFIG_DIR without credentials, project .env or inherited provider settings.",
+            "Set HYPERFRAMES_NO_TELEMETRY=1, DO_NOT_TRACK=1, HYPERFRAMES_NO_UPDATE_CHECK=1 and HYPERFRAMES_NO_OPTIONAL_INSTALL=1 before launch. Decline usage notes. Never invoke events, feedback, plugin bootstrap or floating npx.",
+            "Lint slide markup with hyperframes lint. View in a local browser only. Exclude publishing and sharing."
+          ],
+          "paidFallback": false,
+          "automaticTransmission": false,
+          "requiresAccount": false,
+          "requiresApiKey": false,
+          "evidence": {
+            "commit": "18d67e145a3e8f28a039adb074d2030055fda88a",
+            "contentId": "sha256:662943c30a23557fed581684bbcd1e3289f36a7de1f7c12d2ffb23f1f00dd793",
+            "sources": [
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/skills/slideshow/SKILL.md",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/docs/packages/cli.mdx",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/cli.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/telemetry/policy.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/media-use/lib/telemetry-opt-out.mjs",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/utils/updateCheck.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/commands/lint.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/package.json"
+            ],
+            "finding": "Lint slide markup with hyperframes lint. View in a local browser only. Exclude publishing and sharing."
+          }
         }
       },
       "changes": {
@@ -10664,6 +11389,32 @@
           "revisionId": "221e7ce5fe2a79fe3d23cfb86aac122c4f796a07",
           "contentId": "sha256:662943c30a23557fed581684bbcd1e3289f36a7de1f7c12d2ffb23f1f00dd793",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "221e7ce5fe2a79fe3d23cfb86aac122c4f796a07",
+            "contentId": "sha256:662943c30a23557fed581684bbcd1e3289f36a7de1f7c12d2ffb23f1f00dd793",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -10939,6 +11690,32 @@
           "revisionId": "66c4118583958f660fcbf54098413536b321afd7",
           "contentId": "sha256:662943c30a23557fed581684bbcd1e3289f36a7de1f7c12d2ffb23f1f00dd793",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "66c4118583958f660fcbf54098413536b321afd7",
+            "contentId": "sha256:662943c30a23557fed581684bbcd1e3289f36a7de1f7c12d2ffb23f1f00dd793",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -11201,6 +11978,32 @@
           "revisionId": "8c3a2924c43177a44e3c64f43105db24b9f66cb1",
           "contentId": "sha256:662943c30a23557fed581684bbcd1e3289f36a7de1f7c12d2ffb23f1f00dd793",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "8c3a2924c43177a44e3c64f43105db24b9f66cb1",
+            "contentId": "sha256:662943c30a23557fed581684bbcd1e3289f36a7de1f7c12d2ffb23f1f00dd793",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -11447,6 +12250,32 @@
           "revisionId": "01015863d3798c5f01d295dfacb0c91375573785",
           "contentId": "sha256:61d436ee16c243dfaa086d5135ef4807796d937bc231e7917913b1e9ab4d3b3f",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "01015863d3798c5f01d295dfacb0c91375573785",
+            "contentId": "sha256:61d436ee16c243dfaa086d5135ef4807796d937bc231e7917913b1e9ab4d3b3f",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -11712,6 +12541,32 @@
           "revisionId": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
           "contentId": "sha256:61d436ee16c243dfaa086d5135ef4807796d937bc231e7917913b1e9ab4d3b3f",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+            "contentId": "sha256:61d436ee16c243dfaa086d5135ef4807796d937bc231e7917913b1e9ab4d3b3f",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -11786,7 +12641,7 @@
     {
       "candidateId": "new-skill:heygen-com/hyperframes/style-sampling:18d67e145a3e8f28a039adb074d2030055fda88a",
       "kind": "new-skill",
-      "status": "pending",
+      "status": "blocked",
       "logicalId": "heygen-com/hyperframes/style-sampling",
       "sourceId": "github:heygen-com/hyperframes",
       "sourcePath": "skills/style-sampling",
@@ -11976,6 +12831,36 @@
           "revisionId": "18d67e145a3e8f28a039adb074d2030055fda88a",
           "contentId": "sha256:c67f909db3131caeb4cdfea7c295522202c07731a76f74ada9599a59fc9b8600",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "paid",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [
+            "HyperFrames Pro plan check and hosted workflow"
+          ],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": true,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "18d67e145a3e8f28a039adb074d2030055fda88a",
+            "contentId": "sha256:c67f909db3131caeb4cdfea7c295522202c07731a76f74ada9599a59fc9b8600",
+            "sources": [
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/skills/style-sampling/SKILL.md"
+            ],
+            "finding": "The upstream workflow requires a server-side Pro entitlement check."
+          }
         }
       },
       "changes": {
@@ -12043,12 +12928,14 @@
       "supersedes": [
         "new-skill:heygen-com/hyperframes/style-sampling:221e7ce5fe2a79fe3d23cfb86aac122c4f796a07"
       ],
-      "blockers": [],
+      "blockers": [
+        "Free Local Mode: The upstream workflow requires a server-side Pro entitlement check."
+      ],
       "reasons": [
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-11",
+      "updatedAt": "2026-12-12",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -12249,6 +13136,32 @@
           "revisionId": "221e7ce5fe2a79fe3d23cfb86aac122c4f796a07",
           "contentId": "sha256:c67f909db3131caeb4cdfea7c295522202c07731a76f74ada9599a59fc9b8600",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "221e7ce5fe2a79fe3d23cfb86aac122c4f796a07",
+            "contentId": "sha256:c67f909db3131caeb4cdfea7c295522202c07731a76f74ada9599a59fc9b8600",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -12527,6 +13440,32 @@
           "revisionId": "66c4118583958f660fcbf54098413536b321afd7",
           "contentId": "sha256:61d436ee16c243dfaa086d5135ef4807796d937bc231e7917913b1e9ab4d3b3f",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "66c4118583958f660fcbf54098413536b321afd7",
+            "contentId": "sha256:61d436ee16c243dfaa086d5135ef4807796d937bc231e7917913b1e9ab4d3b3f",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -12792,6 +13731,32 @@
           "revisionId": "8c3a2924c43177a44e3c64f43105db24b9f66cb1",
           "contentId": "sha256:61d436ee16c243dfaa086d5135ef4807796d937bc231e7917913b1e9ab4d3b3f",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "8c3a2924c43177a44e3c64f43105db24b9f66cb1",
+            "contentId": "sha256:61d436ee16c243dfaa086d5135ef4807796d937bc231e7917913b1e9ab4d3b3f",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -13063,6 +14028,32 @@
           "revisionId": "2740d38a7db1c438bbfc542f53f29d6c002c4545",
           "contentId": "sha256:dae938e2ae1d2120bad4ec4465f4999d3d72a189dece4279053784fe5466fcb9",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "2740d38a7db1c438bbfc542f53f29d6c002c4545",
+            "contentId": "sha256:dae938e2ae1d2120bad4ec4465f4999d3d72a189dece4279053784fe5466fcb9",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -13366,6 +14357,49 @@
           "revisionId": "4a6ac0680c5c8eabf9d14ffa896120493061b778",
           "contentId": "sha256:dae938e2ae1d2120bad4ec4465f4999d3d72a189dece4279053784fe5466fcb9",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "free",
+          "localOnly": true,
+          "freeCapabilities": [
+            "Inspect local accessibility snapshots through the native C ABI."
+          ],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [
+            "library/agent-desktop-ffi"
+          ],
+          "reviewedTools": [
+            {
+              "id": "library/agent-desktop-ffi",
+              "version": "1.4.1"
+            }
+          ],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [
+            "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+            "Use the native local adapter on the matching OS with user-granted accessibility permissions. No remote sessions or online apps."
+          ],
+          "paidFallback": false,
+          "automaticTransmission": false,
+          "requiresAccount": false,
+          "requiresApiKey": false,
+          "evidence": {
+            "commit": "4a6ac0680c5c8eabf9d14ffa896120493061b778",
+            "contentId": "sha256:dae938e2ae1d2120bad4ec4465f4999d3d72a189dece4279053784fe5466fcb9",
+            "sources": [
+              "https://github.com/vercel-labs/agent-desktop/blob/4a6ac0680c5c8eabf9d14ffa896120493061b778/skills/agent-desktop-ffi/SKILL.md",
+              "https://github.com/vercel-labs/agent-desktop/blob/4a6ac0680c5c8eabf9d14ffa896120493061b778/README.md",
+              "https://github.com/vercel-labs/agent-desktop/blob/4a6ac0680c5c8eabf9d14ffa896120493061b778/src/main.rs",
+              "https://github.com/vercel-labs/agent-desktop/blob/4a6ac0680c5c8eabf9d14ffa896120493061b778/Cargo.toml"
+            ],
+            "finding": "Inspect local accessibility snapshots through the native C ABI."
+          }
         }
       },
       "changes": {
@@ -13651,6 +14685,32 @@
           "revisionId": "76cee7d3800d2031c2b67da1f5f04b463ed88e2a",
           "contentId": "sha256:dae938e2ae1d2120bad4ec4465f4999d3d72a189dece4279053784fe5466fcb9",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "76cee7d3800d2031c2b67da1f5f04b463ed88e2a",
+            "contentId": "sha256:dae938e2ae1d2120bad4ec4465f4999d3d72a189dece4279053784fe5466fcb9",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -13938,6 +14998,32 @@
           "revisionId": "8cbc43a1c6a789960a27602f51102eb891c59654",
           "contentId": "sha256:dae938e2ae1d2120bad4ec4465f4999d3d72a189dece4279053784fe5466fcb9",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "8cbc43a1c6a789960a27602f51102eb891c59654",
+            "contentId": "sha256:dae938e2ae1d2120bad4ec4465f4999d3d72a189dece4279053784fe5466fcb9",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -14203,6 +15289,32 @@
           "revisionId": "2740d38a7db1c438bbfc542f53f29d6c002c4545",
           "contentId": "sha256:0ab4cd0b2ccf0e88a1ca90e36931f54377ca8ba9b4efff4d27d91a82b9c4cad8",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "2740d38a7db1c438bbfc542f53f29d6c002c4545",
+            "contentId": "sha256:0ab4cd0b2ccf0e88a1ca90e36931f54377ca8ba9b4efff4d27d91a82b9c4cad8",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -14468,6 +15580,49 @@
           "revisionId": "4a6ac0680c5c8eabf9d14ffa896120493061b778",
           "contentId": "sha256:ab42f4df84925449fd7118c7d9ee3f501d0e95c203e1d90dcde6ad443e9b29b5",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "free",
+          "localOnly": true,
+          "freeCapabilities": [
+            "Inspect local accessibility state and operate offline desktop applications."
+          ],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [
+            "cli/agent-desktop"
+          ],
+          "reviewedTools": [
+            {
+              "id": "cli/agent-desktop",
+              "version": "1.4.1"
+            }
+          ],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [
+            "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+            "Use the native local adapter on the matching OS with user-granted accessibility permissions. No remote sessions or online apps."
+          ],
+          "paidFallback": false,
+          "automaticTransmission": false,
+          "requiresAccount": false,
+          "requiresApiKey": false,
+          "evidence": {
+            "commit": "4a6ac0680c5c8eabf9d14ffa896120493061b778",
+            "contentId": "sha256:ab42f4df84925449fd7118c7d9ee3f501d0e95c203e1d90dcde6ad443e9b29b5",
+            "sources": [
+              "https://github.com/vercel-labs/agent-desktop/blob/4a6ac0680c5c8eabf9d14ffa896120493061b778/skills/agent-desktop-linux/SKILL.md",
+              "https://github.com/vercel-labs/agent-desktop/blob/4a6ac0680c5c8eabf9d14ffa896120493061b778/README.md",
+              "https://github.com/vercel-labs/agent-desktop/blob/4a6ac0680c5c8eabf9d14ffa896120493061b778/src/main.rs",
+              "https://github.com/vercel-labs/agent-desktop/blob/4a6ac0680c5c8eabf9d14ffa896120493061b778/Cargo.toml"
+            ],
+            "finding": "Inspect local accessibility state and operate offline desktop applications."
+          }
         }
       },
       "changes": {
@@ -14715,6 +15870,32 @@
           "revisionId": "76cee7d3800d2031c2b67da1f5f04b463ed88e2a",
           "contentId": "sha256:e210ef15b59e397cdd025c911f9ec9febf39fe280ddeab2a040406ab9741cffe",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "76cee7d3800d2031c2b67da1f5f04b463ed88e2a",
+            "contentId": "sha256:e210ef15b59e397cdd025c911f9ec9febf39fe280ddeab2a040406ab9741cffe",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -14964,6 +16145,32 @@
           "revisionId": "8cbc43a1c6a789960a27602f51102eb891c59654",
           "contentId": "sha256:9e531add4e13384eca912318af0f1708899a10e1a7220eef34e5f4dcd7c94797",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "8cbc43a1c6a789960a27602f51102eb891c59654",
+            "contentId": "sha256:9e531add4e13384eca912318af0f1708899a10e1a7220eef34e5f4dcd7c94797",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -15231,6 +16438,32 @@
           "revisionId": "2740d38a7db1c438bbfc542f53f29d6c002c4545",
           "contentId": "sha256:f911742bcbeb992870820993a4bf0e9a8d0029456d75d7367f888761f2759587",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "2740d38a7db1c438bbfc542f53f29d6c002c4545",
+            "contentId": "sha256:f911742bcbeb992870820993a4bf0e9a8d0029456d75d7367f888761f2759587",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -15498,6 +16731,49 @@
           "revisionId": "4a6ac0680c5c8eabf9d14ffa896120493061b778",
           "contentId": "sha256:f911742bcbeb992870820993a4bf0e9a8d0029456d75d7367f888761f2759587",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "free",
+          "localOnly": true,
+          "freeCapabilities": [
+            "Inspect local accessibility state and operate offline desktop applications."
+          ],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [
+            "cli/agent-desktop"
+          ],
+          "reviewedTools": [
+            {
+              "id": "cli/agent-desktop",
+              "version": "1.4.1"
+            }
+          ],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [
+            "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+            "Use the native local adapter on the matching OS with user-granted accessibility permissions. No remote sessions or online apps."
+          ],
+          "paidFallback": false,
+          "automaticTransmission": false,
+          "requiresAccount": false,
+          "requiresApiKey": false,
+          "evidence": {
+            "commit": "4a6ac0680c5c8eabf9d14ffa896120493061b778",
+            "contentId": "sha256:f911742bcbeb992870820993a4bf0e9a8d0029456d75d7367f888761f2759587",
+            "sources": [
+              "https://github.com/vercel-labs/agent-desktop/blob/4a6ac0680c5c8eabf9d14ffa896120493061b778/skills/agent-desktop-macos/SKILL.md",
+              "https://github.com/vercel-labs/agent-desktop/blob/4a6ac0680c5c8eabf9d14ffa896120493061b778/README.md",
+              "https://github.com/vercel-labs/agent-desktop/blob/4a6ac0680c5c8eabf9d14ffa896120493061b778/src/main.rs",
+              "https://github.com/vercel-labs/agent-desktop/blob/4a6ac0680c5c8eabf9d14ffa896120493061b778/Cargo.toml"
+            ],
+            "finding": "Inspect local accessibility state and operate offline desktop applications."
+          }
         }
       },
       "changes": {
@@ -15747,6 +17023,32 @@
           "revisionId": "76cee7d3800d2031c2b67da1f5f04b463ed88e2a",
           "contentId": "sha256:bd9f1a96073dcc94705d4f663f4ffd5de21802d10bc59573d4634eb4bb4fd315",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "76cee7d3800d2031c2b67da1f5f04b463ed88e2a",
+            "contentId": "sha256:bd9f1a96073dcc94705d4f663f4ffd5de21802d10bc59573d4634eb4bb4fd315",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -15998,6 +17300,32 @@
           "revisionId": "8cbc43a1c6a789960a27602f51102eb891c59654",
           "contentId": "sha256:04b60521b22012b2dda6c5aa47304bce69ebabad53ef0fe5b18d7c1fc1042def",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "8cbc43a1c6a789960a27602f51102eb891c59654",
+            "contentId": "sha256:04b60521b22012b2dda6c5aa47304bce69ebabad53ef0fe5b18d7c1fc1042def",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -16265,6 +17593,32 @@
           "revisionId": "2740d38a7db1c438bbfc542f53f29d6c002c4545",
           "contentId": "sha256:78c2cdd456aae18fce5f5069f97f8a7dbf6758d5be92e6b71ae99fdfd22e2da5",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "2740d38a7db1c438bbfc542f53f29d6c002c4545",
+            "contentId": "sha256:78c2cdd456aae18fce5f5069f97f8a7dbf6758d5be92e6b71ae99fdfd22e2da5",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -16532,6 +17886,49 @@
           "revisionId": "4a6ac0680c5c8eabf9d14ffa896120493061b778",
           "contentId": "sha256:7c2b1d2c9438bbac579fb0ddd84ca16e448ae4d3f337241d21a5f66518af5503",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "free",
+          "localOnly": true,
+          "freeCapabilities": [
+            "Inspect local accessibility state and operate offline desktop applications."
+          ],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [
+            "cli/agent-desktop"
+          ],
+          "reviewedTools": [
+            {
+              "id": "cli/agent-desktop",
+              "version": "1.4.1"
+            }
+          ],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [
+            "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+            "Use the native local adapter on the matching OS with user-granted accessibility permissions. No remote sessions or online apps."
+          ],
+          "paidFallback": false,
+          "automaticTransmission": false,
+          "requiresAccount": false,
+          "requiresApiKey": false,
+          "evidence": {
+            "commit": "4a6ac0680c5c8eabf9d14ffa896120493061b778",
+            "contentId": "sha256:7c2b1d2c9438bbac579fb0ddd84ca16e448ae4d3f337241d21a5f66518af5503",
+            "sources": [
+              "https://github.com/vercel-labs/agent-desktop/blob/4a6ac0680c5c8eabf9d14ffa896120493061b778/skills/agent-desktop-windows/SKILL.md",
+              "https://github.com/vercel-labs/agent-desktop/blob/4a6ac0680c5c8eabf9d14ffa896120493061b778/README.md",
+              "https://github.com/vercel-labs/agent-desktop/blob/4a6ac0680c5c8eabf9d14ffa896120493061b778/src/main.rs",
+              "https://github.com/vercel-labs/agent-desktop/blob/4a6ac0680c5c8eabf9d14ffa896120493061b778/Cargo.toml"
+            ],
+            "finding": "Inspect local accessibility state and operate offline desktop applications."
+          }
         }
       },
       "changes": {
@@ -16781,6 +18178,32 @@
           "revisionId": "76cee7d3800d2031c2b67da1f5f04b463ed88e2a",
           "contentId": "sha256:18b97966533bfa5976f771fed605e3f0fead596125b997a0f2d2894c65898998",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "76cee7d3800d2031c2b67da1f5f04b463ed88e2a",
+            "contentId": "sha256:18b97966533bfa5976f771fed605e3f0fead596125b997a0f2d2894c65898998",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -17032,6 +18455,32 @@
           "revisionId": "8cbc43a1c6a789960a27602f51102eb891c59654",
           "contentId": "sha256:78c2cdd456aae18fce5f5069f97f8a7dbf6758d5be92e6b71ae99fdfd22e2da5",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "8cbc43a1c6a789960a27602f51102eb891c59654",
+            "contentId": "sha256:78c2cdd456aae18fce5f5069f97f8a7dbf6758d5be92e6b71ae99fdfd22e2da5",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -17476,6 +18925,32 @@
           "revisionId": "01015863d3798c5f01d295dfacb0c91375573785",
           "contentId": "sha256:5e5dafd1e358b69e9b5ec35e5fd4513ff3694403d62094ec21c2b0c9f087d138",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "01015863d3798c5f01d295dfacb0c91375573785",
+            "contentId": "sha256:5e5dafd1e358b69e9b5ec35e5fd4513ff3694403d62094ec21c2b0c9f087d138",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -17920,6 +19395,80 @@
           "revisionId": "18d67e145a3e8f28a039adb074d2030055fda88a",
           "contentId": "sha256:f4bbac69a9b38bdd412ad3f5f44923a30d9691e700ebb2fd164a3ef251b3cfe1",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "hybrid",
+          "localOnly": true,
+          "freeCapabilities": [
+            "Lint local HyperFrames projects and render local MP4 files."
+          ],
+          "excludedCloudCapabilities": [
+            "HeyGen account services and credit-funded generation",
+            "Cloud rendering, uploads and sharing",
+            "Usage reporting and background updates"
+          ],
+          "localDependencies": [
+            "runtime/node",
+            "cli/hyperframes",
+            "system-tool/ffmpeg",
+            "system-tool/ffprobe",
+            "system-tool/chromium"
+          ],
+          "reviewedTools": [
+            {
+              "id": "runtime/node",
+              "version": null
+            },
+            {
+              "id": "cli/hyperframes",
+              "version": "0.10.36"
+            },
+            {
+              "id": "system-tool/ffmpeg",
+              "version": null
+            },
+            {
+              "id": "system-tool/ffprobe",
+              "version": null
+            },
+            {
+              "id": "system-tool/chromium",
+              "version": null
+            }
+          ],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [
+            "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+            "Use the installed HyperFrames CLI matching the reviewed commit. Use a fresh home and empty HYPERFRAMES_CONFIG_DIR without credentials, project .env or inherited provider settings.",
+            "Set HYPERFRAMES_NO_TELEMETRY=1, DO_NOT_TRACK=1, HYPERFRAMES_NO_UPDATE_CHECK=1 and HYPERFRAMES_NO_OPTIONAL_INSTALL=1 before launch. Decline usage notes. Never invoke events, feedback, plugin bootstrap or floating npx.",
+            "Use hyperframes lint or hyperframes render only with preinstalled browser and local resources."
+          ],
+          "paidFallback": false,
+          "automaticTransmission": false,
+          "requiresAccount": false,
+          "requiresApiKey": false,
+          "evidence": {
+            "commit": "18d67e145a3e8f28a039adb074d2030055fda88a",
+            "contentId": "sha256:f4bbac69a9b38bdd412ad3f5f44923a30d9691e700ebb2fd164a3ef251b3cfe1",
+            "sources": [
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/skills/hyperframes-cli/SKILL.md",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/docs/packages/cli.mdx",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/cli.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/telemetry/policy.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/media-use/lib/telemetry-opt-out.mjs",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/utils/updateCheck.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/commands/lint.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/commands/render.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/package.json"
+            ],
+            "finding": "Use hyperframes lint or hyperframes render only with preinstalled browser and local resources."
+          }
         }
       },
       "changes": {
@@ -18360,6 +19909,32 @@
           "revisionId": "221e7ce5fe2a79fe3d23cfb86aac122c4f796a07",
           "contentId": "sha256:5e5dafd1e358b69e9b5ec35e5fd4513ff3694403d62094ec21c2b0c9f087d138",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "221e7ce5fe2a79fe3d23cfb86aac122c4f796a07",
+            "contentId": "sha256:5e5dafd1e358b69e9b5ec35e5fd4513ff3694403d62094ec21c2b0c9f087d138",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -18804,6 +20379,32 @@
           "revisionId": "66c4118583958f660fcbf54098413536b321afd7",
           "contentId": "sha256:5e5dafd1e358b69e9b5ec35e5fd4513ff3694403d62094ec21c2b0c9f087d138",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "66c4118583958f660fcbf54098413536b321afd7",
+            "contentId": "sha256:5e5dafd1e358b69e9b5ec35e5fd4513ff3694403d62094ec21c2b0c9f087d138",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -19235,6 +20836,32 @@
           "revisionId": "c6468eb1291188a390cee04a445040a87af7d33a",
           "contentId": "sha256:5e5dafd1e358b69e9b5ec35e5fd4513ff3694403d62094ec21c2b0c9f087d138",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "c6468eb1291188a390cee04a445040a87af7d33a",
+            "contentId": "sha256:5e5dafd1e358b69e9b5ec35e5fd4513ff3694403d62094ec21c2b0c9f087d138",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -20330,6 +21957,32 @@
           "revisionId": "01015863d3798c5f01d295dfacb0c91375573785",
           "contentId": "sha256:ec72b14df90c72eeeaa4e480fcf8ab22b521d19a8073bd283a38e0cb10ed2897",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "01015863d3798c5f01d295dfacb0c91375573785",
+            "contentId": "sha256:ec72b14df90c72eeeaa4e480fcf8ab22b521d19a8073bd283a38e0cb10ed2897",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -21443,6 +23096,80 @@
           "revisionId": "18d67e145a3e8f28a039adb074d2030055fda88a",
           "contentId": "sha256:53d475345c1faa0585975e0f6caf765ab9d2915a1b991c74efa1fa506a597331",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "hybrid",
+          "localOnly": true,
+          "freeCapabilities": [
+            "Author HTML timelines and render local assets to MP4."
+          ],
+          "excludedCloudCapabilities": [
+            "HeyGen account services and credit-funded generation",
+            "Cloud rendering, uploads and sharing",
+            "Usage reporting and background updates"
+          ],
+          "localDependencies": [
+            "runtime/node",
+            "cli/hyperframes",
+            "system-tool/ffmpeg",
+            "system-tool/ffprobe",
+            "system-tool/chromium"
+          ],
+          "reviewedTools": [
+            {
+              "id": "runtime/node",
+              "version": null
+            },
+            {
+              "id": "cli/hyperframes",
+              "version": "0.10.36"
+            },
+            {
+              "id": "system-tool/ffmpeg",
+              "version": null
+            },
+            {
+              "id": "system-tool/ffprobe",
+              "version": null
+            },
+            {
+              "id": "system-tool/chromium",
+              "version": null
+            }
+          ],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [
+            "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+            "Use the installed HyperFrames CLI matching the reviewed commit. Use a fresh home and empty HYPERFRAMES_CONFIG_DIR without credentials, project .env or inherited provider settings.",
+            "Set HYPERFRAMES_NO_TELEMETRY=1, DO_NOT_TRACK=1, HYPERFRAMES_NO_UPDATE_CHECK=1 and HYPERFRAMES_NO_OPTIONAL_INSTALL=1 before launch. Decline usage notes. Never invoke events, feedback, plugin bootstrap or floating npx.",
+            "Use hyperframes render on offline projects with the browser, runtime, fonts and media already present. Reject remote URLs and scripts."
+          ],
+          "paidFallback": false,
+          "automaticTransmission": false,
+          "requiresAccount": false,
+          "requiresApiKey": false,
+          "evidence": {
+            "commit": "18d67e145a3e8f28a039adb074d2030055fda88a",
+            "contentId": "sha256:53d475345c1faa0585975e0f6caf765ab9d2915a1b991c74efa1fa506a597331",
+            "sources": [
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/skills/hyperframes/SKILL.md",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/docs/packages/cli.mdx",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/cli.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/telemetry/policy.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/media-use/lib/telemetry-opt-out.mjs",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/utils/updateCheck.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/skills/hyperframes/scripts/plugin-cli.mjs",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/commands/render.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/package.json"
+            ],
+            "finding": "Use hyperframes render on offline projects with the browser, runtime, fonts and media already present. Reject remote URLs and scripts."
+          }
         }
       },
       "changes": {
@@ -22557,6 +24284,32 @@
           "revisionId": "221e7ce5fe2a79fe3d23cfb86aac122c4f796a07",
           "contentId": "sha256:b980aa838218d6bdaf7f6faae04df645613e057481b8725dd82a834a96d3263c",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "221e7ce5fe2a79fe3d23cfb86aac122c4f796a07",
+            "contentId": "sha256:b980aa838218d6bdaf7f6faae04df645613e057481b8725dd82a834a96d3263c",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -23674,6 +25427,32 @@
           "revisionId": "66c4118583958f660fcbf54098413536b321afd7",
           "contentId": "sha256:ec72b14df90c72eeeaa4e480fcf8ab22b521d19a8073bd283a38e0cb10ed2897",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "66c4118583958f660fcbf54098413536b321afd7",
+            "contentId": "sha256:ec72b14df90c72eeeaa4e480fcf8ab22b521d19a8073bd283a38e0cb10ed2897",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -24774,6 +26553,32 @@
           "revisionId": "c6468eb1291188a390cee04a445040a87af7d33a",
           "contentId": "sha256:2fa0d9041e6f59ed971263df3c277a882cee4af81b26d399a6748c82ffe2c3a3",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "c6468eb1291188a390cee04a445040a87af7d33a",
+            "contentId": "sha256:2fa0d9041e6f59ed971263df3c277a882cee4af81b26d399a6748c82ffe2c3a3",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -26341,6 +28146,82 @@
           "revisionId": "18d67e145a3e8f28a039adb074d2030055fda88a",
           "contentId": "sha256:d068e78d8a59946018597245b09286db393b3848649d69d54c481a346e7c9270",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "hybrid",
+          "localOnly": true,
+          "freeCapabilities": [
+            "Find bundled sound effects and reuse cached audio."
+          ],
+          "excludedCloudCapabilities": [
+            "HeyGen account services and credit-funded generation",
+            "Cloud rendering, uploads and sharing",
+            "Usage reporting and background updates",
+            "HeyGen API, paid TTS, avatar and video generation",
+            "Codex image generation, Openverse and hosted search"
+          ],
+          "localDependencies": [
+            "runtime/node",
+            "cli/hyperframes",
+            "system-tool/ffmpeg",
+            "system-tool/ffprobe"
+          ],
+          "reviewedTools": [
+            {
+              "id": "runtime/node",
+              "version": null
+            },
+            {
+              "id": "cli/hyperframes",
+              "version": "0.10.36"
+            },
+            {
+              "id": "system-tool/ffmpeg",
+              "version": null
+            },
+            {
+              "id": "system-tool/ffprobe",
+              "version": null
+            }
+          ],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [
+            "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+            "Use the installed HyperFrames CLI matching the reviewed commit. Use a fresh home and empty HYPERFRAMES_CONFIG_DIR without credentials, project .env or inherited provider settings.",
+            "Set HYPERFRAMES_NO_TELEMETRY=1, DO_NOT_TRACK=1, HYPERFRAMES_NO_UPDATE_CHECK=1 and HYPERFRAMES_NO_OPTIONAL_INSTALL=1 before launch. Decline usage notes. Never invoke events, feedback, plugin bootstrap or floating npx.",
+            "Use hyperframes media-use resolve --type sfx --intent <words> --local-only only. Reject URLs, overrides and all other verbs. A miss ends the operation."
+          ],
+          "paidFallback": false,
+          "automaticTransmission": false,
+          "requiresAccount": false,
+          "requiresApiKey": false,
+          "evidence": {
+            "commit": "18d67e145a3e8f28a039adb074d2030055fda88a",
+            "contentId": "sha256:d068e78d8a59946018597245b09286db393b3848649d69d54c481a346e7c9270",
+            "sources": [
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/skills/media-use/SKILL.md",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/docs/packages/cli.mdx",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/cli.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/telemetry/policy.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/media-use/lib/telemetry-opt-out.mjs",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/utils/updateCheck.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/skills/media-use/scripts/resolve.mjs",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/skills/media-use/references/setup-providers.md",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/commands/media-use.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/auth/media-environment.ts",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/media-use/resolve.mjs",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/media-use/lib/registry.mjs",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/src/media-use/lib/telemetry.mjs",
+              "https://github.com/heygen-com/hyperframes/blob/18d67e145a3e8f28a039adb074d2030055fda88a/packages/cli/package.json"
+            ],
+            "finding": "The resolver passes localOnly to the provider registry. Remote providers are skipped before invocation. An empty login store prevents OAuth refresh before dispatch."
+          }
         }
       },
       "changes": {
@@ -27920,6 +29801,32 @@
           "revisionId": "221e7ce5fe2a79fe3d23cfb86aac122c4f796a07",
           "contentId": "sha256:789f956332761b3c4d6654b6b6a5b45eaa0b6f5fc558937bd8ce2b6c94f63ff6",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "221e7ce5fe2a79fe3d23cfb86aac122c4f796a07",
+            "contentId": "sha256:789f956332761b3c4d6654b6b6a5b45eaa0b6f5fc558937bd8ce2b6c94f63ff6",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -28305,6 +30212,32 @@
           "revisionId": "783ef86e2b59985e5af2d0056c64801266c8e0a9",
           "contentId": "sha256:f176e8071a0e321d6ba19c3510050bd9d40979cbca2fce3960fde3867590666e",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "783ef86e2b59985e5af2d0056c64801266c8e0a9",
+            "contentId": "sha256:f176e8071a0e321d6ba19c3510050bd9d40979cbca2fce3960fde3867590666e",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -28693,6 +30626,59 @@
           "revisionId": "9d4d8e9a9070b2cb3438e64477b2f2674f52bce0",
           "contentId": "sha256:778a57459a21256ff0b588a6c1bcc45f74840742d87eddaed0835aa2c1111d46",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "free",
+          "localOnly": true,
+          "freeCapabilities": [
+            "Drive a local browser against loopback test pages."
+          ],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [
+            "cli/playwright-cli",
+            "runtime/node",
+            "system-tool/chromium"
+          ],
+          "reviewedTools": [
+            {
+              "id": "cli/playwright-cli",
+              "version": "0.1.26"
+            },
+            {
+              "id": "runtime/node",
+              "version": null
+            },
+            {
+              "id": "system-tool/chromium",
+              "version": null
+            }
+          ],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [
+            "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+            "Set NO_UPDATE_NOTIFIER=1 before launch. Use the installed CLI and a new local browser profile. Disable external targets, stored sessions, extensions and remote debugging endpoints."
+          ],
+          "paidFallback": false,
+          "automaticTransmission": false,
+          "requiresAccount": false,
+          "requiresApiKey": false,
+          "evidence": {
+            "commit": "9d4d8e9a9070b2cb3438e64477b2f2674f52bce0",
+            "contentId": "sha256:778a57459a21256ff0b588a6c1bcc45f74840742d87eddaed0835aa2c1111d46",
+            "sources": [
+              "https://github.com/microsoft/playwright-cli/blob/9d4d8e9a9070b2cb3438e64477b2f2674f52bce0/skills/playwright-cli/SKILL.md",
+              "https://github.com/microsoft/playwright-cli/blob/9d4d8e9a9070b2cb3438e64477b2f2674f52bce0/README.md",
+              "https://github.com/microsoft/playwright-cli/blob/9d4d8e9a9070b2cb3438e64477b2f2674f52bce0/playwright-cli.js",
+              "https://github.com/microsoft/playwright-cli/blob/9d4d8e9a9070b2cb3438e64477b2f2674f52bce0/package.json"
+            ],
+            "finding": "Drive a local browser against loopback test pages."
+          }
         }
       },
       "changes": {
@@ -28998,6 +30984,32 @@
           "revisionId": "2740d38a7db1c438bbfc542f53f29d6c002c4545",
           "contentId": "sha256:c80a5396b519575d25631504075df13ffa25d892c6822a0a75d7c6b751445f88",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "2740d38a7db1c438bbfc542f53f29d6c002c4545",
+            "contentId": "sha256:c80a5396b519575d25631504075df13ffa25d892c6822a0a75d7c6b751445f88",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {
@@ -29305,6 +31317,49 @@
           "revisionId": "4a6ac0680c5c8eabf9d14ffa896120493061b778",
           "contentId": "sha256:c80a5396b519575d25631504075df13ffa25d892c6822a0a75d7c6b751445f88",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "free",
+          "localOnly": true,
+          "freeCapabilities": [
+            "Inspect local accessibility state and operate offline desktop applications."
+          ],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [
+            "cli/agent-desktop"
+          ],
+          "reviewedTools": [
+            {
+              "id": "cli/agent-desktop",
+              "version": "1.4.1"
+            }
+          ],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [
+            "Use only the listed operations with local inputs in an isolated, credential-free process. Deny external egress to the entire process tree. Allow loopback only. Stop on failure.",
+            "Use the native local adapter on the matching OS with user-granted accessibility permissions. No remote sessions or online apps."
+          ],
+          "paidFallback": false,
+          "automaticTransmission": false,
+          "requiresAccount": false,
+          "requiresApiKey": false,
+          "evidence": {
+            "commit": "4a6ac0680c5c8eabf9d14ffa896120493061b778",
+            "contentId": "sha256:c80a5396b519575d25631504075df13ffa25d892c6822a0a75d7c6b751445f88",
+            "sources": [
+              "https://github.com/vercel-labs/agent-desktop/blob/4a6ac0680c5c8eabf9d14ffa896120493061b778/skills/agent-desktop/SKILL.md",
+              "https://github.com/vercel-labs/agent-desktop/blob/4a6ac0680c5c8eabf9d14ffa896120493061b778/README.md",
+              "https://github.com/vercel-labs/agent-desktop/blob/4a6ac0680c5c8eabf9d14ffa896120493061b778/src/main.rs",
+              "https://github.com/vercel-labs/agent-desktop/blob/4a6ac0680c5c8eabf9d14ffa896120493061b778/Cargo.toml"
+            ],
+            "finding": "Inspect local accessibility state and operate offline desktop applications."
+          }
         }
       },
       "changes": {
@@ -29607,6 +31662,32 @@
           "revisionId": "8cbc43a1c6a789960a27602f51102eb891c59654",
           "contentId": "sha256:c80a5396b519575d25631504075df13ffa25d892c6822a0a75d7c6b751445f88",
           "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "8cbc43a1c6a789960a27602f51102eb891c59654",
+            "contentId": "sha256:c80a5396b519575d25631504075df13ffa25d892c6822a0a75d7c6b751445f88",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
         }
       },
       "changes": {

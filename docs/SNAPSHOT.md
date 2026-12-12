@@ -191,5 +191,11 @@ A self-declared hash cannot prove who produced a file. Authenticity requires a t
 ```bash
 npm run snapshot:build
 npm run snapshot:check
-npm run build:release -- --expect-tag v0.3.1 --base-commit <sha>
+npm run build:release -- --expect-tag v<catalogVersion> --base-commit <sha>
 ```
+
+## Legacy 0.3.1 readers
+
+Use [the preserved snapshot](../compat/0.3.1/snapshot.json) with immutable base commit `bb1fd6405ae252d253fd47ab0ab94689c54d7524`. The original content ID is `sha256:df3f992a38bd39455de19d1152349e51d3ba5f84978d3f8eadb7aad031edfe05`. Only the base reference changes. Resolve **every** listed path relative to that commit, verify size and SHA-256, then validate against its bundled schemas. A client limited to branch-shaped snapshots can pin the [original file](https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/bb1fd6405ae252d253fd47ab0ab94689c54d7524/snapshot.json) and override all relative downloads to that same commit.
+
+Strict older v2 clients should stay on that set until they understand the additive fields. It contains no local-mode assurances. Keep it read-only for browsing and disable unattended installation and execution. Never combine a legacy schema with moving main data.

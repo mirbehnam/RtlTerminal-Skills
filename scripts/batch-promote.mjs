@@ -1,13 +1,14 @@
 #!/usr/bin/env node
+import { isDeepStrictEqual } from "node:util";
+import { assessQueue, LOCAL_BLOCKER, localIssue } from "./lib/local-mode.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, readJson, canonicalJson, loadDocuments, normalizeDocuments } from "./lib/repository.mjs";
 import { loadSchemas, validateDocuments, validateRepository } from "./lib/validation.mjs";
 import {
   loadCandidateFile,
-  writeCandidateFile,
-  validateCandidateFile,
-  sortCandidates
+  reconcileCandidates,
+  validateCandidateFile
 } from "./lib/candidates.mjs";
 import { writeSnapshot } from "./lib/snapshot.mjs";
 import { readSkillSnapshot } from "./lib/skill-source.mjs";
@@ -95,7 +96,7 @@ function loadSourceCandidateFile(options, rootCandidateFile) {
 function candidateGroups(candidates) {
   const groups = new Map();
   for (const candidate of candidates) {
-    if (candidate.status !== "pending" || candidate.supersededBy) continue;
+    if (candidate.status !== "pending" || candidate.supersededBy || candidate.blockers?.length) continue;
     const group = groups.get(candidate.logicalId) || [];
     group.push(candidate);
     groups.set(candidate.logicalId, group);
@@ -103,11 +104,13 @@ function candidateGroups(candidates) {
   return groups;
 }
 
-function baseEligibility(candidate, catalog, categoryIds) {
+function baseEligibility(candidate, catalog, categoryIds, localReviews) {
   const skill = candidate.proposedSkill;
   if (!skill || skill.status !== "active") {
     return { ok: false, reason: "Proposed skill is not active." };
   }
+  const localError = localIssue(skill, localReviews);
+  if (localError) return { ok: false, reason: localError };
   if (!["new-skill", "update", "license-change", "dependency-change", "metadata-correction"].includes(candidate.kind)) {
     return { ok: false, reason: `Candidate kind is not batch-eligible: ${candidate.kind}.` };
   }
@@ -168,6 +171,12 @@ function baseEligibility(candidate, catalog, categoryIds) {
   } else {
     if (existingIndex === -1) return { ok: false, reason: "Update candidate has no existing catalog entry." };
     const existing = catalog.skills[existingIndex];
+    if (!isDeepStrictEqual(existing.dependencies, skill.dependencies)) {
+      return { ok: false, reason: "Dependency metadata changed and requires maintainer review." };
+    }
+    if (existing.status !== "active" || existing.security.reviewStatus === "flagged") {
+      return { ok: false, reason: "Reactivation requires explicit maintainer review." };
+    }
     if (existing.source.repository !== skill.source.repository || existing.source.path !== skill.source.path) {
       return { ok: false, reason: "Existing catalog entry has a different source identity." };
     }
@@ -181,7 +190,7 @@ function baseEligibility(candidate, catalog, categoryIds) {
     description: skill.description,
     tags: skill.tags,
     categoryIds,
-    existingCategory: skill.category
+    existingCategory: catalog.skills[existingIndex]?.category ?? skill.category
   });
   if (!suggestion.category) {
     return { ok: false, reason: `Category could not be assigned confidently: ${suggestion.reason}` };
@@ -190,20 +199,43 @@ function baseEligibility(candidate, catalog, categoryIds) {
   return { ok: true, skill, existingIndex, suggestion };
 }
 
-function validateCandidateEntry({ candidate, eligibility, catalog, documents, schemas, date }) {
-  const testCatalog = structuredClone(catalog);
+// Both the eligibility check and the write must validate the same merged entry.
+// Revision-specific scan, license, integrity and manual review come from discovery.
+function batchSkill(eligibility, catalog, date) {
   const skill = structuredClone(eligibility.skill);
   skill.category = eligibility.suggestion.category;
   skill.updatedAt = date;
-  skill.featured = false;
-  if (skill.status === "active") skill.statusNotes = null;
-  if (eligibility.existingIndex === -1) {
-    skill.addedAt = skill.addedAt || date;
-    testCatalog.skills.push(skill);
-  } else {
-    skill.addedAt = testCatalog.skills[eligibility.existingIndex].addedAt;
-    testCatalog.skills[eligibility.existingIndex] = skill;
+  const existing = catalog.skills[eligibility.existingIndex];
+  if (!existing) {
+    skill.featured = false;
+    skill.statusNotes = null;
+    skill.addedAt ||= date;
+    return skill;
   }
+  for (const key of ["addedAt", "featured", "displayName", "description", "tags", "publisher",
+    "statusNotes", "version", "replacementUrl", "previousLocations"]) {
+    skill[key] = existing[key];
+  }
+  skill.identity.aliases = existing.identity.aliases;
+  skill.security.publisherVerification = existing.security.publisherVerification;
+  for (const key of ["agents", "environments", "notes"]) {
+    skill.compatibility[key] = existing.compatibility[key];
+  }
+  const security = skill.security;
+  for (const key of ["networkRequirements", "elevatedPrivileges"]) {
+    if (security[key] === "unknown") security[key] = existing.security[key];
+  }
+  for (const key of ["externalServices", "knownConcerns"]) {
+    security[key] = [...new Set([...existing.security[key], ...security[key]])];
+  }
+  return skill;
+}
+
+function validateCandidateEntry({ eligibility, catalog, documents, schemas, date }) {
+  const testCatalog = structuredClone(catalog);
+  const skill = batchSkill(eligibility, catalog, date);
+  if (eligibility.existingIndex === -1) testCatalog.skills.push(skill);
+  else testCatalog.skills[eligibility.existingIndex] = skill;
   testCatalog.skills.sort((a, b) => a.id.localeCompare(b.id, "en"));
   testCatalog.updatedAt = date;
   return validateDocuments(
@@ -334,48 +366,15 @@ const documents = loadDocuments(root).documents;
 const { schemas } = loadSchemas(root);
 const rootCandidateFile = loadCandidateFile(root);
 const sourceCandidateFile = loadSourceCandidateFile(options, rootCandidateFile);
-const rootCandidatesById = new Map(
-  rootCandidateFile.candidates.map((candidate) => [candidate.candidateId, structuredClone(candidate)])
-);
-const rootCandidateIds = new Set(rootCandidatesById.keys());
-
-for (const candidate of sourceCandidateFile.candidates) {
-  const existing = rootCandidatesById.get(candidate.candidateId);
-  if (!existing) {
-    rootCandidatesById.set(candidate.candidateId, structuredClone(candidate));
-    continue;
-  }
-  if (existing.status === "approved" || existing.status === "rejected") {
-    // Maintainer decisions in the target branch always win.
-    continue;
-  }
-  // The discovery branch is authoritative for pending, blocked and superseded
-  // records because it contains the latest revision history.
-  rootCandidatesById.set(candidate.candidateId, structuredClone(candidate));
-}
-
-for (const candidate of [...rootCandidatesById.values()]) {
-  for (const supersededId of candidate.supersedes || []) {
-    const target = rootCandidatesById.get(supersededId);
-    if (!target || (target.status !== "pending" && target.status !== "blocked")) continue;
-    rootCandidatesById.set(supersededId, {
-      ...target,
-      status: "superseded",
-      supersededBy: candidate.candidateId,
-      updatedAt: date,
-      reviewHistory: [
-        ...(Array.isArray(target.reviewHistory) ? target.reviewHistory : []),
-        { at: date, reason: `Superseded by ${candidate.candidateId}.` }
-      ]
-    });
-  }
-}
-
+const nextCandidates = reconcileCandidates(rootCandidateFile, sourceCandidateFile, date);
+assessQueue(nextCandidates, documents.localReviews, date, { rejectMismatch: true });
 const promoted = [];
-const skipped = [];
+const skipped = nextCandidates.candidates
+  .filter((entry) => entry.status === "blocked" && entry.blockers.some((reason) => reason.startsWith(LOCAL_BLOCKER)))
+  .map((entry) => ({ candidateId: entry.candidateId, reason: entry.blockers.join(" ") }));
 const errors = [];
 const selected = [];
-const groups = candidateGroups([...rootCandidatesById.values()]);
+const groups = candidateGroups(nextCandidates.candidates);
 for (const [logicalId, group] of [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0], "en"))) {
   if (group.length > 1) {
     for (const candidate of group) {
@@ -386,7 +385,7 @@ for (const [logicalId, group] of [...groups.entries()].sort((a, b) => a[0].local
   const candidate = group[0];
   let eligibility;
   try {
-    eligibility = baseEligibility(candidate, catalog, categoryIds);
+    eligibility = baseEligibility(candidate, catalog, categoryIds, documents.localReviews);
   } catch (error) {
     errors.push(`${candidate.candidateId}: ${error.message}`);
     continue;
@@ -396,7 +395,6 @@ for (const [logicalId, group] of [...groups.entries()].sort((a, b) => a[0].local
     continue;
   }
   const entryIssues = validateCandidateEntry({
-    candidate,
     eligibility,
     catalog,
     documents,
@@ -424,49 +422,25 @@ for (const [logicalId, group] of [...groups.entries()].sort((a, b) => a[0].local
 }
 
 const nextCatalog = structuredClone(catalog);
-const nextCandidates = structuredClone(rootCandidateFile);
-const nextCandidatesById = new Map(nextCandidates.candidates.map((candidate) => [candidate.candidateId, candidate]));
 let hasNew = false;
 
 for (const { candidate, eligibility } of selected.slice(0, options.max)) {
-  const skill = structuredClone(eligibility.skill);
-  skill.category = eligibility.suggestion.category;
-  skill.updatedAt = date;
-  skill.featured = false;
-  if (skill.status === "active") skill.statusNotes = null;
+  const skill = batchSkill(eligibility, catalog, date);
   if (eligibility.existingIndex === -1) {
     hasNew = true;
-    skill.addedAt = skill.addedAt || date;
     nextCatalog.skills.push(skill);
   } else {
-    skill.addedAt = nextCatalog.skills[eligibility.existingIndex].addedAt;
     nextCatalog.skills[eligibility.existingIndex] = skill;
   }
 
-  const record = nextCandidatesById.get(candidate.candidateId) || structuredClone(candidate);
+  const record = candidate;
   record.status = "approved";
   record.approvedAt = date;
   record.updatedAt = date;
-  record.reviewNotes = `Batch-promoted on ${date}.`;
+  record.reviewNotes ??= `Batch-promoted on ${date}.`;
   record.reviewHistory = Array.isArray(record.reviewHistory) ? record.reviewHistory : [];
   record.reviewHistory.push({ at: date, reason: "Batch-promoted to catalog." });
-  record.proposedSkill = { ...record.proposedSkill, category: eligibility.suggestion.category };
-  nextCandidatesById.set(record.candidateId, record);
-
-  for (const supersededId of candidate.supersedes || []) {
-    const target = nextCandidatesById.get(supersededId);
-    if (!target || (target.status !== "pending" && target.status !== "blocked")) continue;
-    nextCandidatesById.set(supersededId, {
-      ...target,
-      status: "superseded",
-      supersededBy: candidate.candidateId,
-      updatedAt: date,
-      reviewHistory: [
-        ...(Array.isArray(target.reviewHistory) ? target.reviewHistory : []),
-        { at: date, reason: `Superseded by ${candidate.candidateId}.` }
-      ]
-    });
-  }
+  record.proposedSkill = skill;
 
   promoted.push({
     id: skill.id,
@@ -483,24 +457,6 @@ if (selected.length > options.max) {
   }
 }
 
-// Preserve active candidates that were skipped so a batch PR never drops work
-// from the discovery queue. Historical superseded records stay on the discovery
-// branch unless they are already present in the target branch.
-for (const entry of skipped) {
-  const record = rootCandidatesById.get(entry.candidateId);
-  if (!record || (record.status !== "pending" && record.status !== "blocked")) continue;
-  if (nextCandidatesById.has(record.candidateId)) continue;
-  nextCandidatesById.set(record.candidateId, structuredClone(record));
-}
-
-for (const candidate of sourceCandidateFile.candidates) {
-  if (rootCandidateIds.has(candidate.candidateId)) continue;
-  if (candidate.status !== "approved" && candidate.status !== "rejected") continue;
-  if (!nextCandidatesById.has(candidate.candidateId)) {
-    nextCandidatesById.set(candidate.candidateId, structuredClone(candidate));
-  }
-}
-
 const previousVersion = catalog.catalogVersion;
 const nextVersion =
   promoted.length > 0
@@ -512,7 +468,6 @@ if (promoted.length > 0 && (!parseSemver(nextVersion) || compareSemver(nextVersi
 }
 nextCatalog.updatedAt = date;
 nextCatalog.skills.sort((a, b) => a.id.localeCompare(b.id, "en"));
-nextCandidates.candidates = sortCandidates([...nextCandidatesById.values()]);
 
 const normalized = normalizeDocuments({
   ...documents,
