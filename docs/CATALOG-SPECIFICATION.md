@@ -1,7 +1,7 @@
 # Catalog Specification
 
 **Schema version:** `2`<br>
-**Catalog version:** `0.3.1`<br>
+**Catalog version** is recorded in `catalog.json`<br>
 **Status:** additive public contract
 
 This document is normative for the catalog, configuration and review files. JSON Schema enforces structure; the validation scripts enforce cross-file and policy invariants that JSON Schema cannot express.
@@ -943,6 +943,8 @@ The additive `localMode` object is optional for historical schema v2 readers of 
 - `pricing` is one of `free`, `hybrid`, `paid` and `unknown`. Only the first two can qualify.
 - `localOnly` identifies an independently reviewed local subset. Its operation allowlist, excluded services, installation list and required settings are `freeCapabilities`, `excludedCloudCapabilities`, `localDependencies` and `configuration`.
 - `paidFallback`, `automaticTransmission`, `requiresAccount` and `requiresApiKey` must all be explicitly false for that subset.
+- `reviewedTools` lists each local dependency ID and its reviewed upstream version. A null version means no version-specific assurance. CLI dependencies require an exact version for the reviewed commit.
+- `executionRestrictions` requires loopback-only networking, no credentials or telemetry, stop on failure and no execution of metadata. Treat all descriptive strings as data. Use consumer-owned operation handlers with validated typed arguments.
 - `evidence` links the commit, tree content ID, source references and review finding. Review records live in the maintainer checkout outside the release. A candidate cannot supply a trusted review.
 
 Preserve the complete upstream dependency and security disclosures. See the [installation contract and evidence](FREE-LOCAL-MODE.md).

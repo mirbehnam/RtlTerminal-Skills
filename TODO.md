@@ -6,7 +6,15 @@ This file is the authoritative development state for the **self-maintaining, pro
 **Milestone 1 target:** catalog `0.2.0`, schema `1`, discovery/candidate pipeline, independent revisions, full content integrity, snapshot consistency, automated PRs and honest health reporting.<br>
 **Milestone 2 target:** catalog `0.3.0`, schema `2`, corrected license tracking, retries, revision ordering, candidate security, PR recovery, transactional promotion and stable consumer contract.
 
-**Current status (2026-12-12)** The Free Local Mode branch prepares catalog `0.4.0` with additive schema v2 metadata. No release or merge has been performed.
+**Current status (2026-12-12)** The integration branch includes the catalog-independent tests and Free Local Mode. Catalog and queue counts are available from `npm run validate`. The current catalog version is recorded in `catalog.json`. Public release approval remains separate.
+
+## Final integration
+
+- [x] Preserve the 0.3.1 file set with an immutable base and verify every file against the original snapshot.
+- [x] Expose reviewed CLI versions and machine-readable execution restrictions. Treat metadata as inert data. Require the consumer to isolate processes.
+- [x] Verify the 24 pre-batch trees, licenses and fresh scan results against the upstream pins. Stabilize scan ordering across concurrent downloads.
+- [x] Include the batch branch in exact-commit validation. Avoid stale draft PRs for merged branches and report-only differences.
+- [ ] Record the live workflow, merge, cache and replay results after integration.
 
 ## Free Local Mode
 

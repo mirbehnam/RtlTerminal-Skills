@@ -28,7 +28,7 @@ This guide covers routine operation of the self-maintaining catalog. The agent/a
 
 ## 1.1 Current contract
 
-- Catalog version: `0.3.1`.
+- Read `catalogVersion` from the exact checkout. Follow [Free Local Mode](FREE-LOCAL-MODE.md) for admission and refresh.
 - Schema version: `2`; v1 reference schemas remain under `schemas/v1/`.
 - Snapshot `base` uses `branch` on `main` and `commit` in release bundles.
 - Promotion is transactional and validates the exact candidate revision before writing.
@@ -229,7 +229,7 @@ npm run candidate:promote -- --candidate "<id>" --category <category>
 npm run verify:skill -- --skill <id> --dir <downloaded-directory>
 npm run check:upstream -- --strict
 npm run check:sources -- --strict
-npm run build:release -- --expect-tag v0.3.1
+npm run build:release -- --expect-tag v<catalogVersion>
 ```
 
 ## 12. What remains manual by design
