@@ -149,7 +149,7 @@ jobs:
         run: |
           if [ -n "$(git status --porcelain discovery/candidates.json discovery/report.md)" ] ||
              { git show-ref --verify --quiet refs/remotes/origin/automation/skill-discovery &&
-               [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/automation/skill-discovery)" ]; }; then
+               ! git diff --quiet origin/automation/skill-discovery HEAD -- discovery/candidates.json; }; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -159,7 +159,9 @@ jobs:
         if: ${{ steps.discovery.outcome == 'success' && steps.changes.outputs.changed == 'true' && inputs.dry_run != true }}
         run: |
           set -euo pipefail
-          git add discovery/candidates.json discovery/report.md discovery/state.json
+          if [ -n "$(git status --porcelain discovery/candidates.json discovery/report.md)" ]; then
+            git add discovery/candidates.json discovery/report.md discovery/state.json
+          fi
           if git diff --cached --name-only | grep -vE '^discovery/(candidates\.json|report\.md|state\.json)$'; then
             echo "Automation attempted to stage a path outside the discovery allowlist." >&2
             exit 1

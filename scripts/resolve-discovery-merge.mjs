@@ -21,4 +21,4 @@ writeCandidateFile(process.cwd(), queue);
 const { ok, errors } = validateRepository(process.cwd());
 if (!ok) throw new Error(JSON.stringify(errors));
 git("add", "--", file);
-git("commit", "--no-edit");
+if (!process.argv.includes("--no-commit")) git("commit", "--no-edit");

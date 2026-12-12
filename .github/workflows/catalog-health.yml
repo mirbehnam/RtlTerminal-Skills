@@ -40,6 +40,8 @@ jobs:
         run: npm run check:sources -- --json --output artifacts/source-health.json
 
       - name: Verify pinned full content, licenses and entry points
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: npm run check:upstream -- --json --output artifacts/upstream-health.json
 
       - name: Write job summary

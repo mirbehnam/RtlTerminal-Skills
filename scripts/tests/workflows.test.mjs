@@ -114,6 +114,20 @@ test("automation validation checks out the exact remote commit", () => {
   assert.match(checkout.with.ref, /\$\{\{ steps\.branch\.outputs\.sha \}\}/);
 });
 
+test("health authenticates only pinned GitHub reads and discovery avoids state-only commits", () => {
+  const { document } = loadWorkflow("catalog-health.yml");
+  assert.equal(document.permissions.contents, "read");
+  assert.equal(findStep(document, "Verify pinned full content, licenses and entry points").env.GITHUB_TOKEN,
+    "${{ github.token }}");
+  assert.equal(findStep(document, "Check external catalog sources").env?.GITHUB_TOKEN, undefined);
+  const discovery = loadWorkflow("discovery.yml").document;
+  assert.match(runText(discovery, "Commit and push candidate branch"),
+    /if .*git status --porcelain discovery\/candidates.*report.*then\s+git add/);
+  const validation = loadWorkflow("validate-automation.yml").document;
+  assert.match(runText(validation, "Test merge with current main"),
+    /automation\/skill-discovery.*exit 1\s+node scripts\/resolve-discovery-merge.mjs --no-commit/);
+});
+
 test("critical actions are pinned to immutable commit SHAs", () => {
   for (const name of fs.readdirSync(path.join(ROOT, ".github", "workflows"))) {
     if (!name.endsWith(".yml")) continue;

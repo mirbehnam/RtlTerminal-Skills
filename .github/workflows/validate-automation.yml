@@ -15,6 +15,7 @@ permissions:
 
 jobs:
   validate:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'skipped' }}
     name: Validate ${{ matrix.branch }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -65,13 +66,18 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Test merge with current main
+        env:
+          BRANCH: ${{ matrix.branch }}
         if: ${{ steps.branch.outputs.exists == 'true' }}
         run: |
           set -euo pipefail
           git config user.name "automation-validation"
           git config user.email "automation-validation@users.noreply.github.com"
           git fetch origin main
-          git merge --no-commit --no-ff origin/main
+          if ! git merge --no-commit --no-ff origin/main; then
+            [ "$BRANCH" = "automation/skill-discovery" ] || exit 1
+            node scripts/resolve-discovery-merge.mjs --no-commit
+          fi
 
       - name: Validate exact commit plus current main
         if: ${{ steps.branch.outputs.exists == 'true' }}

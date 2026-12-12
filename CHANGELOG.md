@@ -6,6 +6,12 @@ Schema changes and catalog changes are versioned independently. See [docs/CATALO
 
 ## [Unreleased] — 2026-12-12
 
+### Catalog 0.5.0
+
+- Batch #7 adds internal-comms and slack-gif-creator and updates Playwright CLI to 0.1.26. The catalog contains 26 entries, of which 21 are active.
+- Preserve the complete queue and keep unverified revisions blocked. Repeated promotion leaves the catalog unchanged.
+- Verify automation branch merges with the discovery resolver, prevent state-only commits and use read-only GitHub authentication for pinned tree health checks.
+
 ### Free Local Mode and automation
 
 - Catalog 0.4.0 extends schema v2 with scoped free capabilities, cloud exclusions, pinned tool versions, execution restrictions and evidence. The 0.3.1 compatibility snapshot retains the original file hashes.

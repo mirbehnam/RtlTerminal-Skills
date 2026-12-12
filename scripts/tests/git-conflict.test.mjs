@@ -89,7 +89,14 @@ test("discovery merges batch decisions by id while preserving its own queue", (t
   git(root, "update-ref", "refs/remotes/origin/main", "HEAD");
   git(root, "checkout", "automation/skill-discovery");
   assert.throws(() => git(root, "merge", "--no-edit", "origin/main"));
-  const result = spawnSync(process.execPath, [path.join(ROOT, "scripts/resolve-discovery-merge.mjs")],
+  const resolver = path.join(ROOT, "scripts/resolve-discovery-merge.mjs");
+  const check = spawnSync(process.execPath, [resolver, "--no-commit"], { cwd: root, encoding: "utf8" });
+  assert.equal(check.status, 0, check.stderr);
+  assert.equal(git(root, "rev-parse", "MERGE_HEAD"), git(root, "rev-parse", "origin/main"));
+  assert.deepEqual(JSON.parse(fs.readFileSync(file, "utf8")).candidates, [approved, rejected, extra]);
+  git(root, "merge", "--abort");
+  assert.throws(() => git(root, "merge", "--no-edit", "origin/main"));
+  const result = spawnSync(process.execPath, [resolver],
     { cwd: root, encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr);
   assert.equal(git(root, "status", "--porcelain"), "");
