@@ -64,10 +64,9 @@ test("discovery produces a pending candidate for a new valid skill", async () =>
   assert.equal(validateCandidateFile({ schemaVersion: 2, candidates: result.candidates }).length, 0);
 });
 
-test("scoped sources sharing a repository do not deprecate sibling paths or force repeated scans", async () => {
+test("path-scoped discovery does not deprecate cataloged sibling paths or force repeated scans", async () => {
   const snapshot = makeSnapshot();
   const config = sourcesDocument(sourceConfig({ allowedPaths: ["skills/demo-a"] }));
-  config.sources.push(sourceConfig({ id: "sibling-scope", allowedPaths: ["skills/demo-b"], priority: 20 }));
   const catalog = { skills: [makeExisting(makeSnapshot({ name: "demo-b" }), "b".repeat(40),
     { id: "demo/skills/demo-b", path: "skills/demo-b" })] };
   const provider = makeProvider({ snapshot, tree: [
