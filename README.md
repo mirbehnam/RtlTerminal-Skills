@@ -19,6 +19,10 @@ The catalog is a discovery and metadata layer. It does not redefine the Agent Sk
 
 Existing clients keep the unchanged `main` distribution (catalog `0.7.0`). Updated clients use the independently published [catalog-v2 snapshot](https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/catalog-v2/snapshot.json); resolve that branch once and verify every file at the same commit. Discovery and promotion target `catalog-v2`. See [integration](docs/INTEGRATION.md#publication-channels) and the [client agent handoff](docs/CPP-VIDEO-CLIENT-HANDOFF.md). This does not change server addresses or require a backend.
 
+## Repository maintainer skill
+
+Install [rtl-terminal-skills-maintainer](skills/rtl-terminal-skills-maintainer/SKILL.md) on an Agent Skills-compatible assistant to maintain this checkout. Copy the complete `skills/rtl-terminal-skills-maintainer` directory into the agent's supported skills directory, or use its skill installer, then invoke `$rtl-terminal-skills-maintainer` and provide the checkout path and task. The bundled Node.js inspector is read-only and requires an explicit `--repo` path. The skill is repository-maintenance tooling; it is not automatically admitted to the consumer catalog or a pack.
+
 ## Why this repository exists
 
 Agent Skills are portable folders with a `SKILL.md` entry point and optional scripts, references and assets. Discovery is still fragmented: skills live in publisher repositories, community catalogs, awesome lists and plugin marketplaces, each with its own shape and level of metadata.

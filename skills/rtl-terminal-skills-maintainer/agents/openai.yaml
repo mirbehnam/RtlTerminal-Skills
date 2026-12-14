@@ -1,0 +1,4 @@
+interface:
+  display_name: "RTL Terminal Skills Maintainer"
+  short_description: "Maintain RTL Terminal catalogs and publishing"
+  default_prompt: "Use $rtl-terminal-skills-maintainer to inspect this checkout and complete the requested maintenance."

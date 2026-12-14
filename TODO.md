@@ -8,6 +8,12 @@ This file is the authoritative development state for the **self-maintaining, pro
 
 **Current status (2026-12-12)** The Free Local pack expansion is ready for catalog review. Catalog and queue counts are available from `npm run validate`. Public release approval remains separate.
 
+## Portable maintainer skill
+
+- [x] Add `skills/rtl-terminal-skills-maintainer` with portable instructions, focused operation references, UI metadata and MIT notice.
+- [x] Add a standalone read-only inspector for explicit checkout paths, channel/version/queue summaries and local distribution hashes. Do not execute repository scripts or access the network.
+- [x] Verify read-only Git/index behavior, same-size tampering, unsafe Snapshot paths, legacy freeze detection and unrelated checkout rejection using isolated fixtures.
+
 ## Dual publication channels (2026-12-14)
 
 - [x] Preserve all eleven legacy distribution files and Snapshot on `main` at `0.7.0`; pin the baseline to `6045bce` and fail validation if frozen content changes.
