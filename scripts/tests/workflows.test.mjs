@@ -35,7 +35,7 @@ test("automation branch preparation fails closed on remote query errors", () => 
     assert.match(run, /git fetch origin "\$BRANCH"/);
     assert.doesNotMatch(run, /\|\|\s*true/);
     assert.doesNotMatch(run, /git show-ref/);
-    assert.match(run, /git merge --no-edit origin\/main/);
+    assert.match(run, /git merge --no-edit origin\/catalog-v2/);
   }
 });
 
@@ -82,7 +82,7 @@ test("batch promotion workflow consumes discovery candidates and creates a draft
   const { document } = loadWorkflow("batch-promote.yml");
   const prepare = runText(document, "Prepare batch branch");
   assert.match(prepare, /git ls-remote --exit-code --heads origin "\$BRANCH"/);
-  assert.match(prepare, /git merge --no-edit origin\/main/);
+  assert.match(prepare, /git merge --no-edit origin\/catalog-v2/);
 
   const source = runText(document, "Fetch discovery candidate queue");
   assert.match(source, /origin\/\$DISCOVERY_BRANCH:discovery\/candidates\.json/);
@@ -106,7 +106,7 @@ test("batch promotion workflow consumes discovery candidates and creates a draft
 test("automation validation checks out the exact remote commit", () => {
   const { document } = loadWorkflow("validate-automation.yml");
   assert.ok(document.on.workflow_run.workflows.includes("Batch promotion review"));
-  assert.ok(document.jobs.validate.strategy.matrix.branch.includes("automation/catalog-batch"));
+  assert.ok(document.jobs.validate.strategy.matrix.branch.includes("automation/v2-catalog-batch"));
   const resolve = runText(document, "Resolve branch head");
   assert.match(resolve, /git ls-remote --heads/);
   assert.match(resolve, /set -euo pipefail/);
@@ -125,7 +125,7 @@ test("health authenticates only pinned GitHub reads and discovery avoids state-o
     /if .*git status --porcelain discovery\/candidates.*report.*then\s+git add/);
   const validation = loadWorkflow("validate-automation.yml").document;
   assert.match(runText(validation, "Test merge with current main"),
-    /automation\/skill-discovery.*exit 1\s+node scripts\/resolve-discovery-merge.mjs --no-commit/);
+    /automation\/v2-skill-discovery.*exit 1\s+RTL_CATALOG_BASE=origin\/catalog-v2 node scripts\/resolve-discovery-merge.mjs --no-commit/);
 });
 
 test("critical actions are pinned to immutable commit SHAs", () => {
@@ -139,4 +139,16 @@ test("critical actions are pinned to immutable commit SHAs", () => {
       }
     }
   }
+});
+
+test("scheduled publication targets only the current channel and independent automation branches", () => {
+  for (const name of ["discovery.yml", "batch-promote.yml", "promote-candidate.yml"]) {
+    const { document, text } = loadWorkflow(name);
+    assert.equal(findStep(document, "Check out repository").with.ref, "catalog-v2");
+    assert.match(text, /--base catalog-v2/);
+    assert.doesNotMatch(text, /--base main\b|origin\/main\b|BRANCH: automation\/(?:skill-discovery|catalog-batch|candidate-promotion)\b/);
+  }
+  const validation = loadWorkflow("validate.yml").document;
+  assert.ok(validation.on.push.branches.includes("catalog-v2"));
+  assert.match(runText(validation, "Verify publication channel and frozen legacy feed"), /check-channel.mjs/);
 });

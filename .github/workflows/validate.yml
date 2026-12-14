@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - catalog-v2
   pull_request:
 
 permissions:
@@ -36,6 +37,11 @@ jobs:
 
       - name: Validate schemas, references and security invariants
         run: npm run validate
+
+      - name: Verify publication channel and frozen legacy feed
+        env:
+          EXPECTED_CATALOG_BRANCH: ${{ github.base_ref || github.ref_name }}
+        run: node scripts/check-channel.mjs --expected "$EXPECTED_CATALOG_BRANCH"
 
       - name: Validate repository statistics seed
         run: npm run stats:validate

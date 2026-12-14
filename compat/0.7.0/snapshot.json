@@ -1,0 +1,73 @@
+{
+  "$schema": "./schemas/snapshot.schema.json",
+  "schemaVersion": 2,
+  "snapshotVersion": "0.7.0",
+  "catalogId": "rtl-terminal-skills",
+  "catalogVersion": "0.7.0",
+  "catalogUpdatedAt": "2026-12-12",
+  "base": {
+    "kind": "branch",
+    "repository": "https://github.com/mirbehnam/RtlTerminal-Skills",
+    "ref": "main",
+    "commit": null
+  },
+  "algorithm": "sha256-files-v1",
+  "files": [
+    {
+      "path": "catalog.json",
+      "bytes": 1661589,
+      "sha256": "sha256:e92a5fdd35556d2c4c48505acfaa0ed68d2fcc30d30b77ac9d5efaf73174ee12"
+    },
+    {
+      "path": "categories.json",
+      "bytes": 7041,
+      "sha256": "sha256:c57cb7d97b5da23e75208e8774ab9c299e8ab33c4efccc0e9eb48f045004eaeb"
+    },
+    {
+      "path": "packs.json",
+      "bytes": 19417,
+      "sha256": "sha256:312e409000b17cfef2643cf34a04509443f5b9138c0729cd3939127cc1855991"
+    },
+    {
+      "path": "schemas/candidates.schema.json",
+      "bytes": 9223,
+      "sha256": "sha256:e05fd4fd27eabf0d07ba050dcf09aad35e3eda9185f5a409abaa089455386cd5"
+    },
+    {
+      "path": "schemas/catalog.schema.json",
+      "bytes": 33616,
+      "sha256": "sha256:27bbb7af36fc6b9ea6c77fdee92a865844cf5cabd3bfcbc679e3b6a8bfe12a45"
+    },
+    {
+      "path": "schemas/categories.schema.json",
+      "bytes": 1916,
+      "sha256": "sha256:dca598a218962dc35c060c7034cd3c58acb33b06f91aa1850e860fcc654f569b"
+    },
+    {
+      "path": "schemas/discovery-sources.schema.json",
+      "bytes": 7475,
+      "sha256": "sha256:3a0f9a1c03e11e5194d07eace198d98a754c5794e5dba36cc9425f9de8f584d3"
+    },
+    {
+      "path": "schemas/packs.schema.json",
+      "bytes": 2694,
+      "sha256": "sha256:b3e3622e1ab514900bc4450ec8d397711c940f7be594d60762e8c3cc794f04b3"
+    },
+    {
+      "path": "schemas/snapshot.schema.json",
+      "bytes": 2991,
+      "sha256": "sha256:850acca77112eb571fae286e98ffb4366021eee1f4b91d931ec22e861e1be7bc"
+    },
+    {
+      "path": "schemas/sources.schema.json",
+      "bytes": 9445,
+      "sha256": "sha256:6e49ce1420f8e853900607487ede33c01394cf869da6e480ee48004b5a824a74"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 12229,
+      "sha256": "sha256:b4eafba7feb3c3369ab26992ec1c3bc00ce2df551e68d8f66413866d9b173481"
+    }
+  ],
+  "contentId": "sha256:53d1d32df812a26f05a7e498509c2a711f4f5631dae752d9284f99cc623fe5c7"
+}

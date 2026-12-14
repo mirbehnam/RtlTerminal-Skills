@@ -26,3 +26,5 @@ The reviewed upstream commit `839fc738a85513fc7bd14fb36076029e3d6ac89f` contains
 Retrieval limits for this source are 4,000 files, 3,000,000 bytes per file and **60,000,000 bytes total**. Verification must use those maintainer-owned bounds; candidate metadata cannot enlarge them. Existing source defaults, public URLs, distribution files and JSON schemas stay unchanged.
 
 The [RTL Terminal manifest validator](https://github.com/mirbehnam/RtlTerminal/blob/251f41d15dbac7da4a0123ca0b7f7bdba24b5a38/src/RtlTerminal/Features/Skills/SkillIntegrity.cs#L36) currently accepts at most 2,048 entries per skill, even while loading the catalog. Publishing this full manifest to the shared main catalog would therefore break that consumer version. Do not publish this pack until a compatible consumer and an appropriate rollout path exist. No asset may be silently omitted from upstream to meet the old cap.
+
+Publication is now authorized only on `catalog-v2`. The legacy `main` feed stays byte-for-byte unchanged; updated clients explicitly opt into the new branch as described in the handoff.

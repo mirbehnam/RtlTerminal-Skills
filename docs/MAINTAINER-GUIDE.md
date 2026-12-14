@@ -244,3 +244,7 @@ npm run build:release -- --expect-tag v<catalogVersion>
 - Any change to the published catalog revision.
 
 No automation may silently publish unreviewed content or update an installed skill.
+
+## Publication channels
+
+Keep the `main` distribution frozen at `0.7.0`; CI checks its exact bytes against `compat/0.7.0/snapshot.json`. Content work and all promotion PRs target `catalog-v2`, whose `catalog-channel.json` sets `branch` to `catalog-v2`. Scheduled workflows remain defined on the default branch but check out the active channel. New automation branches use the `automation/v2-` namespace so old pending branches cannot leak into this channel. Keep shared tooling fixes synchronized between both branches without merging current content into `main`. Never redirect the existing legacy feed. Run `node scripts/check-channel.mjs --expected <target-branch>` before merging.

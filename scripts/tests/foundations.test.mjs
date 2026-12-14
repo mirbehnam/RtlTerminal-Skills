@@ -26,6 +26,34 @@ import { getLicenseFingerprint, UpstreamError } from "../lib/skill-source.mjs";
 import { scanSkill } from "../lib/security-scan.mjs";
 import { persistDiscovery } from "../lib/discovery-persist.mjs";
 import { verificationLimits } from "../lib/verification-limits.mjs";
+import { channelErrors } from "../lib/channels.mjs";
+import crypto from "node:crypto";
+
+test("legacy publication remains frozen even if a changed file has a rebuilt snapshot", (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "rtl-channel-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, "compat/0.7.0"), { recursive: true });
+  const bytes = Buffer.from("original catalog\n");
+  const snapshot = { base: { kind: "branch", ref: "main" }, files: [{ path: "catalog.json", bytes: bytes.length,
+    sha256: "sha256:" + crypto.createHash("sha256").update(bytes).digest("hex") }] };
+  const config = { schemaVersion: 1, branch: "main", currentBranch: "catalog-v2", legacySnapshot: "compat/0.7.0/snapshot.json" };
+  const write = (name, value) => fs.writeFileSync(path.join(root, name), JSON.stringify(value));
+  write("catalog-channel.json", config);
+  write("snapshot.json", snapshot);
+  write(config.legacySnapshot, snapshot);
+  fs.writeFileSync(path.join(root, "catalog.json"), bytes);
+  assert.deepEqual(channelErrors(root), []);
+  fs.writeFileSync(path.join(root, "catalog.json"), "new incompatible catalog");
+  snapshot.files[0].sha256 = "sha256:" + crypto.createHash("sha256").update("new incompatible catalog").digest("hex");
+  write("snapshot.json", snapshot);
+  assert.ok(channelErrors(root).some((error) => error.includes("Frozen legacy distribution changed")));
+  config.branch = "catalog-v2";
+  write("catalog-channel.json", config);
+  assert.ok(channelErrors(root).some((error) => error.includes("locator")));
+  snapshot.base.ref = "catalog-v2";
+  write("snapshot.json", snapshot);
+  assert.deepEqual(channelErrors(root), []);
+});
 
 test("large skill verification uses only trusted source bounds and excludes sibling paths", (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "rtl-verification-limits-"));

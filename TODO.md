@@ -8,6 +8,14 @@ This file is the authoritative development state for the **self-maintaining, pro
 
 **Current status (2026-12-12)** The Free Local pack expansion is ready for catalog review. Catalog and queue counts are available from `npm run validate`. Public release approval remains separate.
 
+## Dual publication channels (2026-12-14)
+
+- [x] Preserve all eleven legacy distribution files and Snapshot on `main` at `0.7.0`; pin the baseline to `6045bce` and fail validation if frozen content changes.
+- [x] Route current Discovery, single/batch promotion, health and repository statistics to `catalog-v2`; isolate automation branches under `automation/v2-`.
+- [x] Bind Snapshot locators to the configured channel and enforce PR target/channel agreement in CI. Keep legacy URLs, schemas and server configuration unchanged.
+- [x] Update the short client-agent handoff with exact feed URLs, immutable downloads, cache isolation and bounded installation support.
+- [ ] Verify and merge legacy protection on `main`, then publish the four reviewed C++ pack members first on `catalog-v2` after CI.
+
 ## C++ video pack publication (2026-12-14)
 
 - [x] Confirm PR #11 added a proposal and discovery sources, not a published pack.
