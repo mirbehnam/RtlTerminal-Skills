@@ -19,6 +19,78 @@ The catalog is a discovery and metadata layer. It does not redefine the Agent Sk
 
 Existing clients keep the unchanged `main` distribution (catalog `0.7.0`). Updated clients use the independently published [catalog-v2 snapshot](https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/catalog-v2/snapshot.json); resolve that branch once and verify every file at the same commit. Discovery and promotion target `catalog-v2`. See [integration](docs/INTEGRATION.md#publication-channels) and the [client agent handoff](docs/CPP-VIDEO-CLIENT-HANDOFF.md). This does not change server addresses or require a backend.
 
+## Repository maintainer skill
+
+[rtl-terminal-skills-maintainer](skills/rtl-terminal-skills-maintainer/SKILL.md) lets an Agent Skills-compatible assistant build and push packs, onboard publisher sources, maintain this catalog, or bootstrap an independent catalog from specified repositories. Give the agent the checkout path and the outcome you want; it handles review, metadata, tests and the requested push/PR/merge steps. This maintenance skill is separate from the installable consumer catalog and packs.
+
+### Install the maintainer skill
+
+Use a checkout containing `skills/rtl-terminal-skills-maintainer`. Copy the **whole directory**, including `references/`, `scripts/`, `agents/` and `LICENSE.txt`, into one supported skill location. Copying only `SKILL.md` omits its playbooks and inspector.
+
+| Agent | Personal installation directory | Project-only installation directory |
+| --- | --- | --- |
+| [Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) | `~/.agents/skills/rtl-terminal-skills-maintainer/` | `.agents/skills/rtl-terminal-skills-maintainer/` |
+| [Claude Code](https://code.claude.com/docs/en/skills#choose-where-skills-load) | `~/.claude/skills/rtl-terminal-skills-maintainer/` | `.claude/skills/rtl-terminal-skills-maintainer/` |
+| [OpenCode](https://opencode.ai/docs/skills/#discovery) | `~/.config/opencode/skills/rtl-terminal-skills-maintainer/` | `.opencode/skills/rtl-terminal-skills-maintainer/` |
+
+`~` means your home directory. Project paths are relative to the project where the agent runs. Use your agent's configured location if it differs; install one copy for your chosen scope to avoid duplicate same-name skills.
+
+**Windows / PowerShell — personal Codex install**, run from this repository's root:
+
+```powershell
+$skillSource = (Resolve-Path -LiteralPath "./skills/rtl-terminal-skills-maintainer").Path
+$agentSkillsRoot = Join-Path $HOME ".agents/skills"
+$skillDestination = Join-Path $agentSkillsRoot "rtl-terminal-skills-maintainer"
+if (Test-Path -LiteralPath $skillDestination) {
+    throw "The skill already exists. Review the installed copy before updating it."
+}
+New-Item -ItemType Directory -Path $agentSkillsRoot -Force | Out-Null
+Copy-Item -LiteralPath $skillSource -Destination $skillDestination -Recurse
+Test-Path -LiteralPath (Join-Path $skillDestination "SKILL.md")
+```
+
+For Claude Code or OpenCode, change `$agentSkillsRoot` to the corresponding personal location in the table before running the copy commands.
+
+**macOS / Linux — personal Codex install**, from the repository root:
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+import shutil
+source = Path("skills/rtl-terminal-skills-maintainer").resolve(strict=True)
+destination = Path.home() / ".agents" / "skills" / source.name
+if destination.exists():
+    raise SystemExit("The skill already exists; review it before updating.")
+destination.parent.mkdir(parents=True, exist_ok=True)
+shutil.copytree(source, destination)
+print(destination / "SKILL.md")
+PY
+```
+
+If you have the packaged `.skill` archive, use an agent that supports importing that archive format, or extract its top-level `rtl-terminal-skills-maintainer` folder and copy it as above. Folder installation is the portable method; this repository does not assume every client imports `.skill` files.
+
+### Invoke and verify
+
+Refresh/reopen the agent session if the newly installed skill does not appear. In Codex invoke `$rtl-terminal-skills-maintainer`; in Claude Code use `/rtl-terminal-skills-maintainer`; in OpenCode ask it to load the skill by name. Example requests:
+
+```text
+Use rtl-terminal-skills-maintainer for C:/path/to/RtlTerminalSkills.
+Build a pack from these repositories, put it first, run checks and push the branch: <URLs>
+```
+
+```text
+با اسکیل rtl-terminal-skills-maintainer یک مخزن کاتالوگ جدید برای owner/name بساز.
+منابع: <لینک‌ها>. مخزن خصوصی باشد؛ بررسی و تست کن و بعد پوش کن.
+```
+
+To check the installed helper, substitute its actual installation path:
+
+```text
+node <installed-skill>/scripts/repo-status.mjs --repo <checkout-path>
+```
+
+Skill instructions themselves need no dependency installation. The optional inspector and repository tools require Node.js 22+; Git is needed for Git operations. GitHub push/repository creation also needs an authenticated connector or CLI account with appropriate access. Installation grants neither account access nor permission to merge/release. The inspector reads local metadata/hashes and Git state without executing repository scripts or changing files; full repository checks are a separate operation.
+
 ## Why this repository exists
 
 Agent Skills are portable folders with a `SKILL.md` entry point and optional scripts, references and assets. Discovery is still fragmented: skills live in publisher repositories, community catalogs, awesome lists and plugin marketplaces, each with its own shape and level of metadata.

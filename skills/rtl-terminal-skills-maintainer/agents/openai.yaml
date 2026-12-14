@@ -1,0 +1,4 @@
+interface:
+  display_name: "RTL Terminal Skills Maintainer"
+  short_description: "Build packs, onboard sources and publish catalogs"
+  default_prompt: "Use $rtl-terminal-skills-maintainer to turn my pack, publisher-source or new catalog repository request into validated working changes."
