@@ -1,7 +1,7 @@
 {
   "$schema": "./schemas/sources.schema.json",
   "schemaVersion": 2,
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "sources": [
     {
       "id": "rtl-terminal-skills",
@@ -44,7 +44,7 @@
       },
       "priority": 10,
       "status": "active",
-      "reportedCatalogVersion": "0.8.0",
+      "reportedCatalogVersion": "0.9.0",
       "verification": {
         "status": "self",
         "checkedAt": "2026-12-09",

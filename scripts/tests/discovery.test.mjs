@@ -64,6 +64,40 @@ test("discovery produces a pending candidate for a new valid skill", async () =>
   assert.equal(validateCandidateFile({ schemaVersion: 2, candidates: result.candidates }).length, 0);
 });
 
+test("scoped sources sharing a repository do not deprecate sibling paths or force repeated scans", async () => {
+  const snapshot = makeSnapshot();
+  const config = sourcesDocument(sourceConfig({ allowedPaths: ["skills/demo-a"] }));
+  config.sources.push(sourceConfig({ id: "sibling-scope", allowedPaths: ["skills/demo-b"], priority: 20 }));
+  const catalog = { skills: [makeExisting(makeSnapshot({ name: "demo-b" }), "b".repeat(40),
+    { id: "demo/skills/demo-b", path: "skills/demo-b" })] };
+  const provider = makeProvider({ snapshot, tree: [
+    treeEntry("skills/demo-a/SKILL.md", snapshot.entryPointText),
+    treeEntry("skills/demo-b/SKILL.md", makeSnapshot({ name: "demo-b" }).entryPointText)
+  ] });
+  let trees = 0;
+  const getTree = provider.getTree;
+  provider.getTree = async (...args) => { trees += 1; return getTree(...args); };
+  const options = { sourcesDocument: config, catalog, provider, sourceFilter: "demo-official",
+    localReviews: [demoReview("demo-a", snapshot)], date: DATE };
+  const first = await runDiscovery(options);
+  assert.deepEqual(first.candidates.map((candidate) => [candidate.logicalId, candidate.kind]),
+    [["demo/skills/demo-a", "new-skill"]]);
+  const second = await runDiscovery({ ...options, state: first.state, existingCandidates: first.candidates });
+  assert.equal(second.candidates.length, 0);
+  assert.equal(second.reports[0].status, "unchanged");
+  assert.equal(trees, 1);
+});
+
+test("scoped lifecycle checks still detect missing in-scope skills while preserving excluded paths", async () => {
+  const snapshot = makeSnapshot();
+  const config = sourcesDocument(sourceConfig({ allowedPaths: ["skills"], excludePaths: ["skills/demo-b"] }));
+  const catalog = { skills: [makeExisting(snapshot), makeExisting(makeSnapshot({ name: "demo-b" }), "b".repeat(40),
+    { id: "demo/skills/demo-b", path: "skills/demo-b" })] };
+  const result = await runDiscovery({ sourcesDocument: config, catalog, provider: makeProvider({ tree: [] }), date: DATE });
+  assert.deepEqual(result.candidates.map((candidate) => [candidate.logicalId, candidate.kind]),
+    [["demo/skills/demo-a", "broken-source"]]);
+});
+
 test("discovery is idempotent for an unchanged source state", async () => {
   const provider = makeProvider();
   const first = await runDiscovery({

@@ -11,7 +11,8 @@
     "petergpt/cpp-3d-styles/code-to-video-cpp",
     "conectlens/lenserfight/video-storyboard-planner",
     "mirbehnam/rtlterminal-skills/video-frame-qa",
-    "mirbehnam/rtlterminal-skills/ffmpeg-audio-mixer"
+    "mirbehnam/rtlterminal-skills/ffmpeg-audio-mixer",
+    "mirbehnam/rtlterminal-skills/sculta-local-assets"
   ],
-  "notes": "Required: C++20 compiler, FFmpeg with libx264, FFprobe and Git for manual source acquisition. Upstream render recipes also require Python 3 and Bash; several invoke clang++ directly. g++/Visual Studio may need build-command adaptation. Independent cloud picture/sound review is outside the local profile and remains unverified when unavailable."
+  "notes": "Required: C++20 compiler, FFmpeg with libx264, FFprobe and Git for manual source acquisition. Upstream render recipes also require Python 3 and Bash; several invoke clang++ directly. g++/Visual Studio may need build-command adaptation. Independent cloud picture/sound review is outside the local profile and remains unverified when unavailable. Sculta is a GPL local asset companion; its pinned CLI is pre-provisioned separately."
 }

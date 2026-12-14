@@ -5168,5 +5168,51 @@
       "skills/code-to-video-cpp/references/filmmaking.md"
     ],
     "finding": "Reviewed the pinned lookup, extraction and local render drivers and production guide. Lookup uses a read-only local SQLite index; rendering invokes local compilers and FFmpeg. Full-tree hashes, MIT evidence and static scan were collected by Discovery. The cloud independent reviewer is excluded from local admission, not removed from upstream requirements. No whole-film review or Windows compiler compatibility certification is claimed."
+  },
+  {
+    "id": "mirbehnam/rtlterminal-skills/sculta-local-assets",
+    "repository": "https://github.com/mirbehnam/RtlTerminal-Skills",
+    "path": "skills/sculta-local-assets",
+    "pins": {
+      "f129cdff45f01850de960cac9100e99e593d399c": "sha256:c26effc25c09f89e9229bdea0240be3ba5a26da02ac56e4df1087e41b80e53f3"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Generate local parametric game/video prop geometry with strict watertight and non-manifold checks.",
+      "Export multi-part GLB/OBJ assets and generate built-in PNG/SVG previews using the pinned local Node/WASM CLI."
+    ],
+    "excluded": [
+      "Blender .blend export and automatic installation of full applications or engines.",
+      "HTTP/MCP server setup, cloud/edge deployment and cross-engine goal-planner integrations.",
+      "Unreviewed native binaries or npm releases; Godot/Unity editor import, animation and C++ renderer compatibility certification."
+    ],
+    "dependencies": [
+      "runtime/node",
+      "system-tool/sculta"
+    ],
+    "toolVersions": {
+      "f129cdff45f01850de960cac9100e99e593d399c": {
+        "runtime/node": "26.15.0"
+      }
+    },
+    "configuration": [
+      "Use a credential-free process with external egress denied for the complete process tree; stop on unavailable or mismatched prerequisites.",
+      "Provision the official Sculta revision and verify runtime hashes in references/engine-integrity.json before local execution. Do not fetch npm latest or invoke installation scripts.",
+      "Use the reviewed Node/WASM CLI for strict GLB/OBJ mesh generation and built-in PNG/SVG previews. Require new output paths and preserve original assets.",
+      "Treat Godot, Unity, Blender and other full applications as user-managed. No automatic application installation or cloud fallback is allowed.",
+      "Editor imports and visual quality remain unverified unless independently tested; a technical smoke test is not a full application or artistic-quality certification."
+    ],
+    "files": [
+      "skills/sculta-local-assets/SKILL.md",
+      "skills/sculta-local-assets/references/upstream.md",
+      "skills/sculta-local-assets/references/engine-integrity.json",
+      "skills/sculta-local-assets/LICENSE.txt"
+    ],
+    "finding": "Inspected the complete adapter tree, preserved GPL declarations and official provenance. Seven official Node/WASM runtime files matched pinned Git blob hashes. In a credential-free subprocess with JS network/child-process APIs blocked, strict two-part geometry, GLB/OBJ export and PNG/SVG output succeeded on Node 26.15.0. This verifies the scoped local route, not OS sandbox enforcement, editor imports, native builds or the full engine."
   }
 ]

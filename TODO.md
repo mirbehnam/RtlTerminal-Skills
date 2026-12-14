@@ -20,8 +20,11 @@ This file is the authoritative development state for the **self-maintaining, pro
 - [x] Inspect official root-level skill, GPL-3.0-or-later declarations and pinned Node/WASM runtime at bdf85539a2b458ba50e2acd92ec8a15d3bbc048b.
 - [x] Author a clearly identified local integration adapter in skills/sculta-local-assets, preserving official source links and GPL text without copying/modifying the upstream skill or bundling the engine.
 - [x] Verify seven runtime files against Git blob hashes and test strict two-part GLB/OBJ export, PNG and SVG output with network/child-process APIs blocked and no credentials supplied. Editor import/visual quality remain unverified.
-- [ ] Publish the adapter directory at a pinned main revision, then review and promote its independent catalog entry on catalog-v2.
-- [ ] Add it to the C++ video pack and both Godot packs plus Unity, run CI and merge on the current channel. Keep the legacy distribution frozen.
+- [x] Publish adapter source in main PR #17 at f129cdff45f01850de960cac9100e99e593d399c; validate GPL evidence and promote the independently reviewed entry to catalog 0.9.0.
+- [x] Keep the native publisher unique and use per-skill license selection with MIT fallback. Fix scoped Discovery lifecycle/cache handling and cover sibling preservation/real missing paths in offline tests.
+- [x] Add the single adapter entry to all four requested packs and preserve all existing members.
+- [x] Pass 130 offline tests, current-channel/Snapshot checks and deterministic bundle build; promotion replay has zero promotions and zero errors.
+- [x] Prepare current-channel publication with preserved legacy distribution and an exact-head CI gate; actual PR/merge and live feed verification are reported in the delivery result.
 
 ## Dual publication channels (2026-12-14)
 

@@ -1,4 +1,4 @@
-# Discovery Report - 2026-12-14
+# Discovery Report - 2026-12-15
 
 Run status: **completed**. Candidate limit: 20. Candidates are review artifacts and are not installable.
 
@@ -6,14 +6,13 @@ Run status: **completed**. Candidate limit: 20. Candidates are review artifacts 
 
 | Source | Status | Observed commit | Checked commit | Skills | Total | Candidates | Blocked | Failed |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| rtl-terminal-native-video | checked | 6045bcee0989 | 6045bcee0989 | 2 | 2 | 2 | 0 | 0 |
+| rtl-terminal-native-video | checked | f129cdff45f0 | f129cdff45f0 | 3 | 3 | 1 | 0 | 0 |
 
 ## Candidates
 
 | Candidate | Kind | Status | License | Findings (H/C) |
 | --- | --- | --- | --- | --- |
-| New skill: Ffmpeg Audio Mixer | new-skill | pending | MIT | 0/0 |
-| New skill: Video Frame Qa | new-skill | pending | MIT | 0/0 |
+| New skill: Sculta Local Assets | new-skill | pending | GPL-3.0 | 0/0 |
 
 ## Review
 

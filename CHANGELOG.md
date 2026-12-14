@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 — Sculta local asset integration (2026-12-15)
+
+- Add the independently authored `sculta-local-assets` adapter to C++ Video & Animation Production, Godot Game Development, Godot Prompter and Unity Game Development. Preserve the upstream original skill and GPL-3.0-or-later license.
+- Pin reviewed official Node/WASM runtime files and disclose the bounded local smoke-test results. The engine is not bundled; full applications, servers, unreviewed releases and editor/renderer compatibility remain outside the verified route.
+- Extend the existing native publisher scope with per-skill GPL detection and repository MIT fallback; keep existing native video profiles and the legacy feed intact.
+- Restrict Discovery lifecycle/cache reconciliation to the configured path scope so an added allowed path cannot mark sibling skills missing.
+
+
 ## Pack collection 0.4.1
 
 - Remove `phaser-core` and `phaser-arcade-physics` from Godot Game Development; retain their standalone catalog entries and the separate Godot Prompter pack.
