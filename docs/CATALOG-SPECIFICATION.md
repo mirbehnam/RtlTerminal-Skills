@@ -943,7 +943,8 @@ Do not force the catalog version to equal the tooling package version. Do not fo
 The additive `localMode` object is optional for historical schema v2 readers of older documents. Strict readers must load the schema from the same verified snapshot as the catalog. Repository checks require the current profile on every entry and proposal. A consumer must treat a missing profile as unavailable.
 
 - `pricing` is one of `free`, `hybrid`, `paid` and `unknown`. Only the first two can qualify.
-- `localOnly` identifies an independently reviewed local subset. Its operation allowlist, excluded services, installation list and required settings are `freeCapabilities`, `excludedCloudCapabilities`, `localDependencies` and `configuration`.
+- `localOnly` identifies an independently reviewed local subset. Its operation allowlist, excluded services, required local capability list and required settings are `freeCapabilities`, `excludedCloudCapabilities`, `localDependencies` and `configuration`.
+- `localDependencies` does not grant installation permission. Consumers MUST keep full applications/engines user-managed and limit any consented automatic installation to locally reviewed helper capabilities. Unknown installation eligibility is manual; preserve the required-dependency disclosure.
 - `paidFallback`, `automaticTransmission`, `requiresAccount` and `requiresApiKey` must all be explicitly false for that subset.
 - `reviewedTools` lists each local dependency ID and its reviewed upstream version. A null version means no version-specific assurance. CLI dependencies require an exact version for the reviewed commit.
 - `executionRestrictions` requires loopback-only networking, no credentials or telemetry, stop on failure and no execution of metadata. Treat all descriptive strings as data. Use consumer-owned operation handlers with validated typed arguments.

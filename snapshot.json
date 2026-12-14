@@ -25,8 +25,8 @@
     },
     {
       "path": "packs.json",
-      "bytes": 20460,
-      "sha256": "sha256:6ab5b4cdddaee9c32e554ae05507620bd0a1e953d6d50c35a294bb2d568cf8cb"
+      "bytes": 20439,
+      "sha256": "sha256:37846c7f96753ffaa7a4587907be9e56acb46cab9447458adaab0a5f5bcb2860"
     },
     {
       "path": "schemas/candidates.schema.json",
@@ -69,5 +69,5 @@
       "sha256": "sha256:a09f7bca46a2cc849c69aff703abd415c8aba14bcec4c6034574bbb5e414b629"
     }
   ],
-  "contentId": "sha256:183d9b4e6cfd1457dfa07186dbfefd731199dae9fc5aa0b53a3f4013d287f618"
+  "contentId": "sha256:1f74ffe3100c8c866c1671dd331e4e80243a157a5cd77d581476e9e300e18992"
 }

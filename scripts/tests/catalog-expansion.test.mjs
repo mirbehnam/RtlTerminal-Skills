@@ -22,13 +22,18 @@ test("the C++ production pack is first and all four workflow stages resolve to a
   assert.ok(cpp.localMode.excludedCloudCapabilities.some((value) => /independent.*review/i.test(value)));
 });
 
-test("Godot Game Development keeps Phaser and Godot Prompter has a separate pack", () => {
+test("Godot packs exclude Phaser while its standalone entries remain active", () => {
   const { packs } = readJson(ROOT, "packs.json").data;
+  const { skills } = readJson(ROOT, "catalog.json").data;
   const godot = packs.filter(({ id, name }) => /godot/i.test(`${id} ${name}`));
   assert.deepEqual(godot.map(({ id }) => id), ["godot-game-development", "godot-prompter"]);
   for (const name of ["phaser-core", "phaser-arcade-physics"]) {
-    assert.ok(godot[0].skills.some((id) => id.endsWith("/" + name)));
+    const phaser = skills.find((skill) => skill.id.endsWith("/" + name));
+    assert.ok(phaser, `Standalone ${name} was removed from the catalog`);
+    assert.equal(phaser.status, "active");
+    assert.ok(godot.every((pack) => !pack.skills.includes(phaser.id)));
   }
+  assert.ok(godot.every((pack) => !/phaser/i.test(`${pack.description} ${pack.audience} ${pack.notes}`)));
   assert.ok(godot[0].skills.every((id) => !id.startsWith("jame581/godotprompter/")));
   assert.ok(godot[1].skills.every((id) => id.startsWith("jame581/godotprompter/")));
 });

@@ -8,6 +8,13 @@ This file is the authoritative development state for the **self-maintaining, pro
 
 **Current status (2026-12-14)** Catalog `0.8.0` and the first-position C++ production pack are published on the opt-in `catalog-v2` channel through PR #13. Legacy `main` remains frozen at `0.7.0` through PR #12. Both PR and post-merge CI checks succeeded. The updated RTL Terminal client remains a separate agent task; see `docs/CPP-VIDEO-CLIENT-HANDOFF.md`. No release was created.
 
+## Godot pack and tool installation boundary
+
+- [x] Remove both Phaser members from Godot Game Development and correct its description/audience. Keep the two standalone entries and all other pack memberships intact.
+- [x] Mark the engine as user-installed in pack notes and document the helper-only installation contract without hiding runtime prerequisites or changing catalog schemas.
+- [x] Provide a short client-agent handoff; application changes remain outside this repository by user choice.
+- [ ] Apply the helper-only installation guard in RTL Terminal. Godot and Blender are already manual in the inspected client; LibreOffice currently has an automatic WinGet path that the client agent must restrict.
+
 ## Dual publication channels (2026-12-14)
 
 - [x] Preserve all eleven legacy distribution files and Snapshot on `main` at `0.7.0`; pin the baseline to `6045bce` and fail validation if frozen content changes.

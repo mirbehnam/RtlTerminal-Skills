@@ -112,7 +112,8 @@ export function assessQueue(document, reviews, date, { rejectMismatch = false } 
   return document;
 }
 
-// Consumers must use the scoped install list, never the upstream dependency union.
+// Consumers use this scoped capability list, never the upstream dependency union.
+// Required applications may be manual; localPlan does not grant installation permission.
 export function localPlan(skill, reviews) {
   if (!skill || skill.status !== "active" || localIssue(skill, reviews)) return null;
   const scan = skill.security?.automatedScan;

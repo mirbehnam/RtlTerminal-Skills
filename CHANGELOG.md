@@ -1,5 +1,12 @@
 # Changelog
 
+## Pack collection 0.4.1
+
+- Remove `phaser-core` and `phaser-arcade-physics` from Godot Game Development; retain their standalone catalog entries and the separate Godot Prompter pack.
+- Describe Godot as user-installed and user-managed. Pack installation copies skill files; full applications and engines are manual prerequisites, not automatic helper-tool installs.
+- Add a focused client handoff for enforcing helper-only installation, while preserving required-dependency disclosures and skill-files-only installation.
+
+
 ## 0.8.0 — Current channel (2026-12-14)
 
 - Publish the C++ Video & Animation Production Pack first, with four independently pinned local workflow skills.
