@@ -1,7 +1,7 @@
 {
   "$schema": "./schemas/discovery-sources.schema.json",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-14",
   "policy": {
     "maxSourcesPerRun": 10,
     "maxSkillsPerSource": 50,
@@ -1434,6 +1434,118 @@
         "concurrency": 1
       },
       "priority": 350
+    },
+    {
+      "id": "petergpt-cpp-3d-styles",
+      "name": "Code to Video (C++)",
+      "publisher": {
+        "id": "petergpt",
+        "name": "petergpt",
+        "url": "https://github.com/petergpt"
+      },
+      "repository": "https://github.com/petergpt/cpp-3d-styles",
+      "ref": "main",
+      "allowedPaths": [
+        "skills/code-to-video-cpp"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "petergpt",
+        "sourceSlug": "cpp-3d-styles"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 1
+      },
+      "limits": {
+        "timeoutMs": 120000,
+        "maxFiles": 5000,
+        "maxFileBytes": 4194304,
+        "maxTotalBytes": 67108864,
+        "concurrency": 4
+      },
+      "priority": 360
+    },
+    {
+      "id": "conectlens-lenserfight-video",
+      "name": "Video Storyboard Planner",
+      "publisher": {
+        "id": "conectlens",
+        "name": "conectlens",
+        "url": "https://github.com/conectlens"
+      },
+      "repository": "https://github.com/conectlens/lenserfight",
+      "ref": "main",
+      "allowedPaths": [
+        ".lenserfight/lenses/video-storyboard-planner"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "conectlens",
+        "sourceSlug": "lenserfight"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 1
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 2
+      },
+      "priority": 370
+    },
+    {
+      "id": "rtl-terminal-native-video",
+      "name": "RTL Terminal native video skills",
+      "publisher": {
+        "id": "mirbehnam",
+        "name": "mirbehnam",
+        "url": "https://github.com/mirbehnam"
+      },
+      "repository": "https://github.com/mirbehnam/RtlTerminal-Skills",
+      "ref": "main",
+      "allowedPaths": [
+        "skills/video-frame-qa",
+        "skills/ffmpeg-audio-mixer"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "mirbehnam",
+        "sourceSlug": "rtlterminal-skills"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 2
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 2
+      },
+      "priority": 380
     }
   ]
 }
