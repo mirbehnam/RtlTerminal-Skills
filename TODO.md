@@ -20,6 +20,14 @@ This file is the authoritative development state for the **self-maintaining, pro
 - [x] Add a standalone read-only inspector for explicit checkout paths, channel/version/queue summaries and local distribution hashes. Do not execute repository scripts or access the network.
 - [x] Verify read-only Git/index behavior, same-size tampering, unsafe Snapshot paths, legacy freeze detection and unrelated checkout rejection using isolated fixtures.
 
+## Sculta local integration (2026-12-15)
+
+- [x] Inspect official root-level skill, GPL-3.0-or-later declarations and pinned Node/WASM runtime at bdf85539a2b458ba50e2acd92ec8a15d3bbc048b.
+- [x] Author a clearly identified local integration adapter in skills/sculta-local-assets, preserving official source links and GPL text without copying/modifying the upstream skill or bundling the engine.
+- [x] Verify seven runtime files against Git blob hashes and test strict two-part GLB/OBJ export, PNG and SVG output with network/child-process APIs blocked and no credentials supplied. Editor import/visual quality remain unverified.
+- [ ] Publish the adapter directory at a pinned main revision, then review and promote its independent catalog entry on catalog-v2.
+- [ ] Add it to the C++ video pack and both Godot packs plus Unity, run CI and merge on the current channel. Keep the legacy distribution frozen.
+
 ## Dual publication channels (2026-12-14)
 
 - [x] Preserve all eleven legacy distribution files and Snapshot on `main` at `0.7.0`; pin the baseline to `6045bce` and fail validation if frozen content changes.
