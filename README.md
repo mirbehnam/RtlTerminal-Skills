@@ -52,7 +52,7 @@ Run `npm run validate` for current skill, pack, source and queue counts. Read `c
 
 ### Free Local Mode
 
-Use the [local admission policy](docs/FREE-LOCAL-MODE.md) before installation. Free and hybrid entries expose only their independently reviewed local subset. The full upstream dependency inventory includes optional cloud features. Only install the packages listed in the scoped local plan.
+Use the [local admission policy](docs/FREE-LOCAL-MODE.md) before installation. Free and hybrid entries expose only their independently reviewed local subset. The full upstream dependency inventory includes optional cloud features. The scoped plan lists required capabilities, not permission to install every runtime. Full applications/engines are user-managed; only locally reviewed helper tools may be installed with user consent. See the [client installation handoff](docs/TOOL-INSTALLATION-CLIENT-HANDOFF.md).
 
 ```sh
 npm run --silent local:plan -- heygen-com/hyperframes/media-use
@@ -282,7 +282,7 @@ The Free Local expansion adds 3D & Animation, Learning & Education, Research & D
 
 The [Material artwork](assets/packs/README.md) includes one 24 × 24 SVG per pack. [The consumer contract](docs/INTEGRATION.md#pack-artwork) explains commit-pinned artwork retrieval and fallback. Skill installs can copy verified files before a user installs a runtime such as Blender or Godot. Unity pack skills cover source and configuration review without account activation or Editor execution.
 
-UI/UX Pro Max, Software Engineering Books and Godot Prompter have separate packs. The existing Godot Game Development pack retains its original Godot and Phaser lineup. The [coverage report](docs/PACK-COVERAGE.md) records dependencies and the Cangjie release under review.
+UI/UX Pro Max, Software Engineering Books and Godot Prompter have separate packs. Godot Game Development contains Godot and shared game-design guides; Phaser skills remain standalone and are excluded from the Godot pack. Godot is installed and managed by the user. The [coverage report](docs/PACK-COVERAGE.md) records dependencies and the Cangjie release under review.
 
 [Repository statistics](docs/REPOSITORY-STATISTICS.md) give consumers shared GitHub star and fork counts through a separate daily feed.
 

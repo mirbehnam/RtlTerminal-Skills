@@ -1,7 +1,7 @@
 {
   "$schema": "./schemas/packs.schema.json",
   "schemaVersion": 1,
-  "packsVersion": "0.4.0",
+  "packsVersion": "0.4.1",
   "updatedAt": "2026-12-14",
   "packs": [
     {
@@ -229,12 +229,12 @@
     {
       "id": "godot-game-development",
       "name": "Godot Game Development",
-      "description": "Design, implement and test original games with local Godot or Phaser.",
+      "description": "Design, implement and test original games with a user-installed Godot engine.",
       "category": "game-development",
       "icon": "gamepad-2",
       "order": 14,
       "featured": false,
-      "audience": "Godot and Phaser developers.",
+      "audience": "Godot developers.",
       "skills": [
         "gamedev-skills/awesome-gamedev-agent-skills/godot-gdscript",
         "gamedev-skills/awesome-gamedev-agent-skills/godot-nodes-scenes",
@@ -247,8 +247,6 @@
         "gamedev-skills/awesome-gamedev-agent-skills/godot-shaders",
         "gamedev-skills/awesome-gamedev-agent-skills/godot-gdscript-headless-testing",
         "gamedev-skills/awesome-gamedev-agent-skills/godot-export",
-        "gamedev-skills/awesome-gamedev-agent-skills/phaser-core",
-        "gamedev-skills/awesome-gamedev-agent-skills/phaser-arcade-physics",
         "gamedev-skills/awesome-gamedev-agent-skills/level-design",
         "gamedev-skills/awesome-gamedev-agent-skills/game-ai",
         "gamedev-skills/awesome-gamedev-agent-skills/procedural-gen",
@@ -262,7 +260,7 @@
         "gamedev-skills/awesome-gamedev-agent-skills/audio-design",
         "gamedev-skills/awesome-gamedev-agent-skills/performance-optimization"
       ],
-      "notes": "Godot, Node.js and Phaser are user-managed. Phaser uses its own local project and browser. Godot export is scoped to a local project pack."
+      "notes": "Godot must be installed and managed by the user. Installing this pack installs skill files only; a missing engine is reported for manual setup. Only supported helper tools may be installed with explicit user consent. Godot export is scoped to a local project pack."
     },
     {
       "id": "unity-game-development",
