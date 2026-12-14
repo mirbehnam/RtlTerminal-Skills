@@ -2,6 +2,8 @@
 
 Proposed pack (not yet installable): [pack definition](cpp-video-animation-production.json).
 
+Client work: [short agent handoff](../CPP-VIDEO-CLIENT-HANDOFF.md). Publication is intentionally held until the client compatibility gate below is resolved.
+
 | Skill | Source | Role |
 | --- | --- | --- |
 | code-to-video-cpp | [petergpt/cpp-3d-styles](https://github.com/petergpt/cpp-3d-styles/tree/main/skills/code-to-video-cpp) | Original C++ render recipes and animation; no upstream instructions are modified. |
@@ -15,4 +17,12 @@ Keep upstream skill content intact, including its independent-review recommendat
 
 ## Publication gate
 
-Discovery entries are configured for all four skills. This is a proposal, not a change to the published catalog. The original C++ skill has a large mixed text/binary tree; full inventory, hashes, license, security scan and scoped local-mode admission must pass the existing checks before active publication. If unavailable, do not bypass or weaken those checks. The two native skills must also be reviewed at a pinned commit. Run discovery separately for the three new source IDs, review candidates and add the required pinned local review evidence. Promote all four IDs, then add this pack definition to packs.json (choose the next available order), bump versions and normalize/rebuild the snapshot per the maintainer guide. Add a matching pack icon and verify the catalog and tests before merging. Existing packs and upstream files remain unchanged.
+Discovery entries are configured for all four skills. This is a proposal, not a change to the published catalog. The original C++ skill has a large mixed text/binary tree; full inventory, hashes, license, security scan and scoped local-mode admission must pass the existing checks before active publication. If unavailable, do not bypass or weaken those checks. The two native skills must also be reviewed at a pinned commit. Run discovery separately for the three new source IDs, review candidates and add the required pinned local review evidence. Promote all four IDs, then add this pack definition to packs.json (use order 1 and featured true; shift existing pack orders without changing memberships), bump versions and normalize/rebuild the snapshot per the maintainer guide. Add a matching pack icon and verify the catalog and tests before merging. Existing packs and upstream files remain unchanged.
+
+## Consumer compatibility gate (2026-12-14)
+
+The reviewed upstream commit `839fc738a85513fc7bd14fb36076029e3d6ac89f` contains 3,870 files totalling 46,387,316 bytes (largest file: 2,228,224 bytes). Discovery hashed the complete tree and scanned all 1,585 eligible text files with no findings. The 2,285 unsupported files remain in the manifest and are not claimed as text-scanned.
+
+Retrieval limits for this source are 4,000 files, 3,000,000 bytes per file and **60,000,000 bytes total**. Verification must use those maintainer-owned bounds; candidate metadata cannot enlarge them. Existing source defaults, public URLs, distribution files and JSON schemas stay unchanged.
+
+The [RTL Terminal manifest validator](https://github.com/mirbehnam/RtlTerminal/blob/251f41d15dbac7da4a0123ca0b7f7bdba24b5a38/src/RtlTerminal/Features/Skills/SkillIntegrity.cs#L36) currently accepts at most 2,048 entries per skill, even while loading the catalog. Publishing this full manifest to the shared main catalog would therefore break that consumer version. Do not publish this pack until a compatible consumer and an appropriate rollout path exist. No asset may be silently omitted from upstream to meet the old cap.

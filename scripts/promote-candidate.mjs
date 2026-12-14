@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { verificationLimits } from "./lib/verification-limits.mjs";
 import { localIssue } from "./lib/local-mode.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -264,7 +265,7 @@ if (options.verifyUpstream) {
       commit: contentRevision,
       path: candidate.sourcePath,
       entryPoint: "SKILL.md",
-      limits: { concurrency: 4, maxFiles: 2000, maxFileBytes: 2 * 1024 * 1024, maxTotalBytes: 64 * 1024 * 1024, timeoutMs: 20000 },
+      limits: verificationLimits(root, skill),
       licensePath: skill.license.path,
       licenseScope: skill.license.path?.startsWith(`${candidate.sourcePath}/`) ? "skill-directory" : "repository-root"
     });

@@ -4,8 +4,8 @@
   "description": "Plan shots, produce C++ 3D animation, review rendered frames, and mix audio into a final video.",
   "category": "video-multimedia",
   "icon": "clapperboard",
-  "order": 23,
-  "featured": false,
+  "order": 1,
+  "featured": true,
   "audience": "Creators and developers producing animation and video with C++.",
   "skills": [
     "petergpt/cpp-3d-styles/code-to-video-cpp",
@@ -13,5 +13,5 @@
     "mirbehnam/rtlterminal-skills/video-frame-qa",
     "mirbehnam/rtlterminal-skills/ffmpeg-audio-mixer"
   ],
-  "notes": "Required tools: a C++ compiler (g++ or clang++; on Windows WinLibs/MinGW-w64 or compatible Visual Studio Build Tools), FFmpeg and Git. FFprobe is included with normal FFmpeg distributions. Follow upstream runtime requirements for its selected workflow; preserve upstream instructions."
+  "notes": "Required: C++20 compiler, FFmpeg with libx264, FFprobe and Git for manual source acquisition. Upstream render recipes also require Python 3 and Bash; several invoke clang++ directly. g++/Visual Studio may need build-command adaptation. Independent cloud picture/sound review is outside the local profile and remains unverified when unavailable."
 }

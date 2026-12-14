@@ -25,6 +25,26 @@ import { windowsPathIssues } from "../lib/platform.mjs";
 import { getLicenseFingerprint, UpstreamError } from "../lib/skill-source.mjs";
 import { scanSkill } from "../lib/security-scan.mjs";
 import { persistDiscovery } from "../lib/discovery-persist.mjs";
+import { verificationLimits } from "../lib/verification-limits.mjs";
+
+test("large skill verification uses only trusted source bounds and excludes sibling paths", (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "rtl-verification-limits-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const repository = "https://github.com/demo/render";
+  fs.writeFileSync(path.join(root, "discovery-sources.json"), JSON.stringify({ policy: {}, sources: [{
+    repository, allowedPaths: ["skills/render"], excludePaths: ["skills/render/private"],
+    limits: { maxFiles: 5000, maxFileBytes: 4194304, maxTotalBytes: 60000000, concurrency: 8, timeoutMs: 120000 }
+  }] }));
+  const skill = { source: { repository, path: "skills/render", limits: { maxFiles: 999999 } } };
+  assert.equal(verificationLimits(root, skill).maxFiles, 5000);
+  assert.equal(verificationLimits(root, skill).maxFileBytes, 4194304);
+  assert.equal(verificationLimits(root, skill).maxTotalBytes, 60000000);
+  for (const source of [
+    { repository, path: "skills/render-copy" },
+    { repository, path: "skills/render/private/unsafe" },
+    { repository: "https://github.com/other/render", path: "skills/render" }
+  ]) assert.equal(verificationLimits(root, { source }).maxFiles, 2000);
+});
 
 test("frontmatter parser handles multiline YAML and unicode", () => {
   const result = extractFrontmatter(`---

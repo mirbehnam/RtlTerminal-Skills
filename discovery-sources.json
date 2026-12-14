@@ -1465,9 +1465,9 @@
       },
       "limits": {
         "timeoutMs": 120000,
-        "maxFiles": 5000,
-        "maxFileBytes": 4194304,
-        "maxTotalBytes": 67108864,
+        "maxFiles": 4000,
+        "maxFileBytes": 3000000,
+        "maxTotalBytes": 60000000,
         "concurrency": 4
       },
       "priority": 360
