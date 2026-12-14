@@ -1,0 +1,62 @@
+{
+  "repository": "https://github.com/wrong-nebula/sculta",
+  "commit": "bdf85539a2b458ba50e2acd92ec8a15d3bbc048b",
+  "files": [
+    {
+      "path": "package.json",
+      "bytes": 2661,
+      "sha256": "sha256:59265807a0ef7effd00387b387a3068cdc171f04a58ca6462363e34a144d10b6"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 35149,
+      "sha256": "sha256:3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "bin/sculta.mjs",
+      "bytes": 14957,
+      "sha256": "sha256:3e81e9713c6b24975678a91a17109dc3752e17c792ae3933fd199452f8088db9"
+    },
+    {
+      "path": "bin/blend-bridge.mjs",
+      "bytes": 2602,
+      "sha256": "sha256:9f8b418bbf7d0de92163ad35a6faa56eee1bb7aea4526274c2a24229baa4d327"
+    },
+    {
+      "path": "lib/index.mjs",
+      "bytes": 1338,
+      "sha256": "sha256:eecd38c5bc1cb002d975226c5b183742c88e2f9a5ef33950736a6eb42202dc48"
+    },
+    {
+      "path": "lib/edge.mjs",
+      "bytes": 22298,
+      "sha256": "sha256:92266aa9367e2fc7bfa6eef76a8d174ca5236ca58e003b20ac47a6992d2325ec"
+    },
+    {
+      "path": "wasm/sculta.wasm",
+      "bytes": 1897143,
+      "sha256": "sha256:8653f44236b1a6a4853c7b62f89c1e364f2b9097a56cc0eaa4257fff3da98dcc"
+    }
+  ],
+  "packageVersion": "0.4.8-dev",
+  "license": "GPL-3.0-or-later",
+  "reviewedAt": "2026-12-15",
+  "scope": "Node/WASM CLI using pre-provisioned local files; native binaries, npm releases, Blender and server routes are excluded.",
+  "smokeTest": {
+    "engineVersion": "sculta 0.4.8-dev",
+    "nodeVersion": "v26.15.0",
+    "sourceCommit": "bdf85539a2b458ba50e2acd92ec8a15d3bbc048b",
+    "operations": [
+      "strict multi-part evaluation",
+      "watertight/non-manifold checks",
+      "multi-part GLB",
+      "OBJ",
+      "PNG signature",
+      "SVG generation"
+    ],
+    "networkAndChildProcessApisBlocked": true,
+    "osSandboxVerified": false,
+    "editorImportsVerified": false,
+    "visualQualityVerified": false
+  }
+}
