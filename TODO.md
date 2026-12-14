@@ -6,7 +6,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 **Milestone 1 target:** catalog `0.2.0`, schema `1`, discovery/candidate pipeline, independent revisions, full content integrity, snapshot consistency, automated PRs and honest health reporting.<br>
 **Milestone 2 target:** catalog `0.3.0`, schema `2`, corrected license tracking, retries, revision ordering, candidate security, PR recovery, transactional promotion and stable consumer contract.
 
-**Current status (2026-12-12)** The Free Local pack expansion is ready for catalog review. Catalog and queue counts are available from `npm run validate`. Public release approval remains separate.
+**Current status (2026-12-14)** Catalog `0.8.0` and the first-position C++ production pack are published on the opt-in `catalog-v2` channel through PR #13. Legacy `main` remains frozen at `0.7.0` through PR #12. Both PR and post-merge CI checks succeeded. The updated RTL Terminal client remains a separate agent task; see `docs/CPP-VIDEO-CLIENT-HANDOFF.md`. No release was created.
 
 ## Dual publication channels (2026-12-14)
 
@@ -16,7 +16,7 @@ This file is the authoritative development state for the **self-maintaining, pro
 - [x] Update the short client-agent handoff with exact feed URLs, immutable downloads, cache isolation and bounded installation support.
 - [x] Merge legacy protection on `main` in PR #12 after successful CI.
 - [x] Prepare all four reviewed members and the first-position pack on `catalog-v2`; full upstream promotion passed with zero errors and replay promoted zero.
-- [ ] Merge the current-channel pack PR after CI and verify both live feeds.
+- [x] Merge current-channel PR #13 after CI. Post-merge Validate catalog succeeded; live snapshots report main 0.7.0 and catalog-v2 0.8.0. Legacy distribution bytes remain identical to commit 6045bce.
 
 ## C++ video pack publication (2026-12-14)
 
