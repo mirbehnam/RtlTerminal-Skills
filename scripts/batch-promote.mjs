@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { verificationLimits } from "./lib/verification-limits.mjs";
 import { isDeepStrictEqual } from "node:util";
 import { assessQueue, LOCAL_BLOCKER, localIssue } from "./lib/local-mode.mjs";
 import fs from "node:fs";
@@ -251,13 +252,7 @@ async function verifyUpstream(candidate, eligibility) {
     commit: candidate.toRevision,
     path: candidate.sourcePath,
     entryPoint: "SKILL.md",
-    limits: {
-      concurrency: 3,
-      maxFiles: 2000,
-      maxFileBytes: 2 * 1024 * 1024,
-      maxTotalBytes: 64 * 1024 * 1024,
-      timeoutMs: 20000
-    },
+    limits: verificationLimits(root, skill),
     licensePath: skill.license.path,
     licenseScope: skill.license.path?.startsWith(`${candidate.sourcePath}/`)
       ? "skill-directory"

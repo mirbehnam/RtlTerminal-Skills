@@ -15,6 +15,10 @@ The catalog is a discovery and metadata layer. It does not redefine the Agent Sk
 
 ---
 
+## Catalog channels
+
+Existing clients keep the unchanged `main` distribution (catalog `0.7.0`). Updated clients use the independently published [catalog-v2 snapshot](https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/catalog-v2/snapshot.json); resolve that branch once and verify every file at the same commit. Discovery and promotion target `catalog-v2`. See [integration](docs/INTEGRATION.md#publication-channels) and the [client agent handoff](docs/CPP-VIDEO-CLIENT-HANDOFF.md). This does not change server addresses or require a backend.
+
 ## Why this repository exists
 
 Agent Skills are portable folders with a `SKILL.md` entry point and optional scripts, references and assets. Discovery is still fragmented: skills live in publisher repositories, community catalogs, awesome lists and plugin marketplaces, each with its own shape and level of metadata.

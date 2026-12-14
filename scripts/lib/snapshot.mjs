@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { DATA_FILES, SCHEMA_FILES, readJson, canonicalJson } from "./repository.mjs";
+import { channelConfig } from "./channels.mjs";
 
 export function buildSnapshot(root, options = {}) {
   const catalog = readJson(root, "catalog.json").data;
@@ -30,7 +31,7 @@ export function buildSnapshot(root, options = {}) {
   const base = options.base ?? {
     kind: "branch",
     repository: catalog.repository,
-    ref: "main",
+    ref: channelConfig(root)?.branch ?? "main",
     commit: null
   };
   const snapshot = {

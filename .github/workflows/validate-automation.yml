@@ -26,9 +26,9 @@ jobs:
       fail-fast: false
       matrix:
         branch:
-          - automation/skill-discovery
-          - automation/candidate-promotion
-          - automation/catalog-batch
+          - automation/v2-skill-discovery
+          - automation/v2-candidate-promotion
+          - automation/v2-catalog-batch
 
     steps:
       - name: Resolve branch head
@@ -73,10 +73,10 @@ jobs:
           set -euo pipefail
           git config user.name "automation-validation"
           git config user.email "automation-validation@users.noreply.github.com"
-          git fetch origin main
-          if ! git merge --no-commit --no-ff origin/main; then
-            [ "$BRANCH" = "automation/skill-discovery" ] || exit 1
-            node scripts/resolve-discovery-merge.mjs --no-commit
+          git fetch origin catalog-v2
+          if ! git merge --no-commit --no-ff origin/catalog-v2; then
+            [ "$BRANCH" = "automation/v2-skill-discovery" ] || exit 1
+            RTL_CATALOG_BASE=origin/catalog-v2 node scripts/resolve-discovery-merge.mjs --no-commit
           fi
 
       - name: Validate exact commit plus current main

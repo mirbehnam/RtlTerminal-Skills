@@ -8,8 +8,10 @@ import { validateRepository } from "./lib/validation.mjs";
 // Any other failure, missing side or malformed document stops the workflow.
 const git = (...args) => execFileSync("git", args, { encoding: "utf8", maxBuffer: 128 * 1024 * 1024 }).trim();
 const file = "discovery/candidates.json";
+const baseRef = process.env.RTL_CATALOG_BASE || "origin/main";
+if (!["origin/main", "origin/catalog-v2"].includes(baseRef)) throw new Error("Unsupported catalog base.");
 if (git("diff", "--name-only", "--diff-filter=U") !== file ||
-    git("rev-parse", "MERGE_HEAD") !== git("rev-parse", "origin/main")) {
+    git("rev-parse", "MERGE_HEAD") !== git("rev-parse", baseRef)) {
   throw new Error("Expected only a discovery queue conflict with origin/main.");
 }
 const main = JSON.parse(git("show", `MERGE_HEAD:${file}`));

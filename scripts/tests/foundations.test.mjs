@@ -25,6 +25,54 @@ import { windowsPathIssues } from "../lib/platform.mjs";
 import { getLicenseFingerprint, UpstreamError } from "../lib/skill-source.mjs";
 import { scanSkill } from "../lib/security-scan.mjs";
 import { persistDiscovery } from "../lib/discovery-persist.mjs";
+import { verificationLimits } from "../lib/verification-limits.mjs";
+import { channelErrors } from "../lib/channels.mjs";
+import crypto from "node:crypto";
+
+test("legacy publication remains frozen even if a changed file has a rebuilt snapshot", (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "rtl-channel-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, "compat/0.7.0"), { recursive: true });
+  const bytes = Buffer.from("original catalog\n");
+  const snapshot = { base: { kind: "branch", ref: "main" }, files: [{ path: "catalog.json", bytes: bytes.length,
+    sha256: "sha256:" + crypto.createHash("sha256").update(bytes).digest("hex") }] };
+  const config = { schemaVersion: 1, branch: "main", currentBranch: "catalog-v2", legacySnapshot: "compat/0.7.0/snapshot.json" };
+  const write = (name, value) => fs.writeFileSync(path.join(root, name), JSON.stringify(value));
+  write("catalog-channel.json", config);
+  write("snapshot.json", snapshot);
+  write(config.legacySnapshot, snapshot);
+  fs.writeFileSync(path.join(root, "catalog.json"), bytes);
+  assert.deepEqual(channelErrors(root), []);
+  fs.writeFileSync(path.join(root, "catalog.json"), "new incompatible catalog");
+  snapshot.files[0].sha256 = "sha256:" + crypto.createHash("sha256").update("new incompatible catalog").digest("hex");
+  write("snapshot.json", snapshot);
+  assert.ok(channelErrors(root).some((error) => error.includes("Frozen legacy distribution changed")));
+  config.branch = "catalog-v2";
+  write("catalog-channel.json", config);
+  assert.ok(channelErrors(root).some((error) => error.includes("locator")));
+  snapshot.base.ref = "catalog-v2";
+  write("snapshot.json", snapshot);
+  assert.deepEqual(channelErrors(root), []);
+});
+
+test("large skill verification uses only trusted source bounds and excludes sibling paths", (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "rtl-verification-limits-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const repository = "https://github.com/demo/render";
+  fs.writeFileSync(path.join(root, "discovery-sources.json"), JSON.stringify({ policy: {}, sources: [{
+    repository, allowedPaths: ["skills/render"], excludePaths: ["skills/render/private"],
+    limits: { maxFiles: 5000, maxFileBytes: 4194304, maxTotalBytes: 60000000, concurrency: 8, timeoutMs: 120000 }
+  }] }));
+  const skill = { source: { repository, path: "skills/render", limits: { maxFiles: 999999 } } };
+  assert.equal(verificationLimits(root, skill).maxFiles, 5000);
+  assert.equal(verificationLimits(root, skill).maxFileBytes, 4194304);
+  assert.equal(verificationLimits(root, skill).maxTotalBytes, 60000000);
+  for (const source of [
+    { repository, path: "skills/render-copy" },
+    { repository, path: "skills/render/private/unsafe" },
+    { repository: "https://github.com/other/render", path: "skills/render" }
+  ]) assert.equal(verificationLimits(root, { source }).maxFiles, 2000);
+});
 
 test("frontmatter parser handles multiline YAML and unicode", () => {
   const result = extractFrontmatter(`---

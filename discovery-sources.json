@@ -12,7 +12,7 @@
     "timeoutMs": 20000,
     "concurrency": 4,
     "requireImmutableCommit": true,
-    "discoveryBranch": "automation/skill-discovery"
+    "discoveryBranch": "automation/v2-skill-discovery"
   },
   "sources": [
     {
@@ -1395,7 +1395,7 @@
     },
     {
       "id": "kangarooking-cangjie-skill",
-      "name": "Cangjie — Knowledge to Skills",
+      "name": "Cangjie â€” Knowledge to Skills",
       "publisher": {
         "id": "kangarooking",
         "name": "kangarooking",
@@ -1465,9 +1465,9 @@
       },
       "limits": {
         "timeoutMs": 120000,
-        "maxFiles": 5000,
-        "maxFileBytes": 4194304,
-        "maxTotalBytes": 67108864,
+        "maxFiles": 4000,
+        "maxFileBytes": 3000000,
+        "maxTotalBytes": 60000000,
         "concurrency": 4
       },
       "priority": 360

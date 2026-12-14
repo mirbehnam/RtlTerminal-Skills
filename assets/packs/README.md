@@ -28,3 +28,4 @@ The SVGs retain the visible upstream paths. Invisible paths and redundant wrappe
 | ui-ux-pro-max | src/image/color_lens/materialicons/24px.svg |
 | software-engineering-books | src/action/book/materialicons/24px.svg |
 | godot-prompter | src/action/code/materialicons/24px.svg |
+| cpp-video-animation-production (staged) | src/av/movie/materialicons/24px.svg |

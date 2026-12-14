@@ -4,6 +4,12 @@ This guide is for applications that consume RTL Terminal Skills: RTL Terminal it
 
 The catalog is static data. Integration means **fetch, validate, cache, search and resolve**—not calling a service for every interaction.
 
+## Publication channels
+
+The root distribution on `main` is frozen at catalog `0.7.0` for existing clients (immutable baseline commit `6045bcee0989a9da20d2dfe2fc51d5f094d87ea8`). New clients must resolve branch **`catalog-v2`** and fetch its snapshot and files from the same resolved commit. Its live snapshot is [catalog-v2/snapshot.json](https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/catalog-v2/snapshot.json). Old clients keep their existing URLs and last compatible catalog; new content is published only on `catalog-v2`. This channel name is independent of JSON schema versions. See the [short client handoff](CPP-VIDEO-CLIENT-HANDOFF.md).
+
+The examples below using `main` describe the legacy feed. For new integrations substitute `catalog-v2` when resolving the branch, allow that exact snapshot locator, and key caches/ETags by channel. Never combine distribution files from different commits.
+
 ## 1. Integration boundaries
 
 This repository provides:

@@ -8,6 +8,26 @@ This file is the authoritative development state for the **self-maintaining, pro
 
 **Current status (2026-12-12)** The Free Local pack expansion is ready for catalog review. Catalog and queue counts are available from `npm run validate`. Public release approval remains separate.
 
+## Dual publication channels (2026-12-14)
+
+- [x] Preserve all eleven legacy distribution files and Snapshot on `main` at `0.7.0`; pin the baseline to `6045bce` and fail validation if frozen content changes.
+- [x] Route current Discovery, single/batch promotion, health and repository statistics to `catalog-v2`; isolate automation branches under `automation/v2-`.
+- [x] Bind Snapshot locators to the configured channel and enforce PR target/channel agreement in CI. Keep legacy URLs, schemas and server configuration unchanged.
+- [x] Update the short client-agent handoff with exact feed URLs, immutable downloads, cache isolation and bounded installation support.
+- [ ] Verify and merge legacy protection on `main`, then publish the four reviewed C++ pack members first on `catalog-v2` after CI.
+
+## C++ video pack publication (2026-12-14)
+
+- [x] Confirm PR #11 added a proposal and discovery sources, not a published pack.
+- [x] Hash all 3,870 upstream C++ files and scan 1,585 eligible text files. Match MIT evidence for all four proposed members.
+- [x] Record pinned local-mode reviews and user-managed dependencies. Preserve the upstream independent picture/sound review requirement.
+- [x] Set the proposed pack to order 1 / featured. Stage licensed Material artwork; preserve all existing pack memberships.
+- [x] Bound this source to 4,000 files, 3,000,000 bytes per file and 60,000,000 bytes total as requested. Preserve other sources' verification defaults.
+- [x] Pass 124 offline tests before pack publication, including trusted source retrieval-bound regression coverage.
+- [ ] Complete fresh upstream promotion verification for the four selected candidates.
+- [ ] Resolve RTL Terminal's 2,048-entry manifest limit and agree a rollout that protects existing consumers before publishing the pack. The main application repository and public catalog have not been changed.
+- [ ] Publish the four active members, place the pack first in `packs.json`, rebuild Snapshot and rerun final checks after the consumer gate is resolved.
+
 ## Free Local pack expansion
 
 - [x] Add independent UI/UX Pro Max, Software Engineering Books and Godot Prompter packs. Preserve the existing Godot Game Development membership.

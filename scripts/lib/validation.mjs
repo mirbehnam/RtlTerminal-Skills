@@ -1,3 +1,4 @@
+import { channelErrors } from "./channels.mjs";
 import { localIssue, reviewErrors } from "./local-mode.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -1197,6 +1198,7 @@ export function validateDocuments(documents, schemas, options = {}) {
 
 export function validateRepository(root = ROOT) {
   const issues = [];
+  issues.push(...channelErrors(root).map((message) => ({ severity: "error", code: "channel.publication", file: "catalog-channel.json", message })));
   const { documents, issues: loadIssues } = loadDocuments(root);
   issues.push(...loadIssues);
   const { schemas, issues: schemaIssues } = loadSchemas(root);

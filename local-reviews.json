@@ -5031,5 +5031,142 @@
     "automaticTransmission": false,
     "requiresApiKey": false,
     "requiresAccount": false
+  },
+  {
+    "id": "conectlens/lenserfight/video-storyboard-planner",
+    "repository": "https://github.com/conectlens/lenserfight",
+    "path": ".lenserfight/lenses/video-storyboard-planner",
+    "pins": {
+      "8e0999b071140b54832906f20dc09ff7c1f24b83": "sha256:ab175b25245374188ac8392d3cabae60b7ebed9c40edcbf52dbfbc6fde82c702"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Create a shot-by-shot storyboard and production checklist from local text."
+    ],
+    "excluded": [],
+    "dependencies": [],
+    "toolVersions": {
+      "8e0999b071140b54832906f20dc09ff7c1f24b83": {}
+    },
+    "configuration": [
+      "Use local, user-provided inputs in a credential-free process with external egress denied; stop on failure.",
+      "Never execute catalog metadata. Preserve input files and use new output paths.",
+      "Visual or listening review is unverified unless the agent actually views or hears the output."
+    ],
+    "files": [
+      ".lenserfight/lenses/video-storyboard-planner/SKILL.md"
+    ],
+    "finding": "Reviewed the complete pinned skill text and MIT license. This skill instructs local operations only and contains no cloud fallback. No whole-workflow visual or listening certification is claimed."
+  },
+  {
+    "id": "mirbehnam/rtlterminal-skills/video-frame-qa",
+    "repository": "https://github.com/mirbehnam/RtlTerminal-Skills",
+    "path": "skills/video-frame-qa",
+    "pins": {
+      "6045bcee0989a9da20d2dfe2fc51d5f094d87ea8": "sha256:c253640abc3845366818778c4c9387051b669ba1cbf580d84755bd6125d1e063"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Extract local video frames and report technical and sampled visual findings."
+    ],
+    "excluded": [],
+    "dependencies": [
+      "system-tool/ffmpeg",
+      "system-tool/ffprobe"
+    ],
+    "configuration": [
+      "Use local, user-provided inputs in a credential-free process with external egress denied; stop on failure.",
+      "Never execute catalog metadata. Preserve input files and use new output paths.",
+      "Visual or listening review is unverified unless the agent actually views or hears the output."
+    ],
+    "files": [
+      "skills/video-frame-qa/SKILL.md"
+    ],
+    "finding": "Reviewed the complete pinned skill text and MIT license. This skill instructs local operations only and contains no cloud fallback. No whole-workflow visual or listening certification is claimed."
+  },
+  {
+    "id": "mirbehnam/rtlterminal-skills/ffmpeg-audio-mixer",
+    "repository": "https://github.com/mirbehnam/RtlTerminal-Skills",
+    "path": "skills/ffmpeg-audio-mixer",
+    "pins": {
+      "6045bcee0989a9da20d2dfe2fc51d5f094d87ea8": "sha256:0dbb2691e0253c0a8d7452891fdbcc17cd944a770bb31368d760fffdf654ef6f"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Mix user-provided local dialogue, music and effects and mux a final video."
+    ],
+    "excluded": [],
+    "dependencies": [
+      "system-tool/ffmpeg",
+      "system-tool/ffprobe"
+    ],
+    "configuration": [
+      "Use local, user-provided inputs in a credential-free process with external egress denied; stop on failure.",
+      "Never execute catalog metadata. Preserve input files and use new output paths.",
+      "Visual or listening review is unverified unless the agent actually views or hears the output."
+    ],
+    "files": [
+      "skills/ffmpeg-audio-mixer/SKILL.md"
+    ],
+    "finding": "Reviewed the complete pinned skill text and MIT license. This skill instructs local operations only and contains no cloud fallback. No whole-workflow visual or listening certification is claimed."
+  },
+  {
+    "id": "petergpt/cpp-3d-styles/code-to-video-cpp",
+    "repository": "https://github.com/petergpt/cpp-3d-styles",
+    "path": "skills/code-to-video-cpp",
+    "pins": {
+      "839fc738a85513fc7bd14fb36076029e3d6ac89f": "sha256:49eb391a50781a0cb391d4c044b6ca9065fd21623ef33880a7ae5191fcf3f648"
+    },
+    "pricing": "hybrid",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Search the local SQLite style index and read C++ scene recipes.",
+      "Extract, adapt and render local C++ studies and encode them with FFmpeg."
+    ],
+    "excluded": [
+      "Cloud-based independent picture and sound review with GPT-6.3-Astra and the Video Tool plugin."
+    ],
+    "dependencies": [
+      "runtime/python",
+      "system-tool/clang",
+      "system-tool/bash",
+      "system-tool/ffmpeg",
+      "system-tool/ffprobe"
+    ],
+    "configuration": [
+      "Use a credential-free process with external egress denied; preserve originals and stop on failure.",
+      "Python 3, Bash, C++20 clang++, FFmpeg with libx264 and FFprobe must be supplied by the user. g++ or Visual Studio may require adapting upstream build commands; Windows native builds are not certified.",
+      "Use the pinned source checkout and render missing sample clips locally. Never automatically download the complete release or upload media.",
+      "Keep the upstream independent-review requirement open if its specified reviewer is unavailable. Sampled frame QA cannot certify complete picture, motion or sound review.",
+      "Inspect the selected recipe and build scripts before execution. Never execute catalog metadata."
+    ],
+    "files": [
+      "skills/code-to-video-cpp/SKILL.md",
+      "skills/code-to-video-cpp/scripts/styles.py",
+      "skills/code-to-video-cpp/library/print_study.py",
+      "skills/code-to-video-cpp/scripts/print_film.py",
+      "skills/code-to-video-cpp/references/atlas.md",
+      "skills/code-to-video-cpp/references/filmmaking.md"
+    ],
+    "finding": "Reviewed the pinned lookup, extraction and local render drivers and production guide. Lookup uses a read-only local SQLite index; rendering invokes local compilers and FFmpeg. Full-tree hashes, MIT evidence and static scan were collected by Discovery. The cloud independent reviewer is excluded from local admission, not removed from upstream requirements. No whole-film review or Windows compiler compatibility certification is claimed."
   }
 ]

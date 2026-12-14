@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { verificationLimits } from "./lib/verification-limits.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, readJson } from "./lib/repository.mjs";
@@ -84,13 +85,7 @@ async function checkSkill(skill, options) {
       commit: skill.source.commit,
       path: skill.source.path,
       entryPoint: skill.source.entryPoint,
-      limits: {
-        concurrency: 4,
-        maxFiles: 2000,
-        maxFileBytes: 2 * 1024 * 1024,
-        maxTotalBytes: 64 * 1024 * 1024,
-        timeoutMs: 20000
-      },
+      limits: verificationLimits(ROOT, skill),
       licensePath: skill.license.path,
       licenseScope: skill.license.path?.startsWith(`${skill.source.path}/`) ? "skill-directory" : "repository-root"
     });

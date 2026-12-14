@@ -3,8 +3,8 @@
   "engineVersion": "4",
   "parserVersion": "2",
   "scannerVersion": "2",
-  "configFingerprint": "sha256:47c923bd8ac30b6adeee4919edc17a6b1223f239746da96f452ee17e8814c0f5",
-  "runCounter": 45,
+  "configFingerprint": "sha256:20ecd6ea311e36bd3e46d31e990f8d31f0d16a382f3de2b4164a83c8b7b7ec9a",
+  "runCounter": 48,
   "sources": {
     "anthropic-official": {
       "observedCommit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -4174,6 +4174,115 @@
             "digest": "sha256:c08bd78239fde0593dffdd5c315f9eceb59c22872baa5df54d34798449070906"
           }
         ]
+      }
+    },
+    "petergpt-cpp-3d-styles": {
+      "observedCommit": "839fc738a85513fc7bd14fb36076029e3d6ac89f",
+      "checkedCommit": "839fc738a85513fc7bd14fb36076029e3d6ac89f",
+      "status": "complete",
+      "attempts": 0,
+      "nextRetryRun": null,
+      "lastError": null,
+      "lastCheckedRun": 46,
+      "configFingerprint": "sha256:2885fccefe0a33322a3f2feec20554ca6fe732f1df88e72fa12c17a03d8c6ccc",
+      "engineVersion": "4",
+      "parserVersion": "2",
+      "scannerVersion": "2",
+      "skills": {
+        "skills/code-to-video-cpp": {
+          "status": "complete",
+          "commit": "839fc738a85513fc7bd14fb36076029e3d6ac89f",
+          "quickHash": "sha256:fba6a570b1c662e99c6ac2ca09207c3b784cdaf558f034066756949260b2d587",
+          "fingerprint": "sha256:1c8bc9b268f1b2f43629882be96d0a9a7642d416a857dce778661683a945132a",
+          "licenseFingerprint": {
+            "path": "LICENSE",
+            "exists": true,
+            "status": "verified",
+            "evidenceHash": "sha256:a83f1e703e5aeb569f5007e82a9e0d1cbe546911ae983b3b42a5bf20ce06b351",
+            "detectedSpdx": "MIT",
+            "effectiveHash": "sha256:7294a3d728cf8539f08bb5abcc95e91520d44055b279a99612b083963fdb4e6c"
+          },
+          "contentId": "sha256:49eb391a50781a0cb391d4c044b6ca9065fd21623ef33880a7ae5191fcf3f648",
+          "lastCheckedRun": 46
+        }
+      }
+    },
+    "conectlens-lenserfight-video": {
+      "observedCommit": "8e0999b071140b54832906f20dc09ff7c1f24b83",
+      "checkedCommit": "8e0999b071140b54832906f20dc09ff7c1f24b83",
+      "status": "complete",
+      "attempts": 0,
+      "nextRetryRun": null,
+      "lastError": null,
+      "lastCheckedRun": 47,
+      "configFingerprint": "sha256:20ecd6ea311e36bd3e46d31e990f8d31f0d16a382f3de2b4164a83c8b7b7ec9a",
+      "engineVersion": "4",
+      "parserVersion": "2",
+      "scannerVersion": "2",
+      "skills": {
+        ".lenserfight/lenses/video-storyboard-planner": {
+          "status": "complete",
+          "commit": "8e0999b071140b54832906f20dc09ff7c1f24b83",
+          "quickHash": "sha256:589959f5a43ce3c86c3f2ed063a164d87a4fe1663405111fa1a15c83d5914a1f",
+          "fingerprint": "sha256:463301b2fc6180ba51368864aa4f9b4792693bf7f009a6c1f19a7e14da179738",
+          "licenseFingerprint": {
+            "path": "LICENSE",
+            "exists": true,
+            "status": "verified",
+            "evidenceHash": "sha256:7406479ea17f454fba046fea3795ab782c9832ce5a2d57f5aa9f2486ff4642c4",
+            "detectedSpdx": "MIT",
+            "effectiveHash": "sha256:df4de3ffcee0f3b64309e9feb3c63aa8a058c7cc769d9ae4f3bace9885cfe3ca"
+          },
+          "contentId": "sha256:ab175b25245374188ac8392d3cabae60b7ebed9c40edcbf52dbfbc6fde82c702",
+          "lastCheckedRun": 47
+        }
+      }
+    },
+    "rtl-terminal-native-video": {
+      "observedCommit": "6045bcee0989a9da20d2dfe2fc51d5f094d87ea8",
+      "checkedCommit": "6045bcee0989a9da20d2dfe2fc51d5f094d87ea8",
+      "status": "complete",
+      "attempts": 0,
+      "nextRetryRun": null,
+      "lastError": null,
+      "lastCheckedRun": 48,
+      "configFingerprint": "sha256:20ecd6ea311e36bd3e46d31e990f8d31f0d16a382f3de2b4164a83c8b7b7ec9a",
+      "engineVersion": "4",
+      "parserVersion": "2",
+      "scannerVersion": "2",
+      "skills": {
+        "skills/ffmpeg-audio-mixer": {
+          "status": "complete",
+          "commit": "6045bcee0989a9da20d2dfe2fc51d5f094d87ea8",
+          "quickHash": "sha256:1c44b19c693bab52e1e7bad442c575496733ee90f92cebea85006a670a621afb",
+          "fingerprint": "sha256:1be02ace918571b5620a344a1cfbd512337073033b9d0f28a9d3034ac68165f1",
+          "licenseFingerprint": {
+            "path": "LICENSE",
+            "exists": true,
+            "status": "verified",
+            "evidenceHash": "sha256:298b194fb6c6fdb8bace2fcbfbc71bdd0fe52a9b6c8b57fe4345115012394007",
+            "detectedSpdx": "MIT",
+            "effectiveHash": "sha256:b4e25c9de23e252c7454f6cfc179bbc805a1e02eb317c3a2e5a7b6f73eb87f0b"
+          },
+          "contentId": "sha256:0dbb2691e0253c0a8d7452891fdbcc17cd944a770bb31368d760fffdf654ef6f",
+          "lastCheckedRun": 48
+        },
+        "skills/video-frame-qa": {
+          "status": "complete",
+          "commit": "6045bcee0989a9da20d2dfe2fc51d5f094d87ea8",
+          "quickHash": "sha256:3ee6ee7ad107cc8cf9b5c29ae17e6698d99ce128d49be4a3927d98b8acdc757e",
+          "fingerprint": "sha256:c8f17cacf6d4a4b565d8bec61f370fb4007f1fec90811dfcc20ebd9a13769754",
+          "licenseFingerprint": {
+            "path": "LICENSE",
+            "exists": true,
+            "status": "verified",
+            "evidenceHash": "sha256:298b194fb6c6fdb8bace2fcbfbc71bdd0fe52a9b6c8b57fe4345115012394007",
+            "detectedSpdx": "MIT",
+            "effectiveHash": "sha256:b4e25c9de23e252c7454f6cfc179bbc805a1e02eb317c3a2e5a7b6f73eb87f0b"
+          },
+          "contentId": "sha256:c253640abc3845366818778c4c9387051b669ba1cbf580d84755bd6125d1e063",
+          "lastCheckedRun": 48
+        }
       }
     }
   }
