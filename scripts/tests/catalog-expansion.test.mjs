@@ -3,7 +3,7 @@ import test from "node:test";
 import { ROOT, readJson } from "../lib/repository.mjs";
 import { repositoryKey } from "../lib/repository-stats.mjs";
 
-test("the C++ production pack is first and all four workflow stages resolve to active local profiles", () => {
+test("the C++ production pack is first and its workflow and asset members resolve to active local profiles", () => {
   const { packs } = readJson(ROOT, "packs.json").data;
   const { skills } = readJson(ROOT, "catalog.json").data;
   const pack = packs[0];
@@ -11,7 +11,7 @@ test("the C++ production pack is first and all four workflow stages resolve to a
   assert.equal(pack.order, 1);
   assert.equal(pack.featured, true);
   assert.deepEqual(pack.skills.map((id) => id.split("/").at(-1)),
-    ["code-to-video-cpp", "video-storyboard-planner", "video-frame-qa", "ffmpeg-audio-mixer"]);
+    ["code-to-video-cpp", "video-storyboard-planner", "video-frame-qa", "ffmpeg-audio-mixer", "sculta-local-assets"]);
   for (const id of pack.skills) {
     const skill = skills.find((entry) => entry.id === id);
     assert.equal(skill.status, "active");
@@ -20,6 +20,28 @@ test("the C++ production pack is first and all four workflow stages resolve to a
   }
   const cpp = skills.find((entry) => entry.id === pack.skills[0]);
   assert.ok(cpp.localMode.excludedCloudCapabilities.some((value) => /independent.*review/i.test(value)));
+});
+
+test("Sculta is a GPL local adapter in the requested packs without engine/application bundling", () => {
+  const { packs } = readJson(ROOT, "packs.json").data;
+  const { skills } = readJson(ROOT, "catalog.json").data;
+  const id = "mirbehnam/rtlterminal-skills/sculta-local-assets";
+  const adapter = skills.find((skill) => skill.id === id);
+  assert.equal(adapter.status, "active");
+  assert.equal(adapter.source.path, "skills/sculta-local-assets");
+  assert.equal(adapter.license.spdx, "GPL-3.0-or-later");
+  assert.equal(adapter.license.verificationStatus, "matched");
+  assert.ok(adapter.license.path.startsWith(adapter.source.path + "/"));
+  assert.deepEqual(adapter.localMode.localDependencies, ["runtime/node", "system-tool/sculta"]);
+  assert.ok(adapter.source.integrity.manifest.every((file) => !/\.(wasm|exe|dll|mjs)$/.test(file.path)));
+  for (const packId of ["cpp-video-animation-production", "godot-game-development", "godot-prompter", "unity-game-development"])
+    assert.equal(packs.find((pack) => pack.id === packId).skills.filter((member) => member === id).length, 1);
+  for (const name of ["video-frame-qa", "ffmpeg-audio-mixer"]) {
+    const sibling = skills.find((skill) => skill.id === "mirbehnam/rtlterminal-skills/" + name);
+    assert.equal(sibling.status, "active");
+    assert.equal(sibling.license.spdx, "MIT");
+    assert.equal(sibling.license.path, "LICENSE");
+  }
 });
 
 test("Godot packs exclude Phaser while its standalone entries remain active", () => {
@@ -35,7 +57,8 @@ test("Godot packs exclude Phaser while its standalone entries remain active", ()
   }
   assert.ok(godot.every((pack) => !/phaser/i.test(`${pack.description} ${pack.audience} ${pack.notes}`)));
   assert.ok(godot[0].skills.every((id) => !id.startsWith("jame581/godotprompter/")));
-  assert.ok(godot[1].skills.every((id) => id.startsWith("jame581/godotprompter/")));
+  assert.ok(godot[1].skills.every((id) => id.startsWith("jame581/godotprompter/") ||
+    id === "mirbehnam/rtlterminal-skills/sculta-local-assets"));
 });
 
 test("every curated UI and books source path resolves to its own pack member only", () => {

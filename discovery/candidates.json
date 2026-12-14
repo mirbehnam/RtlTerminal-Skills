@@ -66051,6 +66051,375 @@
       "invalidatedReason": null
     },
     {
+      "candidateId": "new-skill:mirbehnam/rtlterminal-skills/sculta-local-assets:f129cdff45f01850de960cac9100e99e593d399c",
+      "kind": "new-skill",
+      "status": "approved",
+      "logicalId": "mirbehnam/rtlterminal-skills/sculta-local-assets",
+      "sourceId": "github:mirbehnam/rtlterminal-skills",
+      "sourcePath": "skills/sculta-local-assets",
+      "title": "New skill: Sculta Local Assets",
+      "summary": "Discovered Sculta Local Assets at f129cdff45f0...",
+      "publisher": {
+        "id": "mirbehnam",
+        "name": "mirbehnam",
+        "url": "https://github.com/mirbehnam"
+      },
+      "source": {
+        "repository": "https://github.com/mirbehnam/RtlTerminal-Skills",
+        "ref": "main",
+        "commit": "f129cdff45f01850de960cac9100e99e593d399c",
+        "path": "skills/sculta-local-assets",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": null,
+      "toRevision": "f129cdff45f01850de960cac9100e99e593d399c",
+      "proposedSkill": {
+        "id": "mirbehnam/rtlterminal-skills/sculta-local-assets",
+        "name": "sculta-local-assets",
+        "displayName": "Sculta Local Assets",
+        "description": "Generate and inspect local 3D props and scene meshes with Sculta for C++ video scenes, Godot or Unity projects. Use for parametric solids, GLB/OBJ/STL assets, strict geometry checks and PNG/SVG previews. This is an independently authored integration adapter for the official Sculta engine, not the upstream root-level skill or a game engine installer.",
+        "publisher": {
+          "id": "mirbehnam",
+          "name": "mirbehnam",
+          "url": "https://github.com/mirbehnam"
+        },
+        "category": "3d-animation",
+        "tags": [
+          "3d",
+          "assets",
+          "cpp-video",
+          "game-assets",
+          "local",
+          "mesh",
+          "sculta"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/mirbehnam/RtlTerminal-Skills",
+          "ref": "main",
+          "commit": "f129cdff45f01850de960cac9100e99e593d399c",
+          "tag": null,
+          "path": "skills/sculta-local-assets",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:8d8ca0e97e35caf014380371d0a3ab07a56737df8248a3daeaa44b38bacd8e97",
+          "contentHashScope": "entryPoint",
+          "licensePath": "skills/sculta-local-assets/LICENSE.txt",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:8d8ca0e97e35caf014380371d0a3ab07a56737df8248a3daeaa44b38bacd8e97",
+            "contentId": "sha256:c26effc25c09f89e9229bdea0240be3ba5a26da02ac56e4df1087e41b80e53f3",
+            "fileCount": 4,
+            "totalBytes": 44723,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "LICENSE.txt",
+                "type": "file",
+                "mode": "100644",
+                "size": 35149,
+                "sha256": "sha256:3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+                "target": null
+              },
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4762,
+                "sha256": "sha256:8d8ca0e97e35caf014380371d0a3ab07a56737df8248a3daeaa44b38bacd8e97",
+                "target": null
+              },
+              {
+                "path": "references/engine-integrity.json",
+                "type": "file",
+                "mode": "100644",
+                "size": 1954,
+                "sha256": "sha256:0e87be2f67f61441f8dd1117e8e3fadb0746e581c9077411d5772c883da6d115",
+                "target": null
+              },
+              {
+                "path": "references/upstream.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 2858,
+                "sha256": "sha256:beacf26095e62d6f0045f5479d94eba678398907aa263ee16ddaa96b62713304",
+                "target": null
+              }
+            ],
+            "externalPathReferences": []
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "GPL-3.0-or-later",
+          "status": "declared",
+          "path": "skills/sculta-local-assets/LICENSE.txt",
+          "url": "https://github.com/mirbehnam/RtlTerminal-Skills/blob/f129cdff45f01850de960cac9100e99e593d399c/skills/sculta-local-assets/LICENSE.txt",
+          "notes": "Adapter frontmatter and official engine package/Cargo declarations specify GPL-3.0-or-later. The directory includes full GPL text; repository-wide MIT does not replace it.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "GPL-3.0",
+          "evidenceHash": "sha256:3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "verifiedAt": "2026-12-15",
+          "verifiedCommit": "f129cdff45f01850de960cac9100e99e593d399c"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": true,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "audited",
+          "evidence": [
+            "Adapter instructions and pinned Node/WASM runtime provenance reviewed; strict local smoke passed."
+          ],
+          "required": [
+            {
+              "id": "runtime/node",
+              "registryId": null,
+              "name": "Node.js",
+              "versionConstraint": ">=18.0.0",
+              "environments": [],
+              "notes": "Upstream declares Node 18+; tested with Node 26.15.0."
+            },
+            {
+              "id": "system-tool/sculta",
+              "registryId": null,
+              "name": "Sculta local Node/WASM CLI",
+              "versionConstraint": null,
+              "environments": [],
+              "notes": "Pre-provision the official bdf85539a2b458ba50e2acd92ec8a15d3bbc048b files listed in references/engine-integrity.json. The engine is not bundled; other releases are unreviewed."
+            }
+          ],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "metadata-checked",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "passed",
+            "commit": "f129cdff45f01850de960cac9100e99e593d399c",
+            "checkedAt": "2026-12-15"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/2",
+            "checkedAt": "2026-12-15",
+            "reportUrl": null,
+            "commit": "f129cdff45f01850de960cac9100e99e593d399c",
+            "scope": [
+              "LICENSE.txt",
+              "SKILL.md",
+              "references/engine-integrity.json",
+              "references/upstream.md"
+            ],
+            "scannedFiles": 4,
+            "scannedBytes": 44723,
+            "findings": [],
+            "summary": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            },
+            "rulesVersion": "1",
+            "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+            "coverage": {
+              "totalFiles": 4,
+              "eligibleFiles": 4,
+              "scannedFiles": 4,
+              "skippedFiles": 0,
+              "binaryFiles": 0,
+              "unsupportedFiles": 0,
+              "oversizedFiles": 0,
+              "findingsTruncated": false,
+              "incomplete": false,
+              "complete": true
+            }
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": false,
+          "scriptCount": 0,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": [
+            "Locally authored integration adapter, not the upstream root-level skill. Full applications, editor imports, native binaries and cross-engine orchestration remain outside the reviewed local route."
+          ]
+        },
+        "status": "active",
+        "statusNotes": null,
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/mirbehnam/RtlTerminal-Skills/tree/f129cdff45f01850de960cac9100e99e593d399c/skills/sculta-local-assets",
+        "addedAt": "2026-12-15",
+        "updatedAt": "2026-12-15",
+        "identity": {
+          "logicalId": "mirbehnam/rtlterminal-skills/sculta-local-assets",
+          "catalogEntryId": "mirbehnam/rtlterminal-skills/sculta-local-assets",
+          "sourceId": "github:mirbehnam/rtlterminal-skills",
+          "sourcePath": "skills/sculta-local-assets",
+          "revisionId": "f129cdff45f01850de960cac9100e99e593d399c",
+          "contentId": "sha256:c26effc25c09f89e9229bdea0240be3ba5a26da02ac56e4df1087e41b80e53f3",
+          "aliases": []
+        },
+        "localMode": {
+          "pricing": "free",
+          "localOnly": true,
+          "freeCapabilities": [
+            "Generate local parametric game/video prop geometry with strict watertight and non-manifold checks.",
+            "Export multi-part GLB/OBJ assets and generate built-in PNG/SVG previews using the pinned local Node/WASM CLI."
+          ],
+          "excludedCloudCapabilities": [
+            "Blender .blend export and automatic installation of full applications or engines.",
+            "HTTP/MCP server setup, cloud/edge deployment and cross-engine goal-planner integrations.",
+            "Unreviewed native binaries or npm releases; Godot/Unity editor import, animation and C++ renderer compatibility certification."
+          ],
+          "localDependencies": [
+            "runtime/node",
+            "system-tool/sculta"
+          ],
+          "reviewedTools": [
+            {
+              "id": "runtime/node",
+              "version": "26.15.0"
+            },
+            {
+              "id": "system-tool/sculta",
+              "version": null
+            }
+          ],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [
+            "Use a credential-free process with external egress denied for the complete process tree; stop on unavailable or mismatched prerequisites.",
+            "Provision the official Sculta revision and verify runtime hashes in references/engine-integrity.json before local execution. Do not fetch npm latest or invoke installation scripts.",
+            "Use the reviewed Node/WASM CLI for strict GLB/OBJ mesh generation and built-in PNG/SVG previews. Require new output paths and preserve original assets.",
+            "Treat Godot, Unity, Blender and other full applications as user-managed. No automatic application installation or cloud fallback is allowed.",
+            "Editor imports and visual quality remain unverified unless independently tested; a technical smoke test is not a full application or artistic-quality certification."
+          ],
+          "paidFallback": false,
+          "automaticTransmission": false,
+          "requiresAccount": false,
+          "requiresApiKey": false,
+          "evidence": {
+            "commit": "f129cdff45f01850de960cac9100e99e593d399c",
+            "contentId": "sha256:c26effc25c09f89e9229bdea0240be3ba5a26da02ac56e4df1087e41b80e53f3",
+            "sources": [
+              "https://github.com/mirbehnam/RtlTerminal-Skills/blob/f129cdff45f01850de960cac9100e99e593d399c/skills/sculta-local-assets/SKILL.md",
+              "https://github.com/mirbehnam/RtlTerminal-Skills/blob/f129cdff45f01850de960cac9100e99e593d399c/skills/sculta-local-assets/references/upstream.md",
+              "https://github.com/mirbehnam/RtlTerminal-Skills/blob/f129cdff45f01850de960cac9100e99e593d399c/skills/sculta-local-assets/references/engine-integrity.json",
+              "https://github.com/mirbehnam/RtlTerminal-Skills/blob/f129cdff45f01850de960cac9100e99e593d399c/skills/sculta-local-assets/LICENSE.txt"
+            ],
+            "finding": "Inspected the complete adapter tree, preserved GPL declarations and official provenance. Seven official Node/WASM runtime files matched pinned Git blob hashes. In a credential-free subprocess with JS network/child-process APIs blocked, strict two-part geometry, GLB/OBJ export and PNG/SVG output succeeded on Node 26.15.0. This verifies the scoped local route, not OS sandbox enforcement, editor imports, native builds or the full engine."
+          }
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/f129cdff45f01850de960cac9100e99e593d399c/skills/sculta-local-assets/SKILL.md",
+        "licenseUrl": "https://github.com/mirbehnam/RtlTerminal-Skills/blob/f129cdff45f01850de960cac9100e99e593d399c/skills/sculta-local-assets/LICENSE.txt",
+        "treeHash": "sha256:c26effc25c09f89e9229bdea0240be3ba5a26da02ac56e4df1087e41b80e53f3",
+        "fileCount": 4,
+        "totalBytes": 44723,
+        "frontmatter": {
+          "valid": true,
+          "name": "sculta-local-assets",
+          "descriptionLength": 351
+        },
+        "licenseFingerprint": {
+          "path": "skills/sculta-local-assets/LICENSE.txt",
+          "exists": true,
+          "status": "verified",
+          "evidenceHash": "sha256:3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "detectedSpdx": "GPL-3.0",
+          "effectiveHash": "sha256:20304c014051aebfc54adf6cc151e4000f1f88805a1b505d24d8fa4266a7614f"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "GPL-3.0",
+          "confidence": "high",
+          "reason": "SPDX or license-title marker found.",
+          "evidenceHash": "sha256:3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "securityChanged": null,
+        "scanCoverage": {
+          "totalFiles": 4,
+          "eligibleFiles": 4,
+          "scannedFiles": 4,
+          "skippedFiles": 0,
+          "binaryFiles": 0,
+          "unsupportedFiles": 0,
+          "oversizedFiles": 0,
+          "findingsTruncated": false,
+          "incomplete": false,
+          "complete": true
+        },
+        "scanScopeCount": 4,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 49,
+        "observedAt": "2026-12-15",
+        "observedCommit": "f129cdff45f01850de960cac9100e99e593d399c"
+      },
+      "revisionRelation": "unknown",
+      "supersedes": [],
+      "blockers": [],
+      "reasons": [
+        "Category is not assigned; maintainer must select a valid category before promotion."
+      ],
+      "createdAt": "2026-12-15",
+      "updatedAt": "2026-12-15",
+      "approvedAt": "2026-12-15",
+      "reviewNotes": "Reviewed GPL local adapter with pinned official Node/WASM evidence; no engine/application installer bundled.",
+      "reviewHistory": [
+        {
+          "at": "2026-12-15",
+          "reason": "Promoted to catalog."
+        }
+      ],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
+    },
+    {
       "candidateId": "new-skill:mirbehnam/rtlterminal-skills/video-frame-qa:6045bcee0989a9da20d2dfe2fc51d5f094d87ea8",
       "kind": "new-skill",
       "status": "approved",

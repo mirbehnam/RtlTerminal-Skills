@@ -1,8 +1,8 @@
 {
   "$schema": "./schemas/packs.schema.json",
   "schemaVersion": 1,
-  "packsVersion": "0.4.1",
-  "updatedAt": "2026-12-14",
+  "packsVersion": "0.5.0",
+  "updatedAt": "2026-12-15",
   "packs": [
     {
       "id": "cpp-video-animation-production",
@@ -17,9 +17,10 @@
         "petergpt/cpp-3d-styles/code-to-video-cpp",
         "conectlens/lenserfight/video-storyboard-planner",
         "mirbehnam/rtlterminal-skills/video-frame-qa",
-        "mirbehnam/rtlterminal-skills/ffmpeg-audio-mixer"
+        "mirbehnam/rtlterminal-skills/ffmpeg-audio-mixer",
+        "mirbehnam/rtlterminal-skills/sculta-local-assets"
       ],
-      "notes": "Required: C++20 compiler, FFmpeg with libx264, FFprobe and Git for manual source acquisition. Upstream render recipes also require Python 3 and Bash; several invoke clang++ directly. g++/Visual Studio may need build-command adaptation. Independent cloud picture/sound review is outside the local profile and remains unverified when unavailable."
+      "notes": "Required: C++20 compiler, FFmpeg with libx264, FFprobe and Git for manual source acquisition. Upstream render recipes also require Python 3 and Bash; several invoke clang++ directly. g++/Visual Studio may need build-command adaptation. Independent cloud picture/sound review is outside the local profile and remains unverified when unavailable. Sculta adds local asset generation; C++ rendering needs a compatible mesh importer."
     },
     {
       "id": "full-stack-developer",
@@ -258,9 +259,10 @@
         "gamedev-skills/awesome-gamedev-agent-skills/game-ui-ux",
         "gamedev-skills/awesome-gamedev-agent-skills/camera-systems",
         "gamedev-skills/awesome-gamedev-agent-skills/audio-design",
-        "gamedev-skills/awesome-gamedev-agent-skills/performance-optimization"
+        "gamedev-skills/awesome-gamedev-agent-skills/performance-optimization",
+        "mirbehnam/rtlterminal-skills/sculta-local-assets"
       ],
-      "notes": "Godot must be installed and managed by the user. Installing this pack installs skill files only; a missing engine is reported for manual setup. Only supported helper tools may be installed with explicit user consent. Godot export is scoped to a local project pack."
+      "notes": "Godot must be installed and managed by the user. Installing this pack installs skill files only; a missing engine is reported for manual setup. Only supported helper tools may be installed with explicit user consent. Godot export is scoped to a local project pack. Sculta is a local asset-modeling companion; use its pinned pre-provisioned CLI. Game engines and Blender remain user-managed."
     },
     {
       "id": "unity-game-development",
@@ -279,9 +281,10 @@
         "gamedev-skills/awesome-gamedev-agent-skills/unity-tilemap-2d",
         "gamedev-skills/awesome-gamedev-agent-skills/unity-physics",
         "gamedev-skills/awesome-gamedev-agent-skills/unity-build-pipeline",
-        "gamedev-skills/awesome-gamedev-agent-skills/unity-build-size"
+        "gamedev-skills/awesome-gamedev-agent-skills/unity-build-size",
+        "mirbehnam/rtlterminal-skills/sculta-local-assets"
       ],
-      "notes": "Instruction-only scope. Editor, Hub, CLI, Pipeline activation and build execution are outside the Free Local profiles."
+      "notes": "Instruction-only scope. Editor, Hub, CLI, Pipeline activation and build execution are outside the Free Local profiles. Sculta is a local asset-modeling companion; use its pinned pre-provisioned CLI. Game engines and Blender remain user-managed."
     },
     {
       "id": "image-graphics-studio",
@@ -457,9 +460,10 @@
         "jame581/godotprompter/state-machine",
         "jame581/godotprompter/tween-animation",
         "jame581/godotprompter/web-export",
-        "jame581/godotprompter/xr-development"
+        "jame581/godotprompter/xr-development",
+        "mirbehnam/rtlterminal-skills/sculta-local-assets"
       ],
-      "notes": "Godot and platform SDKs are user-managed. GDScript is part of Godot. C# execution requires Godot .NET and a matching SDK. Review each Skill’s scope before running optional tools."
+      "notes": "Godot and platform SDKs are user-managed. GDScript is part of Godot. C# execution requires Godot .NET and a matching SDK. Review each Skill’s scope before running optional tools. Sculta is a local asset-modeling companion; use its pinned pre-provisioned CLI. Game engines and Blender remain user-managed."
     }
   ]
 }

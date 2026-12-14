@@ -15,6 +15,17 @@ This file is the authoritative development state for the **self-maintaining, pro
 - [x] Provide a short client-agent handoff; application changes remain outside this repository by user choice.
 - [ ] Apply the helper-only installation guard in RTL Terminal. Godot and Blender are already manual in the inspected client; LibreOffice currently has an automatic WinGet path that the client agent must restrict.
 
+## Sculta local integration (2026-12-15)
+
+- [x] Inspect official root-level skill, GPL-3.0-or-later declarations and pinned Node/WASM runtime at bdf85539a2b458ba50e2acd92ec8a15d3bbc048b.
+- [x] Author a clearly identified local integration adapter in skills/sculta-local-assets, preserving official source links and GPL text without copying/modifying the upstream skill or bundling the engine.
+- [x] Verify seven runtime files against Git blob hashes and test strict two-part GLB/OBJ export, PNG and SVG output with network/child-process APIs blocked and no credentials supplied. Editor import/visual quality remain unverified.
+- [x] Publish adapter source in main PR #17 at f129cdff45f01850de960cac9100e99e593d399c; validate GPL evidence and promote the independently reviewed entry to catalog 0.9.0.
+- [x] Keep the native publisher unique and use per-skill license selection with MIT fallback. Fix scoped Discovery lifecycle/cache handling and cover sibling preservation/real missing paths in offline tests.
+- [x] Add the single adapter entry to all four requested packs and preserve all existing members.
+- [x] Pass 130 offline tests, current-channel/Snapshot checks and deterministic bundle build; promotion replay has zero promotions and zero errors.
+- [x] Prepare current-channel publication with preserved legacy distribution and an exact-head CI gate; actual PR/merge and live feed verification are reported in the delivery result.
+
 ## Dual publication channels (2026-12-14)
 
 - [x] Preserve all eleven legacy distribution files and Snapshot on `main` at `0.7.0`; pin the baseline to `6045bce` and fail validation if frozen content changes.

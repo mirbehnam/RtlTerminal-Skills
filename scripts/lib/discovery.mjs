@@ -19,7 +19,7 @@ import { compareManifests, sha256 } from "./manifest.mjs";
 import { buildIdentity, sourceIdFromRepository, identityKey } from "./identity.mjs";
 import { candidateIdFor } from "./candidates.mjs";
 
-const ENGINE_VERSION = "4";
+const ENGINE_VERSION = "5";
 const PARSER_VERSION = "2";
 const SCANNER_VERSION = "2";
 const STATE_VERSION = 2;
@@ -442,11 +442,12 @@ export async function runDiscovery({
     const limits = effectiveLimits(source, policy);
     const sourceId = sourceIdFromRepository(source.repository);
     const sourceState = nextState.sources[source.id] || { skills: {} };
-    const nextStateSkills = { ...(sourceState.skills || {}) };
+    const nextStateSkills = Object.fromEntries(Object.entries(sourceState.skills || {})
+      .filter(([sourcePath]) => isPathAllowed(source, sourcePath)));
     const previousCheckedCommit = sourceState.checkedCommit ?? null;
     const catalogBySourcePath = new Map(
       catalog.skills
-        .filter((entry) => identityKey(entry).startsWith(`${sourceId}:`))
+        .filter((entry) => identityKey(entry).startsWith(`${sourceId}:`) && isPathAllowed(source, entry.source.path))
         .map((entry) => [entry.source.path, entry])
     );
     let resolved;
@@ -540,11 +541,7 @@ export async function runDiscovery({
       .filter((entry) => entry.type === "blob" && entry.path.endsWith("/SKILL.md"))
       .map((entry) => entry.path.slice(0, -"/SKILL.md".length))
       .filter((sourcePath) => isPathAllowed(source, sourcePath));
-    const catalogPaths = new Set(
-      catalog.skills
-        .filter((entry) => identityKey(entry).startsWith(`${sourceId}:`))
-        .map((entry) => entry.source.path)
-    );
+    const catalogPaths = new Set(catalogBySourcePath.keys());
     const relevantPaths = allSkillPaths.filter((sourcePath) =>
       catalogPaths.has(sourcePath) ? source.discovery.includeUpdates !== false : source.discovery.includeNew !== false
     );
@@ -980,7 +977,7 @@ export async function runDiscovery({
 
     // A missing path is only a candidate when the tree was fetched completely and the path is absent.
     if (failedSkills.length === 0 && !sourceTruncated) {
-      for (const skill of catalog.skills.filter((entry) => identityKey(entry).startsWith(`${sourceId}:`))) {
+      for (const skill of catalogBySourcePath.values()) {
         if (allSkillPaths.includes(skill.source.path)) continue;
         const hasCandidateForRevision = candidateRevisions.has(
           candidateRevisionKey(sourceId, skill.source.path, resolved.commit)

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "engineVersion": "4",
+  "engineVersion": "5",
   "parserVersion": "2",
   "scannerVersion": "2",
-  "configFingerprint": "sha256:20ecd6ea311e36bd3e46d31e990f8d31f0d16a382f3de2b4164a83c8b7b7ec9a",
-  "runCounter": 48,
+  "configFingerprint": "sha256:e3a8d0d2b2e21845468d507dfc92c9b34ef012358c0dcd9887da552e14672671",
+  "runCounter": 49,
   "sources": {
     "anthropic-official": {
       "observedCommit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -4239,23 +4239,23 @@
       }
     },
     "rtl-terminal-native-video": {
-      "observedCommit": "6045bcee0989a9da20d2dfe2fc51d5f094d87ea8",
-      "checkedCommit": "6045bcee0989a9da20d2dfe2fc51d5f094d87ea8",
+      "observedCommit": "f129cdff45f01850de960cac9100e99e593d399c",
+      "checkedCommit": "f129cdff45f01850de960cac9100e99e593d399c",
       "status": "complete",
       "attempts": 0,
       "nextRetryRun": null,
       "lastError": null,
-      "lastCheckedRun": 48,
-      "configFingerprint": "sha256:20ecd6ea311e36bd3e46d31e990f8d31f0d16a382f3de2b4164a83c8b7b7ec9a",
-      "engineVersion": "4",
+      "lastCheckedRun": 49,
+      "configFingerprint": "sha256:e3a8d0d2b2e21845468d507dfc92c9b34ef012358c0dcd9887da552e14672671",
+      "engineVersion": "5",
       "parserVersion": "2",
       "scannerVersion": "2",
       "skills": {
         "skills/ffmpeg-audio-mixer": {
           "status": "complete",
-          "commit": "6045bcee0989a9da20d2dfe2fc51d5f094d87ea8",
+          "commit": "f129cdff45f01850de960cac9100e99e593d399c",
           "quickHash": "sha256:1c44b19c693bab52e1e7bad442c575496733ee90f92cebea85006a670a621afb",
-          "fingerprint": "sha256:1be02ace918571b5620a344a1cfbd512337073033b9d0f28a9d3034ac68165f1",
+          "fingerprint": "sha256:eefced7d181b25a9a05c9df3fa43b458084a03dd0592fc76e714d902416c073c",
           "licenseFingerprint": {
             "path": "LICENSE",
             "exists": true,
@@ -4265,13 +4265,13 @@
             "effectiveHash": "sha256:b4e25c9de23e252c7454f6cfc179bbc805a1e02eb317c3a2e5a7b6f73eb87f0b"
           },
           "contentId": "sha256:0dbb2691e0253c0a8d7452891fdbcc17cd944a770bb31368d760fffdf654ef6f",
-          "lastCheckedRun": 48
+          "lastCheckedRun": 49
         },
         "skills/video-frame-qa": {
           "status": "complete",
-          "commit": "6045bcee0989a9da20d2dfe2fc51d5f094d87ea8",
+          "commit": "f129cdff45f01850de960cac9100e99e593d399c",
           "quickHash": "sha256:3ee6ee7ad107cc8cf9b5c29ae17e6698d99ce128d49be4a3927d98b8acdc757e",
-          "fingerprint": "sha256:c8f17cacf6d4a4b565d8bec61f370fb4007f1fec90811dfcc20ebd9a13769754",
+          "fingerprint": "sha256:03b069942f9e88a94caf5659a91de10a880e3f9cca9b79c3dc683d91e7e82d37",
           "licenseFingerprint": {
             "path": "LICENSE",
             "exists": true,
@@ -4281,7 +4281,23 @@
             "effectiveHash": "sha256:b4e25c9de23e252c7454f6cfc179bbc805a1e02eb317c3a2e5a7b6f73eb87f0b"
           },
           "contentId": "sha256:c253640abc3845366818778c4c9387051b669ba1cbf580d84755bd6125d1e063",
-          "lastCheckedRun": 48
+          "lastCheckedRun": 49
+        },
+        "skills/sculta-local-assets": {
+          "status": "complete",
+          "commit": "f129cdff45f01850de960cac9100e99e593d399c",
+          "quickHash": "sha256:127867752fb2528ab7c32e083f28b9e2a96ed481eca132d76069db97257737aa",
+          "fingerprint": "sha256:1c59b60e8c380848b7301ad71aacccc7cb6ac4b84d7a06fc2d9cf8a8b5fefd3f",
+          "licenseFingerprint": {
+            "path": "skills/sculta-local-assets/LICENSE.txt",
+            "exists": true,
+            "status": "verified",
+            "evidenceHash": "sha256:3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+            "detectedSpdx": "GPL-3.0",
+            "effectiveHash": "sha256:20304c014051aebfc54adf6cc151e4000f1f88805a1b505d24d8fa4266a7614f"
+          },
+          "contentId": "sha256:c26effc25c09f89e9229bdea0240be3ba5a26da02ac56e4df1087e41b80e53f3",
+          "lastCheckedRun": 49
         }
       }
     }
