@@ -2,6 +2,8 @@
 
 All repository paths below are relative to the **target checkout**, not this installed skill. Run repository commands from that checkout. These are starting points: read current `package.json`, configuration and CLI argument parsers before using a flag. Several CLIs do not implement `--help`.
 
+Channel names and branch-specific examples here describe the original repository. For an independent catalog, apply its configured identity and branch policy using [new-repository.md](new-repository.md).
+
 ## Data map
 
 | Work | Files / implementation |

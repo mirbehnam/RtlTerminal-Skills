@@ -10,6 +10,12 @@ This file is the authoritative development state for the **self-maintaining, pro
 
 ## Portable maintainer skill
 
+- [x] Add README installation paths, Windows and macOS/Linux copy instructions, invocation examples and prerequisites. Smoke-test both snippets and the extracted install package in temporary directories without modifying user-global installations.
+- [x] Pass 133 offline tests after adding delivery playbooks and explicit independent-repository inspection.
+
+- [x] Add natural-language delivery playbooks for source onboarding, complete pack creation/push/PR/merge, and independent catalog/fork bootstrap with destination identity and publication checks.
+- [x] Extend the portable inspector with explicit independent-repository scoping; preserve default original-repository protections and reject mismatched or credential-bearing URLs.
+
 - [x] Add `skills/rtl-terminal-skills-maintainer` with portable instructions, focused operation references, UI metadata and MIT notice.
 - [x] Add a standalone read-only inspector for explicit checkout paths, channel/version/queue summaries and local distribution hashes. Do not execute repository scripts or access the network.
 - [x] Verify read-only Git/index behavior, same-size tampering, unsafe Snapshot paths, legacy freeze detection and unrelated checkout rejection using isolated fixtures.

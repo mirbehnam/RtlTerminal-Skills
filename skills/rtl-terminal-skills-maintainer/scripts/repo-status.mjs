@@ -11,6 +11,18 @@ const distribution = ["catalog.json", "categories.json", "packs.json", "sources.
     .map((name) => `schemas/${name}.schema.json`)];
 const digest = (bytes) => "sha256:" + crypto.createHash("sha256").update(bytes).digest("hex");
 const optional = (root, name) => fs.existsSync(path.join(root, name)) ? read(root, name) : null;
+const official = "https://github.com/mirbehnam/rtlterminal-skills";
+
+function canonicalRepository(value) {
+  if (typeof value !== "string") throw new Error("An HTTPS GitHub owner/repository URL is required.");
+  const url = new URL(value);
+  const match = url.pathname.match(/^\/([a-zA-Z0-9_.-]+)\/([a-zA-Z0-9_.-]+?)\/?$/);
+  if (url.protocol !== "https:" || url.hostname !== "github.com" || url.username || url.password ||
+      url.port !== "" || url.search || url.hash || !match || !match[2].replace(/\.git$/i, "")) {
+    throw new Error("An HTTPS GitHub owner/repository URL without credentials is required.");
+  }
+  return `https://github.com/${match[1]}/${match[2].replace(/\.git$/i, "")}`.toLowerCase();
+}
 
 function read(root, name) {
   const file = path.join(root, name);
@@ -39,13 +51,16 @@ function checkFiles(root, snapshot) {
   return errors;
 }
 
-export function inspectRepo(directory) {
+export function inspectRepo(directory, { expectedRepository } = {}) {
   const root = fs.realpathSync(path.resolve(directory));
+  const expected = canonicalRepository(expectedRepository ?? official);
+  const original = expected === official;
   const pkg = read(root, "package.json");
   const repository = typeof pkg.repository === "string" ? pkg.repository : pkg.repository?.url;
   const catalog = read(root, "catalog.json");
-  if (pkg.name !== "rtl-terminal-skills" || catalog.id !== "rtl-terminal-skills" ||
-      repository?.replace(/\.git\/?$/, "").toLowerCase() !== "https://github.com/mirbehnam/rtlterminal-skills") {
+  if (typeof repository !== "string" || canonicalRepository(repository) !== expected || !Array.isArray(catalog.skills) ||
+      (original && (pkg.name !== "rtl-terminal-skills" || catalog.id !== "rtl-terminal-skills")) ||
+      (!original && (!pkg.name || !catalog.id || canonicalRepository(catalog.repository) !== expected))) {
     throw new Error("This directory is not the expected RTL Terminal Skills repository.");
   }
   const channel = optional(root, "catalog-channel.json");
@@ -55,18 +70,20 @@ export function inspectRepo(directory) {
   const discovery = read(root, "discovery-sources.json");
   const integrityErrors = checkFiles(root, snapshot);
   const warnings = [];
+  if (!original && canonicalRepository(snapshot.base.repository) !== expected)
+    integrityErrors.push("Snapshot repository and explicitly requested repository differ.");
   if (snapshot.catalogVersion !== catalog.catalogVersion || snapshot.snapshotVersion !== catalog.catalogVersion)
     integrityErrors.push("Snapshot and catalog versions differ.");
   if (channel && snapshot.base.kind === "branch" && snapshot.base.ref !== channel.branch)
     integrityErrors.push("Snapshot locator and configured publication channel differ.");
-  if (channel?.branch === "main") {
+  if (channel?.branch === "main" && (original || channel.legacySnapshot != null)) {
     if (!/^compat\/[a-zA-Z0-9._-]+\/snapshot\.json$/.test(channel.legacySnapshot ?? ""))
       throw new Error("Unsafe or missing legacy baseline path.");
     const baseline = read(root, channel.legacySnapshot);
     integrityErrors.push(...checkFiles(root, baseline).map((error) => "Frozen legacy baseline: " + error));
     if (JSON.stringify(snapshot) !== JSON.stringify(baseline)) integrityErrors.push("Frozen legacy Snapshot changed.");
   }
-  if (!channel) warnings.push("No channel configuration; inspect this historical checkout before changing content.");
+  if (!channel) warnings.push("No channel configuration; determine this checkout's publication policy before changing content.");
   let git = null;
   try {
     const run = (...args) => execFileSync("git", ["--no-optional-locks", "-c", "core.fsmonitor=false",
@@ -82,7 +99,8 @@ export function inspectRepo(directory) {
     warnings.push("Git state unavailable: " + (error.code === "ENOENT" ? "Git is not installed." : "Inspect the checkout manually."));
   }
   return {
-    root, git, publicationTarget: channel?.branch ?? null, currentContentBranch: channel?.currentBranch ?? null,
+    root, git, repository: expected, scope: original ? "official" : "independent",
+    publicationTarget: channel?.branch ?? null, currentContentBranch: channel?.currentBranch ?? null,
     catalogVersion: catalog.catalogVersion, packsVersion: packs.packsVersion, schemaVersion: catalog.schemaVersion,
     counts: { skills: catalog.skills.length, activeSkills: catalog.skills.filter((s) => s.status === "active").length,
       packs: packs.packs.length, discoverySources: discovery.sources.length,
@@ -98,11 +116,11 @@ export function inspectRepo(directory) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    const { values } = parseArgs({ options: { repo: { type: "string" }, help: { type: "boolean" } } });
-    if (values.help) console.log("Usage: node repo-status.mjs --repo <RTL-Terminal-Skills-checkout>\nRead-only metadata, distribution hash and Git-state overview. No network or repository scripts.");
+    const { values } = parseArgs({ options: { repo: { type: "string" }, "expected-repository": { type: "string" }, help: { type: "boolean" } } });
+    if (values.help) console.log("Usage: node repo-status.mjs --repo <checkout> [--expected-repository https://github.com/<owner>/<name>]\nRead-only metadata, distribution hash and Git-state overview. Defaults to the official repository. No network or repository scripts.");
     else {
       if (!values.repo) throw new Error("An explicit --repo <checkout> is required.");
-      const report = inspectRepo(values.repo);
+      const report = inspectRepo(values.repo, { expectedRepository: values["expected-repository"] });
       console.log(JSON.stringify(report, null, 2));
       if (report.checks.integrityErrors.length) process.exitCode = 1;
     }

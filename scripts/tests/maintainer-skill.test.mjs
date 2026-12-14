@@ -95,3 +95,38 @@ test("maintainer inspector rejects unrelated repositories and requires explicit 
   assert.equal(noScope.status, 2);
   assert.match(noScope.stderr, /explicit --repo/);
 });
+
+test("maintainer inspector supports independent catalogs only with an explicit matching repository scope", (t) => {
+  const { root, write, snapshot } = fixture(t);
+  const expectedRepository = "https://github.com/example-owner/my-catalog";
+  write("package.json", { name: "my-catalog", repository: { url: expectedRepository + ".git" }, scripts: {} });
+  write("catalog.json", { id: "my-catalog", repository: expectedRepository, catalogVersion: "1.2.3", schemaVersion: 2, skills: [] });
+  write("catalog-channel.json", { schemaVersion: 1, branch: "main", currentBranch: "main" });
+  const bytes = fs.readFileSync(path.join(root, "catalog.json"));
+  const file = snapshot.files.find((entry) => entry.path === "catalog.json");
+  file.bytes = bytes.length; file.sha256 = hash(bytes);
+  snapshot.contentId = hash(snapshot.files.map((entry) => `${entry.path}\t${entry.sha256}\n`).join(""));
+  snapshot.base = { kind: "branch", ref: "main", repository: expectedRepository };
+  write("snapshot.json", snapshot);
+  assert.throws(() => inspectRepo(root), /not the expected/);
+  const report = inspectRepo(root, { expectedRepository });
+  assert.equal(report.scope, "independent");
+  assert.equal(report.repository, expectedRepository);
+  assert.equal(report.publicationTarget, "main");
+  assert.equal(report.checks.distributionHashesMatch, true);
+  assert.equal(report.checks.fullRepositoryValidationRun, false);
+  const run = spawnSync(process.execPath, [script, "--repo", root, "--expected-repository", expectedRepository], { encoding: "utf8" });
+  assert.equal(run.status, 0, run.stderr);
+  assert.equal(JSON.parse(run.stdout).scope, "independent");
+  snapshot.base.repository = "https://github.com/mirbehnam/RtlTerminal-Skills";
+  write("snapshot.json", snapshot);
+  assert.ok(inspectRepo(root, { expectedRepository }).checks.integrityErrors.some((error) => /Snapshot repository/.test(error)));
+});
+
+test("maintainer inspector refuses credentials and unexpected hosts in an independent scope", (t) => {
+  const { root } = fixture(t);
+  for (const expectedRepository of ["https://name:secret@github.com/demo/catalog", "https://example.com/demo/catalog",
+    "https://github.com:8443/demo/catalog", "https://github.com/demo/catalog?token=redacted"]) {
+    assert.throws(() => inspectRepo(root, { expectedRepository }), /without credentials/);
+  }
+});
