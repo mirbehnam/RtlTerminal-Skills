@@ -1,6 +1,6 @@
 # C++ Video & Animation Production Pack
 
-Proposed pack (not yet installable): [pack definition](cpp-video-animation-production.json).
+Pack published only on the current `catalog-v2` channel: [pack definition](cpp-video-animation-production.json).
 
 Client work: [short agent handoff](../CPP-VIDEO-CLIENT-HANDOFF.md). Publication is intentionally held until the client compatibility gate below is resolved.
 

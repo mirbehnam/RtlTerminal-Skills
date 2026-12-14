@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0 — Current channel (2026-12-14)
+
+- Publish the C++ Video & Animation Production Pack first, with four independently pinned local workflow skills.
+- Keep the existing `main` distribution frozen at `0.7.0`; updated clients opt into `catalog-v2` and verify its own immutable Snapshot.
+- Bound C++ retrieval to 4,000 files / 60,000,000 bytes total. Preserve upstream instructions and the excluded independent cloud-review requirement.
+- Route content automation to the current channel and add legacy freeze, channel locator and workflow routing regression checks.
+
+
 All notable changes to this catalog are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and catalog releases use [Semantic Versioning](https://semver.org/).
 
 Schema changes and catalog changes are versioned independently. See [docs/CATALOG-SPECIFICATION.md](docs/CATALOG-SPECIFICATION.md).
