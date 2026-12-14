@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "branch": "main",
+  "branch": "catalog-v2",
   "legacyCommit": "6045bcee0989a9da20d2dfe2fc51d5f094d87ea8",
   "legacySnapshot": "compat/0.7.0/snapshot.json",
   "currentBranch": "catalog-v2"

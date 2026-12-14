@@ -12,7 +12,7 @@
         "url": "https://github.com/mirbehnam"
       },
       "repository": "https://github.com/mirbehnam/RtlTerminal-Skills",
-      "catalogUrl": "https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/main/catalog.json",
+      "catalogUrl": "https://raw.githubusercontent.com/mirbehnam/RtlTerminal-Skills/catalog-v2/catalog.json",
       "catalogFormat": "rtl-terminal-catalog-v2",
       "providerType": "native",
       "documentationUrl": "https://github.com/mirbehnam/RtlTerminal-Skills/blob/main/docs/CATALOG-SPECIFICATION.md",

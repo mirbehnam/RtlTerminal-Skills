@@ -8,7 +8,7 @@
   "base": {
     "kind": "branch",
     "repository": "https://github.com/mirbehnam/RtlTerminal-Skills",
-    "ref": "main",
+    "ref": "catalog-v2",
     "commit": null
   },
   "algorithm": "sha256-files-v1",
@@ -65,9 +65,9 @@
     },
     {
       "path": "sources.json",
-      "bytes": 12229,
-      "sha256": "sha256:b4eafba7feb3c3369ab26992ec1c3bc00ce2df551e68d8f66413866d9b173481"
+      "bytes": 12235,
+      "sha256": "sha256:bd250ed490f52a0bd8d84e3bac39751c07341e26aa3c42a9935775b025374743"
     }
   ],
-  "contentId": "sha256:53d1d32df812a26f05a7e498509c2a711f4f5631dae752d9284f99cc623fe5c7"
+  "contentId": "sha256:ad37754a6b56f6d1287ba3e068292f2d59b5477ca7732ec17d25eeda9d18d0c4"
 }
