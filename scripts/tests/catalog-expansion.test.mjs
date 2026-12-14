@@ -3,6 +3,25 @@ import test from "node:test";
 import { ROOT, readJson } from "../lib/repository.mjs";
 import { repositoryKey } from "../lib/repository-stats.mjs";
 
+test("the C++ production pack is first and all four workflow stages resolve to active local profiles", () => {
+  const { packs } = readJson(ROOT, "packs.json").data;
+  const { skills } = readJson(ROOT, "catalog.json").data;
+  const pack = packs[0];
+  assert.equal(pack.id, "cpp-video-animation-production");
+  assert.equal(pack.order, 1);
+  assert.equal(pack.featured, true);
+  assert.deepEqual(pack.skills.map((id) => id.split("/").at(-1)),
+    ["code-to-video-cpp", "video-storyboard-planner", "video-frame-qa", "ffmpeg-audio-mixer"]);
+  for (const id of pack.skills) {
+    const skill = skills.find((entry) => entry.id === id);
+    assert.equal(skill.status, "active");
+    assert.equal(skill.localMode.localOnly, true);
+    assert.equal(skill.localMode.paidFallback, false);
+  }
+  const cpp = skills.find((entry) => entry.id === pack.skills[0]);
+  assert.ok(cpp.localMode.excludedCloudCapabilities.some((value) => /independent.*review/i.test(value)));
+});
+
 test("Godot Game Development keeps Phaser and Godot Prompter has a separate pack", () => {
   const { packs } = readJson(ROOT, "packs.json").data;
   const godot = packs.filter(({ id, name }) => /godot/i.test(`${id} ${name}`));

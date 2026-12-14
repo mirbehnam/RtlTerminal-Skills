@@ -7365,7 +7365,7 @@
     {
       "candidateId": "new-skill:conectlens/lenserfight/video-storyboard-planner:8e0999b071140b54832906f20dc09ff7c1f24b83",
       "kind": "new-skill",
-      "status": "pending",
+      "status": "approved",
       "logicalId": "conectlens/lenserfight/video-storyboard-planner",
       "sourceId": "github:conectlens/lenserfight",
       "sourcePath": ".lenserfight/lenses/video-storyboard-planner",
@@ -7397,9 +7397,9 @@
         },
         "category": "video-multimedia",
         "tags": [
-          "video",
+          "planner",
           "storyboard",
-          "planner"
+          "video"
         ],
         "source": {
           "type": "git",
@@ -7647,9 +7647,14 @@
       ],
       "createdAt": "2026-12-14",
       "updatedAt": "2026-12-14",
-      "approvedAt": null,
-      "reviewNotes": null,
-      "reviewHistory": [],
+      "approvedAt": "2026-12-14",
+      "reviewNotes": "Batch-promoted on 2026-12-14.",
+      "reviewHistory": [
+        {
+          "at": "2026-12-14",
+          "reason": "Batch-promoted to catalog."
+        }
+      ],
       "supersededBy": null,
       "invalidatedAt": null,
       "invalidatedReason": null
@@ -65722,7 +65727,7 @@
     {
       "candidateId": "new-skill:mirbehnam/rtlterminal-skills/ffmpeg-audio-mixer:6045bcee0989a9da20d2dfe2fc51d5f094d87ea8",
       "kind": "new-skill",
-      "status": "pending",
+      "status": "approved",
       "logicalId": "mirbehnam/rtlterminal-skills/ffmpeg-audio-mixer",
       "sourceId": "github:mirbehnam/rtlterminal-skills",
       "sourcePath": "skills/ffmpeg-audio-mixer",
@@ -65754,8 +65759,8 @@
         },
         "category": "video-multimedia",
         "tags": [
-          "ffmpeg",
           "audio",
+          "ffmpeg",
           "mixer"
         ],
         "source": {
@@ -66033,9 +66038,14 @@
       ],
       "createdAt": "2026-12-14",
       "updatedAt": "2026-12-14",
-      "approvedAt": null,
-      "reviewNotes": null,
-      "reviewHistory": [],
+      "approvedAt": "2026-12-14",
+      "reviewNotes": "Batch-promoted on 2026-12-14.",
+      "reviewHistory": [
+        {
+          "at": "2026-12-14",
+          "reason": "Batch-promoted to catalog."
+        }
+      ],
       "supersededBy": null,
       "invalidatedAt": null,
       "invalidatedReason": null
@@ -66043,7 +66053,7 @@
     {
       "candidateId": "new-skill:mirbehnam/rtlterminal-skills/video-frame-qa:6045bcee0989a9da20d2dfe2fc51d5f094d87ea8",
       "kind": "new-skill",
-      "status": "pending",
+      "status": "approved",
       "logicalId": "mirbehnam/rtlterminal-skills/video-frame-qa",
       "sourceId": "github:mirbehnam/rtlterminal-skills",
       "sourcePath": "skills/video-frame-qa",
@@ -66075,9 +66085,9 @@
         },
         "category": "video-multimedia",
         "tags": [
-          "video",
           "frame",
-          "qa"
+          "qa",
+          "video"
         ],
         "source": {
           "type": "git",
@@ -66354,9 +66364,14 @@
       ],
       "createdAt": "2026-12-14",
       "updatedAt": "2026-12-14",
-      "approvedAt": null,
-      "reviewNotes": null,
-      "reviewHistory": [],
+      "approvedAt": "2026-12-14",
+      "reviewNotes": "Batch-promoted on 2026-12-14.",
+      "reviewHistory": [
+        {
+          "at": "2026-12-14",
+          "reason": "Batch-promoted to catalog."
+        }
+      ],
       "supersededBy": null,
       "invalidatedAt": null,
       "invalidatedReason": null
@@ -72282,7 +72297,7 @@
     {
       "candidateId": "new-skill:petergpt/cpp-3d-styles/code-to-video-cpp:839fc738a85513fc7bd14fb36076029e3d6ac89f",
       "kind": "new-skill",
-      "status": "pending",
+      "status": "approved",
       "logicalId": "petergpt/cpp-3d-styles/code-to-video-cpp",
       "sourceId": "github:petergpt/cpp-3d-styles",
       "sourcePath": "skills/code-to-video-cpp",
@@ -72315,9 +72330,9 @@
         "category": "video-multimedia",
         "tags": [
           "code",
+          "cpp",
           "to",
-          "video",
-          "cpp"
+          "video"
         ],
         "source": {
           "type": "git",
@@ -105192,9 +105207,14 @@
       ],
       "createdAt": "2026-12-14",
       "updatedAt": "2026-12-14",
-      "approvedAt": null,
-      "reviewNotes": null,
-      "reviewHistory": [],
+      "approvedAt": "2026-12-14",
+      "reviewNotes": "Batch-promoted on 2026-12-14.",
+      "reviewHistory": [
+        {
+          "at": "2026-12-14",
+          "reason": "Batch-promoted to catalog."
+        }
+      ],
       "supersededBy": null,
       "invalidatedAt": null,
       "invalidatedReason": null

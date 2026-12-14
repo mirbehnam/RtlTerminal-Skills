@@ -14,7 +14,9 @@ This file is the authoritative development state for the **self-maintaining, pro
 - [x] Route current Discovery, single/batch promotion, health and repository statistics to `catalog-v2`; isolate automation branches under `automation/v2-`.
 - [x] Bind Snapshot locators to the configured channel and enforce PR target/channel agreement in CI. Keep legacy URLs, schemas and server configuration unchanged.
 - [x] Update the short client-agent handoff with exact feed URLs, immutable downloads, cache isolation and bounded installation support.
-- [ ] Verify and merge legacy protection on `main`, then publish the four reviewed C++ pack members first on `catalog-v2` after CI.
+- [x] Merge legacy protection on `main` in PR #12 after successful CI.
+- [x] Prepare all four reviewed members and the first-position pack on `catalog-v2`; full upstream promotion passed with zero errors and replay promoted zero.
+- [ ] Merge the current-channel pack PR after CI and verify both live feeds.
 
 ## C++ video pack publication (2026-12-14)
 
@@ -24,9 +26,10 @@ This file is the authoritative development state for the **self-maintaining, pro
 - [x] Set the proposed pack to order 1 / featured. Stage licensed Material artwork; preserve all existing pack memberships.
 - [x] Bound this source to 4,000 files, 3,000,000 bytes per file and 60,000,000 bytes total as requested. Preserve other sources' verification defaults.
 - [x] Pass 124 offline tests before pack publication, including trusted source retrieval-bound regression coverage.
-- [ ] Complete fresh upstream promotion verification for the four selected candidates.
-- [ ] Resolve RTL Terminal's 2,048-entry manifest limit and agree a rollout that protects existing consumers before publishing the pack. The main application repository and public catalog have not been changed.
-- [ ] Publish the four active members, place the pack first in `packs.json`, rebuild Snapshot and rerun final checks after the consumer gate is resolved.
+- [x] Complete fresh upstream promotion verification for the four selected candidates; full inventory, hashes, scan findings and MIT evidence matched.
+- [x] Isolate publication on `catalog-v2` while preserving the frozen legacy feed.
+- [ ] Apply the client handoff in RTL Terminal; its 2,048-entry limit and channel configuration remain for the separate application agent.
+- [x] Prepare four active members, first-position pack and matching Snapshot for the opt-in current channel.
 
 ## Free Local pack expansion
 

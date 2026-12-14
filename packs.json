@@ -1,16 +1,33 @@
 {
   "$schema": "./schemas/packs.schema.json",
   "schemaVersion": 1,
-  "packsVersion": "0.3.0",
-  "updatedAt": "2026-12-12",
+  "packsVersion": "0.4.0",
+  "updatedAt": "2026-12-14",
   "packs": [
+    {
+      "id": "cpp-video-animation-production",
+      "name": "C++ Video & Animation Production Pack",
+      "description": "Plan shots, produce C++ 3D animation, review rendered frames, and mix audio into a final video.",
+      "category": "video-multimedia",
+      "icon": "clapperboard",
+      "order": 1,
+      "featured": true,
+      "audience": "Creators and developers producing animation and video with C++.",
+      "skills": [
+        "petergpt/cpp-3d-styles/code-to-video-cpp",
+        "conectlens/lenserfight/video-storyboard-planner",
+        "mirbehnam/rtlterminal-skills/video-frame-qa",
+        "mirbehnam/rtlterminal-skills/ffmpeg-audio-mixer"
+      ],
+      "notes": "Required: C++20 compiler, FFmpeg with libx264, FFprobe and Git for manual source acquisition. Upstream render recipes also require Python 3 and Bash; several invoke clang++ directly. g++/Visual Studio may need build-command adaptation. Independent cloud picture/sound review is outside the local profile and remains unverified when unavailable."
+    },
     {
       "id": "full-stack-developer",
       "name": "Full-Stack Developer",
       "description": "A practical web delivery set for designing an interface, building a complex artifact and testing the result in a real browser.",
       "category": "development",
       "icon": "layers",
-      "order": 1,
+      "order": 2,
       "featured": true,
       "audience": "Developers building and verifying web applications end to end.",
       "skills": [
@@ -27,7 +44,7 @@
       "description": "A design-focused set covering visual direction, themes, static art and generative exploration.",
       "category": "ui-ux-design",
       "icon": "palette",
-      "order": 2,
+      "order": 3,
       "featured": true,
       "audience": "Designers and frontend engineers who need a coherent visual starting point.",
       "skills": [
@@ -45,7 +62,7 @@
       "description": "Build MCP servers and author reusable Agent Skills with structured guidance and evaluation workflows.",
       "category": "agent-development",
       "icon": "bot",
-      "order": 3,
+      "order": 4,
       "featured": true,
       "audience": "Engineers extending agents with tools, servers and reusable capabilities.",
       "skills": [
@@ -60,7 +77,7 @@
       "description": "Create, read, convert and validate PDF, Word, PowerPoint and spreadsheet deliverables.",
       "category": "documents-pdf",
       "icon": "files",
-      "order": 4,
+      "order": 5,
       "featured": true,
       "audience": "Knowledge workers and teams producing polished office documents.",
       "skills": [
@@ -77,7 +94,7 @@
       "description": "Build HTML-driven video projects, install reusable motion blocks and source media for a finished render.",
       "category": "video-multimedia",
       "icon": "clapperboard",
-      "order": 5,
+      "order": 6,
       "featured": true,
       "audience": "Creators and developers producing explainers, title sequences and social video.",
       "skills": [
@@ -94,7 +111,7 @@
       "description": "Compare three independent browser automation approaches for web testing, inspection and exploratory QA.",
       "category": "browser-automation",
       "icon": "mouse-pointer-click",
-      "order": 6,
+      "order": 7,
       "featured": false,
       "audience": "QA engineers and developers who need reproducible browser checks.",
       "skills": [
@@ -110,7 +127,7 @@
       "description": "Model, shade, light and render locally with Blender.",
       "category": "3d-animation",
       "icon": "box",
-      "order": 7,
+      "order": 8,
       "featured": false,
       "audience": "3D artists and animators.",
       "skills": [
@@ -132,7 +149,7 @@
       "description": "Plan study sessions, tutor interactively and make local quizzes and flashcards.",
       "category": "learning-education",
       "icon": "graduation-cap",
-      "order": 8,
+      "order": 9,
       "featured": false,
       "audience": "Learners and educators.",
       "skills": [
@@ -149,7 +166,7 @@
       "description": "Analyze supplied data and report results using local tools.",
       "category": "data-analysis",
       "icon": "chart-column",
-      "order": 9,
+      "order": 10,
       "featured": false,
       "audience": "Analysts and researchers.",
       "skills": [
@@ -164,7 +181,7 @@
       "description": "Create presentations and apply visual themes using local files.",
       "category": "office-productivity",
       "icon": "presentation",
-      "order": 10,
+      "order": 11,
       "featured": false,
       "audience": "Presentation designers and communicators.",
       "skills": [
@@ -179,7 +196,7 @@
       "description": "Measure performance and compare safe optimizations.",
       "category": "code-quality",
       "icon": "gauge",
-      "order": 11,
+      "order": 12,
       "featured": false,
       "audience": "Software engineers maintaining local projects.",
       "skills": [
@@ -195,7 +212,7 @@
       "description": "Refine interfaces, accessibility and performance in a local project.",
       "category": "ui-ux-design",
       "icon": "sliders",
-      "order": 12,
+      "order": 13,
       "featured": false,
       "audience": "Interface designers and frontend developers.",
       "skills": [
@@ -215,7 +232,7 @@
       "description": "Design, implement and test original games with local Godot or Phaser.",
       "category": "game-development",
       "icon": "gamepad-2",
-      "order": 13,
+      "order": 14,
       "featured": false,
       "audience": "Godot and Phaser developers.",
       "skills": [
@@ -253,7 +270,7 @@
       "description": "Review and draft Unity project source, settings and build scripts locally.",
       "category": "game-development",
       "icon": "boxes",
-      "order": 14,
+      "order": 15,
       "featured": false,
       "audience": "Unity developers doing source-level work.",
       "skills": [
@@ -274,7 +291,7 @@
       "description": "Resize raster images, compose local graphics and validate GIFs.",
       "category": "image-processing",
       "icon": "image",
-      "order": 15,
+      "order": 16,
       "featured": false,
       "audience": "Designers working with image files on disk.",
       "skills": [
@@ -290,7 +307,7 @@
       "description": "Design Flutter and React Native applications and draft local tests and localization.",
       "category": "mobile-development",
       "icon": "smartphone",
-      "order": 16,
+      "order": 17,
       "featured": false,
       "audience": "Android and iOS mobile developers.",
       "skills": [
@@ -309,7 +326,7 @@
       "description": "Review local source with defensive static analysis and redacted secret detection.",
       "category": "security",
       "icon": "shield-check",
-      "order": 17,
+      "order": 18,
       "featured": false,
       "audience": "Maintainers securing their own code.",
       "skills": [
@@ -324,7 +341,7 @@
       "description": "Refine local desktop application shortcuts, menus and window behavior.",
       "category": "desktop-development",
       "icon": "monitor",
-      "order": 18,
+      "order": 19,
       "featured": false,
       "audience": "Desktop application developers.",
       "skills": [
@@ -341,7 +358,7 @@
       "description": "Normalize local recordings and design sound cues and mixes.",
       "category": "audio-processing",
       "icon": "audio-lines",
-      "order": 19,
+      "order": 20,
       "featured": false,
       "audience": "Audio editors and sound designers.",
       "skills": [
@@ -356,7 +373,7 @@
       "description": "Use scoped design intelligence, branding, presentation and styling workflows with local inputs.",
       "category": "ui-ux-design",
       "icon": "palette",
-      "order": 20,
+      "order": 21,
       "featured": false,
       "audience": "UI and product designers, frontend developers and design system maintainers.",
       "skills": [
@@ -376,7 +393,7 @@
       "description": "Apply practical engineering rules inspired by software architecture, refactoring and delivery books.",
       "category": "code-quality",
       "icon": "book-open",
-      "order": 21,
+      "order": 22,
       "featured": false,
       "audience": "Engineers reviewing or changing local code.",
       "skills": [
@@ -403,7 +420,7 @@
       "description": "Build and review Godot projects with focused guides for architecture, editor tools, gameplay systems, exports and platform workflows.",
       "category": "game-development",
       "icon": "code",
-      "order": 22,
+      "order": 23,
       "featured": false,
       "audience": "Godot developers working with local projects and user-managed tools.",
       "skills": [
