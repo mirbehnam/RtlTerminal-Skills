@@ -3684,7 +3684,7 @@
     {
       "candidateId": "new-skill:android/skills/adaptive:3b5552aefa4cdf0fe5996a002ff4dea7f0e14fe9",
       "kind": "new-skill",
-      "status": "blocked",
+      "status": "superseded",
       "logicalId": "android/skills/adaptive",
       "sourceId": "github:android/skills",
       "sourcePath": "jetpack-compose/adaptive",
@@ -4118,7 +4118,459 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-17",
+      "approvedAt": null,
+      "reviewNotes": null,
+      "reviewHistory": [
+        {
+          "at": "2026-12-17",
+          "reason": "Superseded by new-skill:android/skills/adaptive:be1f7881aa19e20341208930ef7527eaca102d83."
+        }
+      ],
+      "supersededBy": "new-skill:android/skills/adaptive:be1f7881aa19e20341208930ef7527eaca102d83",
+      "invalidatedAt": null,
+      "invalidatedReason": null
+    },
+    {
+      "candidateId": "new-skill:android/skills/adaptive:be1f7881aa19e20341208930ef7527eaca102d83",
+      "kind": "new-skill",
+      "status": "blocked",
+      "logicalId": "android/skills/adaptive",
+      "sourceId": "github:android/skills",
+      "sourcePath": "jetpack-compose/adaptive",
+      "title": "New skill: Adaptive",
+      "summary": "Discovered Adaptive at be1f7881aa19...",
+      "publisher": {
+        "id": "android",
+        "name": "android",
+        "url": "https://github.com/android"
+      },
+      "source": {
+        "repository": "https://github.com/android/skills",
+        "ref": "main",
+        "commit": "be1f7881aa19e20341208930ef7527eaca102d83",
+        "path": "jetpack-compose/adaptive",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": null,
+      "toRevision": "be1f7881aa19e20341208930ef7527eaca102d83",
+      "proposedSkill": {
+        "id": "android/skills/adaptive",
+        "name": "adaptive",
+        "displayName": "Adaptive",
+        "description": "",
+        "publisher": {
+          "id": "android",
+          "name": "android",
+          "url": "https://github.com/android"
+        },
+        "category": null,
+        "tags": [
+          "adaptive"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/android/skills",
+          "ref": "main",
+          "commit": "be1f7881aa19e20341208930ef7527eaca102d83",
+          "tag": null,
+          "path": "jetpack-compose/adaptive",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:9d023dd53d101a2915055413ec19cafac1a6c682285600c673357d446d5988e6",
+          "contentHashScope": "entryPoint",
+          "licensePath": "LICENSE.txt",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:9d023dd53d101a2915055413ec19cafac1a6c682285600c673357d446d5988e6",
+            "contentId": "sha256:7421bbc5478b01dfe32c477a7ff65cb3f242c4dcb84ec81ab750820a7e86bb21",
+            "fileCount": 18,
+            "totalBytes": 132053,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 22597,
+                "sha256": "sha256:9d023dd53d101a2915055413ec19cafac1a6c682285600c673357d446d5988e6",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/layouts/adaptive/flexbox/container-behavior.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 9349,
+                "sha256": "sha256:7a33b15b827dbf21557a2ac808d3e0c2653cf33cc4c58277f2eb94ebfa41aa5f",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/layouts/adaptive/flexbox/get-started.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 2638,
+                "sha256": "sha256:e9c0d2999e42a45c56b0d8c9fef99c5451c5e09fdae7292c03c6614b3abd38cd",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/layouts/adaptive/flexbox/index.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6132,
+                "sha256": "sha256:4a5372b76e1c4c68fd79f1783e85261f6f04eca08c79867afd26f8a88c76744d",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/layouts/adaptive/flexbox/item-behavior.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 8504,
+                "sha256": "sha256:94e894a59857662ed784913774a4d0c5bcec7d16468c4c910962a7d806a0e562",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/layouts/adaptive/grid/container-properties.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 16219,
+                "sha256": "sha256:fb12005053f5f040c26c5b74a93c11825d5a27f1802ec7748859b24ee2c030c7",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/layouts/adaptive/grid/get-started.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 2147,
+                "sha256": "sha256:73e3e009f67cc62c5967c2f53b0cc923955e5139d1cce09d72c81d5deeba735e",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/layouts/adaptive/grid/index.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4253,
+                "sha256": "sha256:f6fb9a8d962dc7053fa5a1a20234d96fd0eeb9d4252fc98c40826353816815ab",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/layouts/adaptive/grid/item-properties.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5756,
+                "sha256": "sha256:ef0a67039918022d01ac26983b3cc06c798050736d42ffe692c98e3c4517b45a",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/layouts/adaptive/mediaquery/index.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 14317,
+                "sha256": "sha256:5509e475a54433dfe105b3c8ed7a3bc9e25b3fbd5082fc5eb27019ae3475be79",
+                "target": null
+              },
+              {
+                "path": "references/android/guide/navigation/navigation-3/recipes/material-listdetail.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6513,
+                "sha256": "sha256:e4781cf0fc691f92c202400a07ebc80424666681f9547e757f660388252cdb29",
+                "target": null
+              },
+              {
+                "path": "references/android/guide/navigation/navigation-3/save-state.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6011,
+                "sha256": "sha256:88f4e8e8831368f58fba9dc28f2cb40a0dcf0a627df5c09eb5b2a837486f9d6f",
+                "target": null
+              },
+              {
+                "path": "references/android/studio/preview/compose-screenshot-testing-with-testsuites.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 7389,
+                "sha256": "sha256:0761c0c972aa4e995b0ecf43b6d96bc2ff302529500705e6c4aff67fef52de5f",
+                "target": null
+              },
+              {
+                "path": "references/custom_cursors.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4351,
+                "sha256": "sha256:a6673e5540ea54e73c871a1e28e47c73b5f8e7cbc5a28bde18acd8ff3d6fd2fe",
+                "target": null
+              },
+              {
+                "path": "references/foldable-tabletop.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3875,
+                "sha256": "sha256:5133e364ce466df05a3c012565f237b6fa27f853dbc92d2d65982045c20f2a79",
+                "target": null
+              },
+              {
+                "path": "references/keyboard_shortcuts.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6166,
+                "sha256": "sha256:72c2876b4c805f00b00c948f00f0e41d9a3d2c9207a38262f45cd2ab03327513",
+                "target": null
+              },
+              {
+                "path": "references/letterboxing.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 1570,
+                "sha256": "sha256:a9026faacc1556510c33f397446eb8721ae308db70c8d5c9862ae2718bb6b190",
+                "target": null
+              },
+              {
+                "path": "references/tooltips.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4266,
+                "sha256": "sha256:c87d96b2da4488cbbfd097a25a6b4557c48de055df96c7602bd7cb2966d2e4e9",
+                "target": null
+              }
+            ],
+            "externalPathReferences": [
+              "/**",
+              "//",
+              "/>"
+            ]
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "Apache-2.0",
+          "status": "declared",
+          "path": "LICENSE.txt",
+          "url": "https://github.com/android/skills/blob/be1f7881aa19e20341208930ef7527eaca102d83/LICENSE.txt",
+          "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "Apache-2.0",
+          "evidenceHash": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "verifiedAt": "2026-12-17",
+          "verifiedCommit": "be1f7881aa19e20341208930ef7527eaca102d83"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": false,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "evidence": [
+            "Discovered from the pinned file inventory; dependency manifests were not interpreted."
+          ],
+          "required": [],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "flagged",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "failed",
+            "commit": "be1f7881aa19e20341208930ef7527eaca102d83",
+            "checkedAt": "2026-12-17"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/2",
+            "checkedAt": "2026-12-17",
+            "reportUrl": null,
+            "commit": "be1f7881aa19e20341208930ef7527eaca102d83",
+            "scope": [
+              "SKILL.md",
+              "references/android/develop/ui/compose/layouts/adaptive/flexbox/container-behavior.md",
+              "references/android/develop/ui/compose/layouts/adaptive/flexbox/get-started.md",
+              "references/android/develop/ui/compose/layouts/adaptive/flexbox/index.md",
+              "references/android/develop/ui/compose/layouts/adaptive/flexbox/item-behavior.md",
+              "references/android/develop/ui/compose/layouts/adaptive/grid/container-properties.md",
+              "references/android/develop/ui/compose/layouts/adaptive/grid/get-started.md",
+              "references/android/develop/ui/compose/layouts/adaptive/grid/index.md",
+              "references/android/develop/ui/compose/layouts/adaptive/grid/item-properties.md",
+              "references/android/develop/ui/compose/layouts/adaptive/mediaquery/index.md",
+              "references/android/guide/navigation/navigation-3/recipes/material-listdetail.md",
+              "references/android/guide/navigation/navigation-3/save-state.md",
+              "references/android/studio/preview/compose-screenshot-testing-with-testsuites.md",
+              "references/custom_cursors.md",
+              "references/foldable-tabletop.md",
+              "references/keyboard_shortcuts.md",
+              "references/letterboxing.md",
+              "references/tooltips.md"
+            ],
+            "scannedFiles": 18,
+            "scannedBytes": 132053,
+            "findings": [],
+            "summary": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            },
+            "rulesVersion": "1",
+            "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+            "coverage": {
+              "totalFiles": 18,
+              "eligibleFiles": 18,
+              "scannedFiles": 18,
+              "skippedFiles": 0,
+              "binaryFiles": 0,
+              "unsupportedFiles": 0,
+              "oversizedFiles": 0,
+              "findingsTruncated": false,
+              "incomplete": false,
+              "complete": true
+            }
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": false,
+          "scriptCount": 0,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": [
+            "Agent Skills frontmatter validation failed."
+          ]
+        },
+        "status": "active",
+        "statusNotes": "Agent Skills frontmatter validation failed.",
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/android/skills/tree/be1f7881aa19e20341208930ef7527eaca102d83/jetpack-compose/adaptive",
+        "addedAt": "2026-12-17",
+        "updatedAt": "2026-12-17",
+        "identity": {
+          "logicalId": "android/skills/adaptive",
+          "catalogEntryId": "android/skills/adaptive",
+          "sourceId": "github:android/skills",
+          "sourcePath": "jetpack-compose/adaptive",
+          "revisionId": "be1f7881aa19e20341208930ef7527eaca102d83",
+          "contentId": "sha256:7421bbc5478b01dfe32c477a7ff65cb3f242c4dcb84ec81ab750820a7e86bb21",
+          "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "be1f7881aa19e20341208930ef7527eaca102d83",
+            "contentId": "sha256:7421bbc5478b01dfe32c477a7ff65cb3f242c4dcb84ec81ab750820a7e86bb21",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/android/skills/be1f7881aa19e20341208930ef7527eaca102d83/jetpack-compose/adaptive/SKILL.md",
+        "licenseUrl": "https://github.com/android/skills/blob/be1f7881aa19e20341208930ef7527eaca102d83/LICENSE.txt",
+        "treeHash": "sha256:7421bbc5478b01dfe32c477a7ff65cb3f242c4dcb84ec81ab750820a7e86bb21",
+        "fileCount": 18,
+        "totalBytes": 132053,
+        "frontmatter": {
+          "valid": false,
+          "name": "adaptive",
+          "descriptionLength": 0
+        },
+        "licenseFingerprint": {
+          "path": "LICENSE.txt",
+          "exists": true,
+          "status": "verified",
+          "evidenceHash": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "detectedSpdx": "Apache-2.0",
+          "effectiveHash": "sha256:da10f92df127bc1a51a8976727b7fdc2e72b6a85a5e1972266a117acb11bec3f"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "Apache-2.0",
+          "confidence": "high",
+          "reason": "SPDX or license-title marker found.",
+          "evidenceHash": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "securityChanged": null,
+        "scanCoverage": {
+          "totalFiles": 18,
+          "eligibleFiles": 18,
+          "scannedFiles": 18,
+          "skippedFiles": 0,
+          "binaryFiles": 0,
+          "unsupportedFiles": 0,
+          "oversizedFiles": 0,
+          "findingsTruncated": false,
+          "incomplete": false,
+          "complete": true
+        },
+        "scanScopeCount": 18,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 52,
+        "observedAt": "2026-12-17",
+        "observedCommit": "be1f7881aa19e20341208930ef7527eaca102d83"
+      },
+      "revisionRelation": "newer",
+      "supersedes": [
+        "new-skill:android/skills/adaptive:3b5552aefa4cdf0fe5996a002ff4dea7f0e14fe9"
+      ],
+      "blockers": [
+        "Agent Skills frontmatter validation failed.",
+        "Free Local Mode: No independent local workflow verified for this revision and tree."
+      ],
+      "reasons": [
+        "metadata.keywords must be a string.",
+        "Category is not assigned; maintainer must select a valid category before promotion."
+      ],
+      "createdAt": "2026-12-17",
+      "updatedAt": "2026-12-17",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -4129,7 +4581,7 @@
     {
       "candidateId": "new-skill:android/skills/jetpack-compose-performance:3b5552aefa4cdf0fe5996a002ff4dea7f0e14fe9",
       "kind": "new-skill",
-      "status": "blocked",
+      "status": "superseded",
       "logicalId": "android/skills/jetpack-compose-performance",
       "sourceId": "github:android/skills",
       "sourcePath": "jetpack-compose/jetpack-compose-performance",
@@ -4492,7 +4944,388 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-17",
+      "approvedAt": null,
+      "reviewNotes": null,
+      "reviewHistory": [
+        {
+          "at": "2026-12-17",
+          "reason": "Superseded by new-skill:android/skills/jetpack-compose-performance:be1f7881aa19e20341208930ef7527eaca102d83."
+        }
+      ],
+      "supersededBy": "new-skill:android/skills/jetpack-compose-performance:be1f7881aa19e20341208930ef7527eaca102d83",
+      "invalidatedAt": null,
+      "invalidatedReason": null
+    },
+    {
+      "candidateId": "new-skill:android/skills/jetpack-compose-performance:be1f7881aa19e20341208930ef7527eaca102d83",
+      "kind": "new-skill",
+      "status": "blocked",
+      "logicalId": "android/skills/jetpack-compose-performance",
+      "sourceId": "github:android/skills",
+      "sourcePath": "jetpack-compose/jetpack-compose-performance",
+      "title": "New skill: Jetpack Compose Performance",
+      "summary": "Discovered Jetpack Compose Performance at be1f7881aa19...",
+      "publisher": {
+        "id": "android",
+        "name": "android",
+        "url": "https://github.com/android"
+      },
+      "source": {
+        "repository": "https://github.com/android/skills",
+        "ref": "main",
+        "commit": "be1f7881aa19e20341208930ef7527eaca102d83",
+        "path": "jetpack-compose/jetpack-compose-performance",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": null,
+      "toRevision": "be1f7881aa19e20341208930ef7527eaca102d83",
+      "proposedSkill": {
+        "id": "android/skills/jetpack-compose-performance",
+        "name": "jetpack-compose-performance",
+        "displayName": "Jetpack Compose Performance",
+        "description": "",
+        "publisher": {
+          "id": "android",
+          "name": "android",
+          "url": "https://github.com/android"
+        },
+        "category": null,
+        "tags": [
+          "jetpack",
+          "compose",
+          "performance"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/android/skills",
+          "ref": "main",
+          "commit": "be1f7881aa19e20341208930ef7527eaca102d83",
+          "tag": null,
+          "path": "jetpack-compose/jetpack-compose-performance",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:ee512f95f861c9c9672b06fcc8231486cef77f020738177c7368ad86e1fed78c",
+          "contentHashScope": "entryPoint",
+          "licensePath": "LICENSE.txt",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:ee512f95f861c9c9672b06fcc8231486cef77f020738177c7368ad86e1fed78c",
+            "contentId": "sha256:24c1cc3b770644d3a81cc353802774bb45f307c4c2e68bc31067a7ea89ce4c07",
+            "fileCount": 10,
+            "totalBytes": 151956,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 20807,
+                "sha256": "sha256:ee512f95f861c9c9672b06fcc8231486cef77f020738177c7368ad86e1fed78c",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/custom-modifiers.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 27301,
+                "sha256": "sha256:b4ede8f37dc56c54f3621a5ad21f91a649450a9854bc1bacc1a24eb65fe31b38",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/performance/backwards-write.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 12248,
+                "sha256": "sha256:e9b5b1afa36dca37f9548a8d706cc8474b3f03e61bc77037dfa6ab7b1a2169b7",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/performance/stability/strongskipping.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6764,
+                "sha256": "sha256:d27b901373f1970b024f2ead35778f93d7f1759ccd76b6e100edf746c50d889a",
+                "target": null
+              },
+              {
+                "path": "references/animation.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 8169,
+                "sha256": "sha256:fe21a3bc55b85b807e3655f427f00e3898a7a0da0590a9fe2825a20d43e440fe",
+                "target": null
+              },
+              {
+                "path": "references/effects-and-threading.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 17715,
+                "sha256": "sha256:4a612526c8e9d28d26fb51b1d942d1b34a1fa2316dfe43d2869206dda49bbfa3",
+                "target": null
+              },
+              {
+                "path": "references/graphics-performance.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 9643,
+                "sha256": "sha256:3dc5881c2fb8eb4bcbf59b410008d995321a5fd2583e98194ee42407bdb7d266",
+                "target": null
+              },
+              {
+                "path": "references/layouts.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 9041,
+                "sha256": "sha256:619da0bd169a2a2c1b7e99868ab358a3be8c06f25f2bef0dd15353670ce12c06",
+                "target": null
+              },
+              {
+                "path": "references/lazy-layouts.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 12841,
+                "sha256": "sha256:68a0a4f43d311e4d57238ce745d0de775b1948748ab462608d5cbfe8f07b9bfe",
+                "target": null
+              },
+              {
+                "path": "references/state-and-stability.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 27427,
+                "sha256": "sha256:12acd82b5c1d31672e829ee30652f013b15715fbf1a46ffb29234d0d2b5e56d9",
+                "target": null
+              }
+            ],
+            "externalPathReferences": [
+              "//",
+              "/>"
+            ]
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "Apache-2.0",
+          "status": "declared",
+          "path": "LICENSE.txt",
+          "url": "https://github.com/android/skills/blob/be1f7881aa19e20341208930ef7527eaca102d83/LICENSE.txt",
+          "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "Apache-2.0",
+          "evidenceHash": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "verifiedAt": "2026-12-17",
+          "verifiedCommit": "be1f7881aa19e20341208930ef7527eaca102d83"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": false,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "evidence": [
+            "Discovered from the pinned file inventory; dependency manifests were not interpreted."
+          ],
+          "required": [],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "flagged",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "failed",
+            "commit": "be1f7881aa19e20341208930ef7527eaca102d83",
+            "checkedAt": "2026-12-17"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/2",
+            "checkedAt": "2026-12-17",
+            "reportUrl": null,
+            "commit": "be1f7881aa19e20341208930ef7527eaca102d83",
+            "scope": [
+              "SKILL.md",
+              "references/android/develop/ui/compose/custom-modifiers.md",
+              "references/android/develop/ui/compose/performance/backwards-write.md",
+              "references/android/develop/ui/compose/performance/stability/strongskipping.md",
+              "references/animation.md",
+              "references/effects-and-threading.md",
+              "references/graphics-performance.md",
+              "references/layouts.md",
+              "references/lazy-layouts.md",
+              "references/state-and-stability.md"
+            ],
+            "scannedFiles": 10,
+            "scannedBytes": 151956,
+            "findings": [],
+            "summary": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            },
+            "rulesVersion": "1",
+            "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+            "coverage": {
+              "totalFiles": 10,
+              "eligibleFiles": 10,
+              "scannedFiles": 10,
+              "skippedFiles": 0,
+              "binaryFiles": 0,
+              "unsupportedFiles": 0,
+              "oversizedFiles": 0,
+              "findingsTruncated": false,
+              "incomplete": false,
+              "complete": true
+            }
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": false,
+          "scriptCount": 0,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": [
+            "Agent Skills frontmatter validation failed."
+          ]
+        },
+        "status": "active",
+        "statusNotes": "Agent Skills frontmatter validation failed.",
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/android/skills/tree/be1f7881aa19e20341208930ef7527eaca102d83/jetpack-compose/jetpack-compose-performance",
+        "addedAt": "2026-12-17",
+        "updatedAt": "2026-12-17",
+        "identity": {
+          "logicalId": "android/skills/jetpack-compose-performance",
+          "catalogEntryId": "android/skills/jetpack-compose-performance",
+          "sourceId": "github:android/skills",
+          "sourcePath": "jetpack-compose/jetpack-compose-performance",
+          "revisionId": "be1f7881aa19e20341208930ef7527eaca102d83",
+          "contentId": "sha256:24c1cc3b770644d3a81cc353802774bb45f307c4c2e68bc31067a7ea89ce4c07",
+          "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "be1f7881aa19e20341208930ef7527eaca102d83",
+            "contentId": "sha256:24c1cc3b770644d3a81cc353802774bb45f307c4c2e68bc31067a7ea89ce4c07",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/android/skills/be1f7881aa19e20341208930ef7527eaca102d83/jetpack-compose/jetpack-compose-performance/SKILL.md",
+        "licenseUrl": "https://github.com/android/skills/blob/be1f7881aa19e20341208930ef7527eaca102d83/LICENSE.txt",
+        "treeHash": "sha256:24c1cc3b770644d3a81cc353802774bb45f307c4c2e68bc31067a7ea89ce4c07",
+        "fileCount": 10,
+        "totalBytes": 151956,
+        "frontmatter": {
+          "valid": false,
+          "name": "jetpack-compose-performance",
+          "descriptionLength": 0
+        },
+        "licenseFingerprint": {
+          "path": "LICENSE.txt",
+          "exists": true,
+          "status": "verified",
+          "evidenceHash": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "detectedSpdx": "Apache-2.0",
+          "effectiveHash": "sha256:da10f92df127bc1a51a8976727b7fdc2e72b6a85a5e1972266a117acb11bec3f"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "Apache-2.0",
+          "confidence": "high",
+          "reason": "SPDX or license-title marker found.",
+          "evidenceHash": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "securityChanged": null,
+        "scanCoverage": {
+          "totalFiles": 10,
+          "eligibleFiles": 10,
+          "scannedFiles": 10,
+          "skippedFiles": 0,
+          "binaryFiles": 0,
+          "unsupportedFiles": 0,
+          "oversizedFiles": 0,
+          "findingsTruncated": false,
+          "incomplete": false,
+          "complete": true
+        },
+        "scanScopeCount": 10,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 52,
+        "observedAt": "2026-12-17",
+        "observedCommit": "be1f7881aa19e20341208930ef7527eaca102d83"
+      },
+      "revisionRelation": "newer",
+      "supersedes": [
+        "new-skill:android/skills/jetpack-compose-performance:3b5552aefa4cdf0fe5996a002ff4dea7f0e14fe9"
+      ],
+      "blockers": [
+        "Agent Skills frontmatter validation failed.",
+        "Free Local Mode: No independent local workflow verified for this revision and tree."
+      ],
+      "reasons": [
+        "metadata.keywords must be a string.",
+        "Category is not assigned; maintainer must select a valid category before promotion."
+      ],
+      "createdAt": "2026-12-17",
+      "updatedAt": "2026-12-17",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -4503,7 +5336,7 @@
     {
       "candidateId": "new-skill:android/skills/migrate-xml-views-to-jetpack-compose:3b5552aefa4cdf0fe5996a002ff4dea7f0e14fe9",
       "kind": "new-skill",
-      "status": "blocked",
+      "status": "superseded",
       "logicalId": "android/skills/migrate-xml-views-to-jetpack-compose",
       "sourceId": "github:android/skills",
       "sourcePath": "jetpack-compose/migration/migrate-xml-views-to-jetpack-compose",
@@ -4848,7 +5681,370 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-17",
+      "approvedAt": null,
+      "reviewNotes": null,
+      "reviewHistory": [
+        {
+          "at": "2026-12-17",
+          "reason": "Superseded by new-skill:android/skills/migrate-xml-views-to-jetpack-compose:be1f7881aa19e20341208930ef7527eaca102d83."
+        }
+      ],
+      "supersededBy": "new-skill:android/skills/migrate-xml-views-to-jetpack-compose:be1f7881aa19e20341208930ef7527eaca102d83",
+      "invalidatedAt": null,
+      "invalidatedReason": null
+    },
+    {
+      "candidateId": "new-skill:android/skills/migrate-xml-views-to-jetpack-compose:be1f7881aa19e20341208930ef7527eaca102d83",
+      "kind": "new-skill",
+      "status": "blocked",
+      "logicalId": "android/skills/migrate-xml-views-to-jetpack-compose",
+      "sourceId": "github:android/skills",
+      "sourcePath": "jetpack-compose/migration/migrate-xml-views-to-jetpack-compose",
+      "title": "New skill: Migrate Xml Views to Jetpack Compose",
+      "summary": "Discovered Migrate Xml Views to Jetpack Compose at be1f7881aa19...",
+      "publisher": {
+        "id": "android",
+        "name": "android",
+        "url": "https://github.com/android"
+      },
+      "source": {
+        "repository": "https://github.com/android/skills",
+        "ref": "main",
+        "commit": "be1f7881aa19e20341208930ef7527eaca102d83",
+        "path": "jetpack-compose/migration/migrate-xml-views-to-jetpack-compose",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": null,
+      "toRevision": "be1f7881aa19e20341208930ef7527eaca102d83",
+      "proposedSkill": {
+        "id": "android/skills/migrate-xml-views-to-jetpack-compose",
+        "name": "migrate-xml-views-to-jetpack-compose",
+        "displayName": "Migrate Xml Views to Jetpack Compose",
+        "description": "",
+        "publisher": {
+          "id": "android",
+          "name": "android",
+          "url": "https://github.com/android"
+        },
+        "category": null,
+        "tags": [
+          "migrate",
+          "xml",
+          "views",
+          "to",
+          "jetpack",
+          "compose"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/android/skills",
+          "ref": "main",
+          "commit": "be1f7881aa19e20341208930ef7527eaca102d83",
+          "tag": null,
+          "path": "jetpack-compose/migration/migrate-xml-views-to-jetpack-compose",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:d50279a43277e9f63cfe6ded090849ddf8526c035ba488a94df96fdf97f2d8ec",
+          "contentHashScope": "entryPoint",
+          "licensePath": "LICENSE.txt",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:d50279a43277e9f63cfe6ded090849ddf8526c035ba488a94df96fdf97f2d8ec",
+            "contentId": "sha256:b7dc9e6a70e70e456039a9e6f32ee2a9eaf718c62ac569d75dca946e55572439",
+            "fileCount": 8,
+            "totalBytes": 54175,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5434,
+                "sha256": "sha256:d50279a43277e9f63cfe6ded090849ddf8526c035ba488a94df96fdf97f2d8ec",
+                "target": null
+              },
+              {
+                "path": "references/analysis-of-the-project-and-layout.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3133,
+                "sha256": "sha256:6c62575a08ac698b33ee41e8806858cc9536669ab83c8a18653a4e086e4fce0a",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/designsystems/migrate-xml-theme-to-compose.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 8259,
+                "sha256": "sha256:f87dc398550d898fedbd6c5ac382a927013064ed6148fe25d56c518049db1ee1",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/migrate/interoperability-apis/compose-in-views.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 12304,
+                "sha256": "sha256:0c177f3275584e2a7977eb54e4409af7a0a0ebcb37a536a29a420ac541acfc57",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/migrate/interoperability-apis/views-in-compose.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 12528,
+                "sha256": "sha256:6f2ba48f7cb5ff2d442468590e30abb132d4d88ba135d13d6024228b96df104f",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/setup-compose-dependencies-and-compiler.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 7286,
+                "sha256": "sha256:15acc6623ec6e430a31971371395c9c711030e17ae1454772938d274e8971347",
+                "target": null
+              },
+              {
+                "path": "references/identify-optimal-xml-candidate.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 1667,
+                "sha256": "sha256:acd036633dd2c1b0d286be9340f8565143f6700cb2fa8e3c04c0e10d886eb1ba",
+                "target": null
+              },
+              {
+                "path": "references/xml-layout-migration.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3564,
+                "sha256": "sha256:4bcd207629d430cedfc66db4a6b6ec5de17586a1cd243c51f875e53f66e24e03",
+                "target": null
+              }
+            ],
+            "externalPathReferences": []
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "Apache-2.0",
+          "status": "declared",
+          "path": "LICENSE.txt",
+          "url": "https://github.com/android/skills/blob/be1f7881aa19e20341208930ef7527eaca102d83/LICENSE.txt",
+          "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "Apache-2.0",
+          "evidenceHash": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "verifiedAt": "2026-12-17",
+          "verifiedCommit": "be1f7881aa19e20341208930ef7527eaca102d83"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": false,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "evidence": [
+            "Discovered from the pinned file inventory; dependency manifests were not interpreted."
+          ],
+          "required": [],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "flagged",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "failed",
+            "commit": "be1f7881aa19e20341208930ef7527eaca102d83",
+            "checkedAt": "2026-12-17"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/2",
+            "checkedAt": "2026-12-17",
+            "reportUrl": null,
+            "commit": "be1f7881aa19e20341208930ef7527eaca102d83",
+            "scope": [
+              "SKILL.md",
+              "references/analysis-of-the-project-and-layout.md",
+              "references/android/develop/ui/compose/designsystems/migrate-xml-theme-to-compose.md",
+              "references/android/develop/ui/compose/migrate/interoperability-apis/compose-in-views.md",
+              "references/android/develop/ui/compose/migrate/interoperability-apis/views-in-compose.md",
+              "references/android/develop/ui/compose/setup-compose-dependencies-and-compiler.md",
+              "references/identify-optimal-xml-candidate.md",
+              "references/xml-layout-migration.md"
+            ],
+            "scannedFiles": 8,
+            "scannedBytes": 54175,
+            "findings": [],
+            "summary": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            },
+            "rulesVersion": "1",
+            "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+            "coverage": {
+              "totalFiles": 8,
+              "eligibleFiles": 8,
+              "scannedFiles": 8,
+              "skippedFiles": 0,
+              "binaryFiles": 0,
+              "unsupportedFiles": 0,
+              "oversizedFiles": 0,
+              "findingsTruncated": false,
+              "incomplete": false,
+              "complete": true
+            }
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": false,
+          "scriptCount": 0,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": [
+            "Agent Skills frontmatter validation failed."
+          ]
+        },
+        "status": "active",
+        "statusNotes": "Agent Skills frontmatter validation failed.",
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/android/skills/tree/be1f7881aa19e20341208930ef7527eaca102d83/jetpack-compose/migration/migrate-xml-views-to-jetpack-compose",
+        "addedAt": "2026-12-17",
+        "updatedAt": "2026-12-17",
+        "identity": {
+          "logicalId": "android/skills/migrate-xml-views-to-jetpack-compose",
+          "catalogEntryId": "android/skills/migrate-xml-views-to-jetpack-compose",
+          "sourceId": "github:android/skills",
+          "sourcePath": "jetpack-compose/migration/migrate-xml-views-to-jetpack-compose",
+          "revisionId": "be1f7881aa19e20341208930ef7527eaca102d83",
+          "contentId": "sha256:b7dc9e6a70e70e456039a9e6f32ee2a9eaf718c62ac569d75dca946e55572439",
+          "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "be1f7881aa19e20341208930ef7527eaca102d83",
+            "contentId": "sha256:b7dc9e6a70e70e456039a9e6f32ee2a9eaf718c62ac569d75dca946e55572439",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/android/skills/be1f7881aa19e20341208930ef7527eaca102d83/jetpack-compose/migration/migrate-xml-views-to-jetpack-compose/SKILL.md",
+        "licenseUrl": "https://github.com/android/skills/blob/be1f7881aa19e20341208930ef7527eaca102d83/LICENSE.txt",
+        "treeHash": "sha256:b7dc9e6a70e70e456039a9e6f32ee2a9eaf718c62ac569d75dca946e55572439",
+        "fileCount": 8,
+        "totalBytes": 54175,
+        "frontmatter": {
+          "valid": false,
+          "name": "migrate-xml-views-to-jetpack-compose",
+          "descriptionLength": 0
+        },
+        "licenseFingerprint": {
+          "path": "LICENSE.txt",
+          "exists": true,
+          "status": "verified",
+          "evidenceHash": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "detectedSpdx": "Apache-2.0",
+          "effectiveHash": "sha256:da10f92df127bc1a51a8976727b7fdc2e72b6a85a5e1972266a117acb11bec3f"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "Apache-2.0",
+          "confidence": "high",
+          "reason": "SPDX or license-title marker found.",
+          "evidenceHash": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "securityChanged": null,
+        "scanCoverage": {
+          "totalFiles": 8,
+          "eligibleFiles": 8,
+          "scannedFiles": 8,
+          "skippedFiles": 0,
+          "binaryFiles": 0,
+          "unsupportedFiles": 0,
+          "oversizedFiles": 0,
+          "findingsTruncated": false,
+          "incomplete": false,
+          "complete": true
+        },
+        "scanScopeCount": 8,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 52,
+        "observedAt": "2026-12-17",
+        "observedCommit": "be1f7881aa19e20341208930ef7527eaca102d83"
+      },
+      "revisionRelation": "newer",
+      "supersedes": [
+        "new-skill:android/skills/migrate-xml-views-to-jetpack-compose:3b5552aefa4cdf0fe5996a002ff4dea7f0e14fe9"
+      ],
+      "blockers": [
+        "Agent Skills frontmatter validation failed.",
+        "Free Local Mode: No independent local workflow verified for this revision and tree."
+      ],
+      "reasons": [
+        "metadata.keywords must be a string.",
+        "Category is not assigned; maintainer must select a valid category before promotion."
+      ],
+      "createdAt": "2026-12-17",
+      "updatedAt": "2026-12-17",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -114952,7 +116148,7 @@
           "verificationStatus": "unknown",
           "detectedSpdx": null,
           "evidenceHash": "sha256:3aa49b3ed3521563a08c0d9d9327ef8bcee75efe92137c572a4f2216f8f641df",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-17",
           "verifiedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
         },
         "compatibility": {
@@ -114982,7 +116178,7 @@
           "structuralValidation": {
             "status": "passed",
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-17"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -114993,7 +116189,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-17",
             "reportUrl": null,
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
             "scope": [
@@ -115047,8 +116243,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/Unity-Technologies/skills/tree/47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3/skills/configure-2d-pixel-perfect",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-17",
+        "updatedAt": "2026-12-17",
         "identity": {
           "logicalId": "unity-technologies/skills/configure-2d-pixel-perfect",
           "catalogEntryId": "unity-technologies/skills/configure-2d-pixel-perfect",
@@ -115142,8 +116338,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 14,
-        "observedAt": "2026-12-12",
+        "runId": 52,
+        "observedAt": "2026-12-17",
         "observedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
       },
       "revisionRelation": "unknown",
@@ -115156,7 +116352,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-17",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -115273,7 +116469,7 @@
           "verificationStatus": "unknown",
           "detectedSpdx": null,
           "evidenceHash": "sha256:3aa49b3ed3521563a08c0d9d9327ef8bcee75efe92137c572a4f2216f8f641df",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-17",
           "verifiedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
         },
         "compatibility": {
@@ -115303,7 +116499,7 @@
           "structuralValidation": {
             "status": "passed",
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-17"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -115314,7 +116510,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-17",
             "reportUrl": null,
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
             "scope": [
@@ -115365,8 +116561,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/Unity-Technologies/skills/tree/47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3/skills/create-2d-physics",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-17",
+        "updatedAt": "2026-12-17",
         "identity": {
           "logicalId": "unity-technologies/skills/create-2d-physics",
           "catalogEntryId": "unity-technologies/skills/create-2d-physics",
@@ -115460,8 +116656,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 14,
-        "observedAt": "2026-12-12",
+        "runId": 52,
+        "observedAt": "2026-12-17",
         "observedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
       },
       "revisionRelation": "unknown",
@@ -115474,7 +116670,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-17",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -115652,7 +116848,7 @@
           "verificationStatus": "unknown",
           "detectedSpdx": null,
           "evidenceHash": "sha256:3aa49b3ed3521563a08c0d9d9327ef8bcee75efe92137c572a4f2216f8f641df",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-17",
           "verifiedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
         },
         "compatibility": {
@@ -115682,7 +116878,7 @@
           "structuralValidation": {
             "status": "passed",
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-17"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -115693,7 +116889,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-17",
             "reportUrl": null,
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
             "scope": [
@@ -115760,8 +116956,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/Unity-Technologies/skills/tree/47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3/skills/create-ui",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-17",
+        "updatedAt": "2026-12-17",
         "identity": {
           "logicalId": "unity-technologies/skills/create-ui",
           "catalogEntryId": "unity-technologies/skills/create-ui",
@@ -115855,8 +117051,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 14,
-        "observedAt": "2026-12-12",
+        "runId": 52,
+        "observedAt": "2026-12-17",
         "observedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
       },
       "revisionRelation": "unknown",
@@ -115869,7 +117065,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-17",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -116019,7 +117215,7 @@
           "verificationStatus": "unknown",
           "detectedSpdx": null,
           "evidenceHash": "sha256:3aa49b3ed3521563a08c0d9d9327ef8bcee75efe92137c572a4f2216f8f641df",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-17",
           "verifiedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
         },
         "compatibility": {
@@ -116049,7 +117245,7 @@
           "structuralValidation": {
             "status": "passed",
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-17"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -116060,7 +117256,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-17",
             "reportUrl": null,
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
             "scope": [
@@ -116116,8 +117312,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/Unity-Technologies/skills/tree/47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3/skills/fix-3d-physics-collisions",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-17",
+        "updatedAt": "2026-12-17",
         "identity": {
           "logicalId": "unity-technologies/skills/fix-3d-physics-collisions",
           "catalogEntryId": "unity-technologies/skills/fix-3d-physics-collisions",
@@ -116211,8 +117407,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 14,
-        "observedAt": "2026-12-12",
+        "runId": 52,
+        "observedAt": "2026-12-17",
         "observedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
       },
       "revisionRelation": "unknown",
@@ -116225,7 +117421,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-17",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -116421,7 +117617,7 @@
           "verificationStatus": "unknown",
           "detectedSpdx": null,
           "evidenceHash": "sha256:3aa49b3ed3521563a08c0d9d9327ef8bcee75efe92137c572a4f2216f8f641df",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-17",
           "verifiedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
         },
         "compatibility": {
@@ -116451,7 +117647,7 @@
           "structuralValidation": {
             "status": "passed",
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-17"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -116462,7 +117658,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-17",
             "reportUrl": null,
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
             "scope": [
@@ -116523,8 +117719,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/Unity-Technologies/skills/tree/47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3/skills/light-scene",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-17",
+        "updatedAt": "2026-12-17",
         "identity": {
           "logicalId": "unity-technologies/skills/light-scene",
           "catalogEntryId": "unity-technologies/skills/light-scene",
@@ -116618,8 +117814,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 14,
-        "observedAt": "2026-12-12",
+        "runId": 52,
+        "observedAt": "2026-12-17",
         "observedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
       },
       "revisionRelation": "unknown",
@@ -116632,7 +117828,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-17",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -116795,7 +117991,7 @@
           "verificationStatus": "unknown",
           "detectedSpdx": null,
           "evidenceHash": "sha256:3aa49b3ed3521563a08c0d9d9327ef8bcee75efe92137c572a4f2216f8f641df",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-17",
           "verifiedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
         },
         "compatibility": {
@@ -116825,7 +118021,7 @@
           "structuralValidation": {
             "status": "passed",
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-17"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -116836,7 +118032,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-17",
             "reportUrl": null,
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
             "scope": [
@@ -116894,8 +118090,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/Unity-Technologies/skills/tree/47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3/skills/localize-unity-project",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-17",
+        "updatedAt": "2026-12-17",
         "identity": {
           "logicalId": "unity-technologies/skills/localize-unity-project",
           "catalogEntryId": "unity-technologies/skills/localize-unity-project",
@@ -116989,8 +118185,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 14,
-        "observedAt": "2026-12-12",
+        "runId": 52,
+        "observedAt": "2026-12-17",
         "observedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
       },
       "revisionRelation": "unknown",
@@ -117003,7 +118199,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-17",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -117481,7 +118677,7 @@
           "verificationStatus": "unknown",
           "detectedSpdx": null,
           "evidenceHash": "sha256:3aa49b3ed3521563a08c0d9d9327ef8bcee75efe92137c572a4f2216f8f641df",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-17",
           "verifiedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
         },
         "compatibility": {
@@ -117511,7 +118707,7 @@
           "structuralValidation": {
             "status": "passed",
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-17"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -117522,7 +118718,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-17",
             "reportUrl": null,
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
             "scope": [
@@ -117619,8 +118815,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/Unity-Technologies/skills/tree/47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3/skills/manage-sprite-atlas",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-17",
+        "updatedAt": "2026-12-17",
         "identity": {
           "logicalId": "unity-technologies/skills/manage-sprite-atlas",
           "catalogEntryId": "unity-technologies/skills/manage-sprite-atlas",
@@ -117714,8 +118910,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 14,
-        "observedAt": "2026-12-12",
+        "runId": 52,
+        "observedAt": "2026-12-17",
         "observedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
       },
       "revisionRelation": "unknown",
@@ -117728,7 +118924,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-17",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -117901,7 +119097,7 @@
           "verificationStatus": "unknown",
           "detectedSpdx": null,
           "evidenceHash": "sha256:3aa49b3ed3521563a08c0d9d9327ef8bcee75efe92137c572a4f2216f8f641df",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-17",
           "verifiedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
         },
         "compatibility": {
@@ -117931,7 +119127,7 @@
           "structuralValidation": {
             "status": "failed",
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-17"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -117942,7 +119138,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-17",
             "reportUrl": null,
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
             "scope": [
@@ -118017,8 +119213,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/Unity-Technologies/skills/tree/47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3/skills/new-unity-project",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-17",
+        "updatedAt": "2026-12-17",
         "identity": {
           "logicalId": "unity-technologies/skills/new-unity-project",
           "catalogEntryId": "unity-technologies/skills/new-unity-project",
@@ -118112,8 +119308,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 14,
-        "observedAt": "2026-12-12",
+        "runId": 52,
+        "observedAt": "2026-12-17",
         "observedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
       },
       "revisionRelation": "unknown",
@@ -118129,7 +119325,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-17",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -118253,7 +119449,7 @@
           "verificationStatus": "unknown",
           "detectedSpdx": null,
           "evidenceHash": "sha256:3aa49b3ed3521563a08c0d9d9327ef8bcee75efe92137c572a4f2216f8f641df",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-17",
           "verifiedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
         },
         "compatibility": {
@@ -118283,7 +119479,7 @@
           "structuralValidation": {
             "status": "passed",
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-17"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -118294,7 +119490,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-17",
             "reportUrl": null,
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
             "scope": [
@@ -118346,8 +119542,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/Unity-Technologies/skills/tree/47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3/skills/optimize-audio",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-17",
+        "updatedAt": "2026-12-17",
         "identity": {
           "logicalId": "unity-technologies/skills/optimize-audio",
           "catalogEntryId": "unity-technologies/skills/optimize-audio",
@@ -118441,8 +119637,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 14,
-        "observedAt": "2026-12-12",
+        "runId": 52,
+        "observedAt": "2026-12-17",
         "observedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
       },
       "revisionRelation": "unknown",
@@ -118455,7 +119651,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-17",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -118555,7 +119751,7 @@
           "verificationStatus": "unknown",
           "detectedSpdx": null,
           "evidenceHash": "sha256:3aa49b3ed3521563a08c0d9d9327ef8bcee75efe92137c572a4f2216f8f641df",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-17",
           "verifiedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
         },
         "compatibility": {
@@ -118585,7 +119781,7 @@
           "structuralValidation": {
             "status": "passed",
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-17"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -118596,7 +119792,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-17",
             "reportUrl": null,
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
             "scope": [
@@ -118645,8 +119841,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/Unity-Technologies/skills/tree/47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3/skills/optimize-text-mesh-pro",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-17",
+        "updatedAt": "2026-12-17",
         "identity": {
           "logicalId": "unity-technologies/skills/optimize-text-mesh-pro",
           "catalogEntryId": "unity-technologies/skills/optimize-text-mesh-pro",
@@ -118740,8 +119936,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 14,
-        "observedAt": "2026-12-12",
+        "runId": 52,
+        "observedAt": "2026-12-17",
         "observedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
       },
       "revisionRelation": "unknown",
@@ -118754,7 +119950,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-17",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -118894,7 +120090,7 @@
           "verificationStatus": "unknown",
           "detectedSpdx": null,
           "evidenceHash": "sha256:3aa49b3ed3521563a08c0d9d9327ef8bcee75efe92137c572a4f2216f8f641df",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-17",
           "verifiedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
         },
         "compatibility": {
@@ -118924,7 +120120,7 @@
           "structuralValidation": {
             "status": "passed",
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-17"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -118935,7 +120131,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-17",
             "reportUrl": null,
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
             "scope": [
@@ -118990,8 +120186,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/Unity-Technologies/skills/tree/47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3/skills/optimize-web",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-17",
+        "updatedAt": "2026-12-17",
         "identity": {
           "logicalId": "unity-technologies/skills/optimize-web",
           "catalogEntryId": "unity-technologies/skills/optimize-web",
@@ -119085,8 +120281,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 14,
-        "observedAt": "2026-12-12",
+        "runId": 52,
+        "observedAt": "2026-12-17",
         "observedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
       },
       "revisionRelation": "unknown",
@@ -119099,7 +120295,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-17",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -119200,7 +120396,7 @@
           "verificationStatus": "unknown",
           "detectedSpdx": null,
           "evidenceHash": "sha256:3aa49b3ed3521563a08c0d9d9327ef8bcee75efe92137c572a4f2216f8f641df",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-17",
           "verifiedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
         },
         "compatibility": {
@@ -119230,7 +120426,7 @@
           "structuralValidation": {
             "status": "passed",
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-17"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -119241,7 +120437,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-17",
             "reportUrl": null,
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
             "scope": [
@@ -119290,8 +120486,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/Unity-Technologies/skills/tree/47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3/skills/project-auditor-fixes",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-17",
+        "updatedAt": "2026-12-17",
         "identity": {
           "logicalId": "unity-technologies/skills/project-auditor-fixes",
           "catalogEntryId": "unity-technologies/skills/project-auditor-fixes",
@@ -119385,8 +120581,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 14,
-        "observedAt": "2026-12-12",
+        "runId": 52,
+        "observedAt": "2026-12-17",
         "observedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
       },
       "revisionRelation": "unknown",
@@ -119399,7 +120595,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-17",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -119508,7 +120704,7 @@
           "verificationStatus": "unknown",
           "detectedSpdx": null,
           "evidenceHash": "sha256:3aa49b3ed3521563a08c0d9d9327ef8bcee75efe92137c572a4f2216f8f641df",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-17",
           "verifiedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
         },
         "compatibility": {
@@ -119538,7 +120734,7 @@
           "structuralValidation": {
             "status": "passed",
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-17"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -119549,7 +120745,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-17",
             "reportUrl": null,
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
             "scope": [
@@ -119598,8 +120794,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/Unity-Technologies/skills/tree/47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3/skills/shader-graph-create-custom-node",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-17",
+        "updatedAt": "2026-12-17",
         "identity": {
           "logicalId": "unity-technologies/skills/shader-graph-create-custom-node",
           "catalogEntryId": "unity-technologies/skills/shader-graph-create-custom-node",
@@ -119693,8 +120889,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 14,
-        "observedAt": "2026-12-12",
+        "runId": 52,
+        "observedAt": "2026-12-17",
         "observedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
       },
       "revisionRelation": "unknown",
@@ -119707,7 +120903,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-17",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -119903,7 +121099,7 @@
           "verificationStatus": "unknown",
           "detectedSpdx": null,
           "evidenceHash": "sha256:3aa49b3ed3521563a08c0d9d9327ef8bcee75efe92137c572a4f2216f8f641df",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-17",
           "verifiedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
         },
         "compatibility": {
@@ -119933,7 +121129,7 @@
           "structuralValidation": {
             "status": "passed",
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-17"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -119944,7 +121140,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-17",
             "reportUrl": null,
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
             "scope": [
@@ -120006,8 +121202,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/Unity-Technologies/skills/tree/47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3/skills/sprite-editor",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-17",
+        "updatedAt": "2026-12-17",
         "identity": {
           "logicalId": "unity-technologies/skills/sprite-editor",
           "catalogEntryId": "unity-technologies/skills/sprite-editor",
@@ -120101,8 +121297,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 14,
-        "observedAt": "2026-12-12",
+        "runId": 52,
+        "observedAt": "2026-12-17",
         "observedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
       },
       "revisionRelation": "unknown",
@@ -120115,7 +121311,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-17",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -120367,7 +121563,7 @@
           "verificationStatus": "unknown",
           "detectedSpdx": null,
           "evidenceHash": "sha256:3aa49b3ed3521563a08c0d9d9327ef8bcee75efe92137c572a4f2216f8f641df",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-17",
           "verifiedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
         },
         "compatibility": {
@@ -120397,7 +121593,7 @@
           "structuralValidation": {
             "status": "failed",
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-17"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -120408,7 +121604,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-17",
             "reportUrl": null,
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
             "scope": [
@@ -120528,8 +121724,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/Unity-Technologies/skills/tree/47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3/skills/unity-cli",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-17",
+        "updatedAt": "2026-12-17",
         "identity": {
           "logicalId": "unity-technologies/skills/unity-cli",
           "catalogEntryId": "unity-technologies/skills/unity-cli",
@@ -120623,8 +121819,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 14,
-        "observedAt": "2026-12-12",
+        "runId": 52,
+        "observedAt": "2026-12-17",
         "observedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
       },
       "revisionRelation": "unknown",
@@ -120640,7 +121836,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-17",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -120738,7 +121934,7 @@
           "verificationStatus": "unknown",
           "detectedSpdx": null,
           "evidenceHash": "sha256:3aa49b3ed3521563a08c0d9d9327ef8bcee75efe92137c572a4f2216f8f641df",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-17",
           "verifiedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
         },
         "compatibility": {
@@ -120768,7 +121964,7 @@
           "structuralValidation": {
             "status": "passed",
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-17"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -120779,7 +121975,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-17",
             "reportUrl": null,
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
             "scope": [
@@ -120828,8 +122024,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/Unity-Technologies/skills/tree/47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3/skills/unity-pipeline",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-17",
+        "updatedAt": "2026-12-17",
         "identity": {
           "logicalId": "unity-technologies/skills/unity-pipeline",
           "catalogEntryId": "unity-technologies/skills/unity-pipeline",
@@ -120923,8 +122119,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 14,
-        "observedAt": "2026-12-12",
+        "runId": 52,
+        "observedAt": "2026-12-17",
         "observedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
       },
       "revisionRelation": "unknown",
@@ -120937,7 +122133,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-17",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -121053,7 +122249,7 @@
           "verificationStatus": "unknown",
           "detectedSpdx": null,
           "evidenceHash": "sha256:3aa49b3ed3521563a08c0d9d9327ef8bcee75efe92137c572a4f2216f8f641df",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-17",
           "verifiedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
         },
         "compatibility": {
@@ -121083,7 +122279,7 @@
           "structuralValidation": {
             "status": "passed",
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-17"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -121094,7 +122290,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-17",
             "reportUrl": null,
             "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
             "scope": [
@@ -121145,8 +122341,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/Unity-Technologies/skills/tree/47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3/skills/urp-postprocessing",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-17",
+        "updatedAt": "2026-12-17",
         "identity": {
           "logicalId": "unity-technologies/skills/urp-postprocessing",
           "catalogEntryId": "unity-technologies/skills/urp-postprocessing",
@@ -121240,8 +122436,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 14,
-        "observedAt": "2026-12-12",
+        "runId": 52,
+        "observedAt": "2026-12-17",
         "observedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3"
       },
       "revisionRelation": "unknown",
@@ -121254,7 +122450,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-17",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
