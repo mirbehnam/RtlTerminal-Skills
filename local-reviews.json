@@ -5214,5 +5214,68 @@
       "skills/sculta-local-assets/LICENSE.txt"
     ],
     "finding": "Inspected the complete adapter tree, preserved GPL declarations and official provenance. Seven official Node/WASM runtime files matched pinned Git blob hashes. In a credential-free subprocess with JS network/child-process APIs blocked, strict two-part geometry, GLB/OBJ export and PNG/SVG output succeeded on Node 26.15.0. This verifies the scoped local route, not OS sandbox enforcement, editor imports, native builds or the full engine."
+  },
+  {
+    "id": "jayrha/agent-skills/sql-schema-designer",
+    "repository": "https://github.com/JayRHa/agent-skills",
+    "path": "sql-schema-designer",
+    "pins": {
+      "090f63b7598402117263a52e55f7d0cd3b1404a9": "sha256:06bd1e26e2111a53104359b651015d653dcc80a1efa5052ac852b2ae5993cd5e"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Design relational schemas and review local DDL using bundled instruction references."
+    ],
+    "excluded": [
+      "Database connections, applying DDL to live databases and executing the optional heuristic validator."
+    ],
+    "dependencies": [],
+    "configuration": [
+      "Instruction-only reviewed scope. Use local inputs; no external egress, credentials, paid fallback or automatic dependency installation. Stop if unavailable.",
+      "SQL examples are engine-dependent; inspect DDL before any separate authorized execution."
+    ],
+    "files": [
+      "sql-schema-designer/SKILL.md",
+      "sql-schema-designer/references/normalization.md"
+    ],
+    "finding": "Six-file MIT tree verified; schema instructions and normalization references reviewed. Optional regex validator is not a SQL parser; no database/runtime test claimed."
+  },
+  {
+    "id": "ianinspire/agent-skills2/ffmpeg",
+    "repository": "https://github.com/ianinspire/agent-skills2",
+    "path": "ffmpeg",
+    "pins": {
+      "92c327e525da69c9ad3812fd223a1770e977c2e3": "sha256:7a02859e4a81c25744a6846904325c444cbecc267099ac36ab3b32979fd21135"
+    },
+    "pricing": "free",
+    "localOnly": true,
+    "paidFallback": false,
+    "automaticTransmission": false,
+    "requiresAccount": false,
+    "requiresApiKey": false,
+    "capabilities": [
+      "Plan local FFmpeg/FFprobe media inspection, transcoding, cuts and output acceptance using supplied local inputs."
+    ],
+    "excluded": [
+      "Online acquisition, streaming/upload, external vision services, bundled Python scripts and upstream runtime/benchmark certification."
+    ],
+    "dependencies": [
+      "system-tool/ffmpeg",
+      "system-tool/ffprobe"
+    ],
+    "configuration": [
+      "Instruction-only reviewed scope. Use local inputs; no external egress, credentials, paid fallback or automatic dependency installation. Stop if unavailable.",
+      "FFmpeg build capabilities vary. Use preinstalled local tools in an isolated process; preserve originals and reject network media URLs. Bundled scripts are retained intact but excluded from this admitted execution scope."
+    ],
+    "files": [
+      "ffmpeg/SKILL.md",
+      "ffmpeg/references/advanced-operations-and-safety.md"
+    ],
+    "finding": "45-file MIT tree verified, 34 supported text files statically scanned; 11 extensionless scripts separately inspected for imports/process/network surfaces but not runtime-certified. Admitted scope is local instruction guidance only; packaged scripts, online acquisition and external vision remain excluded."
   }
 ]

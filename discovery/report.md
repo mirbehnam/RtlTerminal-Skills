@@ -1,4 +1,4 @@
-# Discovery Report - 2026-12-15
+# Discovery Report - 2026-12-19
 
 Run status: **completed**. Candidate limit: 20. Candidates are review artifacts and are not installable.
 
@@ -6,13 +6,13 @@ Run status: **completed**. Candidate limit: 20. Candidates are review artifacts 
 
 | Source | Status | Observed commit | Checked commit | Skills | Total | Candidates | Blocked | Failed |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| rtl-terminal-native-video | checked | f129cdff45f0 | f129cdff45f0 | 3 | 3 | 1 | 0 | 0 |
+| ianinspire-agent-skills2 | checked | 92c327e525da | 92c327e525da | 1 | 1 | 1 | 1 | 0 |
 
 ## Candidates
 
 | Candidate | Kind | Status | License | Findings (H/C) |
 | --- | --- | --- | --- | --- |
-| New skill: Sculta Local Assets | new-skill | pending | GPL-3.0 | 0/0 |
+| New skill: Ffmpeg | new-skill | blocked | MIT | 0/0 |
 
 ## Review
 

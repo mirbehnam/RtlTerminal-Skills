@@ -40747,6 +40747,702 @@
       "invalidatedReason": null
     },
     {
+      "candidateId": "new-skill:ianinspire/agent-skills2/ffmpeg:92c327e525da69c9ad3812fd223a1770e977c2e3",
+      "kind": "new-skill",
+      "status": "approved",
+      "logicalId": "ianinspire/agent-skills2/ffmpeg",
+      "sourceId": "github:ianinspire/agent-skills2",
+      "sourcePath": "ffmpeg",
+      "title": "New skill: Ffmpeg",
+      "summary": "Discovered Ffmpeg at 92c327e525da...",
+      "publisher": {
+        "id": "ianinspire",
+        "name": "ianinspire",
+        "url": "https://github.com/ianinspire"
+      },
+      "source": {
+        "repository": "https://github.com/ianinspire/agent-skills2",
+        "ref": "main",
+        "commit": "92c327e525da69c9ad3812fd223a1770e977c2e3",
+        "path": "ffmpeg",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": null,
+      "toRevision": "92c327e525da69c9ad3812fd223a1770e977c2e3",
+      "proposedSkill": {
+        "id": "ianinspire/agent-skills2/ffmpeg",
+        "name": "ffmpeg",
+        "displayName": "Ffmpeg",
+        "description": "Use this skill for local FFmpeg/FFprobe media inspection, remuxing, transcoding, filtering, evidence-bounded video review, transcript-assisted editorial plans, edit decision lists, podcast/audio cleanup, rendering, and output acceptance. It emphasizes explicit stream selection, source preservation, build-aware commands, bounded evidence, and verified new outputs. Do not use it for libav API programming, opaque whole-video understanding, automatic publishing, rights clearance, DRM circumvention, professional broadcast/color certification, or HyperFrames-authored compositions; route those tas...",
+        "publisher": {
+          "id": "ianinspire",
+          "name": "ianinspire",
+          "url": "https://github.com/ianinspire"
+        },
+        "category": "video-multimedia",
+        "tags": [
+          "ffmpeg"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/ianinspire/agent-skills2",
+          "ref": "main",
+          "commit": "92c327e525da69c9ad3812fd223a1770e977c2e3",
+          "tag": null,
+          "path": "ffmpeg",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:d9da55f12398cf33b245bc32507d2d920528956cf8f5b06c517bf1d850735aca",
+          "contentHashScope": "entryPoint",
+          "licensePath": "LICENSE.md",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:d9da55f12398cf33b245bc32507d2d920528956cf8f5b06c517bf1d850735aca",
+            "contentId": "sha256:7a02859e4a81c25744a6846904325c444cbecc267099ac36ab3b32979fd21135",
+            "fileCount": 45,
+            "totalBytes": 338413,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "README.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 10706,
+                "sha256": "sha256:a0aa3247ee9662764c2d4a4e5d25bae61b8718fc4495bb393d8c076d0fda2b58",
+                "target": null
+              },
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 12020,
+                "sha256": "sha256:d9da55f12398cf33b245bc32507d2d920528956cf8f5b06c517bf1d850735aca",
+                "target": null
+              },
+              {
+                "path": "evals/evals.json",
+                "type": "file",
+                "mode": "100644",
+                "size": 15256,
+                "sha256": "sha256:1cef89af19a716ab630312663f99c5c50ac5be59afebc539014322e3dd6d5d29",
+                "target": null
+              },
+              {
+                "path": "references/advanced-operations-and-safety.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5495,
+                "sha256": "sha256:41047f6afcaa3e5bcf39bdc5808f289a43305bc8f696bbe212cbf37fa1d17986",
+                "target": null
+              },
+              {
+                "path": "references/audio-and-podcast-editing.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5867,
+                "sha256": "sha256:45ec33d6153e8ac41a4af50cc286a89c419e1d8faa460274f7a7dd064167a625",
+                "target": null
+              },
+              {
+                "path": "references/command-cookbook.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 1916,
+                "sha256": "sha256:abd165e5858ad6c1e0d472a4e9c5c016cac79dabf19d1327b0d688a8bb2923ed",
+                "target": null
+              },
+              {
+                "path": "references/core-model-and-command-anatomy.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3898,
+                "sha256": "sha256:a27169737b09cc92868610765be1afc96d8a57b27557a52d2a48d7442e5dda93",
+                "target": null
+              },
+              {
+                "path": "references/editorial-video-editing.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5060,
+                "sha256": "sha256:d490dd26071648fd1262a17b8e704ee2dc1f2f36267327f3865441ee5709cba1",
+                "target": null
+              },
+              {
+                "path": "references/editorial-workflow-example.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 2801,
+                "sha256": "sha256:c85cd1419a3c4dd1d13eda5c5a1c1074bd2f913366c4a27d1ed4f3477ce73907",
+                "target": null
+              },
+              {
+                "path": "references/ffmpeg-edit-decision-lists.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5929,
+                "sha256": "sha256:cd10cb4e7109f3d34b029819904703fa213f0b5a78475b4c0f0fddba8511d0fe",
+                "target": null
+              },
+              {
+                "path": "references/filters-and-transformations.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3637,
+                "sha256": "sha256:827a648fdc18e8a22c21c0e6363cc924c210d4e6926283039c4096d9044a67fb",
+                "target": null
+              },
+              {
+                "path": "references/intermediate-workflows.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6296,
+                "sha256": "sha256:f7bd926ccfafd929ec1a97df279ca90b68f4a40790f02a891297ef818ab1d097",
+                "target": null
+              },
+              {
+                "path": "references/learning-summary.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3525,
+                "sha256": "sha256:693d46246799682b01d76faa5571c2c90b5d3dac833aa1a224a64e2e2216bd3c",
+                "target": null
+              },
+              {
+                "path": "references/local-verification.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3173,
+                "sha256": "sha256:77a40484fdf10b849687358eddf77c013e9b8f978e5be01aabbbaf4211fea764",
+                "target": null
+              },
+              {
+                "path": "references/media-failure-modes.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5949,
+                "sha256": "sha256:6d87da795e2877392286c62c7a53443ec6ca2637e1fb3ad1c33c95cb24c5bb08",
+                "target": null
+              },
+              {
+                "path": "references/media-intake-and-manifest.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4734,
+                "sha256": "sha256:f0b49ce034b8573950fea6b7c8c18f132a7b07843f3b3ed9be874316081ac156",
+                "target": null
+              },
+              {
+                "path": "references/media-research-source-index.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5490,
+                "sha256": "sha256:82f16031ea51b282153d023272281fad3f7617a2d8cbdf9f21ce42476c61ea9c",
+                "target": null
+              },
+              {
+                "path": "references/media-verification-and-acceptance.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 7207,
+                "sha256": "sha256:e74cc70f0529a9e0f24cdd5ae11e9b899b3460350f16fe13f4efc3e50b746eed",
+                "target": null
+              },
+              {
+                "path": "references/source-inventory.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6374,
+                "sha256": "sha256:f8a66e56a3e819c3ea0f49072b3254c6515daa37c23fd69cd13750dbd3ce3022",
+                "target": null
+              },
+              {
+                "path": "references/synthetic-media-fixtures.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 2481,
+                "sha256": "sha256:610be6b26a27b99f803537c5c0f8d7ea337340d82dc01876d52355f4c58a5dd6",
+                "target": null
+              },
+              {
+                "path": "references/video-inspection-and-visual-evidence.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6946,
+                "sha256": "sha256:ef0063105a7ef814987ab654e1d809033d896c8464abdcd2245aaa3ee7be6f9f",
+                "target": null
+              },
+              {
+                "path": "scripts/audio-inspect",
+                "type": "file",
+                "mode": "100755",
+                "size": 17154,
+                "sha256": "sha256:82cea8924e42ee9a972fd3bd8be0ec2e2029330cf86a983cce29310da5378aec",
+                "target": null
+              },
+              {
+                "path": "scripts/editorial-workflow-example",
+                "type": "file",
+                "mode": "100755",
+                "size": 15205,
+                "sha256": "sha256:e31baa14c06d9632f80a088a7d9a463eede917c1bd90be842e351cb9894f1786",
+                "target": null
+              },
+              {
+                "path": "scripts/extract-review-frames",
+                "type": "file",
+                "mode": "100755",
+                "size": 11887,
+                "sha256": "sha256:6825bb77a385e63a0a806289f5dd5070b81704219876f716c9d3b90ddc75f881",
+                "target": null
+              },
+              {
+                "path": "scripts/ffmpeg-preflight",
+                "type": "file",
+                "mode": "100755",
+                "size": 10888,
+                "sha256": "sha256:ec5eb6b33f37a714f6101916adb0cf3a95d102fa9ddbd4db3e6f333db2d066f0",
+                "target": null
+              },
+              {
+                "path": "scripts/fixtures/ffmpeg-8.1.2-inventories.json",
+                "type": "file",
+                "mode": "100644",
+                "size": 1291,
+                "sha256": "sha256:18ea95f075f108cc1a521c47c610a61dd18a80fe2e437c38c4e74aa98cba29f7",
+                "target": null
+              },
+              {
+                "path": "scripts/generate-media-fixtures",
+                "type": "file",
+                "mode": "100755",
+                "size": 24247,
+                "sha256": "sha256:d093be94e4ea90c30b1ba808c0bf06df12b17dccc7f3c200a5af4cab25770d79",
+                "target": null
+              },
+              {
+                "path": "scripts/import-vision-review",
+                "type": "file",
+                "mode": "100755",
+                "size": 3713,
+                "sha256": "sha256:704cc56b0f45c4053c9f81fe2778b97544a2b117606b28335fca7a89a8739ef6",
+                "target": null
+              },
+              {
+                "path": "scripts/media-intake",
+                "type": "file",
+                "mode": "100755",
+                "size": 8273,
+                "sha256": "sha256:339765c52d447f467b2aa120ced278f335e75f1e603ae9f561dea09123c62333",
+                "target": null
+              },
+              {
+                "path": "scripts/media-verify",
+                "type": "file",
+                "mode": "100755",
+                "size": 16942,
+                "sha256": "sha256:cd90e000d2f6f5a82dce3565fb8e55d49b797bb054450f36c326db50dec623f0",
+                "target": null
+              },
+              {
+                "path": "scripts/render-edl",
+                "type": "file",
+                "mode": "100755",
+                "size": 18841,
+                "sha256": "sha256:e313b69b642789a76b369179eee02dfdd0136ef57bce7165f67f63988b29bdeb",
+                "target": null
+              },
+              {
+                "path": "scripts/target-compatibility",
+                "type": "file",
+                "mode": "100755",
+                "size": 8584,
+                "sha256": "sha256:d1b73e2b67e4635aa348a25b2558d75e2155a375eb0eaefc137c8c4368aed814",
+                "target": null
+              },
+              {
+                "path": "scripts/test_ffmpeg_preflight.py",
+                "type": "file",
+                "mode": "100644",
+                "size": 12357,
+                "sha256": "sha256:c9a5b9aeb445d4f3dc3f93ad9b003e0894c2e1aefb6789ad3d26106f349f1a8f",
+                "target": null
+              },
+              {
+                "path": "scripts/test_media_workflows.py",
+                "type": "file",
+                "mode": "100644",
+                "size": 42134,
+                "sha256": "sha256:4d0a488d41f6344a1bd0c3db62160ae08475797e20f85976e13322c72468a17c",
+                "target": null
+              },
+              {
+                "path": "scripts/vision-review-handoff",
+                "type": "file",
+                "mode": "100755",
+                "size": 12391,
+                "sha256": "sha256:6f1d0236c21031e77049a6775f7a113bce53e5a9af84c575722b8133e7de7031",
+                "target": null
+              },
+              {
+                "path": "templates/edit-decision-list.json",
+                "type": "file",
+                "mode": "100644",
+                "size": 1167,
+                "sha256": "sha256:8b99a160a9ff7fd36ba6ca43a19b5967213f92a20d5cbfadf2194c6657971852",
+                "target": null
+              },
+              {
+                "path": "templates/media-acceptance-contract.json",
+                "type": "file",
+                "mode": "100644",
+                "size": 1075,
+                "sha256": "sha256:e16f271ad3dc3d02fc06781bea5c9be4cc7c568c995f23317071ae9628a6acfb",
+                "target": null
+              },
+              {
+                "path": "templates/media-acceptance-report.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 1084,
+                "sha256": "sha256:338b626b1757f8e2b707e7e8dff6060f20ed430ed4a141656dcdf57f6bbcfc8b",
+                "target": null
+              },
+              {
+                "path": "templates/media-intake.json",
+                "type": "file",
+                "mode": "100644",
+                "size": 856,
+                "sha256": "sha256:b8fa0ca67ea6bfcc0c272805a6925a94768d1611b43f21210faecbc699fe5f53",
+                "target": null
+              },
+              {
+                "path": "templates/podcast-edit-plan.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 961,
+                "sha256": "sha256:f39b070d6e385719bf85306724927e116934af2855af78d33a25a845675e4394",
+                "target": null
+              },
+              {
+                "path": "templates/research-experiment-record.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 433,
+                "sha256": "sha256:a1a32fcd19673b63b2578eb5a461887dce5acfba0e68b5ea5e0eaa6516dc576e",
+                "target": null
+              },
+              {
+                "path": "templates/target-compatibility-manifest.json",
+                "type": "file",
+                "mode": "100644",
+                "size": 1525,
+                "sha256": "sha256:834592acb1c237013dd481493077102ea744db0c8d26d01ba96c8c1c20953ea8",
+                "target": null
+              },
+              {
+                "path": "templates/video-inspection-report.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 806,
+                "sha256": "sha256:86c05ccf27dcc9e94dad37e01bd99b05535104e135ee2a1316bf9cb0e529928d",
+                "target": null
+              },
+              {
+                "path": "templates/vision-review-observations.json",
+                "type": "file",
+                "mode": "100644",
+                "size": 634,
+                "sha256": "sha256:1719fe79b1c09f8be821c500058da83b0d7cbd33791178f86769bd05282ca742",
+                "target": null
+              },
+              {
+                "path": "templates/visual-review-packet.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 1205,
+                "sha256": "sha256:0055ba11a7a21374064f0f4488ee0cc07a1ab9b87bf15732c8cbf4447ed361ea",
+                "target": null
+              }
+            ],
+            "externalPathReferences": []
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "MIT",
+          "status": "declared",
+          "path": "LICENSE.md",
+          "url": "https://github.com/ianinspire/agent-skills2/blob/92c327e525da69c9ad3812fd223a1770e977c2e3/LICENSE.md",
+          "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "MIT",
+          "evidenceHash": "sha256:22fa3b1ec405fe440e86d0d293ce21de0c637ebc37f263dbe3032ee47215cfe2",
+          "verifiedAt": "2026-12-19",
+          "verifiedCommit": "92c327e525da69c9ad3812fd223a1770e977c2e3"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": true,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "evidence": [
+            "Discovered from the pinned file inventory; dependency manifests were not interpreted."
+          ],
+          "required": [],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "metadata-checked",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "passed",
+            "commit": "92c327e525da69c9ad3812fd223a1770e977c2e3",
+            "checkedAt": "2026-12-19"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/2",
+            "checkedAt": "2026-12-19",
+            "reportUrl": null,
+            "commit": "92c327e525da69c9ad3812fd223a1770e977c2e3",
+            "scope": [
+              "README.md",
+              "SKILL.md",
+              "evals/evals.json",
+              "references/advanced-operations-and-safety.md",
+              "references/audio-and-podcast-editing.md",
+              "references/command-cookbook.md",
+              "references/core-model-and-command-anatomy.md",
+              "references/editorial-video-editing.md",
+              "references/editorial-workflow-example.md",
+              "references/ffmpeg-edit-decision-lists.md",
+              "references/filters-and-transformations.md",
+              "references/intermediate-workflows.md",
+              "references/learning-summary.md",
+              "references/local-verification.md",
+              "references/media-failure-modes.md",
+              "references/media-intake-and-manifest.md",
+              "references/media-research-source-index.md",
+              "references/media-verification-and-acceptance.md",
+              "references/source-inventory.md",
+              "references/synthetic-media-fixtures.md",
+              "references/video-inspection-and-visual-evidence.md",
+              "scripts/fixtures/ffmpeg-8.1.2-inventories.json",
+              "scripts/test_ffmpeg_preflight.py",
+              "scripts/test_media_workflows.py",
+              "templates/edit-decision-list.json",
+              "templates/media-acceptance-contract.json",
+              "templates/media-acceptance-report.md",
+              "templates/media-intake.json",
+              "templates/podcast-edit-plan.md",
+              "templates/research-experiment-record.md",
+              "templates/target-compatibility-manifest.json",
+              "templates/video-inspection-report.md",
+              "templates/vision-review-observations.json",
+              "templates/visual-review-packet.md"
+            ],
+            "scannedFiles": 34,
+            "scannedBytes": 190288,
+            "findings": [],
+            "summary": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            },
+            "rulesVersion": "1",
+            "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+            "coverage": {
+              "totalFiles": 45,
+              "eligibleFiles": 34,
+              "scannedFiles": 34,
+              "skippedFiles": 0,
+              "binaryFiles": 0,
+              "unsupportedFiles": 11,
+              "oversizedFiles": 0,
+              "findingsTruncated": false,
+              "incomplete": false,
+              "complete": true
+            }
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": true,
+          "scriptCount": 14,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": [
+            "Bundled scripts have not been manually security-reviewed."
+          ]
+        },
+        "status": "active",
+        "statusNotes": null,
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/ianinspire/agent-skills2/tree/92c327e525da69c9ad3812fd223a1770e977c2e3/ffmpeg",
+        "addedAt": "2026-12-19",
+        "updatedAt": "2026-12-19",
+        "identity": {
+          "logicalId": "ianinspire/agent-skills2/ffmpeg",
+          "catalogEntryId": "ianinspire/agent-skills2/ffmpeg",
+          "sourceId": "github:ianinspire/agent-skills2",
+          "sourcePath": "ffmpeg",
+          "revisionId": "92c327e525da69c9ad3812fd223a1770e977c2e3",
+          "contentId": "sha256:7a02859e4a81c25744a6846904325c444cbecc267099ac36ab3b32979fd21135",
+          "aliases": []
+        },
+        "localMode": {
+          "pricing": "free",
+          "localOnly": true,
+          "freeCapabilities": [
+            "Plan local FFmpeg/FFprobe media inspection, transcoding, cuts and output acceptance using supplied local inputs."
+          ],
+          "excludedCloudCapabilities": [
+            "Online acquisition, streaming/upload, external vision services, bundled Python scripts and upstream runtime/benchmark certification."
+          ],
+          "localDependencies": [
+            "system-tool/ffmpeg",
+            "system-tool/ffprobe"
+          ],
+          "reviewedTools": [
+            {
+              "id": "system-tool/ffmpeg",
+              "version": null
+            },
+            {
+              "id": "system-tool/ffprobe",
+              "version": null
+            }
+          ],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [
+            "Instruction-only reviewed scope. Use local inputs; no external egress, credentials, paid fallback or automatic dependency installation. Stop if unavailable.",
+            "FFmpeg build capabilities vary. Use preinstalled local tools in an isolated process; preserve originals and reject network media URLs. Bundled scripts are retained intact but excluded from this admitted execution scope."
+          ],
+          "paidFallback": false,
+          "automaticTransmission": false,
+          "requiresAccount": false,
+          "requiresApiKey": false,
+          "evidence": {
+            "commit": "92c327e525da69c9ad3812fd223a1770e977c2e3",
+            "contentId": "sha256:7a02859e4a81c25744a6846904325c444cbecc267099ac36ab3b32979fd21135",
+            "sources": [
+              "https://github.com/ianinspire/agent-skills2/blob/92c327e525da69c9ad3812fd223a1770e977c2e3/ffmpeg/SKILL.md",
+              "https://github.com/ianinspire/agent-skills2/blob/92c327e525da69c9ad3812fd223a1770e977c2e3/ffmpeg/references/advanced-operations-and-safety.md"
+            ],
+            "finding": "45-file MIT tree verified, 34 supported text files statically scanned; 11 extensionless scripts separately inspected for imports/process/network surfaces but not runtime-certified. Admitted scope is local instruction guidance only; packaged scripts, online acquisition and external vision remain excluded."
+          }
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/ianinspire/agent-skills2/92c327e525da69c9ad3812fd223a1770e977c2e3/ffmpeg/SKILL.md",
+        "licenseUrl": "https://github.com/ianinspire/agent-skills2/blob/92c327e525da69c9ad3812fd223a1770e977c2e3/LICENSE.md",
+        "treeHash": "sha256:7a02859e4a81c25744a6846904325c444cbecc267099ac36ab3b32979fd21135",
+        "fileCount": 45,
+        "totalBytes": 338413,
+        "frontmatter": {
+          "valid": true,
+          "name": "ffmpeg",
+          "descriptionLength": 629
+        },
+        "licenseFingerprint": {
+          "path": "LICENSE.md",
+          "exists": true,
+          "status": "verified",
+          "evidenceHash": "sha256:22fa3b1ec405fe440e86d0d293ce21de0c637ebc37f263dbe3032ee47215cfe2",
+          "detectedSpdx": "MIT",
+          "effectiveHash": "sha256:a5e0ea25c5da94bd63f3f9a2c780f434a344bba72191bd770ea81a6214c3f592"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "MIT",
+          "confidence": "high",
+          "reason": "SPDX or license-title marker found.",
+          "evidenceHash": "sha256:22fa3b1ec405fe440e86d0d293ce21de0c637ebc37f263dbe3032ee47215cfe2"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "securityChanged": null,
+        "scanCoverage": {
+          "totalFiles": 45,
+          "eligibleFiles": 34,
+          "scannedFiles": 34,
+          "skippedFiles": 0,
+          "binaryFiles": 0,
+          "unsupportedFiles": 11,
+          "oversizedFiles": 0,
+          "findingsTruncated": false,
+          "incomplete": false,
+          "complete": true
+        },
+        "scanScopeCount": 34,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 51,
+        "observedAt": "2026-12-19",
+        "observedCommit": "92c327e525da69c9ad3812fd223a1770e977c2e3"
+      },
+      "revisionRelation": "unknown",
+      "supersedes": [],
+      "blockers": [],
+      "reasons": [
+        "Category is not assigned; maintainer must select a valid category before promotion."
+      ],
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "approvedAt": "2026-12-19",
+      "reviewNotes": "Promoted to catalog on 2026-12-19.",
+      "reviewHistory": [
+        {
+          "at": "2026-12-19",
+          "reason": "Promoted to catalog."
+        }
+      ],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
+    },
+    {
       "candidateId": "new-skill:ibelick/skills/baseline-ui:9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
       "kind": "new-skill",
       "status": "approved",
@@ -65093,9 +65789,357 @@
       "invalidatedReason": null
     },
     {
+      "candidateId": "new-skill:jayrha/agent-skills/sql-schema-designer:090f63b7598402117263a52e55f7d0cd3b1404a9",
+      "kind": "new-skill",
+      "status": "approved",
+      "logicalId": "jayrha/agent-skills/sql-schema-designer",
+      "sourceId": "github:jayrha/agent-skills",
+      "sourcePath": "sql-schema-designer",
+      "title": "New skill: Sql Schema Designer",
+      "summary": "Discovered Sql Schema Designer at 090f63b75984...",
+      "publisher": {
+        "id": "jayrha",
+        "name": "JayRHa",
+        "url": "https://github.com/JayRHa"
+      },
+      "source": {
+        "repository": "https://github.com/JayRHa/agent-skills",
+        "ref": "main",
+        "commit": "090f63b7598402117263a52e55f7d0cd3b1404a9",
+        "path": "sql-schema-designer",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": null,
+      "toRevision": "090f63b7598402117263a52e55f7d0cd3b1404a9",
+      "proposedSkill": {
+        "id": "jayrha/agent-skills/sql-schema-designer",
+        "name": "sql-schema-designer",
+        "displayName": "Sql Schema Designer",
+        "description": "Designs normalized relational database schemas with primary/foreign keys, constraints, indexes, and deliberate denormalization, producing engine-aware DDL and an ER model. Use this skill when the user asks to design a database schema, model entities and relationships, normalize tables, fix update/insert/delete anomalies, choose data types and keys, add constraints or indexes, write CREATE TABLE DDL, or review/refactor an existing schema for PostgreSQL, MySQL, SQLite, or SQL Server.",
+        "publisher": {
+          "id": "jayrha",
+          "name": "JayRHa",
+          "url": "https://github.com/JayRHa"
+        },
+        "category": "databases",
+        "tags": [
+          "sql",
+          "schema",
+          "designer"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/JayRHa/agent-skills",
+          "ref": "main",
+          "commit": "090f63b7598402117263a52e55f7d0cd3b1404a9",
+          "tag": null,
+          "path": "sql-schema-designer",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:38370a6e86e694e0042283ad27d85f9180039a23f7331abc2f0c1e4877f31c9c",
+          "contentHashScope": "entryPoint",
+          "licensePath": "LICENSE",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:38370a6e86e694e0042283ad27d85f9180039a23f7331abc2f0c1e4877f31c9c",
+            "contentId": "sha256:06bd1e26e2111a53104359b651015d653dcc80a1efa5052ac852b2ae5993cd5e",
+            "fileCount": 6,
+            "totalBytes": 27334,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 8960,
+                "sha256": "sha256:38370a6e86e694e0042283ad27d85f9180039a23f7331abc2f0c1e4877f31c9c",
+                "target": null
+              },
+              {
+                "path": "examples/ecommerce-schema.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4136,
+                "sha256": "sha256:c1c581967e06de3f268bc9ffd5b5f568a6213e594e915535eeb3e2721c1f71eb",
+                "target": null
+              },
+              {
+                "path": "references/data-types-and-constraints.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3854,
+                "sha256": "sha256:35032a048590f7c639fbcae9512382754641dae117da65b14d75bcc249a060f8",
+                "target": null
+              },
+              {
+                "path": "references/normalization.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3376,
+                "sha256": "sha256:403cf04676ac0a61bb1213ebabb6333e91ba83f58f0bcb02945e134b75ae6fa2",
+                "target": null
+              },
+              {
+                "path": "scripts/validate_schema.py",
+                "type": "file",
+                "mode": "100755",
+                "size": 5181,
+                "sha256": "sha256:6e1893b2225f75ea4994e0c806986226bccac97485cba3b28703f073c4357165",
+                "target": null
+              },
+              {
+                "path": "templates/schema-design.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 1827,
+                "sha256": "sha256:b1c60be622a4720cd9abc80f78c0baf956b23967dfe625ad139ca0dbd27490f2",
+                "target": null
+              }
+            ],
+            "externalPathReferences": []
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "MIT",
+          "status": "declared",
+          "path": "LICENSE",
+          "url": "https://github.com/JayRHa/agent-skills/blob/090f63b7598402117263a52e55f7d0cd3b1404a9/LICENSE",
+          "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "MIT",
+          "evidenceHash": "sha256:630940e0b757ab435231211c5e503dc40919a8c3f78ce16f45374123efadb91d",
+          "verifiedAt": "2026-12-19",
+          "verifiedCommit": "090f63b7598402117263a52e55f7d0cd3b1404a9"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": true,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "evidence": [
+            "Discovered from the pinned file inventory; dependency manifests were not interpreted."
+          ],
+          "required": [],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "metadata-checked",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "passed",
+            "commit": "090f63b7598402117263a52e55f7d0cd3b1404a9",
+            "checkedAt": "2026-12-19"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/2",
+            "checkedAt": "2026-12-19",
+            "reportUrl": null,
+            "commit": "090f63b7598402117263a52e55f7d0cd3b1404a9",
+            "scope": [
+              "SKILL.md",
+              "examples/ecommerce-schema.md",
+              "references/data-types-and-constraints.md",
+              "references/normalization.md",
+              "scripts/validate_schema.py",
+              "templates/schema-design.md"
+            ],
+            "scannedFiles": 6,
+            "scannedBytes": 27334,
+            "findings": [],
+            "summary": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            },
+            "rulesVersion": "1",
+            "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+            "coverage": {
+              "totalFiles": 6,
+              "eligibleFiles": 6,
+              "scannedFiles": 6,
+              "skippedFiles": 0,
+              "binaryFiles": 0,
+              "unsupportedFiles": 0,
+              "oversizedFiles": 0,
+              "findingsTruncated": false,
+              "incomplete": false,
+              "complete": true
+            }
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": true,
+          "scriptCount": 1,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": [
+            "Bundled scripts have not been manually security-reviewed."
+          ]
+        },
+        "status": "active",
+        "statusNotes": null,
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/JayRHa/agent-skills/tree/090f63b7598402117263a52e55f7d0cd3b1404a9/sql-schema-designer",
+        "addedAt": "2026-12-19",
+        "updatedAt": "2026-12-19",
+        "identity": {
+          "logicalId": "jayrha/agent-skills/sql-schema-designer",
+          "catalogEntryId": "jayrha/agent-skills/sql-schema-designer",
+          "sourceId": "github:jayrha/agent-skills",
+          "sourcePath": "sql-schema-designer",
+          "revisionId": "090f63b7598402117263a52e55f7d0cd3b1404a9",
+          "contentId": "sha256:06bd1e26e2111a53104359b651015d653dcc80a1efa5052ac852b2ae5993cd5e",
+          "aliases": []
+        },
+        "localMode": {
+          "pricing": "free",
+          "localOnly": true,
+          "freeCapabilities": [
+            "Design relational schemas and review local DDL using bundled instruction references."
+          ],
+          "excludedCloudCapabilities": [
+            "Database connections, applying DDL to live databases and executing the optional heuristic validator."
+          ],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [
+            "Instruction-only reviewed scope. Use local inputs; no external egress, credentials, paid fallback or automatic dependency installation. Stop if unavailable.",
+            "SQL examples are engine-dependent; inspect DDL before any separate authorized execution."
+          ],
+          "paidFallback": false,
+          "automaticTransmission": false,
+          "requiresAccount": false,
+          "requiresApiKey": false,
+          "evidence": {
+            "commit": "090f63b7598402117263a52e55f7d0cd3b1404a9",
+            "contentId": "sha256:06bd1e26e2111a53104359b651015d653dcc80a1efa5052ac852b2ae5993cd5e",
+            "sources": [
+              "https://github.com/JayRHa/agent-skills/blob/090f63b7598402117263a52e55f7d0cd3b1404a9/sql-schema-designer/SKILL.md",
+              "https://github.com/JayRHa/agent-skills/blob/090f63b7598402117263a52e55f7d0cd3b1404a9/sql-schema-designer/references/normalization.md"
+            ],
+            "finding": "Six-file MIT tree verified; schema instructions and normalization references reviewed. Optional regex validator is not a SQL parser; no database/runtime test claimed."
+          }
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/JayRHa/agent-skills/090f63b7598402117263a52e55f7d0cd3b1404a9/sql-schema-designer/SKILL.md",
+        "licenseUrl": "https://github.com/JayRHa/agent-skills/blob/090f63b7598402117263a52e55f7d0cd3b1404a9/LICENSE",
+        "treeHash": "sha256:06bd1e26e2111a53104359b651015d653dcc80a1efa5052ac852b2ae5993cd5e",
+        "fileCount": 6,
+        "totalBytes": 27334,
+        "frontmatter": {
+          "valid": true,
+          "name": "sql-schema-designer",
+          "descriptionLength": 486
+        },
+        "licenseFingerprint": {
+          "path": "LICENSE",
+          "exists": true,
+          "status": "verified",
+          "evidenceHash": "sha256:630940e0b757ab435231211c5e503dc40919a8c3f78ce16f45374123efadb91d",
+          "detectedSpdx": "MIT",
+          "effectiveHash": "sha256:616b04fca05ab1ddaa234e457a9c5b11ce45560647b0338b08f8355e1fed0a76"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "MIT",
+          "confidence": "high",
+          "reason": "SPDX or license-title marker found.",
+          "evidenceHash": "sha256:630940e0b757ab435231211c5e503dc40919a8c3f78ce16f45374123efadb91d"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "securityChanged": null,
+        "scanCoverage": {
+          "totalFiles": 6,
+          "eligibleFiles": 6,
+          "scannedFiles": 6,
+          "skippedFiles": 0,
+          "binaryFiles": 0,
+          "unsupportedFiles": 0,
+          "oversizedFiles": 0,
+          "findingsTruncated": false,
+          "incomplete": false,
+          "complete": true
+        },
+        "scanScopeCount": 6,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 50,
+        "observedAt": "2026-12-19",
+        "observedCommit": "090f63b7598402117263a52e55f7d0cd3b1404a9"
+      },
+      "revisionRelation": "newer",
+      "supersedes": [
+        "new-skill:jayrha/agent-skills/sql-schema-designer:f9a456bf34c297bd23fb234f410ec9b239ebed14"
+      ],
+      "blockers": [],
+      "reasons": [
+        "Category is not assigned; maintainer must select a valid category before promotion."
+      ],
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "approvedAt": "2026-12-19",
+      "reviewNotes": "Promoted to catalog on 2026-12-19.",
+      "reviewHistory": [
+        {
+          "at": "2026-12-19",
+          "reason": "Promoted to catalog."
+        }
+      ],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
+    },
+    {
       "candidateId": "new-skill:jayrha/agent-skills/sql-schema-designer:f9a456bf34c297bd23fb234f410ec9b239ebed14",
       "kind": "new-skill",
-      "status": "blocked",
+      "status": "superseded",
       "logicalId": "jayrha/agent-skills/sql-schema-designer",
       "sourceId": "github:jayrha/agent-skills",
       "sourcePath": "sql-schema-designer",
@@ -65417,11 +66461,16 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-19",
       "approvedAt": null,
       "reviewNotes": null,
-      "reviewHistory": [],
-      "supersededBy": null,
+      "reviewHistory": [
+        {
+          "at": "2026-12-19",
+          "reason": "Superseded by new-skill:jayrha/agent-skills/sql-schema-designer:090f63b7598402117263a52e55f7d0cd3b1404a9."
+        }
+      ],
+      "supersededBy": "new-skill:jayrha/agent-skills/sql-schema-designer:090f63b7598402117263a52e55f7d0cd3b1404a9",
       "invalidatedAt": null,
       "invalidatedReason": null
     },

@@ -539,3 +539,5 @@ Start
 ```
 
 The catalog is a discovery layer. Installation, execution and dependency trust remain the consumer's responsibility.
+
+See [Skill update contract and client handoff](SKILL-UPDATES-CLIENT-HANDOFF.md) for automatic checks, confirmed updates and transaction/recovery requirements.

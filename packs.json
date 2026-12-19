@@ -1,8 +1,8 @@
 {
   "$schema": "./schemas/packs.schema.json",
   "schemaVersion": 1,
-  "packsVersion": "0.5.0",
-  "updatedAt": "2026-12-15",
+  "packsVersion": "0.6.0",
+  "updatedAt": "2026-12-19",
   "packs": [
     {
       "id": "cpp-video-animation-production",
@@ -18,7 +18,8 @@
         "conectlens/lenserfight/video-storyboard-planner",
         "mirbehnam/rtlterminal-skills/video-frame-qa",
         "mirbehnam/rtlterminal-skills/ffmpeg-audio-mixer",
-        "mirbehnam/rtlterminal-skills/sculta-local-assets"
+        "mirbehnam/rtlterminal-skills/sculta-local-assets",
+        "ianinspire/agent-skills2/ffmpeg"
       ],
       "notes": "Required: C++20 compiler, FFmpeg with libx264, FFprobe and Git for manual source acquisition. Upstream render recipes also require Python 3 and Bash; several invoke clang++ directly. g++/Visual Studio may need build-command adaptation. Independent cloud picture/sound review is outside the local profile and remains unverified when unavailable. Sculta adds local asset generation; C++ rendering needs a compatible mesh importer."
     },
@@ -35,7 +36,8 @@
         "anthropics/skills/frontend-design",
         "anthropics/skills/web-artifacts-builder",
         "anthropics/skills/webapp-testing",
-        "microsoft/playwright-cli/playwright-cli"
+        "microsoft/playwright-cli/playwright-cli",
+        "jayrha/agent-skills/sql-schema-designer"
       ],
       "notes": "All referenced skills are active and pinned to a revision. Installing a pack remains an explicit consumer action and never installs dependencies automatically."
     },
@@ -102,7 +104,8 @@
         "heygen-com/hyperframes/hyperframes",
         "heygen-com/hyperframes/hyperframes-cli",
         "heygen-com/hyperframes/hyperframes-registry",
-        "heygen-com/hyperframes/media-use"
+        "heygen-com/hyperframes/media-use",
+        "ianinspire/agent-skills2/ffmpeg"
       ],
       "notes": "FFmpeg and FFprobe are required for rendering. HeyGen account features are optional and may consume paid credits."
     },

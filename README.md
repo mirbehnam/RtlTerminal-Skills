@@ -477,3 +477,5 @@ When redistributing catalog data, preserve the upstream license metadata and att
 This catalog indexes skills published by Anthropic, OpenAI, Vercel Labs, Microsoft and HeyGen. It also references community catalog projects maintained by sickn33, Agent Skill Exchange, Tech Leads Club and VoltAgent. Listing is not endorsement, and all upstream rights remain with their respective owners.
 
 The Agent Skills format is documented at [agentskills.io/specification](https://agentskills.io/specification).
+
+See [Skill update contract and client handoff](docs/SKILL-UPDATES-CLIENT-HANDOFF.md) for automatic checks, confirmed updates and transaction/recovery requirements.
