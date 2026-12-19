@@ -9,12 +9,12 @@ This guide covers routine operation of the self-maintaining catalog. The agent/a
 ### Daily (automated)
 
 - **Discovery and update detection** runs at `02:23 UTC`.
-- It validates offline, resolves configured refs, detects content changes and writes candidates to `automation/skill-discovery`.
+- It validates offline, resolves configured refs, detects content changes and writes candidates to `automation/v2-skill-discovery`.
 - If only internal state changed, it is stored in the Actions cache and no commit or PR is created.
 - If candidates changed, one draft PR is created or updated.
 - If a previous run pushed the branch but failed to create its PR, the next run recovers the PR from the existing branch diff.
 - A PR closed for the exact same branch revision is not recreated automatically; new commits allow a new PR.
-- Conflicts while merging `main` into an automation branch fail the job with a clear message; no force-push or blind conflict resolution is used.
+- Conflicts while merging `catalog-v2` into an automation branch fail the job with a clear message; no force-push or blind conflict resolution is used.
 
 ### Weekly (automated)
 

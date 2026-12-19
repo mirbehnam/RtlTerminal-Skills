@@ -755,3 +755,12 @@ Baseline reviewed commit: `135eac8`. This milestone fixes the scheduled Discover
 - 2026-12-09: Local validation passed: 37 tests, 24/24 full upstream manifests, 4/4 healthy catalog sources, 0 discovery changes on an idempotency dry run.
 - 2026-12-09: **Validate catalog** succeeded on the final pushed commit of Milestone 1. Full upstream check, source health and health gate passed locally. Discovery was refreshed in Milestone 3; current queue counts are maintained in `README.md`.
 - 2026-12-09: Remaining work is remote dispatch of write workflows, optional GitHub App/settings setup, maintainer promotion and release approval.
+
+## Skill audit and update contract (2026-12-19)
+
+- [x] Suspend incompatible visual-app and oversized PPT sources, preserving published content and review history.
+- [x] Independently scope and promote SQL schema guidance and local FFmpeg guidance; add to relevant packs.
+- [x] Add read-only update planning contract, conflict/identity regression cases and separate client transaction/recovery handoff.
+- [ ] Implement and test the application updater in the separate client repository; this task supplies its handoff only.
+
+See [audit decisions and evidence](docs/SKILL-AUDIT-2026-12-19.md).

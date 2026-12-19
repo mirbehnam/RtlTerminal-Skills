@@ -47,6 +47,17 @@ function cleanSecurity(commit) {
   };
 }
 
+test("suspended incompatible sources are not fetched or treated as missing published skills", async () => {
+  const document = sourcesDocument();
+  document.sources.forEach(source => { source.discovery.enabled = false; });
+  const result = await runDiscovery({
+    sourcesDocument: document, catalog: { skills: [] }, date: DATE,
+    provider: new Proxy({}, { get() { throw new Error("Disabled source must not call provider"); } })
+  });
+  assert.equal(result.errors.length, 0);
+  assert.equal(result.candidates.length, 0);
+});
+
 test("discovery produces a pending candidate for a new valid skill", async () => {
   const result = await runDiscovery({
     localReviews: [demoReview("demo-a", makeSnapshot())],

@@ -11,7 +11,7 @@ test("the C++ production pack is first and its workflow and asset members resolv
   assert.equal(pack.order, 1);
   assert.equal(pack.featured, true);
   assert.deepEqual(pack.skills.map((id) => id.split("/").at(-1)),
-    ["code-to-video-cpp", "video-storyboard-planner", "video-frame-qa", "ffmpeg-audio-mixer", "sculta-local-assets"]);
+    ["code-to-video-cpp", "video-storyboard-planner", "video-frame-qa", "ffmpeg-audio-mixer", "sculta-local-assets", "ffmpeg"]);
   for (const id of pack.skills) {
     const skill = skills.find((entry) => entry.id === id);
     assert.equal(skill.status, "active");

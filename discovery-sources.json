@@ -1,7 +1,7 @@
 {
   "$schema": "./schemas/discovery-sources.schema.json",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-19",
   "policy": {
     "maxSourcesPerRun": 10,
     "maxSkillsPerSource": 50,
@@ -353,7 +353,7 @@
         "path": "LICENSE"
       },
       "discovery": {
-        "enabled": true,
+        "enabled": false,
         "includeNew": true,
         "includeUpdates": true,
         "maxSkills": 1
@@ -825,7 +825,7 @@
         "path": "LICENSE"
       },
       "discovery": {
-        "enabled": true,
+        "enabled": false,
         "includeNew": true,
         "includeUpdates": true,
         "maxSkills": 1
@@ -1114,7 +1114,7 @@
       ],
       "discovery": {
         "includeUpdates": true,
-        "enabled": true,
+        "enabled": false,
         "maxSkills": 2,
         "includeNew": true
       },
@@ -1547,6 +1547,43 @@
         "concurrency": 2
       },
       "priority": 380
+    },
+    {
+      "id": "ianinspire-agent-skills2",
+      "name": "FFmpeg local media workflows",
+      "publisher": {
+        "id": "ianinspire",
+        "name": "ianinspire",
+        "url": "https://github.com/ianinspire"
+      },
+      "repository": "https://github.com/ianinspire/agent-skills2",
+      "ref": "main",
+      "allowedPaths": [
+        "ffmpeg"
+      ],
+      "excludePaths": [],
+      "catalog": {
+        "publisher": "ianinspire",
+        "sourceSlug": "agent-skills2"
+      },
+      "license": {
+        "scope": "repository-root",
+        "path": "LICENSE.md"
+      },
+      "discovery": {
+        "enabled": true,
+        "includeNew": true,
+        "includeUpdates": true,
+        "maxSkills": 1
+      },
+      "limits": {
+        "timeoutMs": 20000,
+        "maxFiles": 500,
+        "maxFileBytes": 1048576,
+        "maxTotalBytes": 20971520,
+        "concurrency": 4
+      },
+      "priority": 390
     }
   ]
 }
