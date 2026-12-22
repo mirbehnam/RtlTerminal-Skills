@@ -4,7 +4,7 @@
   "parserVersion": "2",
   "scannerVersion": "2",
   "configFingerprint": "sha256:bb76e4da112961e99bd44d3f818d74ad1a047829ad8230f37b7546129398944a",
-  "runCounter": 56,
+  "runCounter": 57,
   "sources": {
     "anthropic-official": {
       "observedCommit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -886,8 +886,8 @@
       "attempts": 0,
       "nextRetryRun": null,
       "lastError": null,
-      "lastCheckedRun": 51,
-      "configFingerprint": "sha256:26b6db19133b27b28f858677eb8f41342f3c23e2674ef1617ea15cee18688f5a",
+      "lastCheckedRun": 57,
+      "configFingerprint": "sha256:bb76e4da112961e99bd44d3f818d74ad1a047829ad8230f37b7546129398944a",
       "engineVersion": "5",
       "parserVersion": "2",
       "scannerVersion": "2",
@@ -896,7 +896,7 @@
           "status": "complete",
           "commit": "45a7e47ad18b692e0df94df5619bc38b482f3d51",
           "quickHash": "sha256:8481a034ca64eabcc005a5a06778265989996ecbe9687946d9cdea8438333842",
-          "fingerprint": "sha256:cbdec49e97ec5652b1131a3b9293b56ad1af1543d9e9570662b3420e552ab846",
+          "fingerprint": "sha256:ebd84d47f7d66889a70846267a1153140c205d7d157c550a59ac133a2f8db071",
           "licenseFingerprint": {
             "path": "LICENSE.md",
             "exists": true,
@@ -906,7 +906,7 @@
             "effectiveHash": "sha256:99602ebc1f91ec55d99c42525d82ad4c341c0e622c6f863f5b7fe71c78024b8b"
           },
           "contentId": "sha256:78a3641270922048594838bd98d8a23fcbed2bfa27f37965b426eb77447e8355",
-          "lastCheckedRun": 51
+          "lastCheckedRun": 57
         }
       }
     },
@@ -975,23 +975,23 @@
       }
     },
     "wshobson-agents": {
-      "observedCommit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
-      "checkedCommit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "observedCommit": "9b7e23a38c2224c4e5d04bcda73b690a529f9e97",
+      "checkedCommit": "9b7e23a38c2224c4e5d04bcda73b690a529f9e97",
       "status": "complete",
       "attempts": 0,
       "nextRetryRun": null,
       "lastError": null,
-      "lastCheckedRun": 51,
-      "configFingerprint": "sha256:26b6db19133b27b28f858677eb8f41342f3c23e2674ef1617ea15cee18688f5a",
+      "lastCheckedRun": 57,
+      "configFingerprint": "sha256:bb76e4da112961e99bd44d3f818d74ad1a047829ad8230f37b7546129398944a",
       "engineVersion": "5",
       "parserVersion": "2",
       "scannerVersion": "2",
       "skills": {
         "plugins/python-development/skills/python-performance-optimization": {
           "status": "complete",
-          "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+          "commit": "9b7e23a38c2224c4e5d04bcda73b690a529f9e97",
           "quickHash": "sha256:bc528642392dfa25cdec7996d8793600ad4303a5c4d2ef5496bc7b82be359a99",
-          "fingerprint": "sha256:c42bb8eb3b08ca94bdd83029fafea593bbd27b6261207eb34997ee635c9890f8",
+          "fingerprint": "sha256:99d551092a4c9e12cb188cde892c3205499bfe066732fa63065e668d937be08a",
           "licenseFingerprint": {
             "path": "LICENSE",
             "exists": true,
@@ -1001,7 +1001,7 @@
             "effectiveHash": "sha256:9e80d133c85a9333e2321fac1399d9f6e7c889d634f2daf867e83486d029c6e6"
           },
           "contentId": "sha256:b0357e89002d2067c0d95a96ff55592e171657e766d4968bfaab7fcb892bedd4",
-          "lastCheckedRun": 51
+          "lastCheckedRun": 57
         }
       }
     },
@@ -1012,8 +1012,8 @@
       "attempts": 0,
       "nextRetryRun": null,
       "lastError": null,
-      "lastCheckedRun": 51,
-      "configFingerprint": "sha256:26b6db19133b27b28f858677eb8f41342f3c23e2674ef1617ea15cee18688f5a",
+      "lastCheckedRun": 57,
+      "configFingerprint": "sha256:bb76e4da112961e99bd44d3f818d74ad1a047829ad8230f37b7546129398944a",
       "engineVersion": "5",
       "parserVersion": "2",
       "scannerVersion": "2",
@@ -1022,7 +1022,7 @@
           "status": "complete",
           "commit": "090f63b7598402117263a52e55f7d0cd3b1404a9",
           "quickHash": "sha256:f7f23d2b17248c535e096e64d20abf982b1cd8cffe24f40ffc6d1efcedebb375",
-          "fingerprint": "sha256:e7206ff5e3caa2e8684e82914198b9b7ccad86ad91fbf38928d65bf7539aec2a",
+          "fingerprint": "sha256:850e8698066f156c54d98b456f227fc3205a672c47e6e48c16745340a39e74c5",
           "licenseFingerprint": {
             "path": "LICENSE",
             "exists": true,
@@ -1032,13 +1032,13 @@
             "effectiveHash": "sha256:616b04fca05ab1ddaa234e457a9c5b11ce45560647b0338b08f8355e1fed0a76"
           },
           "contentId": "sha256:69b8710aa17c4573c6667e964fa6eb9df2b94d4427318eb79e7c094ccb35db80",
-          "lastCheckedRun": 51
+          "lastCheckedRun": 57
         },
         "performance-profiler": {
           "status": "complete",
           "commit": "090f63b7598402117263a52e55f7d0cd3b1404a9",
           "quickHash": "sha256:e737ced8d811f3a2effb7dc735addf9dd05436597d2cfa17bf17eb2b92accb00",
-          "fingerprint": "sha256:9287cc4fc0942f74107d00756cdc0847d3d9f0b4d60141ccde33db6a1f02ba28",
+          "fingerprint": "sha256:ca7ffc4fbf230d620c0b33a3c07104eeeda28c86b1e2a042824dd62281dabcdb",
           "licenseFingerprint": {
             "path": "LICENSE",
             "exists": true,
@@ -1048,13 +1048,13 @@
             "effectiveHash": "sha256:616b04fca05ab1ddaa234e457a9c5b11ce45560647b0338b08f8355e1fed0a76"
           },
           "contentId": "sha256:c88e9c652ddca3d5b99ac6332b8538d5f32d236a48de96662888ade8db8d0427",
-          "lastCheckedRun": 51
+          "lastCheckedRun": 57
         },
         "sql-schema-designer": {
           "status": "complete",
           "commit": "090f63b7598402117263a52e55f7d0cd3b1404a9",
           "quickHash": "sha256:f647374640ebb3db043df60784d47a930cf27e28c1a77047d34639735409cf26",
-          "fingerprint": "sha256:e3e7c5e04962fc31fbb014e1c0d950f24f0e4df14636fecdb10f9e361bfcc891",
+          "fingerprint": "sha256:970b8621b54237c4085e0ce2ca231481b2227583d3ba3e7d0c80bc23ba25d70f",
           "licenseFingerprint": {
             "path": "LICENSE",
             "exists": true,
@@ -1064,28 +1064,28 @@
             "effectiveHash": "sha256:616b04fca05ab1ddaa234e457a9c5b11ce45560647b0338b08f8355e1fed0a76"
           },
           "contentId": "sha256:06bd1e26e2111a53104359b651015d653dcc80a1efa5052ac852b2ae5993cd5e",
-          "lastCheckedRun": 51
+          "lastCheckedRun": 57
         }
       }
     },
     "heydamir-unslop": {
-      "observedCommit": "896748a3220f50b16070b065941d9abba9e9b4f3",
-      "checkedCommit": "896748a3220f50b16070b065941d9abba9e9b4f3",
+      "observedCommit": "7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd",
+      "checkedCommit": "7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd",
       "status": "complete",
       "attempts": 0,
       "nextRetryRun": null,
       "lastError": null,
-      "lastCheckedRun": 51,
-      "configFingerprint": "sha256:26b6db19133b27b28f858677eb8f41342f3c23e2674ef1617ea15cee18688f5a",
+      "lastCheckedRun": 57,
+      "configFingerprint": "sha256:bb76e4da112961e99bd44d3f818d74ad1a047829ad8230f37b7546129398944a",
       "engineVersion": "5",
       "parserVersion": "2",
       "scannerVersion": "2",
       "skills": {
         "skills/unslop": {
           "status": "complete",
-          "commit": "896748a3220f50b16070b065941d9abba9e9b4f3",
-          "quickHash": "sha256:a7db3aa0b1adee01d4248314873adce65b485f87e2b456801599d5695e208e30",
-          "fingerprint": "sha256:5c86c061584a209c6dc3c1429407f89d5bd6e47e766315dd6b9a512221ce56e8",
+          "commit": "7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd",
+          "quickHash": "sha256:01a3489f7123c9fbad0887bcd06c4813de4e6b7e291286d2379ac05ed17300a7",
+          "fingerprint": "sha256:722bcfd2d48f5bd018e0cf43995dc87795c40016dfc5d3a9d3e7a4b8118708eb",
           "licenseFingerprint": {
             "path": "LICENSE",
             "exists": true,
@@ -1094,29 +1094,29 @@
             "detectedSpdx": "CC-BY-4.0",
             "effectiveHash": "sha256:90381b731018752cd1c4cce1ad64319615a15e69d79a4e43d9915e01525c6632"
           },
-          "contentId": "sha256:23bfad282b7dd16d915da5153a3a613bad8a6b60ad24bb126107e467feafad8e",
-          "lastCheckedRun": 51
+          "contentId": "sha256:f265e333098a831656833f7a53c90b8407dffc6e8cd95c081683ce78b55643b5",
+          "lastCheckedRun": 57
         }
       }
     },
     "ibelick-skills": {
-      "observedCommit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
-      "checkedCommit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+      "observedCommit": "62ac2c76e189f040b8088e45be3ff4508b04f1b1",
+      "checkedCommit": "62ac2c76e189f040b8088e45be3ff4508b04f1b1",
       "status": "complete",
       "attempts": 0,
       "nextRetryRun": null,
       "lastError": null,
-      "lastCheckedRun": 51,
-      "configFingerprint": "sha256:26b6db19133b27b28f858677eb8f41342f3c23e2674ef1617ea15cee18688f5a",
+      "lastCheckedRun": 57,
+      "configFingerprint": "sha256:bb76e4da112961e99bd44d3f818d74ad1a047829ad8230f37b7546129398944a",
       "engineVersion": "5",
       "parserVersion": "2",
       "scannerVersion": "2",
       "skills": {
         "skills/baseline-ui": {
           "status": "complete",
-          "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+          "commit": "62ac2c76e189f040b8088e45be3ff4508b04f1b1",
           "quickHash": "sha256:af97de18dc8e724c18d5837efaf06d7c94005e08d076475f46faac81190ec62f",
-          "fingerprint": "sha256:e448048a62372561038a8fee78f39e1d09f14f1588b45eee0b7295550f9d7f89",
+          "fingerprint": "sha256:0f37300c1d43b9dbf4d3837e12626778f5d14a6cebeb7c9307f2c9e4321340ef",
           "licenseFingerprint": {
             "path": "LICENSE",
             "exists": true,
@@ -1126,13 +1126,13 @@
             "effectiveHash": "sha256:8c42280b624e2b7af7cceedc9331af65332ff286ff1c08865eaa7aee67603361"
           },
           "contentId": "sha256:52ccc739afae776a23fb212bb6f40b72cb8af73fc915516b9f1e0aabf98f8d3d",
-          "lastCheckedRun": 51
+          "lastCheckedRun": 57
         },
         "skills/component-canvas": {
           "status": "complete",
-          "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+          "commit": "62ac2c76e189f040b8088e45be3ff4508b04f1b1",
           "quickHash": "sha256:06fb58b3e502128c91622295c138f5d7712f55cf044048bcd0748d5a44d29b6d",
-          "fingerprint": "sha256:79f6999f38bdf2bd073ddfff4183b3825d15d0969ffe3d67e722820e0e91fe48",
+          "fingerprint": "sha256:6cc8552a7942d042b86bb2f3ad3ce2e297106a3302f7ce7692191f40d081c859",
           "licenseFingerprint": {
             "path": "LICENSE",
             "exists": true,
@@ -1142,13 +1142,13 @@
             "effectiveHash": "sha256:8c42280b624e2b7af7cceedc9331af65332ff286ff1c08865eaa7aee67603361"
           },
           "contentId": "sha256:e21a4180ca0f0d6904a22d81ed2e150ec164f1ff38092dbc710934cd9a6b46a2",
-          "lastCheckedRun": 51
+          "lastCheckedRun": 57
         },
         "skills/create-design-md": {
           "status": "complete",
-          "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+          "commit": "62ac2c76e189f040b8088e45be3ff4508b04f1b1",
           "quickHash": "sha256:c73ddf517c693d9d35202380e9f7a77a54795e5af314d8204f98f3ea8da4abd8",
-          "fingerprint": "sha256:604244ea5b34d0f15514f56df3d8f3735854fb6a048c8a9688eafcf102dbb108",
+          "fingerprint": "sha256:6613e2238c284f988de24a89ed92f77982d88ec22343e3da861f98b9493d7916",
           "licenseFingerprint": {
             "path": "LICENSE",
             "exists": true,
@@ -1158,13 +1158,13 @@
             "effectiveHash": "sha256:8c42280b624e2b7af7cceedc9331af65332ff286ff1c08865eaa7aee67603361"
           },
           "contentId": "sha256:23f7d5b70fc56cb230cc18883f007e94a3f2e6ca5e027adf987b97472a45e4df",
-          "lastCheckedRun": 51
+          "lastCheckedRun": 57
         },
         "skills/fixing-accessibility": {
           "status": "complete",
-          "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+          "commit": "62ac2c76e189f040b8088e45be3ff4508b04f1b1",
           "quickHash": "sha256:5eaee171d2397c9c8ce5ff46b985ce1c948a9a620b92f93aba23d0a7280714d6",
-          "fingerprint": "sha256:31fe9d08478369210235940875a826feff1aa43ea15f2c27ba7637d9c6ad03b5",
+          "fingerprint": "sha256:577fac10941dce362425013f6e0b16025790efd385aab6385df42adebfcaf7c6",
           "licenseFingerprint": {
             "path": "LICENSE",
             "exists": true,
@@ -1174,13 +1174,13 @@
             "effectiveHash": "sha256:8c42280b624e2b7af7cceedc9331af65332ff286ff1c08865eaa7aee67603361"
           },
           "contentId": "sha256:e2af95b8b09284ed7db987951df64e07161d06d22e1a90360c8050a5a92da778",
-          "lastCheckedRun": 51
+          "lastCheckedRun": 57
         },
         "skills/fixing-metadata": {
           "status": "complete",
-          "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+          "commit": "62ac2c76e189f040b8088e45be3ff4508b04f1b1",
           "quickHash": "sha256:517a11e6a7741705bbd0d0044ce4e392697c2785b435e78824f163ebefeb584a",
-          "fingerprint": "sha256:fdcda77104c37bbc84739cca437b1ec6491a4ea0495cde0875994238e695bed3",
+          "fingerprint": "sha256:00beca708fd025de4073520f33ff667f4df09f7c4094269c102ab47d1e09e14b",
           "licenseFingerprint": {
             "path": "LICENSE",
             "exists": true,
@@ -1190,13 +1190,13 @@
             "effectiveHash": "sha256:8c42280b624e2b7af7cceedc9331af65332ff286ff1c08865eaa7aee67603361"
           },
           "contentId": "sha256:3ad327237d89ea8b7611cf71395fccf66c65d417c222c50da57ce3d1f485b2ac",
-          "lastCheckedRun": 51
+          "lastCheckedRun": 57
         },
         "skills/fixing-motion-performance": {
           "status": "complete",
-          "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+          "commit": "62ac2c76e189f040b8088e45be3ff4508b04f1b1",
           "quickHash": "sha256:e9f1b0183aa17ad0fe5833b0df7ffd51dbeb4bbcb956bf2fbe74959bdbb2e23a",
-          "fingerprint": "sha256:a66448f36751e7ceacd4abc29af50c34c367d4102a084ebb1a0063b649c3c4ec",
+          "fingerprint": "sha256:50eab309a5a2572ec326eec928eee542dc8d0babf223ec7544bfbf21b36b14d9",
           "licenseFingerprint": {
             "path": "LICENSE",
             "exists": true,
@@ -1206,13 +1206,13 @@
             "effectiveHash": "sha256:8c42280b624e2b7af7cceedc9331af65332ff286ff1c08865eaa7aee67603361"
           },
           "contentId": "sha256:50d59c5d9716be69e4d82828ffca5637f10426465d969fd1a6d7f21e900373a4",
-          "lastCheckedRun": 51
+          "lastCheckedRun": 57
         },
         "skills/improve-ui": {
           "status": "complete",
-          "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+          "commit": "62ac2c76e189f040b8088e45be3ff4508b04f1b1",
           "quickHash": "sha256:00c522af176b91205848951eb8d702582c61a27b33086d0aecc437dbf7222062",
-          "fingerprint": "sha256:db1993165493da1ea1294782781728e4f3fd467d729ec9ad78fa7c1ba824a672",
+          "fingerprint": "sha256:23f5ca4c4cf0610546a3baa3e2fe4d28c39213f9d04aa07faa300dd0d1c526b7",
           "licenseFingerprint": {
             "path": "LICENSE",
             "exists": true,
@@ -1222,7 +1222,7 @@
             "effectiveHash": "sha256:8c42280b624e2b7af7cceedc9331af65332ff286ff1c08865eaa7aee67603361"
           },
           "contentId": "sha256:c586dc2b151ca9eb9bb65348c282e4e0e30de39ee30fb0722eed66a3c00a2911",
-          "lastCheckedRun": 51
+          "lastCheckedRun": 57
         }
       }
     },
@@ -1802,23 +1802,23 @@
       }
     },
     "unity-technologies-skills": {
-      "observedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
-      "checkedCommit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
+      "observedCommit": "e1193de643289528359b5a59369f51e9ec9e2db5",
+      "checkedCommit": "e1193de643289528359b5a59369f51e9ec9e2db5",
       "status": "complete",
       "attempts": 0,
       "nextRetryRun": null,
       "lastError": null,
-      "lastCheckedRun": 52,
-      "configFingerprint": "sha256:26b6db19133b27b28f858677eb8f41342f3c23e2674ef1617ea15cee18688f5a",
+      "lastCheckedRun": 57,
+      "configFingerprint": "sha256:bb76e4da112961e99bd44d3f818d74ad1a047829ad8230f37b7546129398944a",
       "engineVersion": "5",
       "parserVersion": "2",
       "scannerVersion": "2",
       "skills": {
         "skills/configure-2d-pixel-perfect": {
           "status": "complete",
-          "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
+          "commit": "e1193de643289528359b5a59369f51e9ec9e2db5",
           "quickHash": "sha256:793d598cf61be4329e6f051b9bb1c96143460c21fa7701a091b245ef2479f5a2",
-          "fingerprint": "sha256:c9c7ec04c64d6d0b3a9015b456a070cb220d9a531c8e6e03a5f91626dc3c72c8",
+          "fingerprint": "sha256:08beffd8e5417f394dd2a135a7ee62f9b04d4b5a86bcf6da461aac298c2dcdf0",
           "licenseFingerprint": {
             "path": "LICENSE.md",
             "exists": true,
@@ -1828,13 +1828,13 @@
             "effectiveHash": "sha256:f7e82ae9e3a2bb3210e886edfd8fa24144784f715c7f23199cb6434f3618471d"
           },
           "contentId": "sha256:085f9e5c6fb02cc67bf5e7829c63e58267b487048f2c9d7a0d082f7730ab7825",
-          "lastCheckedRun": 52
+          "lastCheckedRun": 57
         },
         "skills/create-2d-physics": {
           "status": "complete",
-          "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
+          "commit": "e1193de643289528359b5a59369f51e9ec9e2db5",
           "quickHash": "sha256:59aa88552e4ec655f26baaed832862d1e3dd9410d31eead52e5169a47e93c6a9",
-          "fingerprint": "sha256:9cbd8f9a46d53741a71ddc1f3706b728380cc93fe68048c043c190cc90744702",
+          "fingerprint": "sha256:7c1c4853e0c0521555a9455d1140f021918b0fc99cd2e833f56f85bdba387337",
           "licenseFingerprint": {
             "path": "LICENSE.md",
             "exists": true,
@@ -1844,13 +1844,13 @@
             "effectiveHash": "sha256:f7e82ae9e3a2bb3210e886edfd8fa24144784f715c7f23199cb6434f3618471d"
           },
           "contentId": "sha256:7d60e6dd760088688d73236cdc84969756c33fbfab56fc3107166fa923ba8757",
-          "lastCheckedRun": 52
+          "lastCheckedRun": 57
         },
         "skills/create-ui": {
           "status": "complete",
-          "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
+          "commit": "e1193de643289528359b5a59369f51e9ec9e2db5",
           "quickHash": "sha256:87b0750f58c08660e039b4a2787e3ed6b11b137c554837510a323bb04e59600f",
-          "fingerprint": "sha256:ae647288ad6b79567ae03735bc075a5c2c4382288f66f305255f02b9f592aa4f",
+          "fingerprint": "sha256:06983aa0b37a740e1ae50456f145be3a847f59426bc862323d3137d1d5ca3367",
           "licenseFingerprint": {
             "path": "LICENSE.md",
             "exists": true,
@@ -1860,13 +1860,13 @@
             "effectiveHash": "sha256:f7e82ae9e3a2bb3210e886edfd8fa24144784f715c7f23199cb6434f3618471d"
           },
           "contentId": "sha256:3a5f2f4038fb2ef0b9fa292a686f89ec1f6f5208e7659e214b21de9c7f8aa8ae",
-          "lastCheckedRun": 52
+          "lastCheckedRun": 57
         },
         "skills/fix-3d-physics-collisions": {
           "status": "complete",
-          "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
+          "commit": "e1193de643289528359b5a59369f51e9ec9e2db5",
           "quickHash": "sha256:997390f21af45b22cac7269f78926b0fb94c9cdbcdce61e51c69bbfc35be8750",
-          "fingerprint": "sha256:a417b584452f78e99237fb0fed47e50916ba0f998fe7973c4f72dd16e04425b0",
+          "fingerprint": "sha256:2108cc7b63ca8e606f27f6fae9230ef35895ff553909d3865309c87c2bc2e23a",
           "licenseFingerprint": {
             "path": "LICENSE.md",
             "exists": true,
@@ -1876,13 +1876,13 @@
             "effectiveHash": "sha256:f7e82ae9e3a2bb3210e886edfd8fa24144784f715c7f23199cb6434f3618471d"
           },
           "contentId": "sha256:fe14a0eb510c923daa8b3a501525bb2ed8dfaa9addd1d1d23fc9cdda7718c3cc",
-          "lastCheckedRun": 52
+          "lastCheckedRun": 57
         },
         "skills/light-scene": {
           "status": "complete",
-          "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
+          "commit": "e1193de643289528359b5a59369f51e9ec9e2db5",
           "quickHash": "sha256:576dab438282ddcf006ba927da785504f8fe4a12ebdef9c05befebddae98a153",
-          "fingerprint": "sha256:8165f2d9f9a28995dcd01199aa3fa3649067b75da34c3867ef4a8c8d05a0b3cd",
+          "fingerprint": "sha256:73006462c4c84a865bc626a4e15e01ec8b3de2b33fed982e9e0f82731a083647",
           "licenseFingerprint": {
             "path": "LICENSE.md",
             "exists": true,
@@ -1892,13 +1892,13 @@
             "effectiveHash": "sha256:f7e82ae9e3a2bb3210e886edfd8fa24144784f715c7f23199cb6434f3618471d"
           },
           "contentId": "sha256:dc62e4eae7bed0b89a098acf3c213bb413020527565aa8baaf19b4bb77cea537",
-          "lastCheckedRun": 52
+          "lastCheckedRun": 57
         },
         "skills/localize-unity-project": {
           "status": "complete",
-          "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
+          "commit": "e1193de643289528359b5a59369f51e9ec9e2db5",
           "quickHash": "sha256:31c8ec1efbfb863a75e83eee8044e78f9a81ae936b803bb914c52429c5c43225",
-          "fingerprint": "sha256:777e04c386c38ce124eed1e81b6351066c6dbf846a9a048ba877849c3d738cdc",
+          "fingerprint": "sha256:c6e4fd0dc2ce9c4d65c0e32972c5b574530c28bbe22653aed717126be2a6cfaf",
           "licenseFingerprint": {
             "path": "LICENSE.md",
             "exists": true,
@@ -1908,13 +1908,13 @@
             "effectiveHash": "sha256:f7e82ae9e3a2bb3210e886edfd8fa24144784f715c7f23199cb6434f3618471d"
           },
           "contentId": "sha256:672e77c16f321295b15cacfe9aaf7ced806e27169feed7235fed42c77175b342",
-          "lastCheckedRun": 52
+          "lastCheckedRun": 57
         },
         "skills/manage-sprite-atlas": {
           "status": "complete",
-          "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
+          "commit": "e1193de643289528359b5a59369f51e9ec9e2db5",
           "quickHash": "sha256:3dc5940e9e92c6a42375ce89e1edf4e4e6a50c254f54188c0a5df1c01495c040",
-          "fingerprint": "sha256:0d1936c1f868084215c15ced6c3adbf7ed24ca811d375bcab7e3a56958e595b8",
+          "fingerprint": "sha256:31cf7d4cb663dfff46f8309f42cb2ff6d7703508385c15c2e51a47117b94d34e",
           "licenseFingerprint": {
             "path": "LICENSE.md",
             "exists": true,
@@ -1924,13 +1924,13 @@
             "effectiveHash": "sha256:f7e82ae9e3a2bb3210e886edfd8fa24144784f715c7f23199cb6434f3618471d"
           },
           "contentId": "sha256:c4be11aedfe99574608d440715acc008504a93218d6b351f5738f210aabaee62",
-          "lastCheckedRun": 52
+          "lastCheckedRun": 57
         },
         "skills/new-unity-project": {
           "status": "complete",
-          "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
+          "commit": "e1193de643289528359b5a59369f51e9ec9e2db5",
           "quickHash": "sha256:b0a9922a44cf8c5b02d0c5fe70ea524ccae3644a66396251a0ce9c9b9e5c6892",
-          "fingerprint": "sha256:c4032d668a4619231bc98139e155423a2f2ae5e2d004da8d3997713323b18b99",
+          "fingerprint": "sha256:c1ecd27fc03606f6e3f69eaa7600445ce8736592361861625251afbedc0db710",
           "licenseFingerprint": {
             "path": "LICENSE.md",
             "exists": true,
@@ -1940,13 +1940,13 @@
             "effectiveHash": "sha256:f7e82ae9e3a2bb3210e886edfd8fa24144784f715c7f23199cb6434f3618471d"
           },
           "contentId": "sha256:4fa4fbf1fc2cd1ad57e533e7febbb66a52fdc1fba3d462c59dfd972d1785de4b",
-          "lastCheckedRun": 52
+          "lastCheckedRun": 57
         },
         "skills/optimize-audio": {
           "status": "complete",
-          "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
+          "commit": "e1193de643289528359b5a59369f51e9ec9e2db5",
           "quickHash": "sha256:dd6607749634abba29173f3c64e0bc73f27015f31d85404d7976bf9ecf758975",
-          "fingerprint": "sha256:d055e797a730170555acd11e48a63e74e63fba2ba5203825d1c4b4c8dd1af854",
+          "fingerprint": "sha256:0a8619929592ad0b6a1039ffae3f0e2c408120512f9de48bedc969390dd43d19",
           "licenseFingerprint": {
             "path": "LICENSE.md",
             "exists": true,
@@ -1956,13 +1956,13 @@
             "effectiveHash": "sha256:f7e82ae9e3a2bb3210e886edfd8fa24144784f715c7f23199cb6434f3618471d"
           },
           "contentId": "sha256:1a7274812a5f82745eebd2061fcd56e0224c5fe06d91c721600a4e13224f362f",
-          "lastCheckedRun": 52
+          "lastCheckedRun": 57
         },
         "skills/optimize-text-mesh-pro": {
           "status": "complete",
-          "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
+          "commit": "e1193de643289528359b5a59369f51e9ec9e2db5",
           "quickHash": "sha256:c0bf67b8c727fa584afe1b05e7cbaa7a6d056e569a727f9125c2750c02b978fb",
-          "fingerprint": "sha256:e2c0a5e5e871e4f529169364cf17e26f01c00cab0ee7bd49cb17a56e21f0353d",
+          "fingerprint": "sha256:6f26f75273dc1d1447ee64b7dc9a2a4a5845ef6ee33d52606b7fca653c90289b",
           "licenseFingerprint": {
             "path": "LICENSE.md",
             "exists": true,
@@ -1972,13 +1972,13 @@
             "effectiveHash": "sha256:f7e82ae9e3a2bb3210e886edfd8fa24144784f715c7f23199cb6434f3618471d"
           },
           "contentId": "sha256:d332cdaad01d927567e3fd4cbf899fd5da3333d6744dcc1f64effeb668fef66d",
-          "lastCheckedRun": 52
+          "lastCheckedRun": 57
         },
         "skills/optimize-web": {
           "status": "complete",
-          "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
+          "commit": "e1193de643289528359b5a59369f51e9ec9e2db5",
           "quickHash": "sha256:9d8f0f8f9ba694c9f5b061bcc4291b5cd894ba407c1d71359fb5d77f54ddef18",
-          "fingerprint": "sha256:be26abdb90560f5095c6055c6d13ba05db2847926114270e4ac88e24877ab6eb",
+          "fingerprint": "sha256:84aa284ff9143d7cf88475a74fbfc010f3b00aa2ab5266429da1a6b3aa26a367",
           "licenseFingerprint": {
             "path": "LICENSE.md",
             "exists": true,
@@ -1988,13 +1988,13 @@
             "effectiveHash": "sha256:f7e82ae9e3a2bb3210e886edfd8fa24144784f715c7f23199cb6434f3618471d"
           },
           "contentId": "sha256:7381a52ed3376cb6bfc489f722786d49b9b251be8a828cf81e0c0815c1f9fdc7",
-          "lastCheckedRun": 52
+          "lastCheckedRun": 57
         },
         "skills/project-auditor-fixes": {
           "status": "complete",
-          "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
+          "commit": "e1193de643289528359b5a59369f51e9ec9e2db5",
           "quickHash": "sha256:ac56f9e64ae69fb7ad7d6a1cd45b4ded5098e7d795a34726fb3b1afe300e634f",
-          "fingerprint": "sha256:8131020692342a7073bf86341303966de5b00fad73e201773b28a02fca443904",
+          "fingerprint": "sha256:8e6209d3d88bfb4f326daa5abf2ae6e408d74c3610257e50c3ce35ca7963d6dc",
           "licenseFingerprint": {
             "path": "LICENSE.md",
             "exists": true,
@@ -2004,13 +2004,13 @@
             "effectiveHash": "sha256:f7e82ae9e3a2bb3210e886edfd8fa24144784f715c7f23199cb6434f3618471d"
           },
           "contentId": "sha256:bf50c9f3afcd66fa277a3944ec70a41c05bbd019231fdc18167414fd0aa4bf65",
-          "lastCheckedRun": 52
+          "lastCheckedRun": 57
         },
         "skills/shader-graph-create-custom-node": {
           "status": "complete",
-          "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
+          "commit": "e1193de643289528359b5a59369f51e9ec9e2db5",
           "quickHash": "sha256:c46c076a9bc6a4434092b745d45f91b339c9f99b24682f75fa1d7ff7ab12ef3a",
-          "fingerprint": "sha256:e7a0bdf519c197f46b579b2c904f1e4581bfc2898914e20dd987ce72efc66bf5",
+          "fingerprint": "sha256:50213f7722cad0ac18d852b97a4e8a99520ab6fc1184af58158b5f837268945c",
           "licenseFingerprint": {
             "path": "LICENSE.md",
             "exists": true,
@@ -2020,13 +2020,13 @@
             "effectiveHash": "sha256:f7e82ae9e3a2bb3210e886edfd8fa24144784f715c7f23199cb6434f3618471d"
           },
           "contentId": "sha256:40e49ef7b47d01e4afd1d8301b616d0b07a63d8dd222c2ecd09dc2a31f32100a",
-          "lastCheckedRun": 52
+          "lastCheckedRun": 57
         },
         "skills/sprite-editor": {
           "status": "complete",
-          "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
+          "commit": "e1193de643289528359b5a59369f51e9ec9e2db5",
           "quickHash": "sha256:314bbf37affe2f2fa0e38c3a18d559004c33f533892eca88cf64395c4f4b7c97",
-          "fingerprint": "sha256:5dd1929d24f081197d6b1d1a2765b9a56e71812d76f20c8d85b4bc0fdfde49b2",
+          "fingerprint": "sha256:659fea3f83116b824ac799d8a68598dd621c4859397e78010bccf15d8ca4daff",
           "licenseFingerprint": {
             "path": "LICENSE.md",
             "exists": true,
@@ -2036,13 +2036,13 @@
             "effectiveHash": "sha256:f7e82ae9e3a2bb3210e886edfd8fa24144784f715c7f23199cb6434f3618471d"
           },
           "contentId": "sha256:4fb5a7c376a8ebc023f80661aea210aa0840d4f7c7d7e59c122d4506d22a2ae7",
-          "lastCheckedRun": 52
+          "lastCheckedRun": 57
         },
         "skills/unity-cli": {
           "status": "complete",
-          "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
+          "commit": "e1193de643289528359b5a59369f51e9ec9e2db5",
           "quickHash": "sha256:b84bfae5fd833399b28b3cce37b5d3f23cf470db7564362aecfa3d4595b310e1",
-          "fingerprint": "sha256:ae730771815b905052af6dc8afaef6447c0d82891715f63ce951ae007a2227e6",
+          "fingerprint": "sha256:2fdc9d0093025bd43e2cec49a65c4426a91ca87454a4cbb9ebb1520b2dda7ba8",
           "licenseFingerprint": {
             "path": "LICENSE.md",
             "exists": true,
@@ -2052,13 +2052,13 @@
             "effectiveHash": "sha256:f7e82ae9e3a2bb3210e886edfd8fa24144784f715c7f23199cb6434f3618471d"
           },
           "contentId": "sha256:f5cedebd5f12bc64d7fcdf1a0522e479269768236271667ad68b9edf7fbb4037",
-          "lastCheckedRun": 52
+          "lastCheckedRun": 57
         },
         "skills/unity-pipeline": {
           "status": "complete",
-          "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
-          "quickHash": "sha256:d7c60287c23c1ae40651517a12ee271df72bf55d3ef6cce44001ab7a7a74b09a",
-          "fingerprint": "sha256:186e78a3a0a8c08239167f7875dad98e9bbd1355003ec3db1179f1c75ce68cc0",
+          "commit": "e1193de643289528359b5a59369f51e9ec9e2db5",
+          "quickHash": "sha256:32614a0ec75b76b5384c3507e4f049c751e74d0a921970c4f68d7619117f451d",
+          "fingerprint": "sha256:5d42f162e3cef2bb2b76010a23131263e86942f4b3f2cb0e76c6c848b1d42dc8",
           "licenseFingerprint": {
             "path": "LICENSE.md",
             "exists": true,
@@ -2067,14 +2067,14 @@
             "detectedSpdx": null,
             "effectiveHash": "sha256:f7e82ae9e3a2bb3210e886edfd8fa24144784f715c7f23199cb6434f3618471d"
           },
-          "contentId": "sha256:8b50804c12da2a0d37176055ebb37c822af07e90f7737791220df48f7fc425d1",
-          "lastCheckedRun": 52
+          "contentId": "sha256:e7001727d36c063e56900628cd06de01c8f09abee659a04341dd75794c9fe903",
+          "lastCheckedRun": 57
         },
         "skills/urp-postprocessing": {
           "status": "complete",
-          "commit": "47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3",
+          "commit": "e1193de643289528359b5a59369f51e9ec9e2db5",
           "quickHash": "sha256:baf3111d13cca7c9219a5455f40975f273c524f7f9a3efadc70f95bc965fe336",
-          "fingerprint": "sha256:1cc1aaa391e2287463d9e4fef121f8b85e2a09167e6613433fdbc5b16f45381b",
+          "fingerprint": "sha256:580cc89b485c6f08946e0446c2b24e63e413098a302420e59a4a77112d6815f4",
           "licenseFingerprint": {
             "path": "LICENSE.md",
             "exists": true,
@@ -2084,7 +2084,7 @@
             "effectiveHash": "sha256:f7e82ae9e3a2bb3210e886edfd8fa24144784f715c7f23199cb6434f3618471d"
           },
           "contentId": "sha256:c12e169ee1a2783b9301121d43d4151994c966d1042990f27d1fb80ee0a0550a",
-          "lastCheckedRun": 52
+          "lastCheckedRun": 57
         }
       }
     },
@@ -2152,23 +2152,23 @@
       }
     },
     "android-skills": {
-      "observedCommit": "be1f7881aa19e20341208930ef7527eaca102d83",
+      "observedCommit": "8e780adf75c24cefcd8d0f239c4b9cd0a4227724",
       "checkedCommit": "be1f7881aa19e20341208930ef7527eaca102d83",
-      "status": "complete",
-      "attempts": 0,
+      "status": "truncated",
+      "attempts": 1,
       "nextRetryRun": null,
       "lastError": null,
-      "lastCheckedRun": 52,
-      "configFingerprint": "sha256:26b6db19133b27b28f858677eb8f41342f3c23e2674ef1617ea15cee18688f5a",
+      "lastCheckedRun": 57,
+      "configFingerprint": "sha256:bb76e4da112961e99bd44d3f818d74ad1a047829ad8230f37b7546129398944a",
       "engineVersion": "5",
       "parserVersion": "2",
       "scannerVersion": "2",
       "skills": {
         "jetpack-compose/adaptive": {
           "status": "complete",
-          "commit": "be1f7881aa19e20341208930ef7527eaca102d83",
+          "commit": "8e780adf75c24cefcd8d0f239c4b9cd0a4227724",
           "quickHash": "sha256:bc734cc94b075d2f3da6228510dc62238528123128b16166621dcec2a9b04508",
-          "fingerprint": "sha256:4c5ea17c6acd0247fddf356ec334f16f7758656ade9368cc2384e024b7afbe21",
+          "fingerprint": "sha256:c4a038f6b5a1dc970095fb57880f3a4c2bccc5c03c3ff737e7bea3c9cc44e1f7",
           "licenseFingerprint": {
             "path": "LICENSE.txt",
             "exists": true,
@@ -2178,13 +2178,13 @@
             "effectiveHash": "sha256:da10f92df127bc1a51a8976727b7fdc2e72b6a85a5e1972266a117acb11bec3f"
           },
           "contentId": "sha256:7421bbc5478b01dfe32c477a7ff65cb3f242c4dcb84ec81ab750820a7e86bb21",
-          "lastCheckedRun": 52
+          "lastCheckedRun": 57
         },
         "jetpack-compose/jetpack-compose-performance": {
           "status": "complete",
-          "commit": "be1f7881aa19e20341208930ef7527eaca102d83",
+          "commit": "8e780adf75c24cefcd8d0f239c4b9cd0a4227724",
           "quickHash": "sha256:b275f89af065cacd248c1f69b10ad76f79d5ce6263ed324a17df2854e3d5f606",
-          "fingerprint": "sha256:39a1db6cde5a22f9febb8874758b5974c38cd5b453d053289c2868a16dea0415",
+          "fingerprint": "sha256:621dcb59ecdce14589f0bbc60e3c9f6ae9f7d7ab134d18876bbb9e8a9e848753",
           "licenseFingerprint": {
             "path": "LICENSE.txt",
             "exists": true,
@@ -2194,7 +2194,7 @@
             "effectiveHash": "sha256:da10f92df127bc1a51a8976727b7fdc2e72b6a85a5e1972266a117acb11bec3f"
           },
           "contentId": "sha256:24c1cc3b770644d3a81cc353802774bb45f307c4c2e68bc31067a7ea89ce4c07",
-          "lastCheckedRun": 52
+          "lastCheckedRun": 57
         },
         "jetpack-compose/migration/migrate-xml-views-to-jetpack-compose": {
           "status": "complete",
