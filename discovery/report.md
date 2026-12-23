@@ -1,4 +1,4 @@
-# Discovery Report - 2026-12-22
+# Discovery Report - 2026-12-23
 
 Run status: **partial**. Candidate limit: 20. Candidates are review artifacts and are not installable.
 
@@ -6,39 +6,34 @@ Run status: **partial**. Candidate limit: 20. Candidates are review artifacts an
 
 | Source | Status | Observed commit | Checked commit | Skills | Total | Candidates | Blocked | Failed |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| janestreet-agent-skills | checked | 45a7e47ad18b | 45a7e47ad18b | 1 | 1 | 0 | 0 | 0 |
-| wshobson-agents | checked | 9b7e23a38c22 | 9b7e23a38c22 | 1 | 1 | 0 | 0 | 0 |
-| jayrha-agent-skills | checked | 090f63b75984 | 090f63b75984 | 3 | 3 | 0 | 0 | 0 |
-| heydamir-unslop | checked | 7b01aa91a3f0 | 7b01aa91a3f0 | 1 | 1 | 1 | 1 | 0 |
-| ibelick-skills | checked | 62ac2c76e189 | 62ac2c76e189 | 7 | 7 | 0 | 0 | 0 |
-| unity-technologies-skills | checked | e1193de64328 | e1193de64328 | 17 | 17 | 17 | 17 | 0 |
-| android-skills | truncated | 8e780adf75c2 | be1f7881aa19 | 3 | 3 | 2 | 2 | 0 |
-| erkamyaman-rust-anything | truncated | - | - | - | - | - | - | - |
+| erkamyaman-rust-anything | checked | b6bc1c31c7d6 | b6bc1c31c7d6 | 1 | 1 | 1 | 1 | 0 |
+| timelapsetech-mediaskills | checked | e7b62ca5dff7 | e7b62ca5dff7 | 3 | 3 | 1 | 1 | 0 |
+| flutter-skills | checked | 4525385100af | 4525385100af | 4 | 4 | 3 | 3 | 0 |
+| semgrep-skills | checked | 68177b8830f9 | 68177b8830f9 | 2 | 2 | 2 | 2 | 0 |
+| j4flmao-agent-skills | checked | bee4cfce5854 | bee4cfce5854 | 4 | 4 | 4 | 4 | 0 |
+| agmmnn-desktop-feel | checked | e70bff15684f | e70bff15684f | 3 | 3 | 0 | 0 | 0 |
+| omansour-local-voice-skill | checked | 9fc549b3d5a3 | 9fc549b3d5a3 | 1 | 1 | 1 | 1 | 0 |
+| xiongxianfei-skillsmith | checked | ae71fc8cbb06 | ae71fc8cbb06 | 3 | 3 | 0 | 0 | 0 |
+| netresearch-security-audit-skill | checked | c5d1431193fe | c5d1431193fe | 1 | 1 | 1 | 1 | 0 |
+| jame581-godot-prompter | truncated | d791c0eb50ef | 27fb5b28aadc | 16 | 59 | 0 | 0 | 0 |
 
 ## Candidates
 
 | Candidate | Kind | Status | License | Findings (H/C) |
 | --- | --- | --- | --- | --- |
-| New skill: Unslop | new-skill | blocked | CC-BY-4.0 | 0/0 |
-| New skill: Configure 2d Pixel Perfect | new-skill | blocked | unknown | 0/0 |
-| New skill: Create 2d Physics | new-skill | blocked | unknown | 0/0 |
-| New skill: Create UI | new-skill | blocked | unknown | 0/0 |
-| New skill: Fix 3d Physics Collisions | new-skill | blocked | unknown | 0/0 |
-| New skill: Light Scene | new-skill | blocked | unknown | 0/0 |
-| New skill: Localize Unity Project | new-skill | blocked | unknown | 0/0 |
-| New skill: Manage Sprite Atlas | new-skill | blocked | unknown | 0/0 |
-| New skill: New Unity Project | new-skill | blocked | unknown | 1/0 |
-| New skill: Optimize Audio | new-skill | blocked | unknown | 0/0 |
-| New skill: Optimize Text Mesh Pro | new-skill | blocked | unknown | 0/0 |
-| New skill: Optimize Web | new-skill | blocked | unknown | 0/0 |
-| New skill: Project Auditor Fixes | new-skill | blocked | unknown | 0/0 |
-| New skill: Shader Graph Create Custom Node | new-skill | blocked | unknown | 0/0 |
-| New skill: Sprite Editor | new-skill | blocked | unknown | 0/0 |
-| New skill: Unity Cli | new-skill | blocked | unknown | 3/0 |
-| New skill: Unity Pipeline | new-skill | blocked | unknown | 0/0 |
-| New skill: Urp Postprocessing | new-skill | blocked | unknown | 0/0 |
-| New skill: Adaptive | new-skill | blocked | Apache-2.0 | 0/0 |
-| New skill: Jetpack Compose Performance | new-skill | blocked | Apache-2.0 | 0/0 |
+| New skill: Rust Anything | new-skill | blocked | MIT | 0/0 |
+| New skill: Speech Captions | new-skill | blocked | MIT | 0/0 |
+| Update flutter/skills/flutter-add-widget-test | update | blocked | BSD-3-Clause | 0/0 |
+| Update flutter/skills/flutter-build-responsive-layout | update | blocked | BSD-3-Clause | 0/0 |
+| Update flutter/skills/flutter-setup-localization | update | blocked | BSD-3-Clause | 0/0 |
+| New skill: Code Security | new-skill | blocked | unknown | 0/0 |
+| New skill: Semgrep | new-skill | blocked | unknown | 0/0 |
+| New skill: Electron | new-skill | blocked | MIT | 0/0 |
+| New skill: Qt | new-skill | blocked | MIT | 0/0 |
+| New skill: Desktop Tauri | new-skill | blocked | MIT | 1/0 |
+| New skill: Wpf | new-skill | blocked | MIT | 0/0 |
+| New skill: Voice Local Mode | new-skill | blocked | MIT | 0/0 |
+| New skill: Security Audit | new-skill | blocked | MIT | 7/0 |
 
 ## Review
 

@@ -18717,9 +18717,415 @@
       "invalidatedReason": null
     },
     {
-      "candidateId": "new-skill:erkamyaman/rust-anything/rust-anything:ebf0a933856c3a5aa826f5556e6fa63ba22700ef",
+      "candidateId": "new-skill:erkamyaman/rust-anything/rust-anything:b6bc1c31c7d68382ffc10ae0a1c32036d4b0efae",
       "kind": "new-skill",
       "status": "blocked",
+      "logicalId": "erkamyaman/rust-anything/rust-anything",
+      "sourceId": "github:erkamyaman/rust-anything",
+      "sourcePath": "skills/rust-anything",
+      "title": "New skill: Rust Anything",
+      "summary": "Discovered Rust Anything at b6bc1c31c7d6...",
+      "publisher": {
+        "id": "erkamyaman",
+        "name": "erkamyaman",
+        "url": "https://github.com/erkamyaman"
+      },
+      "source": {
+        "repository": "https://github.com/erkamyaman/rust-anything",
+        "ref": "main",
+        "commit": "b6bc1c31c7d68382ffc10ae0a1c32036d4b0efae",
+        "path": "skills/rust-anything",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": null,
+      "toRevision": "b6bc1c31c7d68382ffc10ae0a1c32036d4b0efae",
+      "proposedSkill": {
+        "id": "erkamyaman/rust-anything/rust-anything",
+        "name": "rust-anything",
+        "displayName": "Rust Anything",
+        "description": "Port or migrate TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C#, PowerShell and Swift to Rust with the rust-anything CLI or MCP tools, from one hot function up to a whole app rewritten as a pure Rust app - profile, plan, bridge one unit at a time, record the original's behavior, port, diff, bench, shadow and gate; batch hot loops so they run in Rust on all cores. Also writes a new CLI app in Rust spec first, checked against cases the user approved. Use when asked to rewrite, port or migrate code or an app to Rust, to plan such a migration, to make slow code faster with Rus...",
+        "publisher": {
+          "id": "erkamyaman",
+          "name": "erkamyaman",
+          "url": "https://github.com/erkamyaman"
+        },
+        "category": null,
+        "tags": [
+          "rust",
+          "anything"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/erkamyaman/rust-anything",
+          "ref": "main",
+          "commit": "b6bc1c31c7d68382ffc10ae0a1c32036d4b0efae",
+          "tag": null,
+          "path": "skills/rust-anything",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:68dd2bf6f076d441c533791d177c9a8f2b3b63efd147cb77a8f2f7399686dc5b",
+          "contentHashScope": "entryPoint",
+          "licensePath": "LICENSE-MIT",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:68dd2bf6f076d441c533791d177c9a8f2b3b63efd147cb77a8f2f7399686dc5b",
+            "contentId": "sha256:041e0ec7d78b714345c5ea8d4a5a72884e449d24a649da1954095e04ae1a56ce",
+            "fileCount": 14,
+            "totalBytes": 117192,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 37332,
+                "sha256": "sha256:68dd2bf6f076d441c533791d177c9a8f2b3b63efd147cb77a8f2f7399686dc5b",
+                "target": null
+              },
+              {
+                "path": "languages/c.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3412,
+                "sha256": "sha256:d70657ec56baa983763fddf8a81b10b97b698255d758c1c5ca43ca9d6c72ef1c",
+                "target": null
+              },
+              {
+                "path": "languages/csharp.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3826,
+                "sha256": "sha256:3b100035ce6be98223bfb8142fcf7f096b4eeced9adde126395b137c1789e397",
+                "target": null
+              },
+              {
+                "path": "languages/go.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3203,
+                "sha256": "sha256:4d6669be4ffcc04a37f7ff0d13a407b65aed78e9bd82428bbaf89dea9f171fe5",
+                "target": null
+              },
+              {
+                "path": "languages/java.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5532,
+                "sha256": "sha256:4a01c261fa8dd8ad55fda0bcfe2e0765647d839325a8e087a54d013c4f65f698",
+                "target": null
+              },
+              {
+                "path": "languages/kotlin.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 1831,
+                "sha256": "sha256:f2342565d572807acbcc43e1549c5a950e1a387b43a445ae61a4bdd274e03b1f",
+                "target": null
+              },
+              {
+                "path": "languages/php.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3761,
+                "sha256": "sha256:7cd2d24a12ec5911429d62b535fdfc8cf06b460004b73fcec6919f9575363073",
+                "target": null
+              },
+              {
+                "path": "languages/powershell.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3756,
+                "sha256": "sha256:1c53a84d1fc6a189434b1955ca9bca683c33737d5f4a87127421849e2ea23583",
+                "target": null
+              },
+              {
+                "path": "languages/python.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5446,
+                "sha256": "sha256:e3bd7397294184c55553b8c8e863a205b6ed65d564202d082e04a9061d63979f",
+                "target": null
+              },
+              {
+                "path": "languages/ruby.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3080,
+                "sha256": "sha256:f0500e126c9b797642817ea3e96c0a5083ecb908ef7e51df5548eb58297cb2b0",
+                "target": null
+              },
+              {
+                "path": "languages/swift.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4009,
+                "sha256": "sha256:d6dd37e9ecaf8befe8e135057e64f6bf9994ee5a0f460fb92fe414233095499e",
+                "target": null
+              },
+              {
+                "path": "languages/typescript.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 10797,
+                "sha256": "sha256:4a67810dc37b697b2e21c048a3d1b75038d81333274519e24a0b39baa51e7d82",
+                "target": null
+              },
+              {
+                "path": "new-app.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4203,
+                "sha256": "sha256:59aa5395ac0750a902de3cf10dc3b771c9b3c6882d572ba9ed54abb045424c6d",
+                "target": null
+              },
+              {
+                "path": "whole-app.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 27004,
+                "sha256": "sha256:d07231b3905c7483820585b2f74e46f2a8db4782d809f630147a7fb0687006c7",
+                "target": null
+              }
+            ],
+            "externalPathReferences": [
+              "//"
+            ]
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "MIT",
+          "status": "declared",
+          "path": "LICENSE-MIT",
+          "url": "https://github.com/erkamyaman/rust-anything/blob/b6bc1c31c7d68382ffc10ae0a1c32036d4b0efae/LICENSE-MIT",
+          "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "MIT",
+          "evidenceHash": "sha256:f7c6d76768cf5bdcd8fbc9f4df6b040789ed9802707e49987dd8357a6bd92759",
+          "verifiedAt": "2026-12-23",
+          "verifiedCommit": "b6bc1c31c7d68382ffc10ae0a1c32036d4b0efae"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": true,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "evidence": [
+            "Discovered from the pinned file inventory; dependency manifests were not interpreted."
+          ],
+          "required": [],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "metadata-checked",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "passed",
+            "commit": "b6bc1c31c7d68382ffc10ae0a1c32036d4b0efae",
+            "checkedAt": "2026-12-23"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/2",
+            "checkedAt": "2026-12-23",
+            "reportUrl": null,
+            "commit": "b6bc1c31c7d68382ffc10ae0a1c32036d4b0efae",
+            "scope": [
+              "SKILL.md",
+              "languages/c.md",
+              "languages/csharp.md",
+              "languages/go.md",
+              "languages/java.md",
+              "languages/kotlin.md",
+              "languages/php.md",
+              "languages/powershell.md",
+              "languages/python.md",
+              "languages/ruby.md",
+              "languages/swift.md",
+              "languages/typescript.md",
+              "new-app.md",
+              "whole-app.md"
+            ],
+            "scannedFiles": 14,
+            "scannedBytes": 117192,
+            "findings": [],
+            "summary": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            },
+            "rulesVersion": "1",
+            "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+            "coverage": {
+              "totalFiles": 14,
+              "eligibleFiles": 14,
+              "scannedFiles": 14,
+              "skippedFiles": 0,
+              "binaryFiles": 0,
+              "unsupportedFiles": 0,
+              "oversizedFiles": 0,
+              "findingsTruncated": false,
+              "incomplete": false,
+              "complete": true
+            }
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": false,
+          "scriptCount": 0,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": []
+        },
+        "status": "active",
+        "statusNotes": null,
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/erkamyaman/rust-anything/tree/b6bc1c31c7d68382ffc10ae0a1c32036d4b0efae/skills/rust-anything",
+        "addedAt": "2026-12-23",
+        "updatedAt": "2026-12-23",
+        "identity": {
+          "logicalId": "erkamyaman/rust-anything/rust-anything",
+          "catalogEntryId": "erkamyaman/rust-anything/rust-anything",
+          "sourceId": "github:erkamyaman/rust-anything",
+          "sourcePath": "skills/rust-anything",
+          "revisionId": "b6bc1c31c7d68382ffc10ae0a1c32036d4b0efae",
+          "contentId": "sha256:041e0ec7d78b714345c5ea8d4a5a72884e449d24a649da1954095e04ae1a56ce",
+          "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "b6bc1c31c7d68382ffc10ae0a1c32036d4b0efae",
+            "contentId": "sha256:041e0ec7d78b714345c5ea8d4a5a72884e449d24a649da1954095e04ae1a56ce",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/erkamyaman/rust-anything/b6bc1c31c7d68382ffc10ae0a1c32036d4b0efae/skills/rust-anything/SKILL.md",
+        "licenseUrl": "https://github.com/erkamyaman/rust-anything/blob/b6bc1c31c7d68382ffc10ae0a1c32036d4b0efae/LICENSE-MIT",
+        "treeHash": "sha256:041e0ec7d78b714345c5ea8d4a5a72884e449d24a649da1954095e04ae1a56ce",
+        "fileCount": 14,
+        "totalBytes": 117192,
+        "frontmatter": {
+          "valid": true,
+          "name": "rust-anything",
+          "descriptionLength": 644
+        },
+        "licenseFingerprint": {
+          "path": "LICENSE-MIT",
+          "exists": true,
+          "status": "verified",
+          "evidenceHash": "sha256:f7c6d76768cf5bdcd8fbc9f4df6b040789ed9802707e49987dd8357a6bd92759",
+          "detectedSpdx": "MIT",
+          "effectiveHash": "sha256:e5471fbf06ee1d4f12344b341b38197c6b9df9665b5c5b27d121bbfb34609650"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "MIT",
+          "confidence": "high",
+          "reason": "SPDX or license-title marker found.",
+          "evidenceHash": "sha256:f7c6d76768cf5bdcd8fbc9f4df6b040789ed9802707e49987dd8357a6bd92759"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "securityChanged": null,
+        "scanCoverage": {
+          "totalFiles": 14,
+          "eligibleFiles": 14,
+          "scannedFiles": 14,
+          "skippedFiles": 0,
+          "binaryFiles": 0,
+          "unsupportedFiles": 0,
+          "oversizedFiles": 0,
+          "findingsTruncated": false,
+          "incomplete": false,
+          "complete": true
+        },
+        "scanScopeCount": 14,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 58,
+        "observedAt": "2026-12-23",
+        "observedCommit": "b6bc1c31c7d68382ffc10ae0a1c32036d4b0efae"
+      },
+      "revisionRelation": "newer",
+      "supersedes": [
+        "new-skill:erkamyaman/rust-anything/rust-anything:ebf0a933856c3a5aa826f5556e6fa63ba22700ef"
+      ],
+      "blockers": [
+        "Free Local Mode: No independent local workflow verified for this revision and tree."
+      ],
+      "reasons": [
+        "Category is not assigned; maintainer must select a valid category before promotion."
+      ],
+      "createdAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "approvedAt": null,
+      "reviewNotes": null,
+      "reviewHistory": [],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
+    },
+    {
+      "candidateId": "new-skill:erkamyaman/rust-anything/rust-anything:ebf0a933856c3a5aa826f5556e6fa63ba22700ef",
+      "kind": "new-skill",
+      "status": "superseded",
       "logicalId": "erkamyaman/rust-anything/rust-anything",
       "sourceId": "github:erkamyaman/rust-anything",
       "sourcePath": "skills/rust-anything",
@@ -19112,11 +19518,16 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-23",
       "approvedAt": null,
       "reviewNotes": null,
-      "reviewHistory": [],
-      "supersededBy": null,
+      "reviewHistory": [
+        {
+          "at": "2026-12-23",
+          "reason": "Superseded by new-skill:erkamyaman/rust-anything/rust-anything:b6bc1c31c7d68382ffc10ae0a1c32036d4b0efae."
+        }
+      ],
+      "supersededBy": "new-skill:erkamyaman/rust-anything/rust-anything:b6bc1c31c7d68382ffc10ae0a1c32036d4b0efae",
       "invalidatedAt": null,
       "invalidatedReason": null
     },
@@ -53976,7 +54387,7 @@
           "verificationStatus": "matched",
           "detectedSpdx": "MIT",
           "evidenceHash": "sha256:b6b8d73f01a48d1411da29d8196e2d85cd91cc9e8d7ae6ac4863ae7e06e6d314",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-23",
           "verifiedCommit": "bee4cfce58544ee4cb602cd12a4be61ee8956886"
         },
         "compatibility": {
@@ -54006,7 +54417,7 @@
           "structuralValidation": {
             "status": "failed",
             "commit": "bee4cfce58544ee4cb602cd12a4be61ee8956886",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-23"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -54017,7 +54428,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-23",
             "reportUrl": null,
             "commit": "bee4cfce58544ee4cb602cd12a4be61ee8956886",
             "scope": [
@@ -54087,8 +54498,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/j4flmao/agent-skills/tree/bee4cfce58544ee4cb602cd12a4be61ee8956886/skills/desktop/tauri",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-23",
+        "updatedAt": "2026-12-23",
         "identity": {
           "logicalId": "j4flmao/agent-skills/desktop-tauri",
           "catalogEntryId": "j4flmao/agent-skills/desktop-tauri",
@@ -54182,8 +54593,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 20,
-        "observedAt": "2026-12-12",
+        "runId": 58,
+        "observedAt": "2026-12-23",
         "observedCommit": "bee4cfce58544ee4cb602cd12a4be61ee8956886"
       },
       "revisionRelation": "unknown",
@@ -54197,7 +54608,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-23",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -54338,7 +54749,7 @@
           "verificationStatus": "matched",
           "detectedSpdx": "MIT",
           "evidenceHash": "sha256:b6b8d73f01a48d1411da29d8196e2d85cd91cc9e8d7ae6ac4863ae7e06e6d314",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-23",
           "verifiedCommit": "bee4cfce58544ee4cb602cd12a4be61ee8956886"
         },
         "compatibility": {
@@ -54368,7 +54779,7 @@
           "structuralValidation": {
             "status": "failed",
             "commit": "bee4cfce58544ee4cb602cd12a4be61ee8956886",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-23"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -54379,7 +54790,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-23",
             "reportUrl": null,
             "commit": "bee4cfce58544ee4cb602cd12a4be61ee8956886",
             "scope": [
@@ -54433,8 +54844,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/j4flmao/agent-skills/tree/bee4cfce58544ee4cb602cd12a4be61ee8956886/skills/desktop/electron",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-23",
+        "updatedAt": "2026-12-23",
         "identity": {
           "logicalId": "j4flmao/agent-skills/electron",
           "catalogEntryId": "j4flmao/agent-skills/electron",
@@ -54528,8 +54939,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 20,
-        "observedAt": "2026-12-12",
+        "runId": 58,
+        "observedAt": "2026-12-23",
         "observedCommit": "bee4cfce58544ee4cb602cd12a4be61ee8956886"
       },
       "revisionRelation": "unknown",
@@ -54543,7 +54954,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-23",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -54688,7 +55099,7 @@
           "verificationStatus": "matched",
           "detectedSpdx": "MIT",
           "evidenceHash": "sha256:b6b8d73f01a48d1411da29d8196e2d85cd91cc9e8d7ae6ac4863ae7e06e6d314",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-23",
           "verifiedCommit": "bee4cfce58544ee4cb602cd12a4be61ee8956886"
         },
         "compatibility": {
@@ -54718,7 +55129,7 @@
           "structuralValidation": {
             "status": "failed",
             "commit": "bee4cfce58544ee4cb602cd12a4be61ee8956886",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-23"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -54729,7 +55140,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-23",
             "reportUrl": null,
             "commit": "bee4cfce58544ee4cb602cd12a4be61ee8956886",
             "scope": [
@@ -54791,8 +55202,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/j4flmao/agent-skills/tree/bee4cfce58544ee4cb602cd12a4be61ee8956886/skills/desktop/qt",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-23",
+        "updatedAt": "2026-12-23",
         "identity": {
           "logicalId": "j4flmao/agent-skills/qt",
           "catalogEntryId": "j4flmao/agent-skills/qt",
@@ -54886,8 +55297,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 20,
-        "observedAt": "2026-12-12",
+        "runId": 58,
+        "observedAt": "2026-12-23",
         "observedCommit": "bee4cfce58544ee4cb602cd12a4be61ee8956886"
       },
       "revisionRelation": "unknown",
@@ -54901,7 +55312,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-23",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -55042,7 +55453,7 @@
           "verificationStatus": "matched",
           "detectedSpdx": "MIT",
           "evidenceHash": "sha256:b6b8d73f01a48d1411da29d8196e2d85cd91cc9e8d7ae6ac4863ae7e06e6d314",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-23",
           "verifiedCommit": "bee4cfce58544ee4cb602cd12a4be61ee8956886"
         },
         "compatibility": {
@@ -55072,7 +55483,7 @@
           "structuralValidation": {
             "status": "failed",
             "commit": "bee4cfce58544ee4cb602cd12a4be61ee8956886",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-23"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -55083,7 +55494,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-23",
             "reportUrl": null,
             "commit": "bee4cfce58544ee4cb602cd12a4be61ee8956886",
             "scope": [
@@ -55137,8 +55548,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/j4flmao/agent-skills/tree/bee4cfce58544ee4cb602cd12a4be61ee8956886/skills/desktop/wpf",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-23",
+        "updatedAt": "2026-12-23",
         "identity": {
           "logicalId": "j4flmao/agent-skills/wpf",
           "catalogEntryId": "j4flmao/agent-skills/wpf",
@@ -55232,8 +55643,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 20,
-        "observedAt": "2026-12-12",
+        "runId": 58,
+        "observedAt": "2026-12-23",
         "observedCommit": "bee4cfce58544ee4cb602cd12a4be61ee8956886"
       },
       "revisionRelation": "unknown",
@@ -55247,7 +55658,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-23",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -78103,7 +78514,7 @@
     {
       "candidateId": "new-skill:netresearch/security-audit-skill/security-audit:15da4f14acb2aac630e124e2c8c45ee560369590",
       "kind": "new-skill",
-      "status": "blocked",
+      "status": "superseded",
       "logicalId": "netresearch/security-audit-skill/security-audit",
       "sourceId": "github:netresearch/security-audit-skill",
       "sourcePath": "skills/security-audit",
@@ -79075,7 +79486,1006 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-23",
+      "approvedAt": null,
+      "reviewNotes": null,
+      "reviewHistory": [
+        {
+          "at": "2026-12-23",
+          "reason": "Superseded by new-skill:netresearch/security-audit-skill/security-audit:c5d1431193fe62dec3859c568d22c69df8a367b0."
+        }
+      ],
+      "supersededBy": "new-skill:netresearch/security-audit-skill/security-audit:c5d1431193fe62dec3859c568d22c69df8a367b0",
+      "invalidatedAt": null,
+      "invalidatedReason": null
+    },
+    {
+      "candidateId": "new-skill:netresearch/security-audit-skill/security-audit:c5d1431193fe62dec3859c568d22c69df8a367b0",
+      "kind": "new-skill",
+      "status": "blocked",
+      "logicalId": "netresearch/security-audit-skill/security-audit",
+      "sourceId": "github:netresearch/security-audit-skill",
+      "sourcePath": "skills/security-audit",
+      "title": "New skill: Security Audit",
+      "summary": "Discovered Security Audit at c5d1431193fe...",
+      "publisher": {
+        "id": "netresearch",
+        "url": "https://github.com/netresearch",
+        "name": "netresearch"
+      },
+      "source": {
+        "repository": "https://github.com/netresearch/security-audit-skill",
+        "ref": "main",
+        "commit": "c5d1431193fe62dec3859c568d22c69df8a367b0",
+        "path": "skills/security-audit",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": null,
+      "toRevision": "c5d1431193fe62dec3859c568d22c69df8a367b0",
+      "proposedSkill": {
+        "id": "netresearch/security-audit-skill/security-audit",
+        "name": "security-audit",
+        "displayName": "Security Audit",
+        "description": "Use when conducting security assessments — OWASP Top 10 / API / LLM, CWE Top 25, CVSS scoring — auditing PHP/TYPO3, APIs, frontend, Terraform/K8s/Docker IaC, AWS cloud, AI agent configs, or scanning dependencies. Also use when fixing a reported vulnerability or a repository security advisory.",
+        "publisher": {
+          "id": "netresearch",
+          "url": "https://github.com/netresearch",
+          "name": "netresearch"
+        },
+        "category": null,
+        "tags": [
+          "security",
+          "audit"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/netresearch/security-audit-skill",
+          "ref": "main",
+          "commit": "c5d1431193fe62dec3859c568d22c69df8a367b0",
+          "tag": null,
+          "path": "skills/security-audit",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:5b02edc6067729bb363f07f23139dfbb21430dba81fa327cd8823f727db76af3",
+          "contentHashScope": "entryPoint",
+          "licensePath": "LICENSE-MIT",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:5b02edc6067729bb363f07f23139dfbb21430dba81fa327cd8823f727db76af3",
+            "contentId": "sha256:2c28c3aa00ac2c35f51634cbd1d053c81c4be45aabf3cea8725ed9c4dabc7711",
+            "fileCount": 64,
+            "totalBytes": 1351753,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4702,
+                "sha256": "sha256:5b02edc6067729bb363f07f23139dfbb21430dba81fa327cd8823f727db76af3",
+                "target": null
+              },
+              {
+                "path": "checkpoints.yaml",
+                "type": "file",
+                "mode": "100644",
+                "size": 164923,
+                "sha256": "sha256:e803dfc66ac35be3ccb7dcb4b06a3c7866f0d4a91bc24eb9446b109e5e353835",
+                "target": null
+              },
+              {
+                "path": "evals/evals.json",
+                "type": "file",
+                "mode": "100644",
+                "size": 24808,
+                "sha256": "sha256:b2138cf9ddb6585684c6295575fddeca197417c8c361bc0b722715e695f03860",
+                "target": null
+              },
+              {
+                "path": "references/api-key-encryption.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 7548,
+                "sha256": "sha256:6d014012300f0b989aa8688d6f4df325b930265254a09e08333db2cdc4754340",
+                "target": null
+              },
+              {
+                "path": "references/api-security.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 50552,
+                "sha256": "sha256:2c376b7fec58fea14daf8cdb37caa81c79ce1a10d48802e9dbd9ebdd60f8c2f9",
+                "target": null
+              },
+              {
+                "path": "references/authentication-patterns.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 41787,
+                "sha256": "sha256:ffad81650b936f325a0aa4665a0da12c57ceb02286ddf8ac1986ff6344b47eca",
+                "target": null
+              },
+              {
+                "path": "references/automated-scanning.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 24350,
+                "sha256": "sha256:48a45a913236b0661f264fe4fd41f25965ec3a055af5bdc17d4b8dabf851a8b5",
+                "target": null
+              },
+              {
+                "path": "references/aws-security.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 18197,
+                "sha256": "sha256:339588a4cdbe908935acda21e9fd28240710cbd4e27dbc1f648387b981c5a2f6",
+                "target": null
+              },
+              {
+                "path": "references/ci-security-pipeline.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 24068,
+                "sha256": "sha256:37afd7321ef3cd25b10759b8259ef8312175e3aabca75a44ce6c57310402d924",
+                "target": null
+              },
+              {
+                "path": "references/cryptography-guide.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 34329,
+                "sha256": "sha256:ff4e9f5a71314aafcbe8c38a2b78e1daf54cca3a70c27423e37d7c9389532760",
+                "target": null
+              },
+              {
+                "path": "references/cve-patterns.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 44995,
+                "sha256": "sha256:9b0bece6676105dae477bab1ff7070a96e4f0fb97531bf8ecf1c9a4227c9162c",
+                "target": null
+              },
+              {
+                "path": "references/cvss-scoring.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 11751,
+                "sha256": "sha256:e30711d522ac6b3aed1da2d09459049f28fab97fd8f1b3de976bcc0d96e4feb6",
+                "target": null
+              },
+              {
+                "path": "references/cwe-top25.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 16814,
+                "sha256": "sha256:9c5aa5222d3b596ea27184e5ac55c1012ad965f69ff3ed6437d16b734fe1c582",
+                "target": null
+              },
+              {
+                "path": "references/deserialization-prevention.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 20320,
+                "sha256": "sha256:4404103c1616f36e17e3a917140e5622c121c38cc59fff46f27c088487962783",
+                "target": null
+              },
+              {
+                "path": "references/error-message-sanitization.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 12389,
+                "sha256": "sha256:aa4d4dbb3b04b3a72d78871d66c217ea92c5fe5a2fd50f60e8a727831608780f",
+                "target": null
+              },
+              {
+                "path": "references/file-upload-security.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 37683,
+                "sha256": "sha256:c47851e68b80bb8f2eec02790e641151ef17f7e1477c7fd474c0035f3f6618cd",
+                "target": null
+              },
+              {
+                "path": "references/formal-model-checking.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6380,
+                "sha256": "sha256:7bd9c73f4e2c004a6f92e74a4833a59564cde25ccb71543b9a12df7a4fbc4cd5",
+                "target": null
+              },
+              {
+                "path": "references/frontend-security.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 43282,
+                "sha256": "sha256:66bcf682415cfd9a71d5f214e2428c7cd04d97f92b7e305fe73aef52522f60b3",
+                "target": null
+              },
+              {
+                "path": "references/gha-security.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5228,
+                "sha256": "sha256:2957f3e389b09a92eed9ef4e31eb08a738cb9ffa3a6dbec03b55989fbf03ea48",
+                "target": null
+              },
+              {
+                "path": "references/git-history-secrets.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4688,
+                "sha256": "sha256:8bb2599c627b4e0f1fe73d6a5b4ee2b3124096bb1ab02e6b33dcfb96d0c0c03b",
+                "target": null
+              },
+              {
+                "path": "references/go-security-features.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 29690,
+                "sha256": "sha256:1187ef6756d292dd50904a1a945bf4ca2a69466d05b6905a1aae298c582480f3",
+                "target": null
+              },
+              {
+                "path": "references/iac-security.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 41655,
+                "sha256": "sha256:13d7ab8fef8f9a1e561d785d41f7051ff1e566e5d8874e4cc289289499b2093b",
+                "target": null
+              },
+              {
+                "path": "references/indistinguishability-defences.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4587,
+                "sha256": "sha256:d56a5af2fa214726d4d73a9b9866d4e1f76764c337395a55157021e354d7f94b",
+                "target": null
+              },
+              {
+                "path": "references/input-validation.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 25954,
+                "sha256": "sha256:0295019ceb753d98f0101163bb01011e635129b0999cea4f411725e294f44d52",
+                "target": null
+              },
+              {
+                "path": "references/javascript-typescript-security-features.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 35571,
+                "sha256": "sha256:bd07a46ded68b0d7d7c7562a4a3e7aa474037a9c8f857ef9f47e0f527b4fa9a5",
+                "target": null
+              },
+              {
+                "path": "references/llm-security.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 48599,
+                "sha256": "sha256:a05921cb2190b782926385e2fac28bdceaa49c34b406bc0d33085cae1493c578",
+                "target": null
+              },
+              {
+                "path": "references/modern-attacks.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 41431,
+                "sha256": "sha256:08e2eb94814e17e14232ceff241c9320e7b9a1ddc2e9f2b1f7250e9098a1bc2d",
+                "target": null
+              },
+              {
+                "path": "references/nodejs-security-features.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 31631,
+                "sha256": "sha256:f1282a2a84864200fc558be53b425b5cb46666ba3b54e8abb1fb35a32713375a",
+                "target": null
+              },
+              {
+                "path": "references/owasp-top10.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 7883,
+                "sha256": "sha256:d7f73ab96a7112482254b02595a3b087ad950114f4e36d3df2efb0ce98beee50",
+                "target": null
+              },
+              {
+                "path": "references/path-traversal-prevention.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 28076,
+                "sha256": "sha256:f9bd3fbc926344453bff362b6284b8bd1869636466f065e91c5aca0d92ab4eb3",
+                "target": null
+              },
+              {
+                "path": "references/php-security-features.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 22141,
+                "sha256": "sha256:44364ccd9594a1c8c069d44660f735b82f048758cb6224b0069b2dcb9b8ec384",
+                "target": null
+              },
+              {
+                "path": "references/python-security-features.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 35882,
+                "sha256": "sha256:ffe3daa7b7c0f63dfe1e9f237970193263ddc479178c79e9bf222eb056c61cc4",
+                "target": null
+              },
+              {
+                "path": "references/react-security.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 18923,
+                "sha256": "sha256:4de7a7ef290bb5c6c424c493b3dadd2d34369195ec1d350c56619dd8872409af",
+                "target": null
+              },
+              {
+                "path": "references/security-headers.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 26166,
+                "sha256": "sha256:5e91e89c9852e9f62487f56afb025a334b48b916613e7efd58e9b60c97741990",
+                "target": null
+              },
+              {
+                "path": "references/security-invariants.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 11015,
+                "sha256": "sha256:a3f6d73d1a9a3f550aa18cf7ac273094782eb78a44a7d24827cc208593b8cc04",
+                "target": null
+              },
+              {
+                "path": "references/security-logging.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 38419,
+                "sha256": "sha256:669c6f07c62cf685b54ba9104db70d39f0d70940cd769beb82fb0c513634df2d",
+                "target": null
+              },
+              {
+                "path": "references/ssh-forced-command-hardening.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 9913,
+                "sha256": "sha256:2c55f95975fa80a93c09502621d591eb21aadc10375f8b33a44236a76b1f5c1a",
+                "target": null
+              },
+              {
+                "path": "references/supply-chain-incident-response.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 13283,
+                "sha256": "sha256:d225ffe1e6afe824d12f15b8bdde66aac1c1585bde9719f0335136bc3122d24b",
+                "target": null
+              },
+              {
+                "path": "references/supply-chain-security.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 29441,
+                "sha256": "sha256:abc72edefe13d646ab6e7fea5669239c6af55ae6bda0b59b09fe3b9ee235fcea",
+                "target": null
+              },
+              {
+                "path": "references/symfony-security.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 9654,
+                "sha256": "sha256:68ab182732d99af737ff4be4eb1f1f37093cf91b0f6cc691642fd003cd965216",
+                "target": null
+              },
+              {
+                "path": "references/typo3-fluid-security.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 12784,
+                "sha256": "sha256:76939e20f627d9723704879ade2dcd7be1cfad7b38e3178e4dcb8636d4f6560c",
+                "target": null
+              },
+              {
+                "path": "references/typo3-security.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 22873,
+                "sha256": "sha256:4de7c59ba0800eff4ce4f5dfb4ec041d4cbb5b1bff0c05b4b46508eea2a59909",
+                "target": null
+              },
+              {
+                "path": "references/typo3-typoscript-security.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 12827,
+                "sha256": "sha256:ce36a2b29e4bdbc4ce9950f088fd0301fd38d361b0ecfe4ee1b5885635a7d3b3",
+                "target": null
+              },
+              {
+                "path": "references/vue-security.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 17271,
+                "sha256": "sha256:f01e41056371728a6ad6ce49f33b0a6a8bd0caa6104a83a1bda273c2f1120a0c",
+                "target": null
+              },
+              {
+                "path": "references/xxe-prevention.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 10568,
+                "sha256": "sha256:a4e69326b2bfdf00d9fd850b5a294aaa9e5479c31a93f11d8afd977b4ac063c2",
+                "target": null
+              },
+              {
+                "path": "scripts/check-security-txt.py",
+                "type": "file",
+                "mode": "100755",
+                "size": 22192,
+                "sha256": "sha256:37490c8a3d716a7ea7f4a3f4cbef3c40291afcc6bf8535e899357dfbf9c9c0dd",
+                "target": null
+              },
+              {
+                "path": "scripts/github-security-audit.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 10641,
+                "sha256": "sha256:6d24f785c63afc5fe12459b8d8a3eb54ff23170ed171d883a140b1ee7374bfde",
+                "target": null
+              },
+              {
+                "path": "scripts/scanners/android.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 6500,
+                "sha256": "sha256:4badcd041bb80e018bcd4b17cdb1fd674056508dc0932b59a02c931fbba5ccb1",
+                "target": null
+              },
+              {
+                "path": "scripts/scanners/aws.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 5060,
+                "sha256": "sha256:04e6abe64154a376c3d9741111333f46ce930250fcb71991834bb312cafcaa49",
+                "target": null
+              },
+              {
+                "path": "scripts/scanners/common.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 1959,
+                "sha256": "sha256:62843117988983d932dfdf98c0c07456b7b3f0207c896c55511d3e7d6005b076",
+                "target": null
+              },
+              {
+                "path": "scripts/scanners/csharp.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 5830,
+                "sha256": "sha256:f4cc621c517b546bf28c0f7b09affbf122581347942262f718e3f00f9cfe6884",
+                "target": null
+              },
+              {
+                "path": "scripts/scanners/drupal.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 5101,
+                "sha256": "sha256:751dadca78fddb4f3e37af5f0ab17953da54dfaccea011e12838faa32ab61f76",
+                "target": null
+              },
+              {
+                "path": "scripts/scanners/go.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 7618,
+                "sha256": "sha256:a5e02e838ce0110094f57060ad8479fefe972970c77c97ee25912bf1d59a3916",
+                "target": null
+              },
+              {
+                "path": "scripts/scanners/ios.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 6960,
+                "sha256": "sha256:98f9ad7afb0fecd77c607ceb2ae89d467bbc26bcf5dbd8f4166ee58943b48f06",
+                "target": null
+              },
+              {
+                "path": "scripts/scanners/java.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 6252,
+                "sha256": "sha256:15e5e571234df98b26fc0b7af843ce9a53d93e32c445ca7b70f5051dcb49f9d6",
+                "target": null
+              },
+              {
+                "path": "scripts/scanners/javascript.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 11736,
+                "sha256": "sha256:3efecf88a74e0237f535e7b6c4cef8a5eb6c41f880465e4103cc713dcca28ab2",
+                "target": null
+              },
+              {
+                "path": "scripts/scanners/joomla.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 3831,
+                "sha256": "sha256:1f56252615e4978879b20ea0efabe80df7f9274e2dfa179bd6871890c4bc8be2",
+                "target": null
+              },
+              {
+                "path": "scripts/scanners/nodejs.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 11560,
+                "sha256": "sha256:30c5246b86276a49163ad6dde55fb742d88bb25e5b01d56a138a5712d10201f4",
+                "target": null
+              },
+              {
+                "path": "scripts/scanners/php.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 16694,
+                "sha256": "sha256:4f963c4879e34d7175b47757251a9d592e334e8b6e6866c67f06e81bd0808d7f",
+                "target": null
+              },
+              {
+                "path": "scripts/scanners/python.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 8864,
+                "sha256": "sha256:c818065eb1e2de77ea5e33652e4c77ab4106672638a9fe462c5689c899326397",
+                "target": null
+              },
+              {
+                "path": "scripts/scanners/secrets.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 7263,
+                "sha256": "sha256:afa88240571deb642757e423696d301eb5c0cb80ee25b8b8cf5ef4fc1b3b69a8",
+                "target": null
+              },
+              {
+                "path": "scripts/scanners/wordpress.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 5861,
+                "sha256": "sha256:f74e7cc9383ba35e223f37bdba4f887f6a6d550fbe7f9a39b006fb421d887a9a",
+                "target": null
+              },
+              {
+                "path": "scripts/security-audit-dispatcher.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 6191,
+                "sha256": "sha256:6d7ec70961c7d0ad4533d1b27eda245414e8cf41367f6cf0106afbffcc39efcd",
+                "target": null
+              },
+              {
+                "path": "scripts/security-audit.sh",
+                "type": "file",
+                "mode": "100755",
+                "size": 16609,
+                "sha256": "sha256:24026135ce78e695dced6988c72f0a12300c7d8e684d6c049e0cc5b80cdd3a40",
+                "target": null
+              }
+            ],
+            "externalPathReferences": [
+              "/path/to/project"
+            ]
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "MIT",
+          "status": "declared",
+          "path": "LICENSE-MIT",
+          "url": "https://github.com/netresearch/security-audit-skill/blob/c5d1431193fe62dec3859c568d22c69df8a367b0/LICENSE-MIT",
+          "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "MIT",
+          "evidenceHash": "sha256:a92bf438b7c16b795634d3639382d766cf600bc47e964d1581d531ef3c588533",
+          "verifiedAt": "2026-12-23",
+          "verifiedCommit": "c5d1431193fe62dec3859c568d22c69df8a367b0"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": true,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "evidence": [
+            "Discovered from the pinned file inventory; dependency manifests were not interpreted."
+          ],
+          "required": [],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "flagged",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "passed",
+            "commit": "c5d1431193fe62dec3859c568d22c69df8a367b0",
+            "checkedAt": "2026-12-23"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/2",
+            "checkedAt": "2026-12-23",
+            "reportUrl": null,
+            "commit": "c5d1431193fe62dec3859c568d22c69df8a367b0",
+            "scope": [
+              "SKILL.md",
+              "checkpoints.yaml",
+              "evals/evals.json",
+              "references/api-key-encryption.md",
+              "references/api-security.md",
+              "references/authentication-patterns.md",
+              "references/automated-scanning.md",
+              "references/aws-security.md",
+              "references/ci-security-pipeline.md",
+              "references/cryptography-guide.md",
+              "references/cve-patterns.md",
+              "references/cvss-scoring.md",
+              "references/cwe-top25.md",
+              "references/deserialization-prevention.md",
+              "references/error-message-sanitization.md",
+              "references/file-upload-security.md",
+              "references/formal-model-checking.md",
+              "references/frontend-security.md",
+              "references/gha-security.md",
+              "references/git-history-secrets.md",
+              "references/go-security-features.md",
+              "references/iac-security.md",
+              "references/indistinguishability-defences.md",
+              "references/input-validation.md",
+              "references/javascript-typescript-security-features.md",
+              "references/llm-security.md",
+              "references/modern-attacks.md",
+              "references/nodejs-security-features.md",
+              "references/owasp-top10.md",
+              "references/path-traversal-prevention.md",
+              "references/php-security-features.md",
+              "references/python-security-features.md",
+              "references/react-security.md",
+              "references/security-headers.md",
+              "references/security-invariants.md",
+              "references/security-logging.md",
+              "references/ssh-forced-command-hardening.md",
+              "references/supply-chain-incident-response.md",
+              "references/supply-chain-security.md",
+              "references/symfony-security.md",
+              "references/typo3-fluid-security.md",
+              "references/typo3-security.md",
+              "references/typo3-typoscript-security.md",
+              "references/vue-security.md",
+              "references/xxe-prevention.md",
+              "scripts/check-security-txt.py",
+              "scripts/github-security-audit.sh",
+              "scripts/scanners/android.sh",
+              "scripts/scanners/aws.sh",
+              "scripts/scanners/common.sh",
+              "scripts/scanners/csharp.sh",
+              "scripts/scanners/drupal.sh",
+              "scripts/scanners/go.sh",
+              "scripts/scanners/ios.sh",
+              "scripts/scanners/java.sh",
+              "scripts/scanners/javascript.sh",
+              "scripts/scanners/joomla.sh",
+              "scripts/scanners/nodejs.sh",
+              "scripts/scanners/php.sh",
+              "scripts/scanners/python.sh",
+              "scripts/scanners/secrets.sh",
+              "scripts/scanners/wordpress.sh",
+              "scripts/security-audit-dispatcher.sh",
+              "scripts/security-audit.sh"
+            ],
+            "scannedFiles": 64,
+            "scannedBytes": 1351753,
+            "findings": [
+              {
+                "rule": "remote-pipe-shell",
+                "severity": "high",
+                "file": "evals/evals.json",
+                "line": 280,
+                "message": "Pipes a remote download directly into a shell."
+              },
+              {
+                "rule": "destructive-command",
+                "severity": "high",
+                "file": "references/cwe-top25.md",
+                "line": 185,
+                "message": "Contains a potentially destructive filesystem command."
+              },
+              {
+                "rule": "generic-recursive-delete",
+                "severity": "low",
+                "file": "references/cwe-top25.md",
+                "line": 185,
+                "message": "Uses a recursive delete command."
+              },
+              {
+                "rule": "destructive-command",
+                "severity": "high",
+                "file": "references/go-security-features.md",
+                "line": 190,
+                "message": "Contains a potentially destructive filesystem command."
+              },
+              {
+                "rule": "generic-recursive-delete",
+                "severity": "low",
+                "file": "references/go-security-features.md",
+                "line": 190,
+                "message": "Uses a recursive delete command."
+              },
+              {
+                "rule": "remote-pipe-shell",
+                "severity": "high",
+                "file": "references/llm-security.md",
+                "line": 241,
+                "message": "Pipes a remote download directly into a shell."
+              },
+              {
+                "rule": "destructive-command",
+                "severity": "high",
+                "file": "references/llm-security.md",
+                "line": 1114,
+                "message": "Contains a potentially destructive filesystem command."
+              },
+              {
+                "rule": "credential-access",
+                "severity": "low",
+                "file": "references/llm-security.md",
+                "line": 138,
+                "message": "Reads known credential or private-key locations."
+              },
+              {
+                "rule": "generic-recursive-delete",
+                "severity": "low",
+                "file": "references/llm-security.md",
+                "line": 412,
+                "message": "Uses a recursive delete command."
+              },
+              {
+                "rule": "destructive-command",
+                "severity": "high",
+                "file": "references/python-security-features.md",
+                "line": 22,
+                "message": "Contains a potentially destructive filesystem command."
+              },
+              {
+                "rule": "generic-recursive-delete",
+                "severity": "low",
+                "file": "references/python-security-features.md",
+                "line": 22,
+                "message": "Uses a recursive delete command."
+              },
+              {
+                "rule": "destructive-command",
+                "severity": "high",
+                "file": "references/ssh-forced-command-hardening.md",
+                "line": 73,
+                "message": "Contains a potentially destructive filesystem command."
+              },
+              {
+                "rule": "privilege-escalation",
+                "severity": "medium",
+                "file": "references/ssh-forced-command-hardening.md",
+                "line": 16,
+                "message": "References privilege escalation or elevated execution."
+              },
+              {
+                "rule": "generic-recursive-delete",
+                "severity": "low",
+                "file": "references/ssh-forced-command-hardening.md",
+                "line": 73,
+                "message": "Uses a recursive delete command."
+              },
+              {
+                "rule": "generic-recursive-delete",
+                "severity": "low",
+                "file": "references/supply-chain-security.md",
+                "line": 538,
+                "message": "Uses a recursive delete command."
+              },
+              {
+                "rule": "private-network-target",
+                "severity": "medium",
+                "file": "scripts/scanners/aws.sh",
+                "line": 80,
+                "message": "Targets localhost, a private network address or a metadata endpoint."
+              },
+              {
+                "rule": "dynamic-code-execution",
+                "severity": "medium",
+                "file": "scripts/scanners/javascript.sh",
+                "line": 62,
+                "message": "Uses a dynamic code execution primitive."
+              },
+              {
+                "rule": "dynamic-code-execution",
+                "severity": "medium",
+                "file": "scripts/scanners/nodejs.sh",
+                "line": 64,
+                "message": "Uses a dynamic code execution primitive."
+              },
+              {
+                "rule": "dynamic-code-execution",
+                "severity": "medium",
+                "file": "scripts/scanners/python.sh",
+                "line": 96,
+                "message": "Uses a dynamic code execution primitive."
+              }
+            ],
+            "summary": {
+              "info": 0,
+              "low": 7,
+              "medium": 5,
+              "high": 7,
+              "critical": 0
+            },
+            "rulesVersion": "1",
+            "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+            "coverage": {
+              "totalFiles": 64,
+              "eligibleFiles": 64,
+              "scannedFiles": 64,
+              "skippedFiles": 0,
+              "binaryFiles": 0,
+              "unsupportedFiles": 0,
+              "oversizedFiles": 0,
+              "findingsTruncated": false,
+              "incomplete": false,
+              "complete": true
+            }
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": true,
+          "scriptCount": 19,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": [
+            "Bundled scripts have not been manually security-reviewed.",
+            "Automated static scan found high-severity patterns; manual review is required."
+          ]
+        },
+        "status": "active",
+        "statusNotes": "Automated static scan produced high-severity findings.",
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/netresearch/security-audit-skill/tree/c5d1431193fe62dec3859c568d22c69df8a367b0/skills/security-audit",
+        "addedAt": "2026-12-23",
+        "updatedAt": "2026-12-23",
+        "identity": {
+          "logicalId": "netresearch/security-audit-skill/security-audit",
+          "catalogEntryId": "netresearch/security-audit-skill/security-audit",
+          "sourceId": "github:netresearch/security-audit-skill",
+          "sourcePath": "skills/security-audit",
+          "revisionId": "c5d1431193fe62dec3859c568d22c69df8a367b0",
+          "contentId": "sha256:2c28c3aa00ac2c35f51634cbd1d053c81c4be45aabf3cea8725ed9c4dabc7711",
+          "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "c5d1431193fe62dec3859c568d22c69df8a367b0",
+            "contentId": "sha256:2c28c3aa00ac2c35f51634cbd1d053c81c4be45aabf3cea8725ed9c4dabc7711",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/netresearch/security-audit-skill/c5d1431193fe62dec3859c568d22c69df8a367b0/skills/security-audit/SKILL.md",
+        "licenseUrl": "https://github.com/netresearch/security-audit-skill/blob/c5d1431193fe62dec3859c568d22c69df8a367b0/LICENSE-MIT",
+        "treeHash": "sha256:2c28c3aa00ac2c35f51634cbd1d053c81c4be45aabf3cea8725ed9c4dabc7711",
+        "fileCount": 64,
+        "totalBytes": 1351753,
+        "frontmatter": {
+          "valid": true,
+          "name": "security-audit",
+          "descriptionLength": 293
+        },
+        "licenseFingerprint": {
+          "path": "LICENSE-MIT",
+          "exists": true,
+          "status": "verified",
+          "evidenceHash": "sha256:a92bf438b7c16b795634d3639382d766cf600bc47e964d1581d531ef3c588533",
+          "detectedSpdx": "MIT",
+          "effectiveHash": "sha256:1c7055c30c71b50da7e851e56a687b36b51a08528df6c77e8f4f62253413b6f2"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "MIT",
+          "confidence": "high",
+          "reason": "SPDX or license-title marker found.",
+          "evidenceHash": "sha256:a92bf438b7c16b795634d3639382d766cf600bc47e964d1581d531ef3c588533"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 7,
+          "medium": 5,
+          "high": 7,
+          "critical": 0
+        },
+        "securityChanged": null,
+        "scanCoverage": {
+          "totalFiles": 64,
+          "eligibleFiles": 64,
+          "scannedFiles": 64,
+          "skippedFiles": 0,
+          "binaryFiles": 0,
+          "unsupportedFiles": 0,
+          "oversizedFiles": 0,
+          "findingsTruncated": false,
+          "incomplete": false,
+          "complete": true
+        },
+        "scanScopeCount": 64,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 58,
+        "observedAt": "2026-12-23",
+        "observedCommit": "c5d1431193fe62dec3859c568d22c69df8a367b0"
+      },
+      "revisionRelation": "newer",
+      "supersedes": [
+        "new-skill:netresearch/security-audit-skill/security-audit:15da4f14acb2aac630e124e2c8c45ee560369590"
+      ],
+      "blockers": [
+        "Automated static scan produced high-severity findings.",
+        "Free Local Mode: No independent local workflow verified for this revision and tree."
+      ],
+      "reasons": [
+        "Category is not assigned; maintainer must select a valid category before promotion."
+      ],
+      "createdAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -83805,7 +85215,7 @@
           "verificationStatus": "matched",
           "detectedSpdx": "MIT",
           "evidenceHash": "sha256:d46f2f7ec6e69e953f8044fe25d05ef224de7b1a47d649c4658fb200d26b2a08",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-23",
           "verifiedCommit": "9fc549b3d5a325fdfc6881291b50aa6bbc5f1cdd"
         },
         "compatibility": {
@@ -83835,7 +85245,7 @@
           "structuralValidation": {
             "status": "passed",
             "commit": "9fc549b3d5a325fdfc6881291b50aa6bbc5f1cdd",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-23"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -83846,7 +85256,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-23",
             "reportUrl": null,
             "commit": "9fc549b3d5a325fdfc6881291b50aa6bbc5f1cdd",
             "scope": [
@@ -83902,8 +85312,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/omansour/local-voice-skill/tree/9fc549b3d5a325fdfc6881291b50aa6bbc5f1cdd/skills/voice-local-mode",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-23",
+        "updatedAt": "2026-12-23",
         "identity": {
           "logicalId": "omansour/local-voice-skill/voice-local-mode",
           "catalogEntryId": "omansour/local-voice-skill/voice-local-mode",
@@ -83997,8 +85407,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 22,
-        "observedAt": "2026-12-12",
+        "runId": 58,
+        "observedAt": "2026-12-23",
         "observedCommit": "9fc549b3d5a325fdfc6881291b50aa6bbc5f1cdd"
       },
       "revisionRelation": "unknown",
@@ -84010,7 +85420,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-23",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -117289,7 +118699,7 @@
           "verificationStatus": "unknown",
           "detectedSpdx": null,
           "evidenceHash": "sha256:1a6466ae5f1c68631bbd13e3f1aa8f380d84219853c08f0456b853fccfacee1d",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-23",
           "verifiedCommit": "68177b8830f96cd9d10dacbb14dde2566360503d"
         },
         "compatibility": {
@@ -117319,7 +118729,7 @@
           "structuralValidation": {
             "status": "passed",
             "commit": "68177b8830f96cd9d10dacbb14dde2566360503d",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-23"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -117330,7 +118740,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-23",
             "reportUrl": null,
             "commit": "68177b8830f96cd9d10dacbb14dde2566360503d",
             "scope": [
@@ -117411,8 +118821,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/semgrep/skills/tree/68177b8830f96cd9d10dacbb14dde2566360503d/skills/code-security",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-23",
+        "updatedAt": "2026-12-23",
         "identity": {
           "logicalId": "semgrep/skills/code-security",
           "catalogEntryId": "semgrep/skills/code-security",
@@ -117506,8 +118916,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 19,
-        "observedAt": "2026-12-12",
+        "runId": 58,
+        "observedAt": "2026-12-23",
         "observedCommit": "68177b8830f96cd9d10dacbb14dde2566360503d"
       },
       "revisionRelation": "unknown",
@@ -117520,7 +118930,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-23",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -117635,7 +119045,7 @@
           "verificationStatus": "unknown",
           "detectedSpdx": null,
           "evidenceHash": "sha256:1a6466ae5f1c68631bbd13e3f1aa8f380d84219853c08f0456b853fccfacee1d",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-23",
           "verifiedCommit": "68177b8830f96cd9d10dacbb14dde2566360503d"
         },
         "compatibility": {
@@ -117665,7 +119075,7 @@
           "structuralValidation": {
             "status": "passed",
             "commit": "68177b8830f96cd9d10dacbb14dde2566360503d",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-23"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -117676,7 +119086,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-23",
             "reportUrl": null,
             "commit": "68177b8830f96cd9d10dacbb14dde2566360503d",
             "scope": [
@@ -117727,8 +119137,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/semgrep/skills/tree/68177b8830f96cd9d10dacbb14dde2566360503d/skills/semgrep",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-23",
+        "updatedAt": "2026-12-23",
         "identity": {
           "logicalId": "semgrep/skills/semgrep",
           "catalogEntryId": "semgrep/skills/semgrep",
@@ -117822,8 +119232,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 19,
-        "observedAt": "2026-12-12",
+        "runId": 58,
+        "observedAt": "2026-12-23",
         "observedCommit": "68177b8830f96cd9d10dacbb14dde2566360503d"
       },
       "revisionRelation": "unknown",
@@ -117836,7 +119246,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-23",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -120295,7 +121705,7 @@
           "verificationStatus": "matched",
           "detectedSpdx": "MIT",
           "evidenceHash": "sha256:dad4f8d3c43bcb1a5daf98c962fe7a79142b65ed577fd706c9e62615e6918013",
-          "verifiedAt": "2026-12-12",
+          "verifiedAt": "2026-12-23",
           "verifiedCommit": "e7b62ca5dff71dfb4a4cf9bb9523367b76cf1ebd"
         },
         "compatibility": {
@@ -120325,7 +121735,7 @@
           "structuralValidation": {
             "status": "passed",
             "commit": "e7b62ca5dff71dfb4a4cf9bb9523367b76cf1ebd",
-            "checkedAt": "2026-12-12"
+            "checkedAt": "2026-12-23"
           },
           "manualReview": {
             "status": "not-reviewed",
@@ -120336,7 +121746,7 @@
           "automatedScan": {
             "status": "completed",
             "tool": "rtl-skills-static-scan/2",
-            "checkedAt": "2026-12-12",
+            "checkedAt": "2026-12-23",
             "reportUrl": null,
             "commit": "e7b62ca5dff71dfb4a4cf9bb9523367b76cf1ebd",
             "scope": [
@@ -120390,8 +121800,8 @@
         "previousLocations": [],
         "featured": false,
         "documentationUrl": "https://github.com/timelapsetech/mediaskills/tree/e7b62ca5dff71dfb4a4cf9bb9523367b76cf1ebd/skills/speech-captions",
-        "addedAt": "2026-12-12",
-        "updatedAt": "2026-12-12",
+        "addedAt": "2026-12-23",
+        "updatedAt": "2026-12-23",
         "identity": {
           "logicalId": "timelapsetech/mediaskills/speech-captions",
           "catalogEntryId": "timelapsetech/mediaskills/speech-captions",
@@ -120485,8 +121895,8 @@
         "dependencyFiles": []
       },
       "observation": {
-        "runId": 23,
-        "observedAt": "2026-12-12",
+        "runId": 58,
+        "observedAt": "2026-12-23",
         "observedCommit": "e7b62ca5dff71dfb4a4cf9bb9523367b76cf1ebd"
       },
       "revisionRelation": "unknown",
@@ -120498,7 +121908,7 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-23",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -148182,6 +149592,873 @@
       "reasons": [],
       "createdAt": "2026-12-20",
       "updatedAt": "2026-12-20",
+      "approvedAt": null,
+      "reviewNotes": null,
+      "reviewHistory": [],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
+    },
+    {
+      "candidateId": "update:flutter/skills/flutter-add-widget-test:ff6d472ee66dbed566c4500edee460c94fde0a02->4525385100af3536abbe04230bcf2fea265ae56d",
+      "kind": "update",
+      "status": "blocked",
+      "logicalId": "flutter/skills/flutter-add-widget-test",
+      "sourceId": "github:flutter/skills",
+      "sourcePath": "skills/flutter-add-widget-test",
+      "title": "Update flutter/skills/flutter-add-widget-test",
+      "summary": "Revision ff6d472ee66d... -> 4525385100af... with 1 file change(s).",
+      "publisher": {
+        "id": "flutter",
+        "name": "flutter",
+        "url": "https://github.com/flutter"
+      },
+      "source": {
+        "repository": "https://github.com/flutter/skills",
+        "ref": "main",
+        "commit": "4525385100af3536abbe04230bcf2fea265ae56d",
+        "path": "skills/flutter-add-widget-test",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+      "toRevision": "4525385100af3536abbe04230bcf2fea265ae56d",
+      "proposedSkill": {
+        "id": "flutter/skills/flutter-add-widget-test",
+        "name": "flutter-add-widget-test",
+        "displayName": "Flutter Add Widget Test",
+        "description": "Implement a component-level test using `WidgetTester` to verify UI rendering and user interactions (tapping, scrolling, entering text). Use when validating that a specific widget displays correct data and responds to events as expected.",
+        "publisher": {
+          "id": "flutter",
+          "name": "flutter",
+          "url": "https://github.com/flutter"
+        },
+        "category": "mobile-development",
+        "tags": [
+          "add",
+          "flutter",
+          "test",
+          "widget"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/flutter/skills",
+          "ref": "main",
+          "commit": "4525385100af3536abbe04230bcf2fea265ae56d",
+          "tag": null,
+          "path": "skills/flutter-add-widget-test",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:ceedf5b9b11dcccc58e6bf7bfd77a0fa8ea292119d5e7df7f988d45934f1e9eb",
+          "contentHashScope": "entryPoint",
+          "licensePath": "LICENSE",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:ceedf5b9b11dcccc58e6bf7bfd77a0fa8ea292119d5e7df7f988d45934f1e9eb",
+            "contentId": "sha256:37ed7607478b897c6c94dffe465a148ee179205e1897452d9ca8c54d97bfb780",
+            "fileCount": 1,
+            "totalBytes": 6395,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6395,
+                "sha256": "sha256:ceedf5b9b11dcccc58e6bf7bfd77a0fa8ea292119d5e7df7f988d45934f1e9eb",
+                "target": null
+              }
+            ],
+            "externalPathReferences": [
+              "//"
+            ]
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "BSD-3-Clause",
+          "status": "declared",
+          "path": "LICENSE",
+          "url": "https://github.com/flutter/skills/blob/4525385100af3536abbe04230bcf2fea265ae56d/LICENSE",
+          "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "BSD-3-Clause",
+          "evidenceHash": "sha256:5b95696b504e162bcf775060ec416005df9969a95cda6f7d4ddb57327dd74d35",
+          "verifiedAt": "2026-12-23",
+          "verifiedCommit": "4525385100af3536abbe04230bcf2fea265ae56d"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": true,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "evidence": [
+            "Discovered from the pinned file inventory; dependency manifests were not interpreted."
+          ],
+          "required": [],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "metadata-checked",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "passed",
+            "commit": "4525385100af3536abbe04230bcf2fea265ae56d",
+            "checkedAt": "2026-12-23"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/2",
+            "checkedAt": "2026-12-23",
+            "reportUrl": null,
+            "commit": "4525385100af3536abbe04230bcf2fea265ae56d",
+            "scope": [
+              "SKILL.md"
+            ],
+            "scannedFiles": 1,
+            "scannedBytes": 6395,
+            "findings": [],
+            "summary": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            },
+            "rulesVersion": "1",
+            "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+            "coverage": {
+              "totalFiles": 1,
+              "eligibleFiles": 1,
+              "scannedFiles": 1,
+              "skippedFiles": 0,
+              "binaryFiles": 0,
+              "unsupportedFiles": 0,
+              "oversizedFiles": 0,
+              "findingsTruncated": false,
+              "incomplete": false,
+              "complete": true
+            }
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": false,
+          "scriptCount": 0,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": []
+        },
+        "status": "active",
+        "statusNotes": null,
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/flutter/skills/tree/4525385100af3536abbe04230bcf2fea265ae56d/skills/flutter-add-widget-test",
+        "addedAt": "2026-12-12",
+        "updatedAt": "2026-12-23",
+        "identity": {
+          "logicalId": "flutter/skills/flutter-add-widget-test",
+          "catalogEntryId": "flutter/skills/flutter-add-widget-test",
+          "sourceId": "github:flutter/skills",
+          "sourcePath": "skills/flutter-add-widget-test",
+          "revisionId": "4525385100af3536abbe04230bcf2fea265ae56d",
+          "contentId": "sha256:37ed7607478b897c6c94dffe465a148ee179205e1897452d9ca8c54d97bfb780",
+          "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "4525385100af3536abbe04230bcf2fea265ae56d",
+            "contentId": "sha256:37ed7607478b897c6c94dffe465a148ee179205e1897452d9ca8c54d97bfb780",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [
+          "SKILL.md"
+        ],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/flutter/skills/4525385100af3536abbe04230bcf2fea265ae56d/skills/flutter-add-widget-test/SKILL.md",
+        "licenseUrl": "https://github.com/flutter/skills/blob/4525385100af3536abbe04230bcf2fea265ae56d/LICENSE",
+        "treeHash": "sha256:37ed7607478b897c6c94dffe465a148ee179205e1897452d9ca8c54d97bfb780",
+        "fileCount": 1,
+        "totalBytes": 6395,
+        "frontmatter": {
+          "valid": true,
+          "name": "flutter-add-widget-test",
+          "descriptionLength": 236
+        },
+        "licenseFingerprint": {
+          "path": "LICENSE",
+          "exists": true,
+          "status": "verified",
+          "evidenceHash": "sha256:5b95696b504e162bcf775060ec416005df9969a95cda6f7d4ddb57327dd74d35",
+          "detectedSpdx": "BSD-3-Clause",
+          "effectiveHash": "sha256:947c330feebbf0b30be1a6b875cab8994d5ee968874c52f384833800732d7efe"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "BSD-3-Clause",
+          "confidence": "high",
+          "reason": "License text pattern matched.",
+          "evidenceHash": "sha256:5b95696b504e162bcf775060ec416005df9969a95cda6f7d4ddb57327dd74d35"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "securityChanged": false,
+        "scanCoverage": {
+          "totalFiles": 1,
+          "eligibleFiles": 1,
+          "scannedFiles": 1,
+          "skippedFiles": 0,
+          "binaryFiles": 0,
+          "unsupportedFiles": 0,
+          "oversizedFiles": 0,
+          "findingsTruncated": false,
+          "incomplete": false,
+          "complete": true
+        },
+        "scanScopeCount": 1,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 58,
+        "observedAt": "2026-12-23",
+        "observedCommit": "4525385100af3536abbe04230bcf2fea265ae56d"
+      },
+      "revisionRelation": "unknown",
+      "supersedes": [],
+      "blockers": [
+        "Free Local Mode: No independent local workflow verified for this revision and tree."
+      ],
+      "reasons": [],
+      "createdAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "approvedAt": null,
+      "reviewNotes": null,
+      "reviewHistory": [],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
+    },
+    {
+      "candidateId": "update:flutter/skills/flutter-build-responsive-layout:ff6d472ee66dbed566c4500edee460c94fde0a02->4525385100af3536abbe04230bcf2fea265ae56d",
+      "kind": "update",
+      "status": "blocked",
+      "logicalId": "flutter/skills/flutter-build-responsive-layout",
+      "sourceId": "github:flutter/skills",
+      "sourcePath": "skills/flutter-build-responsive-layout",
+      "title": "Update flutter/skills/flutter-build-responsive-layout",
+      "summary": "Revision ff6d472ee66d... -> 4525385100af... with 1 file change(s).",
+      "publisher": {
+        "id": "flutter",
+        "name": "flutter",
+        "url": "https://github.com/flutter"
+      },
+      "source": {
+        "repository": "https://github.com/flutter/skills",
+        "ref": "main",
+        "commit": "4525385100af3536abbe04230bcf2fea265ae56d",
+        "path": "skills/flutter-build-responsive-layout",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+      "toRevision": "4525385100af3536abbe04230bcf2fea265ae56d",
+      "proposedSkill": {
+        "id": "flutter/skills/flutter-build-responsive-layout",
+        "name": "flutter-build-responsive-layout",
+        "displayName": "Flutter Build Responsive Layout",
+        "description": "Use `LayoutBuilder`, `MediaQuery`, or `Expanded/Flexible` to create a layout that adapts to different screen sizes. Use when you need the UI to look good on both mobile and tablet/desktop form factors.",
+        "publisher": {
+          "id": "flutter",
+          "name": "flutter",
+          "url": "https://github.com/flutter"
+        },
+        "category": "mobile-development",
+        "tags": [
+          "build",
+          "flutter",
+          "layout",
+          "responsive"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/flutter/skills",
+          "ref": "main",
+          "commit": "4525385100af3536abbe04230bcf2fea265ae56d",
+          "tag": null,
+          "path": "skills/flutter-build-responsive-layout",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:da448a2ef5c580fc3bc97d79ef9692ec48fd759becc8f892dd7b242e7ac9f230",
+          "contentHashScope": "entryPoint",
+          "licensePath": "LICENSE",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:da448a2ef5c580fc3bc97d79ef9692ec48fd759becc8f892dd7b242e7ac9f230",
+            "contentId": "sha256:dd050c18d4fb68003781f2c833480d69179bdbf7b582881d6b75a298e7abac06",
+            "fileCount": 1,
+            "totalBytes": 6819,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6819,
+                "sha256": "sha256:da448a2ef5c580fc3bc97d79ef9692ec48fd759becc8f892dd7b242e7ac9f230",
+                "target": null
+              }
+            ],
+            "externalPathReferences": [
+              "//"
+            ]
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "BSD-3-Clause",
+          "status": "declared",
+          "path": "LICENSE",
+          "url": "https://github.com/flutter/skills/blob/4525385100af3536abbe04230bcf2fea265ae56d/LICENSE",
+          "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "BSD-3-Clause",
+          "evidenceHash": "sha256:5b95696b504e162bcf775060ec416005df9969a95cda6f7d4ddb57327dd74d35",
+          "verifiedAt": "2026-12-23",
+          "verifiedCommit": "4525385100af3536abbe04230bcf2fea265ae56d"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": true,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "evidence": [
+            "Discovered from the pinned file inventory; dependency manifests were not interpreted."
+          ],
+          "required": [],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "metadata-checked",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "passed",
+            "commit": "4525385100af3536abbe04230bcf2fea265ae56d",
+            "checkedAt": "2026-12-23"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/2",
+            "checkedAt": "2026-12-23",
+            "reportUrl": null,
+            "commit": "4525385100af3536abbe04230bcf2fea265ae56d",
+            "scope": [
+              "SKILL.md"
+            ],
+            "scannedFiles": 1,
+            "scannedBytes": 6819,
+            "findings": [],
+            "summary": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            },
+            "rulesVersion": "1",
+            "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+            "coverage": {
+              "totalFiles": 1,
+              "eligibleFiles": 1,
+              "scannedFiles": 1,
+              "skippedFiles": 0,
+              "binaryFiles": 0,
+              "unsupportedFiles": 0,
+              "oversizedFiles": 0,
+              "findingsTruncated": false,
+              "incomplete": false,
+              "complete": true
+            }
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": false,
+          "scriptCount": 0,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": []
+        },
+        "status": "active",
+        "statusNotes": null,
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/flutter/skills/tree/4525385100af3536abbe04230bcf2fea265ae56d/skills/flutter-build-responsive-layout",
+        "addedAt": "2026-12-12",
+        "updatedAt": "2026-12-23",
+        "identity": {
+          "logicalId": "flutter/skills/flutter-build-responsive-layout",
+          "catalogEntryId": "flutter/skills/flutter-build-responsive-layout",
+          "sourceId": "github:flutter/skills",
+          "sourcePath": "skills/flutter-build-responsive-layout",
+          "revisionId": "4525385100af3536abbe04230bcf2fea265ae56d",
+          "contentId": "sha256:dd050c18d4fb68003781f2c833480d69179bdbf7b582881d6b75a298e7abac06",
+          "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "4525385100af3536abbe04230bcf2fea265ae56d",
+            "contentId": "sha256:dd050c18d4fb68003781f2c833480d69179bdbf7b582881d6b75a298e7abac06",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [
+          "SKILL.md"
+        ],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/flutter/skills/4525385100af3536abbe04230bcf2fea265ae56d/skills/flutter-build-responsive-layout/SKILL.md",
+        "licenseUrl": "https://github.com/flutter/skills/blob/4525385100af3536abbe04230bcf2fea265ae56d/LICENSE",
+        "treeHash": "sha256:dd050c18d4fb68003781f2c833480d69179bdbf7b582881d6b75a298e7abac06",
+        "fileCount": 1,
+        "totalBytes": 6819,
+        "frontmatter": {
+          "valid": true,
+          "name": "flutter-build-responsive-layout",
+          "descriptionLength": 201
+        },
+        "licenseFingerprint": {
+          "path": "LICENSE",
+          "exists": true,
+          "status": "verified",
+          "evidenceHash": "sha256:5b95696b504e162bcf775060ec416005df9969a95cda6f7d4ddb57327dd74d35",
+          "detectedSpdx": "BSD-3-Clause",
+          "effectiveHash": "sha256:947c330feebbf0b30be1a6b875cab8994d5ee968874c52f384833800732d7efe"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "BSD-3-Clause",
+          "confidence": "high",
+          "reason": "License text pattern matched.",
+          "evidenceHash": "sha256:5b95696b504e162bcf775060ec416005df9969a95cda6f7d4ddb57327dd74d35"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "securityChanged": false,
+        "scanCoverage": {
+          "totalFiles": 1,
+          "eligibleFiles": 1,
+          "scannedFiles": 1,
+          "skippedFiles": 0,
+          "binaryFiles": 0,
+          "unsupportedFiles": 0,
+          "oversizedFiles": 0,
+          "findingsTruncated": false,
+          "incomplete": false,
+          "complete": true
+        },
+        "scanScopeCount": 1,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 58,
+        "observedAt": "2026-12-23",
+        "observedCommit": "4525385100af3536abbe04230bcf2fea265ae56d"
+      },
+      "revisionRelation": "unknown",
+      "supersedes": [],
+      "blockers": [
+        "Free Local Mode: No independent local workflow verified for this revision and tree."
+      ],
+      "reasons": [],
+      "createdAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
+      "approvedAt": null,
+      "reviewNotes": null,
+      "reviewHistory": [],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
+    },
+    {
+      "candidateId": "update:flutter/skills/flutter-setup-localization:ff6d472ee66dbed566c4500edee460c94fde0a02->4525385100af3536abbe04230bcf2fea265ae56d",
+      "kind": "update",
+      "status": "blocked",
+      "logicalId": "flutter/skills/flutter-setup-localization",
+      "sourceId": "github:flutter/skills",
+      "sourcePath": "skills/flutter-setup-localization",
+      "title": "Update flutter/skills/flutter-setup-localization",
+      "summary": "Revision ff6d472ee66d... -> 4525385100af... with 1 file change(s).",
+      "publisher": {
+        "id": "flutter",
+        "name": "flutter",
+        "url": "https://github.com/flutter"
+      },
+      "source": {
+        "repository": "https://github.com/flutter/skills",
+        "ref": "main",
+        "commit": "4525385100af3536abbe04230bcf2fea265ae56d",
+        "path": "skills/flutter-setup-localization",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+      "toRevision": "4525385100af3536abbe04230bcf2fea265ae56d",
+      "proposedSkill": {
+        "id": "flutter/skills/flutter-setup-localization",
+        "name": "flutter-setup-localization",
+        "displayName": "Flutter Setup Localization",
+        "description": "Add `flutter_localizations` and `intl` dependencies, enable \"generate true\" in `pubspec.yaml`, and create an `l10n.yaml` configuration file. Use when initializing localization support for a new Flutter project.",
+        "publisher": {
+          "id": "flutter",
+          "name": "flutter",
+          "url": "https://github.com/flutter"
+        },
+        "category": "mobile-development",
+        "tags": [
+          "flutter",
+          "localization",
+          "setup"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/flutter/skills",
+          "ref": "main",
+          "commit": "4525385100af3536abbe04230bcf2fea265ae56d",
+          "tag": null,
+          "path": "skills/flutter-setup-localization",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:40e11fe17ce631b8c97d5314ef0dc722fbdbdf79996d94a3ae0988200d8e7f46",
+          "contentHashScope": "entryPoint",
+          "licensePath": "LICENSE",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:40e11fe17ce631b8c97d5314ef0dc722fbdbdf79996d94a3ae0988200d8e7f46",
+            "contentId": "sha256:da5fd5f2a3c4f93c935f23018cba9bb07cbf68648858b023abb5412bcf8524c2",
+            "fileCount": 1,
+            "totalBytes": 6724,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6724,
+                "sha256": "sha256:40e11fe17ce631b8c97d5314ef0dc722fbdbdf79996d94a3ae0988200d8e7f46",
+                "target": null
+              }
+            ],
+            "externalPathReferences": [
+              "../l10n/app_localizations.dart",
+              "//"
+            ]
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "BSD-3-Clause",
+          "status": "declared",
+          "path": "LICENSE",
+          "url": "https://github.com/flutter/skills/blob/4525385100af3536abbe04230bcf2fea265ae56d/LICENSE",
+          "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "BSD-3-Clause",
+          "evidenceHash": "sha256:5b95696b504e162bcf775060ec416005df9969a95cda6f7d4ddb57327dd74d35",
+          "verifiedAt": "2026-12-23",
+          "verifiedCommit": "4525385100af3536abbe04230bcf2fea265ae56d"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": true,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "evidence": [
+            "Discovered from the pinned file inventory; dependency manifests were not interpreted."
+          ],
+          "required": [],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "metadata-checked",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "passed",
+            "commit": "4525385100af3536abbe04230bcf2fea265ae56d",
+            "checkedAt": "2026-12-23"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/2",
+            "checkedAt": "2026-12-23",
+            "reportUrl": null,
+            "commit": "4525385100af3536abbe04230bcf2fea265ae56d",
+            "scope": [
+              "SKILL.md"
+            ],
+            "scannedFiles": 1,
+            "scannedBytes": 6724,
+            "findings": [],
+            "summary": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            },
+            "rulesVersion": "1",
+            "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+            "coverage": {
+              "totalFiles": 1,
+              "eligibleFiles": 1,
+              "scannedFiles": 1,
+              "skippedFiles": 0,
+              "binaryFiles": 0,
+              "unsupportedFiles": 0,
+              "oversizedFiles": 0,
+              "findingsTruncated": false,
+              "incomplete": false,
+              "complete": true
+            }
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": false,
+          "scriptCount": 0,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": []
+        },
+        "status": "active",
+        "statusNotes": null,
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/flutter/skills/tree/4525385100af3536abbe04230bcf2fea265ae56d/skills/flutter-setup-localization",
+        "addedAt": "2026-12-12",
+        "updatedAt": "2026-12-23",
+        "identity": {
+          "logicalId": "flutter/skills/flutter-setup-localization",
+          "catalogEntryId": "flutter/skills/flutter-setup-localization",
+          "sourceId": "github:flutter/skills",
+          "sourcePath": "skills/flutter-setup-localization",
+          "revisionId": "4525385100af3536abbe04230bcf2fea265ae56d",
+          "contentId": "sha256:da5fd5f2a3c4f93c935f23018cba9bb07cbf68648858b023abb5412bcf8524c2",
+          "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "4525385100af3536abbe04230bcf2fea265ae56d",
+            "contentId": "sha256:da5fd5f2a3c4f93c935f23018cba9bb07cbf68648858b023abb5412bcf8524c2",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [
+          "SKILL.md"
+        ],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/flutter/skills/4525385100af3536abbe04230bcf2fea265ae56d/skills/flutter-setup-localization/SKILL.md",
+        "licenseUrl": "https://github.com/flutter/skills/blob/4525385100af3536abbe04230bcf2fea265ae56d/LICENSE",
+        "treeHash": "sha256:da5fd5f2a3c4f93c935f23018cba9bb07cbf68648858b023abb5412bcf8524c2",
+        "fileCount": 1,
+        "totalBytes": 6724,
+        "frontmatter": {
+          "valid": true,
+          "name": "flutter-setup-localization",
+          "descriptionLength": 210
+        },
+        "licenseFingerprint": {
+          "path": "LICENSE",
+          "exists": true,
+          "status": "verified",
+          "evidenceHash": "sha256:5b95696b504e162bcf775060ec416005df9969a95cda6f7d4ddb57327dd74d35",
+          "detectedSpdx": "BSD-3-Clause",
+          "effectiveHash": "sha256:947c330feebbf0b30be1a6b875cab8994d5ee968874c52f384833800732d7efe"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "BSD-3-Clause",
+          "confidence": "high",
+          "reason": "License text pattern matched.",
+          "evidenceHash": "sha256:5b95696b504e162bcf775060ec416005df9969a95cda6f7d4ddb57327dd74d35"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "securityChanged": false,
+        "scanCoverage": {
+          "totalFiles": 1,
+          "eligibleFiles": 1,
+          "scannedFiles": 1,
+          "skippedFiles": 0,
+          "binaryFiles": 0,
+          "unsupportedFiles": 0,
+          "oversizedFiles": 0,
+          "findingsTruncated": false,
+          "incomplete": false,
+          "complete": true
+        },
+        "scanScopeCount": 1,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 58,
+        "observedAt": "2026-12-23",
+        "observedCommit": "4525385100af3536abbe04230bcf2fea265ae56d"
+      },
+      "revisionRelation": "unknown",
+      "supersedes": [],
+      "blockers": [
+        "Free Local Mode: No independent local workflow verified for this revision and tree."
+      ],
+      "reasons": [],
+      "createdAt": "2026-12-23",
+      "updatedAt": "2026-12-23",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
