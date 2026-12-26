@@ -8787,7 +8787,7 @@
     {
       "candidateId": "new-skill:android/skills/adaptive:8e780adf75c24cefcd8d0f239c4b9cd0a4227724",
       "kind": "new-skill",
-      "status": "blocked",
+      "status": "superseded",
       "logicalId": "android/skills/adaptive",
       "sourceId": "github:android/skills",
       "sourcePath": "jetpack-compose/adaptive",
@@ -9223,11 +9223,16 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-22",
-      "updatedAt": "2026-12-22",
+      "updatedAt": "2026-12-26",
       "approvedAt": null,
       "reviewNotes": null,
-      "reviewHistory": [],
-      "supersededBy": null,
+      "reviewHistory": [
+        {
+          "at": "2026-12-26",
+          "reason": "Superseded by new-skill:android/skills/adaptive:c3391a1fd07434c7d4e4b34838cbca26e5f569d0."
+        }
+      ],
+      "supersededBy": "new-skill:android/skills/adaptive:c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
       "invalidatedAt": null,
       "invalidatedReason": null
     },
@@ -9684,6 +9689,453 @@
       "invalidatedReason": null
     },
     {
+      "candidateId": "new-skill:android/skills/adaptive:c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+      "kind": "new-skill",
+      "status": "blocked",
+      "logicalId": "android/skills/adaptive",
+      "sourceId": "github:android/skills",
+      "sourcePath": "jetpack-compose/adaptive",
+      "title": "New skill: Adaptive",
+      "summary": "Discovered Adaptive at c3391a1fd074...",
+      "publisher": {
+        "id": "android",
+        "name": "android",
+        "url": "https://github.com/android"
+      },
+      "source": {
+        "repository": "https://github.com/android/skills",
+        "ref": "main",
+        "commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+        "path": "jetpack-compose/adaptive",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": null,
+      "toRevision": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+      "proposedSkill": {
+        "id": "android/skills/adaptive",
+        "name": "adaptive",
+        "displayName": "Adaptive",
+        "description": "",
+        "publisher": {
+          "id": "android",
+          "name": "android",
+          "url": "https://github.com/android"
+        },
+        "category": null,
+        "tags": [
+          "adaptive"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/android/skills",
+          "ref": "main",
+          "commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+          "tag": null,
+          "path": "jetpack-compose/adaptive",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:87aab02ac38871acb70a24af7556d1abde7b4c369cad964ca4de56582114b464",
+          "contentHashScope": "entryPoint",
+          "licensePath": "LICENSE.txt",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:87aab02ac38871acb70a24af7556d1abde7b4c369cad964ca4de56582114b464",
+            "contentId": "sha256:e94902bb8cfeefc30829f0e50997522f82f09e8d9397f790a47eafeb45ca90ff",
+            "fileCount": 18,
+            "totalBytes": 132053,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 22597,
+                "sha256": "sha256:87aab02ac38871acb70a24af7556d1abde7b4c369cad964ca4de56582114b464",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/layouts/adaptive/flexbox/container-behavior.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 9349,
+                "sha256": "sha256:7a33b15b827dbf21557a2ac808d3e0c2653cf33cc4c58277f2eb94ebfa41aa5f",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/layouts/adaptive/flexbox/get-started.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 2638,
+                "sha256": "sha256:ed05e40580f88f6a9b9ce90434326a7bca26f76a008c878817f739b20938cf18",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/layouts/adaptive/flexbox/index.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6132,
+                "sha256": "sha256:4a5372b76e1c4c68fd79f1783e85261f6f04eca08c79867afd26f8a88c76744d",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/layouts/adaptive/flexbox/item-behavior.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 8504,
+                "sha256": "sha256:94e894a59857662ed784913774a4d0c5bcec7d16468c4c910962a7d806a0e562",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/layouts/adaptive/grid/container-properties.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 16219,
+                "sha256": "sha256:fb12005053f5f040c26c5b74a93c11825d5a27f1802ec7748859b24ee2c030c7",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/layouts/adaptive/grid/get-started.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 2147,
+                "sha256": "sha256:15e5fad351c7710aba0937cbe24d9876773fdf725f407feec70b14a589e4df68",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/layouts/adaptive/grid/index.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4253,
+                "sha256": "sha256:f6fb9a8d962dc7053fa5a1a20234d96fd0eeb9d4252fc98c40826353816815ab",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/layouts/adaptive/grid/item-properties.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5756,
+                "sha256": "sha256:ef0a67039918022d01ac26983b3cc06c798050736d42ffe692c98e3c4517b45a",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/layouts/adaptive/mediaquery/index.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 14317,
+                "sha256": "sha256:5509e475a54433dfe105b3c8ed7a3bc9e25b3fbd5082fc5eb27019ae3475be79",
+                "target": null
+              },
+              {
+                "path": "references/android/guide/navigation/navigation-3/recipes/material-listdetail.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6513,
+                "sha256": "sha256:e4781cf0fc691f92c202400a07ebc80424666681f9547e757f660388252cdb29",
+                "target": null
+              },
+              {
+                "path": "references/android/guide/navigation/navigation-3/save-state.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6011,
+                "sha256": "sha256:88f4e8e8831368f58fba9dc28f2cb40a0dcf0a627df5c09eb5b2a837486f9d6f",
+                "target": null
+              },
+              {
+                "path": "references/android/studio/preview/compose-screenshot-testing-with-testsuites.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 7389,
+                "sha256": "sha256:a06a0a5a67f90d02d7cd5cd84e4bfc5509995c97afe8c940e46fb96953d3128d",
+                "target": null
+              },
+              {
+                "path": "references/custom_cursors.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4351,
+                "sha256": "sha256:a6673e5540ea54e73c871a1e28e47c73b5f8e7cbc5a28bde18acd8ff3d6fd2fe",
+                "target": null
+              },
+              {
+                "path": "references/foldable-tabletop.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3875,
+                "sha256": "sha256:5133e364ce466df05a3c012565f237b6fa27f853dbc92d2d65982045c20f2a79",
+                "target": null
+              },
+              {
+                "path": "references/keyboard_shortcuts.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6166,
+                "sha256": "sha256:72c2876b4c805f00b00c948f00f0e41d9a3d2c9207a38262f45cd2ab03327513",
+                "target": null
+              },
+              {
+                "path": "references/letterboxing.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 1570,
+                "sha256": "sha256:a9026faacc1556510c33f397446eb8721ae308db70c8d5c9862ae2718bb6b190",
+                "target": null
+              },
+              {
+                "path": "references/tooltips.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4266,
+                "sha256": "sha256:c87d96b2da4488cbbfd097a25a6b4557c48de055df96c7602bd7cb2966d2e4e9",
+                "target": null
+              }
+            ],
+            "externalPathReferences": [
+              "/**",
+              "//",
+              "/>"
+            ]
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "Apache-2.0",
+          "status": "declared",
+          "path": "LICENSE.txt",
+          "url": "https://github.com/android/skills/blob/c3391a1fd07434c7d4e4b34838cbca26e5f569d0/LICENSE.txt",
+          "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "Apache-2.0",
+          "evidenceHash": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "verifiedAt": "2026-12-26",
+          "verifiedCommit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": false,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "evidence": [
+            "Discovered from the pinned file inventory; dependency manifests were not interpreted."
+          ],
+          "required": [],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "flagged",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "failed",
+            "commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+            "checkedAt": "2026-12-26"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/2",
+            "checkedAt": "2026-12-26",
+            "reportUrl": null,
+            "commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+            "scope": [
+              "SKILL.md",
+              "references/android/develop/ui/compose/layouts/adaptive/flexbox/container-behavior.md",
+              "references/android/develop/ui/compose/layouts/adaptive/flexbox/get-started.md",
+              "references/android/develop/ui/compose/layouts/adaptive/flexbox/index.md",
+              "references/android/develop/ui/compose/layouts/adaptive/flexbox/item-behavior.md",
+              "references/android/develop/ui/compose/layouts/adaptive/grid/container-properties.md",
+              "references/android/develop/ui/compose/layouts/adaptive/grid/get-started.md",
+              "references/android/develop/ui/compose/layouts/adaptive/grid/index.md",
+              "references/android/develop/ui/compose/layouts/adaptive/grid/item-properties.md",
+              "references/android/develop/ui/compose/layouts/adaptive/mediaquery/index.md",
+              "references/android/guide/navigation/navigation-3/recipes/material-listdetail.md",
+              "references/android/guide/navigation/navigation-3/save-state.md",
+              "references/android/studio/preview/compose-screenshot-testing-with-testsuites.md",
+              "references/custom_cursors.md",
+              "references/foldable-tabletop.md",
+              "references/keyboard_shortcuts.md",
+              "references/letterboxing.md",
+              "references/tooltips.md"
+            ],
+            "scannedFiles": 18,
+            "scannedBytes": 132053,
+            "findings": [],
+            "summary": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            },
+            "rulesVersion": "1",
+            "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+            "coverage": {
+              "totalFiles": 18,
+              "eligibleFiles": 18,
+              "scannedFiles": 18,
+              "skippedFiles": 0,
+              "binaryFiles": 0,
+              "unsupportedFiles": 0,
+              "oversizedFiles": 0,
+              "findingsTruncated": false,
+              "incomplete": false,
+              "complete": true
+            }
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": false,
+          "scriptCount": 0,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": [
+            "Agent Skills frontmatter validation failed."
+          ]
+        },
+        "status": "active",
+        "statusNotes": "Agent Skills frontmatter validation failed.",
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/android/skills/tree/c3391a1fd07434c7d4e4b34838cbca26e5f569d0/jetpack-compose/adaptive",
+        "addedAt": "2026-12-26",
+        "updatedAt": "2026-12-26",
+        "identity": {
+          "logicalId": "android/skills/adaptive",
+          "catalogEntryId": "android/skills/adaptive",
+          "sourceId": "github:android/skills",
+          "sourcePath": "jetpack-compose/adaptive",
+          "revisionId": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+          "contentId": "sha256:e94902bb8cfeefc30829f0e50997522f82f09e8d9397f790a47eafeb45ca90ff",
+          "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+            "contentId": "sha256:e94902bb8cfeefc30829f0e50997522f82f09e8d9397f790a47eafeb45ca90ff",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/android/skills/c3391a1fd07434c7d4e4b34838cbca26e5f569d0/jetpack-compose/adaptive/SKILL.md",
+        "licenseUrl": "https://github.com/android/skills/blob/c3391a1fd07434c7d4e4b34838cbca26e5f569d0/LICENSE.txt",
+        "treeHash": "sha256:e94902bb8cfeefc30829f0e50997522f82f09e8d9397f790a47eafeb45ca90ff",
+        "fileCount": 18,
+        "totalBytes": 132053,
+        "frontmatter": {
+          "valid": false,
+          "name": "adaptive",
+          "descriptionLength": 0
+        },
+        "licenseFingerprint": {
+          "path": "LICENSE.txt",
+          "exists": true,
+          "status": "verified",
+          "evidenceHash": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "detectedSpdx": "Apache-2.0",
+          "effectiveHash": "sha256:da10f92df127bc1a51a8976727b7fdc2e72b6a85a5e1972266a117acb11bec3f"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "Apache-2.0",
+          "confidence": "high",
+          "reason": "SPDX or license-title marker found.",
+          "evidenceHash": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "securityChanged": null,
+        "scanCoverage": {
+          "totalFiles": 18,
+          "eligibleFiles": 18,
+          "scannedFiles": 18,
+          "skippedFiles": 0,
+          "binaryFiles": 0,
+          "unsupportedFiles": 0,
+          "oversizedFiles": 0,
+          "findingsTruncated": false,
+          "incomplete": false,
+          "complete": true
+        },
+        "scanScopeCount": 18,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 61,
+        "observedAt": "2026-12-26",
+        "observedCommit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0"
+      },
+      "revisionRelation": "newer",
+      "supersedes": [
+        "new-skill:android/skills/adaptive:8e780adf75c24cefcd8d0f239c4b9cd0a4227724"
+      ],
+      "blockers": [
+        "Agent Skills frontmatter validation failed.",
+        "Free Local Mode: No independent local workflow verified for this revision and tree."
+      ],
+      "reasons": [
+        "metadata.keywords must be a string.",
+        "Category is not assigned; maintainer must select a valid category before promotion."
+      ],
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-26",
+      "approvedAt": null,
+      "reviewNotes": null,
+      "reviewHistory": [],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
+    },
+    {
       "candidateId": "new-skill:android/skills/jetpack-compose-performance:3b5552aefa4cdf0fe5996a002ff4dea7f0e14fe9",
       "kind": "new-skill",
       "status": "superseded",
@@ -10065,7 +10517,7 @@
     {
       "candidateId": "new-skill:android/skills/jetpack-compose-performance:8e780adf75c24cefcd8d0f239c4b9cd0a4227724",
       "kind": "new-skill",
-      "status": "blocked",
+      "status": "superseded",
       "logicalId": "android/skills/jetpack-compose-performance",
       "sourceId": "github:android/skills",
       "sourcePath": "jetpack-compose/jetpack-compose-performance",
@@ -10430,11 +10882,16 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-22",
-      "updatedAt": "2026-12-22",
+      "updatedAt": "2026-12-26",
       "approvedAt": null,
       "reviewNotes": null,
-      "reviewHistory": [],
-      "supersededBy": null,
+      "reviewHistory": [
+        {
+          "at": "2026-12-26",
+          "reason": "Superseded by new-skill:android/skills/jetpack-compose-performance:c3391a1fd07434c7d4e4b34838cbca26e5f569d0."
+        }
+      ],
+      "supersededBy": "new-skill:android/skills/jetpack-compose-performance:c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
       "invalidatedAt": null,
       "invalidatedReason": null
     },
@@ -10820,6 +11277,382 @@
       "invalidatedReason": null
     },
     {
+      "candidateId": "new-skill:android/skills/jetpack-compose-performance:c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+      "kind": "new-skill",
+      "status": "blocked",
+      "logicalId": "android/skills/jetpack-compose-performance",
+      "sourceId": "github:android/skills",
+      "sourcePath": "jetpack-compose/jetpack-compose-performance",
+      "title": "New skill: Jetpack Compose Performance",
+      "summary": "Discovered Jetpack Compose Performance at c3391a1fd074...",
+      "publisher": {
+        "id": "android",
+        "name": "android",
+        "url": "https://github.com/android"
+      },
+      "source": {
+        "repository": "https://github.com/android/skills",
+        "ref": "main",
+        "commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+        "path": "jetpack-compose/jetpack-compose-performance",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": null,
+      "toRevision": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+      "proposedSkill": {
+        "id": "android/skills/jetpack-compose-performance",
+        "name": "jetpack-compose-performance",
+        "displayName": "Jetpack Compose Performance",
+        "description": "",
+        "publisher": {
+          "id": "android",
+          "name": "android",
+          "url": "https://github.com/android"
+        },
+        "category": null,
+        "tags": [
+          "jetpack",
+          "compose",
+          "performance"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/android/skills",
+          "ref": "main",
+          "commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+          "tag": null,
+          "path": "jetpack-compose/jetpack-compose-performance",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:ee512f95f861c9c9672b06fcc8231486cef77f020738177c7368ad86e1fed78c",
+          "contentHashScope": "entryPoint",
+          "licensePath": "LICENSE.txt",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:ee512f95f861c9c9672b06fcc8231486cef77f020738177c7368ad86e1fed78c",
+            "contentId": "sha256:24c1cc3b770644d3a81cc353802774bb45f307c4c2e68bc31067a7ea89ce4c07",
+            "fileCount": 10,
+            "totalBytes": 151956,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 20807,
+                "sha256": "sha256:ee512f95f861c9c9672b06fcc8231486cef77f020738177c7368ad86e1fed78c",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/custom-modifiers.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 27301,
+                "sha256": "sha256:b4ede8f37dc56c54f3621a5ad21f91a649450a9854bc1bacc1a24eb65fe31b38",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/performance/backwards-write.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 12248,
+                "sha256": "sha256:e9b5b1afa36dca37f9548a8d706cc8474b3f03e61bc77037dfa6ab7b1a2169b7",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/performance/stability/strongskipping.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 6764,
+                "sha256": "sha256:d27b901373f1970b024f2ead35778f93d7f1759ccd76b6e100edf746c50d889a",
+                "target": null
+              },
+              {
+                "path": "references/animation.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 8169,
+                "sha256": "sha256:fe21a3bc55b85b807e3655f427f00e3898a7a0da0590a9fe2825a20d43e440fe",
+                "target": null
+              },
+              {
+                "path": "references/effects-and-threading.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 17715,
+                "sha256": "sha256:4a612526c8e9d28d26fb51b1d942d1b34a1fa2316dfe43d2869206dda49bbfa3",
+                "target": null
+              },
+              {
+                "path": "references/graphics-performance.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 9643,
+                "sha256": "sha256:3dc5881c2fb8eb4bcbf59b410008d995321a5fd2583e98194ee42407bdb7d266",
+                "target": null
+              },
+              {
+                "path": "references/layouts.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 9041,
+                "sha256": "sha256:619da0bd169a2a2c1b7e99868ab358a3be8c06f25f2bef0dd15353670ce12c06",
+                "target": null
+              },
+              {
+                "path": "references/lazy-layouts.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 12841,
+                "sha256": "sha256:68a0a4f43d311e4d57238ce745d0de775b1948748ab462608d5cbfe8f07b9bfe",
+                "target": null
+              },
+              {
+                "path": "references/state-and-stability.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 27427,
+                "sha256": "sha256:12acd82b5c1d31672e829ee30652f013b15715fbf1a46ffb29234d0d2b5e56d9",
+                "target": null
+              }
+            ],
+            "externalPathReferences": [
+              "//",
+              "/>"
+            ]
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "Apache-2.0",
+          "status": "declared",
+          "path": "LICENSE.txt",
+          "url": "https://github.com/android/skills/blob/c3391a1fd07434c7d4e4b34838cbca26e5f569d0/LICENSE.txt",
+          "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "Apache-2.0",
+          "evidenceHash": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "verifiedAt": "2026-12-26",
+          "verifiedCommit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": false,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "evidence": [
+            "Discovered from the pinned file inventory; dependency manifests were not interpreted."
+          ],
+          "required": [],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "flagged",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "failed",
+            "commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+            "checkedAt": "2026-12-26"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/2",
+            "checkedAt": "2026-12-26",
+            "reportUrl": null,
+            "commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+            "scope": [
+              "SKILL.md",
+              "references/android/develop/ui/compose/custom-modifiers.md",
+              "references/android/develop/ui/compose/performance/backwards-write.md",
+              "references/android/develop/ui/compose/performance/stability/strongskipping.md",
+              "references/animation.md",
+              "references/effects-and-threading.md",
+              "references/graphics-performance.md",
+              "references/layouts.md",
+              "references/lazy-layouts.md",
+              "references/state-and-stability.md"
+            ],
+            "scannedFiles": 10,
+            "scannedBytes": 151956,
+            "findings": [],
+            "summary": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            },
+            "rulesVersion": "1",
+            "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+            "coverage": {
+              "totalFiles": 10,
+              "eligibleFiles": 10,
+              "scannedFiles": 10,
+              "skippedFiles": 0,
+              "binaryFiles": 0,
+              "unsupportedFiles": 0,
+              "oversizedFiles": 0,
+              "findingsTruncated": false,
+              "incomplete": false,
+              "complete": true
+            }
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": false,
+          "scriptCount": 0,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": [
+            "Agent Skills frontmatter validation failed."
+          ]
+        },
+        "status": "active",
+        "statusNotes": "Agent Skills frontmatter validation failed.",
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/android/skills/tree/c3391a1fd07434c7d4e4b34838cbca26e5f569d0/jetpack-compose/jetpack-compose-performance",
+        "addedAt": "2026-12-26",
+        "updatedAt": "2026-12-26",
+        "identity": {
+          "logicalId": "android/skills/jetpack-compose-performance",
+          "catalogEntryId": "android/skills/jetpack-compose-performance",
+          "sourceId": "github:android/skills",
+          "sourcePath": "jetpack-compose/jetpack-compose-performance",
+          "revisionId": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+          "contentId": "sha256:24c1cc3b770644d3a81cc353802774bb45f307c4c2e68bc31067a7ea89ce4c07",
+          "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+            "contentId": "sha256:24c1cc3b770644d3a81cc353802774bb45f307c4c2e68bc31067a7ea89ce4c07",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/android/skills/c3391a1fd07434c7d4e4b34838cbca26e5f569d0/jetpack-compose/jetpack-compose-performance/SKILL.md",
+        "licenseUrl": "https://github.com/android/skills/blob/c3391a1fd07434c7d4e4b34838cbca26e5f569d0/LICENSE.txt",
+        "treeHash": "sha256:24c1cc3b770644d3a81cc353802774bb45f307c4c2e68bc31067a7ea89ce4c07",
+        "fileCount": 10,
+        "totalBytes": 151956,
+        "frontmatter": {
+          "valid": false,
+          "name": "jetpack-compose-performance",
+          "descriptionLength": 0
+        },
+        "licenseFingerprint": {
+          "path": "LICENSE.txt",
+          "exists": true,
+          "status": "verified",
+          "evidenceHash": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "detectedSpdx": "Apache-2.0",
+          "effectiveHash": "sha256:da10f92df127bc1a51a8976727b7fdc2e72b6a85a5e1972266a117acb11bec3f"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "Apache-2.0",
+          "confidence": "high",
+          "reason": "SPDX or license-title marker found.",
+          "evidenceHash": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "securityChanged": null,
+        "scanCoverage": {
+          "totalFiles": 10,
+          "eligibleFiles": 10,
+          "scannedFiles": 10,
+          "skippedFiles": 0,
+          "binaryFiles": 0,
+          "unsupportedFiles": 0,
+          "oversizedFiles": 0,
+          "findingsTruncated": false,
+          "incomplete": false,
+          "complete": true
+        },
+        "scanScopeCount": 10,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 61,
+        "observedAt": "2026-12-26",
+        "observedCommit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0"
+      },
+      "revisionRelation": "newer",
+      "supersedes": [
+        "new-skill:android/skills/jetpack-compose-performance:8e780adf75c24cefcd8d0f239c4b9cd0a4227724"
+      ],
+      "blockers": [
+        "Agent Skills frontmatter validation failed.",
+        "Free Local Mode: No independent local workflow verified for this revision and tree."
+      ],
+      "reasons": [
+        "metadata.keywords must be a string.",
+        "Category is not assigned; maintainer must select a valid category before promotion."
+      ],
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-26",
+      "approvedAt": null,
+      "reviewNotes": null,
+      "reviewHistory": [],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
+    },
+    {
       "candidateId": "new-skill:android/skills/migrate-xml-views-to-jetpack-compose:3b5552aefa4cdf0fe5996a002ff4dea7f0e14fe9",
       "kind": "new-skill",
       "status": "superseded",
@@ -11183,7 +12016,7 @@
     {
       "candidateId": "new-skill:android/skills/migrate-xml-views-to-jetpack-compose:be1f7881aa19e20341208930ef7527eaca102d83",
       "kind": "new-skill",
-      "status": "blocked",
+      "status": "superseded",
       "logicalId": "android/skills/migrate-xml-views-to-jetpack-compose",
       "sourceId": "github:android/skills",
       "sourcePath": "jetpack-compose/migration/migrate-xml-views-to-jetpack-compose",
@@ -11530,7 +12363,370 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-17",
-      "updatedAt": "2026-12-17",
+      "updatedAt": "2026-12-26",
+      "approvedAt": null,
+      "reviewNotes": null,
+      "reviewHistory": [
+        {
+          "at": "2026-12-26",
+          "reason": "Superseded by new-skill:android/skills/migrate-xml-views-to-jetpack-compose:c3391a1fd07434c7d4e4b34838cbca26e5f569d0."
+        }
+      ],
+      "supersededBy": "new-skill:android/skills/migrate-xml-views-to-jetpack-compose:c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+      "invalidatedAt": null,
+      "invalidatedReason": null
+    },
+    {
+      "candidateId": "new-skill:android/skills/migrate-xml-views-to-jetpack-compose:c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+      "kind": "new-skill",
+      "status": "blocked",
+      "logicalId": "android/skills/migrate-xml-views-to-jetpack-compose",
+      "sourceId": "github:android/skills",
+      "sourcePath": "jetpack-compose/migration/migrate-xml-views-to-jetpack-compose",
+      "title": "New skill: Migrate Xml Views to Jetpack Compose",
+      "summary": "Discovered Migrate Xml Views to Jetpack Compose at c3391a1fd074...",
+      "publisher": {
+        "id": "android",
+        "name": "android",
+        "url": "https://github.com/android"
+      },
+      "source": {
+        "repository": "https://github.com/android/skills",
+        "ref": "main",
+        "commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+        "path": "jetpack-compose/migration/migrate-xml-views-to-jetpack-compose",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": null,
+      "toRevision": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+      "proposedSkill": {
+        "id": "android/skills/migrate-xml-views-to-jetpack-compose",
+        "name": "migrate-xml-views-to-jetpack-compose",
+        "displayName": "Migrate Xml Views to Jetpack Compose",
+        "description": "",
+        "publisher": {
+          "id": "android",
+          "name": "android",
+          "url": "https://github.com/android"
+        },
+        "category": null,
+        "tags": [
+          "migrate",
+          "xml",
+          "views",
+          "to",
+          "jetpack",
+          "compose"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/android/skills",
+          "ref": "main",
+          "commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+          "tag": null,
+          "path": "jetpack-compose/migration/migrate-xml-views-to-jetpack-compose",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:256ced3f7e8dbebe165e8e599932b045165c2e4c34e7ec0a69a16e81ad45d952",
+          "contentHashScope": "entryPoint",
+          "licensePath": "LICENSE.txt",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:256ced3f7e8dbebe165e8e599932b045165c2e4c34e7ec0a69a16e81ad45d952",
+            "contentId": "sha256:613c74de91a4c37f8befe403351f8d9a4e1762f804205414f18b671949c1f41b",
+            "fileCount": 8,
+            "totalBytes": 54172,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5434,
+                "sha256": "sha256:256ced3f7e8dbebe165e8e599932b045165c2e4c34e7ec0a69a16e81ad45d952",
+                "target": null
+              },
+              {
+                "path": "references/analysis-of-the-project-and-layout.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3133,
+                "sha256": "sha256:6c62575a08ac698b33ee41e8806858cc9536669ab83c8a18653a4e086e4fce0a",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/designsystems/migrate-xml-theme-to-compose.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 8259,
+                "sha256": "sha256:f87dc398550d898fedbd6c5ac382a927013064ed6148fe25d56c518049db1ee1",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/migrate/interoperability-apis/compose-in-views.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 12304,
+                "sha256": "sha256:0c177f3275584e2a7977eb54e4409af7a0a0ebcb37a536a29a420ac541acfc57",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/migrate/interoperability-apis/views-in-compose.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 12528,
+                "sha256": "sha256:6f2ba48f7cb5ff2d442468590e30abb132d4d88ba135d13d6024228b96df104f",
+                "target": null
+              },
+              {
+                "path": "references/android/develop/ui/compose/setup-compose-dependencies-and-compiler.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 7283,
+                "sha256": "sha256:23472846345b928bae6ad8f32d586500a4a0e1a8059aaf43798b5ee256bc2f12",
+                "target": null
+              },
+              {
+                "path": "references/identify-optimal-xml-candidate.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 1667,
+                "sha256": "sha256:acd036633dd2c1b0d286be9340f8565143f6700cb2fa8e3c04c0e10d886eb1ba",
+                "target": null
+              },
+              {
+                "path": "references/xml-layout-migration.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3564,
+                "sha256": "sha256:4bcd207629d430cedfc66db4a6b6ec5de17586a1cd243c51f875e53f66e24e03",
+                "target": null
+              }
+            ],
+            "externalPathReferences": []
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "Apache-2.0",
+          "status": "declared",
+          "path": "LICENSE.txt",
+          "url": "https://github.com/android/skills/blob/c3391a1fd07434c7d4e4b34838cbca26e5f569d0/LICENSE.txt",
+          "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "Apache-2.0",
+          "evidenceHash": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "verifiedAt": "2026-12-26",
+          "verifiedCommit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": false,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "evidence": [
+            "Discovered from the pinned file inventory; dependency manifests were not interpreted."
+          ],
+          "required": [],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "flagged",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "failed",
+            "commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+            "checkedAt": "2026-12-26"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/2",
+            "checkedAt": "2026-12-26",
+            "reportUrl": null,
+            "commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+            "scope": [
+              "SKILL.md",
+              "references/analysis-of-the-project-and-layout.md",
+              "references/android/develop/ui/compose/designsystems/migrate-xml-theme-to-compose.md",
+              "references/android/develop/ui/compose/migrate/interoperability-apis/compose-in-views.md",
+              "references/android/develop/ui/compose/migrate/interoperability-apis/views-in-compose.md",
+              "references/android/develop/ui/compose/setup-compose-dependencies-and-compiler.md",
+              "references/identify-optimal-xml-candidate.md",
+              "references/xml-layout-migration.md"
+            ],
+            "scannedFiles": 8,
+            "scannedBytes": 54172,
+            "findings": [],
+            "summary": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            },
+            "rulesVersion": "1",
+            "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+            "coverage": {
+              "totalFiles": 8,
+              "eligibleFiles": 8,
+              "scannedFiles": 8,
+              "skippedFiles": 0,
+              "binaryFiles": 0,
+              "unsupportedFiles": 0,
+              "oversizedFiles": 0,
+              "findingsTruncated": false,
+              "incomplete": false,
+              "complete": true
+            }
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": false,
+          "scriptCount": 0,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": [
+            "Agent Skills frontmatter validation failed."
+          ]
+        },
+        "status": "active",
+        "statusNotes": "Agent Skills frontmatter validation failed.",
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/android/skills/tree/c3391a1fd07434c7d4e4b34838cbca26e5f569d0/jetpack-compose/migration/migrate-xml-views-to-jetpack-compose",
+        "addedAt": "2026-12-26",
+        "updatedAt": "2026-12-26",
+        "identity": {
+          "logicalId": "android/skills/migrate-xml-views-to-jetpack-compose",
+          "catalogEntryId": "android/skills/migrate-xml-views-to-jetpack-compose",
+          "sourceId": "github:android/skills",
+          "sourcePath": "jetpack-compose/migration/migrate-xml-views-to-jetpack-compose",
+          "revisionId": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+          "contentId": "sha256:613c74de91a4c37f8befe403351f8d9a4e1762f804205414f18b671949c1f41b",
+          "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+            "contentId": "sha256:613c74de91a4c37f8befe403351f8d9a4e1762f804205414f18b671949c1f41b",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/android/skills/c3391a1fd07434c7d4e4b34838cbca26e5f569d0/jetpack-compose/migration/migrate-xml-views-to-jetpack-compose/SKILL.md",
+        "licenseUrl": "https://github.com/android/skills/blob/c3391a1fd07434c7d4e4b34838cbca26e5f569d0/LICENSE.txt",
+        "treeHash": "sha256:613c74de91a4c37f8befe403351f8d9a4e1762f804205414f18b671949c1f41b",
+        "fileCount": 8,
+        "totalBytes": 54172,
+        "frontmatter": {
+          "valid": false,
+          "name": "migrate-xml-views-to-jetpack-compose",
+          "descriptionLength": 0
+        },
+        "licenseFingerprint": {
+          "path": "LICENSE.txt",
+          "exists": true,
+          "status": "verified",
+          "evidenceHash": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "detectedSpdx": "Apache-2.0",
+          "effectiveHash": "sha256:da10f92df127bc1a51a8976727b7fdc2e72b6a85a5e1972266a117acb11bec3f"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "Apache-2.0",
+          "confidence": "high",
+          "reason": "SPDX or license-title marker found.",
+          "evidenceHash": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "securityChanged": null,
+        "scanCoverage": {
+          "totalFiles": 8,
+          "eligibleFiles": 8,
+          "scannedFiles": 8,
+          "skippedFiles": 0,
+          "binaryFiles": 0,
+          "unsupportedFiles": 0,
+          "oversizedFiles": 0,
+          "findingsTruncated": false,
+          "incomplete": false,
+          "complete": true
+        },
+        "scanScopeCount": 8,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 61,
+        "observedAt": "2026-12-26",
+        "observedCommit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0"
+      },
+      "revisionRelation": "newer",
+      "supersedes": [
+        "new-skill:android/skills/migrate-xml-views-to-jetpack-compose:be1f7881aa19e20341208930ef7527eaca102d83"
+      ],
+      "blockers": [
+        "Agent Skills frontmatter validation failed.",
+        "Free Local Mode: No independent local workflow verified for this revision and tree."
+      ],
+      "reasons": [
+        "metadata.keywords must be a string.",
+        "Category is not assigned; maintainer must select a valid category before promotion."
+      ],
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-26",
       "approvedAt": null,
       "reviewNotes": null,
       "reviewHistory": [],
@@ -23218,9 +24414,415 @@
       "invalidatedReason": null
     },
     {
-      "candidateId": "new-skill:erkamyaman/rust-anything/rust-anything:b6bc1c31c7d68382ffc10ae0a1c32036d4b0efae",
+      "candidateId": "new-skill:erkamyaman/rust-anything/rust-anything:7274a4e974b9a7252029d1cc0a255a8ac687d263",
       "kind": "new-skill",
       "status": "blocked",
+      "logicalId": "erkamyaman/rust-anything/rust-anything",
+      "sourceId": "github:erkamyaman/rust-anything",
+      "sourcePath": "skills/rust-anything",
+      "title": "New skill: Rust Anything",
+      "summary": "Discovered Rust Anything at 7274a4e974b9...",
+      "publisher": {
+        "id": "erkamyaman",
+        "name": "erkamyaman",
+        "url": "https://github.com/erkamyaman"
+      },
+      "source": {
+        "repository": "https://github.com/erkamyaman/rust-anything",
+        "ref": "main",
+        "commit": "7274a4e974b9a7252029d1cc0a255a8ac687d263",
+        "path": "skills/rust-anything",
+        "entryPoint": "SKILL.md"
+      },
+      "fromRevision": null,
+      "toRevision": "7274a4e974b9a7252029d1cc0a255a8ac687d263",
+      "proposedSkill": {
+        "id": "erkamyaman/rust-anything/rust-anything",
+        "name": "rust-anything",
+        "displayName": "Rust Anything",
+        "description": "Port or migrate TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C#, PowerShell and Swift to Rust with the rust-anything CLI or MCP tools, from one hot function up to a whole app rewritten as a pure Rust app - profile, plan, bridge one unit at a time, record the original's behavior, port, diff, bench, shadow and gate; batch hot loops so they run in Rust on all cores. Also writes a new CLI app in Rust spec first, checked against cases the user approved. Use when asked to rewrite, port or migrate code or an app to Rust, to plan such a migration, to make slow code faster with Rus...",
+        "publisher": {
+          "id": "erkamyaman",
+          "name": "erkamyaman",
+          "url": "https://github.com/erkamyaman"
+        },
+        "category": null,
+        "tags": [
+          "rust",
+          "anything"
+        ],
+        "source": {
+          "type": "git",
+          "provider": "github",
+          "repository": "https://github.com/erkamyaman/rust-anything",
+          "ref": "main",
+          "commit": "7274a4e974b9a7252029d1cc0a255a8ac687d263",
+          "tag": null,
+          "path": "skills/rust-anything",
+          "entryPoint": "SKILL.md",
+          "contentHash": "sha256:c93b6c4d7de684feb8f1779856aa657513d689f68789740e1a812967eadf8a99",
+          "contentHashScope": "entryPoint",
+          "licensePath": "LICENSE-MIT",
+          "integrity": {
+            "algorithm": "sha256-tree-v1",
+            "scope": "skill-root",
+            "entryPointHash": "sha256:c93b6c4d7de684feb8f1779856aa657513d689f68789740e1a812967eadf8a99",
+            "contentId": "sha256:90612904f2b49216da4f4163e4aae4dd5d8b6ba8aabfd711613583ae5e20936d",
+            "fileCount": 14,
+            "totalBytes": 117218,
+            "symlinkCount": 0,
+            "submoduleCount": 0,
+            "manifest": [
+              {
+                "path": "SKILL.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 37358,
+                "sha256": "sha256:c93b6c4d7de684feb8f1779856aa657513d689f68789740e1a812967eadf8a99",
+                "target": null
+              },
+              {
+                "path": "languages/c.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3412,
+                "sha256": "sha256:d70657ec56baa983763fddf8a81b10b97b698255d758c1c5ca43ca9d6c72ef1c",
+                "target": null
+              },
+              {
+                "path": "languages/csharp.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3826,
+                "sha256": "sha256:3b100035ce6be98223bfb8142fcf7f096b4eeced9adde126395b137c1789e397",
+                "target": null
+              },
+              {
+                "path": "languages/go.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3203,
+                "sha256": "sha256:4d6669be4ffcc04a37f7ff0d13a407b65aed78e9bd82428bbaf89dea9f171fe5",
+                "target": null
+              },
+              {
+                "path": "languages/java.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5532,
+                "sha256": "sha256:4a01c261fa8dd8ad55fda0bcfe2e0765647d839325a8e087a54d013c4f65f698",
+                "target": null
+              },
+              {
+                "path": "languages/kotlin.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 1831,
+                "sha256": "sha256:f2342565d572807acbcc43e1549c5a950e1a387b43a445ae61a4bdd274e03b1f",
+                "target": null
+              },
+              {
+                "path": "languages/php.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3761,
+                "sha256": "sha256:7cd2d24a12ec5911429d62b535fdfc8cf06b460004b73fcec6919f9575363073",
+                "target": null
+              },
+              {
+                "path": "languages/powershell.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3756,
+                "sha256": "sha256:1c53a84d1fc6a189434b1955ca9bca683c33737d5f4a87127421849e2ea23583",
+                "target": null
+              },
+              {
+                "path": "languages/python.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 5446,
+                "sha256": "sha256:e3bd7397294184c55553b8c8e863a205b6ed65d564202d082e04a9061d63979f",
+                "target": null
+              },
+              {
+                "path": "languages/ruby.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 3080,
+                "sha256": "sha256:f0500e126c9b797642817ea3e96c0a5083ecb908ef7e51df5548eb58297cb2b0",
+                "target": null
+              },
+              {
+                "path": "languages/swift.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4009,
+                "sha256": "sha256:d6dd37e9ecaf8befe8e135057e64f6bf9994ee5a0f460fb92fe414233095499e",
+                "target": null
+              },
+              {
+                "path": "languages/typescript.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 10797,
+                "sha256": "sha256:4a67810dc37b697b2e21c048a3d1b75038d81333274519e24a0b39baa51e7d82",
+                "target": null
+              },
+              {
+                "path": "new-app.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 4203,
+                "sha256": "sha256:59aa5395ac0750a902de3cf10dc3b771c9b3c6882d572ba9ed54abb045424c6d",
+                "target": null
+              },
+              {
+                "path": "whole-app.md",
+                "type": "file",
+                "mode": "100644",
+                "size": 27004,
+                "sha256": "sha256:d07231b3905c7483820585b2f74e46f2a8db4782d809f630147a7fb0687006c7",
+                "target": null
+              }
+            ],
+            "externalPathReferences": [
+              "//"
+            ]
+          }
+        },
+        "version": null,
+        "license": {
+          "spdx": "MIT",
+          "status": "declared",
+          "path": "LICENSE-MIT",
+          "url": "https://github.com/erkamyaman/rust-anything/blob/7274a4e974b9a7252029d1cc0a255a8ac687d263/LICENSE-MIT",
+          "notes": "License text was read and matched by the discovery pipeline; legal review is still required.",
+          "verificationStatus": "matched",
+          "detectedSpdx": "MIT",
+          "evidenceHash": "sha256:f7c6d76768cf5bdcd8fbc9f4df6b040789ed9802707e49987dd8357a6bd92759",
+          "verifiedAt": "2026-12-26",
+          "verifiedCommit": "7274a4e974b9a7252029d1cc0a255a8ac687d263"
+        },
+        "compatibility": {
+          "standard": "agent-skills",
+          "specificationUrl": "https://agentskills.io/specification",
+          "frontmatterValid": true,
+          "agents": [],
+          "environments": [],
+          "notes": "Candidate metadata was structurally checked; no agent or runtime execution was performed."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "evidence": [
+            "Discovered from the pinned file inventory; dependency manifests were not interpreted."
+          ],
+          "required": [],
+          "optional": [],
+          "registryMapping": "unmapped"
+        },
+        "security": {
+          "reviewStatus": "metadata-checked",
+          "publisherVerification": {
+            "status": "not-verified",
+            "evidenceUrl": null,
+            "notes": "Publisher organization was inferred from the configured discovery source; identity was not independently verified."
+          },
+          "structuralValidation": {
+            "status": "passed",
+            "commit": "7274a4e974b9a7252029d1cc0a255a8ac687d263",
+            "checkedAt": "2026-12-26"
+          },
+          "manualReview": {
+            "status": "not-reviewed",
+            "reviewer": null,
+            "reviewedAt": null,
+            "scope": null
+          },
+          "automatedScan": {
+            "status": "completed",
+            "tool": "rtl-skills-static-scan/2",
+            "checkedAt": "2026-12-26",
+            "reportUrl": null,
+            "commit": "7274a4e974b9a7252029d1cc0a255a8ac687d263",
+            "scope": [
+              "SKILL.md",
+              "languages/c.md",
+              "languages/csharp.md",
+              "languages/go.md",
+              "languages/java.md",
+              "languages/kotlin.md",
+              "languages/php.md",
+              "languages/powershell.md",
+              "languages/python.md",
+              "languages/ruby.md",
+              "languages/swift.md",
+              "languages/typescript.md",
+              "new-app.md",
+              "whole-app.md"
+            ],
+            "scannedFiles": 14,
+            "scannedBytes": 117218,
+            "findings": [],
+            "summary": {
+              "info": 0,
+              "low": 0,
+              "medium": 0,
+              "high": 0,
+              "critical": 0
+            },
+            "rulesVersion": "1",
+            "rulesHash": "sha256:7edc2985fd2968d8cdedcfdbfa0265adc778ec4934869fb54440c8b48bc98323",
+            "coverage": {
+              "totalFiles": 14,
+              "eligibleFiles": 14,
+              "scannedFiles": 14,
+              "skippedFiles": 0,
+              "binaryFiles": 0,
+              "unsupportedFiles": 0,
+              "oversizedFiles": 0,
+              "findingsTruncated": false,
+              "incomplete": false,
+              "complete": true
+            }
+          },
+          "reviewedCommit": null,
+          "reviewedAt": null,
+          "containsScripts": false,
+          "scriptCount": 0,
+          "networkRequirements": "unknown",
+          "elevatedPrivileges": "unknown",
+          "externalServices": [],
+          "knownConcerns": []
+        },
+        "status": "active",
+        "statusNotes": null,
+        "replacementUrl": null,
+        "previousLocations": [],
+        "featured": false,
+        "documentationUrl": "https://github.com/erkamyaman/rust-anything/tree/7274a4e974b9a7252029d1cc0a255a8ac687d263/skills/rust-anything",
+        "addedAt": "2026-12-26",
+        "updatedAt": "2026-12-26",
+        "identity": {
+          "logicalId": "erkamyaman/rust-anything/rust-anything",
+          "catalogEntryId": "erkamyaman/rust-anything/rust-anything",
+          "sourceId": "github:erkamyaman/rust-anything",
+          "sourcePath": "skills/rust-anything",
+          "revisionId": "7274a4e974b9a7252029d1cc0a255a8ac687d263",
+          "contentId": "sha256:90612904f2b49216da4f4163e4aae4dd5d8b6ba8aabfd711613583ae5e20936d",
+          "aliases": []
+        },
+        "localMode": {
+          "pricing": "unknown",
+          "localOnly": false,
+          "freeCapabilities": [],
+          "excludedCloudCapabilities": [],
+          "localDependencies": [],
+          "reviewedTools": [],
+          "executionRestrictions": {
+            "network": "loopback-only",
+            "credentials": "none",
+            "fallback": "stop",
+            "telemetry": false,
+            "executeMetadata": false
+          },
+          "configuration": [],
+          "paidFallback": null,
+          "automaticTransmission": null,
+          "requiresAccount": null,
+          "requiresApiKey": null,
+          "evidence": {
+            "commit": "7274a4e974b9a7252029d1cc0a255a8ac687d263",
+            "contentId": "sha256:90612904f2b49216da4f4163e4aae4dd5d8b6ba8aabfd711613583ae5e20936d",
+            "sources": [],
+            "finding": "No independent local workflow verified for this revision and tree."
+          }
+        }
+      },
+      "changes": {
+        "filesAdded": [],
+        "filesRemoved": [],
+        "filesModified": [],
+        "licenseChanged": false,
+        "dependenciesChanged": false,
+        "lifecycleChanged": false
+      },
+      "evidence": {
+        "entryPointUrl": "https://raw.githubusercontent.com/erkamyaman/rust-anything/7274a4e974b9a7252029d1cc0a255a8ac687d263/skills/rust-anything/SKILL.md",
+        "licenseUrl": "https://github.com/erkamyaman/rust-anything/blob/7274a4e974b9a7252029d1cc0a255a8ac687d263/LICENSE-MIT",
+        "treeHash": "sha256:90612904f2b49216da4f4163e4aae4dd5d8b6ba8aabfd711613583ae5e20936d",
+        "fileCount": 14,
+        "totalBytes": 117218,
+        "frontmatter": {
+          "valid": true,
+          "name": "rust-anything",
+          "descriptionLength": 644
+        },
+        "licenseFingerprint": {
+          "path": "LICENSE-MIT",
+          "exists": true,
+          "status": "verified",
+          "evidenceHash": "sha256:f7c6d76768cf5bdcd8fbc9f4df6b040789ed9802707e49987dd8357a6bd92759",
+          "detectedSpdx": "MIT",
+          "effectiveHash": "sha256:e5471fbf06ee1d4f12344b341b38197c6b9df9665b5c5b27d121bbfb34609650"
+        },
+        "licenseDetection": {
+          "detectedSpdx": "MIT",
+          "confidence": "high",
+          "reason": "SPDX or license-title marker found.",
+          "evidenceHash": "sha256:f7c6d76768cf5bdcd8fbc9f4df6b040789ed9802707e49987dd8357a6bd92759"
+        },
+        "securitySummary": {
+          "info": 0,
+          "low": 0,
+          "medium": 0,
+          "high": 0,
+          "critical": 0
+        },
+        "securityChanged": null,
+        "scanCoverage": {
+          "totalFiles": 14,
+          "eligibleFiles": 14,
+          "scannedFiles": 14,
+          "skippedFiles": 0,
+          "binaryFiles": 0,
+          "unsupportedFiles": 0,
+          "oversizedFiles": 0,
+          "findingsTruncated": false,
+          "incomplete": false,
+          "complete": true
+        },
+        "scanScopeCount": 14,
+        "dependencyFiles": []
+      },
+      "observation": {
+        "runId": 61,
+        "observedAt": "2026-12-26",
+        "observedCommit": "7274a4e974b9a7252029d1cc0a255a8ac687d263"
+      },
+      "revisionRelation": "newer",
+      "supersedes": [
+        "new-skill:erkamyaman/rust-anything/rust-anything:b6bc1c31c7d68382ffc10ae0a1c32036d4b0efae"
+      ],
+      "blockers": [
+        "Free Local Mode: No independent local workflow verified for this revision and tree."
+      ],
+      "reasons": [
+        "Category is not assigned; maintainer must select a valid category before promotion."
+      ],
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-26",
+      "approvedAt": null,
+      "reviewNotes": null,
+      "reviewHistory": [],
+      "supersededBy": null,
+      "invalidatedAt": null,
+      "invalidatedReason": null
+    },
+    {
+      "candidateId": "new-skill:erkamyaman/rust-anything/rust-anything:b6bc1c31c7d68382ffc10ae0a1c32036d4b0efae",
+      "kind": "new-skill",
+      "status": "superseded",
       "logicalId": "erkamyaman/rust-anything/rust-anything",
       "sourceId": "github:erkamyaman/rust-anything",
       "sourcePath": "skills/rust-anything",
@@ -23615,11 +25217,16 @@
         "Category is not assigned; maintainer must select a valid category before promotion."
       ],
       "createdAt": "2026-12-23",
-      "updatedAt": "2026-12-23",
+      "updatedAt": "2026-12-26",
       "approvedAt": null,
       "reviewNotes": null,
-      "reviewHistory": [],
-      "supersededBy": null,
+      "reviewHistory": [
+        {
+          "at": "2026-12-26",
+          "reason": "Superseded by new-skill:erkamyaman/rust-anything/rust-anything:7274a4e974b9a7252029d1cc0a255a8ac687d263."
+        }
+      ],
+      "supersededBy": "new-skill:erkamyaman/rust-anything/rust-anything:7274a4e974b9a7252029d1cc0a255a8ac687d263",
       "invalidatedAt": null,
       "invalidatedReason": null
     },
