@@ -1,45 +1,41 @@
-# Discovery Report - 2026-12-29
+# Discovery Report - 2026-12-30
 
-Run status: **partial**. Candidate limit: 20. Candidates are review artifacts and are not installable.
+Run status: **completed**. Candidate limit: 20. Candidates are review artifacts and are not installable.
 
 ## Sources
 
 | Source | Status | Observed commit | Checked commit | Skills | Total | Candidates | Blocked | Failed |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| openai-official | unchanged | 49f948faa925 | 49f948faa925 | - | - | 0 | - | - |
-| vercel-agent-browser | checked | e461e8e92fc8 | e461e8e92fc8 | 1 | 1 | 1 | 1 | 0 |
-| vercel-agent-desktop | unchanged | 433a9ca3624e | 433a9ca3624e | - | - | 0 | - | - |
-| microsoft-playwright-cli | checked | 030f1f2d2e94 | 030f1f2d2e94 | 1 | 1 | 0 | 0 | 0 |
-| el4cteo-blender-skills | checked | d26a1324ab74 | d26a1324ab74 | 12 | 12 | 12 | 12 | 0 |
-| conectlens-lenserfight-video | unchanged | 8e0999b07114 | 8e0999b07114 | - | - | 0 | - | - |
-| rtl-terminal-native-video | unchanged | f129cdff45f0 | f129cdff45f0 | - | - | 0 | - | - |
-| ianinspire-agent-skills2 | unchanged | 92c327e525da | 92c327e525da | - | - | 0 | - | - |
-| jame581-godot-prompter | truncated | c44b1fef14b5 | 27fb5b28aadc | 16 | 60 | 6 | 6 | 0 |
-| janestreet-agent-skills | unchanged | 45a7e47ad18b | 45a7e47ad18b | - | - | 0 | - | - |
+| erkamyaman-rust-anything | checked | ef777c506aca | ef777c506aca | 1 | 1 | 1 | 1 | 0 |
+| wshobson-agents | unchanged | 6bd882757248 | 6bd882757248 | - | - | 0 | - | - |
+| jayrha-agent-skills | unchanged | 090f63b75984 | 090f63b75984 | - | - | 0 | - | - |
+| heydamir-unslop | checked | 86c7e48a902b | 86c7e48a902b | 1 | 1 | 1 | 1 | 0 |
+| ibelick-skills | unchanged | 301548b627b2 | 301548b627b2 | - | - | 0 | - | - |
+| unity-technologies-skills | unchanged | e1193de64328 | e1193de64328 | - | - | 0 | - | - |
+| timelapsetech-mediaskills | checked | 54ef0f7bc136 | 54ef0f7bc136 | 3 | 3 | 3 | 3 | 0 |
+| android-skills | unchanged | c3391a1fd074 | c3391a1fd074 | - | - | 0 | - | - |
+| anthropic-official | unchanged | 719bc4d77075 | 719bc4d77075 | - | - | 0 | - | - |
+| heygen-hyperframes | checked | 427caa5ee81a | 427caa5ee81a | 10 | 10 | 10 | 10 | 0 |
 
 ## Candidates
 
 | Candidate | Kind | Status | License | Findings (H/C) |
 | --- | --- | --- | --- | --- |
-| Update vercel-labs/agent-browser/agent-browser | update | blocked | Apache-2.0 | 0/0 |
-| Update el4cteo/blender-skills/blender-core | update | blocked | MIT | 0/0 |
-| Update el4cteo/blender-skills/blender-geometry-nodes | update | blocked | MIT | 0/0 |
-| Update el4cteo/blender-skills/blender-hardsurface-modeling | update | blocked | MIT | 0/0 |
-| Update el4cteo/blender-skills/blender-lighting-lookdev | update | blocked | MIT | 0/0 |
-| Update el4cteo/blender-skills/blender-pbr-materials | update | blocked | MIT | 0/0 |
-| Update el4cteo/blender-skills/blender-rendering | update | blocked | MIT | 0/0 |
-| Update el4cteo/blender-skills/blender-retopology-uv | update | blocked | MIT | 0/0 |
-| Update el4cteo/blender-skills/blender-scene-setup | update | blocked | MIT | 0/0 |
-| Update el4cteo/blender-skills/blender-sculpting | update | blocked | MIT | 0/0 |
-| New skill: Blender Animation | new-skill | blocked | MIT | 0/0 |
-| New skill: Blender Character Rigging | new-skill | blocked | MIT | 0/0 |
-| New skill: Blender Simulation | new-skill | blocked | MIT | 0/0 |
-| New skill: Terrain3d | new-skill | blocked | MIT | 0/0 |
-| Update jame581/godotprompter/godot-project-setup | update | blocked | MIT | 0/0 |
-| Update jame581/godotprompter/input-handling | update | blocked | MIT | 0/0 |
-| Update jame581/godotprompter/math-essentials | update | blocked | MIT | 0/0 |
-| Update jame581/godotprompter/mobile-development | update | blocked | MIT | 0/0 |
-| Update jame581/godotprompter/multithreading | update | blocked | MIT | 0/0 |
+| New skill: Rust Anything | new-skill | blocked | MIT | 0/0 |
+| New skill: Unslop | new-skill | blocked | CC-BY-4.0 | 0/0 |
+| Update timelapsetech/mediaskills/audio | update | blocked | MIT | 0/0 |
+| Update timelapsetech/mediaskills/image | update | blocked | MIT | 0/0 |
+| New skill: Speech Captions | new-skill | blocked | MIT | 0/0 |
+| Update heygen-com/hyperframes/hyperframes | metadata-correction | blocked | Apache-2.0 | 0/0 |
+| Update heygen-com/hyperframes/hyperframes-cli | update | blocked | Apache-2.0 | 0/0 |
+| Update heygen-com/hyperframes/hyperframes-registry | update | blocked | Apache-2.0 | 0/0 |
+| Update heygen-com/hyperframes/media-use | metadata-correction | blocked | Apache-2.0 | 0/0 |
+| New skill: Agent Wrapped | new-skill | blocked | Apache-2.0 | 0/0 |
+| New skill: Figma | new-skill | blocked | Apache-2.0 | 0/0 |
+| New skill: Remotion to HyperFrames | new-skill | blocked | Apache-2.0 | 0/0 |
+| New skill: Reverse Any Video | new-skill | blocked | Apache-2.0 | 0/0 |
+| New skill: Slideshow | new-skill | blocked | Apache-2.0 | 0/0 |
+| New skill: Style Sampling | new-skill | blocked | Apache-2.0 | 0/0 |
 
 ## Review
 
