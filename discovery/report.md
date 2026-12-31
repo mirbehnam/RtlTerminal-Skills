@@ -1,41 +1,46 @@
-# Discovery Report - 2026-12-30
+# Discovery Report - 2026-12-31
 
-Run status: **completed**. Candidate limit: 20. Candidates are review artifacts and are not installable.
+Run status: **partial**. Candidate limit: 20. Candidates are review artifacts and are not installable.
 
 ## Sources
 
 | Source | Status | Observed commit | Checked commit | Skills | Total | Candidates | Blocked | Failed |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| erkamyaman-rust-anything | checked | ef777c506aca | ef777c506aca | 1 | 1 | 1 | 1 | 0 |
-| wshobson-agents | unchanged | 6bd882757248 | 6bd882757248 | - | - | 0 | - | - |
-| jayrha-agent-skills | unchanged | 090f63b75984 | 090f63b75984 | - | - | 0 | - | - |
-| heydamir-unslop | checked | 86c7e48a902b | 86c7e48a902b | 1 | 1 | 1 | 1 | 0 |
-| ibelick-skills | unchanged | 301548b627b2 | 301548b627b2 | - | - | 0 | - | - |
-| unity-technologies-skills | unchanged | e1193de64328 | e1193de64328 | - | - | 0 | - | - |
-| timelapsetech-mediaskills | checked | 54ef0f7bc136 | 54ef0f7bc136 | 3 | 3 | 3 | 3 | 0 |
-| android-skills | unchanged | c3391a1fd074 | c3391a1fd074 | - | - | 0 | - | - |
-| anthropic-official | unchanged | 719bc4d77075 | 719bc4d77075 | - | - | 0 | - | - |
-| heygen-hyperframes | checked | 427caa5ee81a | 427caa5ee81a | 10 | 10 | 10 | 10 | 0 |
+| flutter-skills | unchanged | 4525385100af | 4525385100af | - | - | 0 | - | - |
+| semgrep-skills | unchanged | 68177b8830f9 | 68177b8830f9 | - | - | 0 | - | - |
+| j4flmao-agent-skills | unchanged | bee4cfce5854 | bee4cfce5854 | - | - | 0 | - | - |
+| agmmnn-desktop-feel | unchanged | e70bff15684f | e70bff15684f | - | - | 0 | - | - |
+| omansour-local-voice-skill | unchanged | 9fc549b3d5a3 | 9fc549b3d5a3 | - | - | 0 | - | - |
+| xiongxianfei-skillsmith | unchanged | ae71fc8cbb06 | ae71fc8cbb06 | - | - | 0 | - | - |
+| testland-qa | unchanged | cfa6817f796f | cfa6817f796f | - | - | 0 | - | - |
+| netresearch-security-audit-skill | checked | e8807831ac50 | e8807831ac50 | 1 | 1 | 1 | 1 | 0 |
+| gamedev-skills-awesome-gamedev-agent-skills | truncated | 87a50afff22b | 38c4a0267b7f | 35 | 35 | 19 | 19 | 0 |
+| expo-skills | truncated | - | - | - | - | - | - | - |
 
 ## Candidates
 
 | Candidate | Kind | Status | License | Findings (H/C) |
 | --- | --- | --- | --- | --- |
-| New skill: Rust Anything | new-skill | blocked | MIT | 0/0 |
-| New skill: Unslop | new-skill | blocked | CC-BY-4.0 | 0/0 |
-| Update timelapsetech/mediaskills/audio | update | blocked | MIT | 0/0 |
-| Update timelapsetech/mediaskills/image | update | blocked | MIT | 0/0 |
-| New skill: Speech Captions | new-skill | blocked | MIT | 0/0 |
-| Update heygen-com/hyperframes/hyperframes | metadata-correction | blocked | Apache-2.0 | 0/0 |
-| Update heygen-com/hyperframes/hyperframes-cli | update | blocked | Apache-2.0 | 0/0 |
-| Update heygen-com/hyperframes/hyperframes-registry | update | blocked | Apache-2.0 | 0/0 |
-| Update heygen-com/hyperframes/media-use | metadata-correction | blocked | Apache-2.0 | 0/0 |
-| New skill: Agent Wrapped | new-skill | blocked | Apache-2.0 | 0/0 |
-| New skill: Figma | new-skill | blocked | Apache-2.0 | 0/0 |
-| New skill: Remotion to HyperFrames | new-skill | blocked | Apache-2.0 | 0/0 |
-| New skill: Reverse Any Video | new-skill | blocked | Apache-2.0 | 0/0 |
-| New skill: Slideshow | new-skill | blocked | Apache-2.0 | 0/0 |
-| New skill: Style Sampling | new-skill | blocked | Apache-2.0 | 0/0 |
+| New skill: Security Audit | new-skill | blocked | MIT | 7/0 |
+| Update gamedev-skills/awesome-gamedev-agent-skills/level-design | update | blocked | Apache-2.0 | 0/0 |
+| Update gamedev-skills/awesome-gamedev-agent-skills/performance-optimization | update | blocked | Apache-2.0 | 0/0 |
+| Update gamedev-skills/awesome-gamedev-agent-skills/godot-shaders | update | blocked | Apache-2.0 | 0/0 |
+| Update gamedev-skills/awesome-gamedev-agent-skills/godot-signals-groups | update | blocked | Apache-2.0 | 0/0 |
+| Update gamedev-skills/awesome-gamedev-agent-skills/godot-tilemap | update | blocked | Apache-2.0 | 0/0 |
+| Update gamedev-skills/awesome-gamedev-agent-skills/unity-animation | update | blocked | Apache-2.0 | 0/0 |
+| Update gamedev-skills/awesome-gamedev-agent-skills/unity-build-pipeline | update | blocked | Apache-2.0 | 0/0 |
+| Update gamedev-skills/awesome-gamedev-agent-skills/unity-build-size | update | blocked | Apache-2.0 | 0/0 |
+| Update gamedev-skills/awesome-gamedev-agent-skills/unity-input-system | update | blocked | Apache-2.0 | 0/0 |
+| Update gamedev-skills/awesome-gamedev-agent-skills/unity-navmesh | update | blocked | Apache-2.0 | 0/0 |
+| Update gamedev-skills/awesome-gamedev-agent-skills/unity-physics | update | blocked | Apache-2.0 | 0/0 |
+| Update gamedev-skills/awesome-gamedev-agent-skills/unity-scriptableobjects | update | blocked | Apache-2.0 | 0/0 |
+| Update gamedev-skills/awesome-gamedev-agent-skills/unity-tilemap-2d | update | blocked | Apache-2.0 | 0/0 |
+| Update gamedev-skills/awesome-gamedev-agent-skills/phaser-arcade-physics | update | blocked | Apache-2.0 | 0/0 |
+| Update gamedev-skills/awesome-gamedev-agent-skills/phaser-core | update | blocked | Apache-2.0 | 0/0 |
+| Update gamedev-skills/awesome-gamedev-agent-skills/procedural-gen | update | blocked | Apache-2.0 | 0/0 |
+| Update gamedev-skills/awesome-gamedev-agent-skills/save-systems | update | blocked | Apache-2.0 | 0/0 |
+| Update gamedev-skills/awesome-gamedev-agent-skills/audio-design | update | blocked | Apache-2.0 | 0/0 |
+| Update gamedev-skills/awesome-gamedev-agent-skills/camera-systems | update | blocked | Apache-2.0 | 0/0 |
 
 ## Review
 
