@@ -1,4 +1,4 @@
-# Discovery Report - 2027-01-01
+# Discovery Report - 2027-01-02
 
 Run status: **partial**. Candidate limit: 20. Candidates are review artifacts and are not installable.
 
@@ -6,29 +6,41 @@ Run status: **partial**. Candidate limit: 20. Candidates are review artifacts an
 
 | Source | Status | Observed commit | Checked commit | Skills | Total | Candidates | Blocked | Failed |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| expo-skills | unchanged | 759923e0f388 | 759923e0f388 | - | - | 0 | - | - |
-| skydoves-compose-performance-skills | unchanged | 1b32f81724c0 | 1b32f81724c0 | - | - | 0 | - | - |
-| microsoft-winui-gallery | unchanged | 4b8855ba14c7 | 4b8855ba14c7 | - | - | 0 | - | - |
-| nextlevelbuilder-ui-ux-pro-max | checked | c5bf3c9af749 | c5bf3c9af749 | 7 | 7 | 5 | 5 | 0 |
-| ciembor-agent-rules-books | unchanged | 893a88a6fce3 | 893a88a6fce3 | - | - | 0 | - | - |
-| kangarooking-cangjie-skill | unchanged | 9ebc23b8733e | 9ebc23b8733e | - | - | 0 | - | - |
-| petergpt-cpp-3d-styles | unchanged | 21d98c164488 | 21d98c164488 | - | - | 0 | - | - |
-| jame581-godot-prompter | truncated | 30da60cd25a6 | 27fb5b28aadc | 16 | 60 | 2 | 2 | 0 |
-| openai-official | unchanged | 49f948faa925 | 49f948faa925 | - | - | 0 | - | - |
-| vercel-agent-browser | checked | e8d8cd2531f4 | e8d8cd2531f4 | 1 | 1 | 1 | 1 | 0 |
+| vercel-agent-desktop | checked | 8b256fa03b01 | 8b256fa03b01 | 5 | 5 | 5 | 5 | 0 |
+| microsoft-playwright-cli | checked | 7fe927ae6135 | 7fe927ae6135 | 1 | 1 | 0 | 0 | 0 |
+| el4cteo-blender-skills | checked | b41afe28b202 | b41afe28b202 | 12 | 12 | 12 | 12 | 0 |
+| janestreet-agent-skills | unchanged | 45a7e47ad18b | 45a7e47ad18b | - | - | 0 | - | - |
+| conectlens-lenserfight-video | unchanged | 8e0999b07114 | 8e0999b07114 | - | - | 0 | - | - |
+| rtl-terminal-native-video | unchanged | f129cdff45f0 | f129cdff45f0 | - | - | 0 | - | - |
+| ianinspire-agent-skills2 | unchanged | 92c327e525da | 92c327e525da | - | - | 0 | - | - |
+| anthropic-official | unchanged | 719bc4d77075 | 719bc4d77075 | - | - | 0 | - | - |
+| heygen-hyperframes | truncated | 2d3a1dce2954 | 427caa5ee81a | 12 | 17 | 3 | 3 | 0 |
+| erkamyaman-rust-anything | truncated | - | - | - | - | - | - | - |
 
 ## Candidates
 
 | Candidate | Kind | Status | License | Findings (H/C) |
 | --- | --- | --- | --- | --- |
-| Update nextlevelbuilder/ui-ux-pro-max-skill/brand | update | blocked | MIT | 0/0 |
-| Update nextlevelbuilder/ui-ux-pro-max-skill/design | metadata-correction | blocked | MIT | 0/0 |
-| Update nextlevelbuilder/ui-ux-pro-max-skill/design-system | update | blocked | MIT | 0/0 |
-| Update nextlevelbuilder/ui-ux-pro-max-skill/ui-styling | update | blocked | Apache-2.0 | 0/0 |
-| Update nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max | update | blocked | MIT | 0/0 |
-| Update jame581/godotprompter/rendering-pipeline | update | blocked | MIT | 0/0 |
-| Update jame581/godotprompter/ai-navigation | update | blocked | MIT | 0/0 |
-| Update vercel-labs/agent-browser/agent-browser | update | blocked | Apache-2.0 | 0/0 |
+| Update vercel-labs/agent-desktop/agent-desktop | update | blocked | Apache-2.0 | 0/0 |
+| New skill: Agent Desktop FFI | new-skill | blocked | Apache-2.0 | 0/0 |
+| New skill: Agent Desktop Linux | new-skill | blocked | Apache-2.0 | 0/0 |
+| New skill: Agent Desktop macOS | new-skill | blocked | Apache-2.0 | 0/0 |
+| New skill: Agent Desktop Windows | new-skill | blocked | Apache-2.0 | 0/0 |
+| Update el4cteo/blender-skills/blender-core | update | blocked | MIT | 0/0 |
+| Update el4cteo/blender-skills/blender-geometry-nodes | update | blocked | MIT | 0/0 |
+| Update el4cteo/blender-skills/blender-hardsurface-modeling | update | blocked | MIT | 0/0 |
+| Update el4cteo/blender-skills/blender-lighting-lookdev | update | blocked | MIT | 0/0 |
+| Update el4cteo/blender-skills/blender-pbr-materials | update | blocked | MIT | 0/0 |
+| Update el4cteo/blender-skills/blender-rendering | update | blocked | MIT | 0/0 |
+| Update el4cteo/blender-skills/blender-retopology-uv | update | blocked | MIT | 0/0 |
+| Update el4cteo/blender-skills/blender-scene-setup | update | blocked | MIT | 0/0 |
+| Update el4cteo/blender-skills/blender-sculpting | update | blocked | MIT | 0/0 |
+| New skill: Blender Animation | new-skill | blocked | MIT | 0/0 |
+| New skill: Blender Character Rigging | new-skill | blocked | MIT | 0/0 |
+| New skill: Blender Simulation | new-skill | blocked | MIT | 0/0 |
+| New skill: Embedded Captions | new-skill | blocked | Apache-2.0 | 0/0 |
+| New skill: General Video | new-skill | blocked | Apache-2.0 | 0/0 |
+| New skill: HyperFrames Animation | new-skill | blocked | Apache-2.0 | 0/0 |
 
 ## Review
 
